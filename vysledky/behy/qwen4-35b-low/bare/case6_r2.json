@@ -1,0 +1,967 @@
+{
+ "model": "qwen4-35b-low",
+ "model_id": "qwen4-35b-a3b-iq4xs",
+ "provider": "local",
+ "settings": {
+  "thinking": true,
+  "reasoning_effort": "low",
+  "thinking_budget": 24000
+ },
+ "quant": "UD-IQ4_XS",
+ "load": {
+  "context_length": 65536,
+  "gpu": "max",
+  "parallel": 1,
+  "mtp": 2
+ },
+ "style": "bare",
+ "document": "case6",
+ "repetition": 2,
+ "prompt_sha256": "2d783b226902edd4",
+ "validator": "2.0.2",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "gcp1",
+ "started": "2026-12-16T20:54:51",
+ "status": "passed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 37.3,
+   "usage": {
+    "input": 2286,
+    "output": 2975,
+    "cached": 13,
+    "reasoning": 1657
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "**Objects and their states**\n\nInsurance Claim is an Entity.\nClaim File is an Information Entity.\nClaim File is a Container of Insurance Claim in Claims System.\nClaim Status is an Attribute of Insurance Claim.\nDamage Description is an Attribute of Insurance Claim.\nPhoto Documentation is an Attribute of Insurance Claim.\nIndemnity Amount is an Attribute of Insurance Claim.\nReported is a State of Insurance Claim.\nRegistered is a State of Insurance Claim.\nAssessed is a State of Insurance Claim.\nApproved is a State of Insurance Claim.\nRejected is a State of Insurance Claim.\nPaid is a State of Insurance Claim.\nInsurance Policy is an Entity.\nPolicy Number is an Attribute of Insurance Policy.\nScope of Cover is an Attribute of Insurance Policy.\nDeductible is an Attribute of Insurance Policy.\nValid Insurance Policy is a State of Insurance Policy.\nInvalid Insurance Policy is a State of Insurance Policy.\nPayment Order is an Entity.\nAmount is an Attribute of Payment Order.\nPayee Account is an Attribute of Payment Order.\nPayment Reference is an Attribute of Payment Order.\nDecision Letter is an Entity.\nClaim Outcome is an Attribute of Decision Letter.\nDamage Report Form is an Entity.\nPolicyholder is an Entity.\nClaims Adjuster is an Entity.\nDamaged Vehicle is an Entity.\nClient Portal is an Entity.\nClaims System is an Entity.\nPayment System is an Entity.\nBank is an Entity.\n\n**Processes**\n\nClaim Handling is a Process.\nDamage Reporting is a Process.\nDamage Reporting is a Subprocess of Claim Handling.\nClaim Registration is a Process.\nClaim Registration is a Subprocess of Claim Handling.\nPolicy Validity Check is a Process.\nPolicy Validity Check is a Subprocess of Claim Registration.\nDamage Assessment is a Process.\nDamage Assessment is a Subprocess of Claim Handling.\nDecision on the Claim is a Process.\nDecision on the Claim is a Subprocess of Claim Handling.\nIndemnity Payment is a Process.\nIndemnity Payment is a Subprocess of Claim Handling.\nPolicyholder Notification is a Process.\nPolicyholder Notification is a Subprocess of Claim Handling.\n\n**Agents**\n\nPolicyholder performs Damage Reporting.\nClaims System performs Claim Registration.\nClaims System performs Policy Validity Check.\nClaims Adjuster performs Damage Assessment.\nClaims Adjuster performs Decision on the Claim.\nPayment System performs Indemnity Payment.\nClaims System performs Policyholder Notification.\nPolicyholder is the Agent of Damage Reporting.\nClaims Adjuster is the Agent of Damage Assessment.\nClaims Adjuster is the Agent of Decision on the Claim.\n\n**Medium**\n\nClient Portal is the Medium of Damage Reporting.\nClaims System is the Medium of Claim Registration.\nClaims System is the Medium of Policy Validity Check.\nClaims System is the Medium of Damage Assessment.\nClaims System is the Medium of Decision on the Claim.\nPayment System is the Medium of Indemnity Payment.\nClient Portal is the Medium of Policyholder Notification.\n\n**Input and output relations**\n\nDamaged Vehicle is an Input to Damage Reporting.\nDamage Report Form is an Output of Damage Reporting.\nPhoto Documentation is an Output of Damage Reporting.\nDamage Description is an Output of Damage Reporting.\nInsurance Claim is an Output of Damage Reporting.\nDamage Report Form is an Input to Claim Registration.\nInsurance Policy is an Input to Policy Validity Check.\nInsurance Policy is an Input to Claim Registration.\nInsurance Claim is an Input to Claim Registration.\nClaim File is an Output of Claim Registration.\nDamaged Vehicle is an Input to Damage Assessment.\nIndemnity Amount is an Output of Damage Assessment.\nIndemnity Amount is an Input to Decision on the Claim.\nInsurance Policy is an Input to Decision on the Claim.\nClaim Decision is an Output of Decision on the Claim.\nDecision Letter is an Output of Decision on the Claim.\nInsurance Claim is an Input to Indemnity Payment.\nIndemnity Amount is an Input to Indemnity Payment.\nPayment Order is an Output of Indemnity Payment.\nBank is an Output of Indemnity Payment.\nInsurance Claim is an Input to Policyholder Notification.\nDecision Letter is an Input to Policyholder Notification.\n\n**State setting**\n\nDamage Reporting sets Reported.\nClaim Registration sets Registered.\nPolicy Validity Check sets Valid Insurance Policy.\nPolicy Validity Check sets Invalid Insurance Policy.\nDamage Assessment sets Assessed.\nDecision on the Claim sets Approved.\nDecision on the Claim sets Rejected.\nIndemnity Payment sets Paid.\n\n**Causal relations**\n\nReported is a Pre-State of Claim Registration.\nReported is a Post-State of Damage Reporting.\nRegistered is a Post-State of Claim Registration.\nRegistered is a Pre-State of Damage Assessment.\nAssessed is a Post-State of Damage Assessment.\nAssessed is a Pre-State of Decision on the Claim.\nApproved is a Post-State of Decision on the Claim.\nApproved is a Pre-State of Indemnity Payment.\nApproved is a Pre-State of Policyholder Notification.\nRejected is a Post-State of Decision on the Claim.\nRejected is a Pre-State of Policyholder Notification.\nPaid is a Post-State of Indemnity Payment.\nValid Insurance Policy is a Pre-State of Claim Registration.\nInvalid Insurance Policy prevents Claim Registration.\nDamage Reporting is a Predecessor of Claim Registration.\nClaim Registration is a Predecessor of Damage Assessment.\nDamage Assessment is a Predecessor of Decision on the Claim.\nDecision on the Claim is a Predecessor of Indemnity Payment.\nDecision on the Claim is a Predecessor of Policyholder Notification.\nIndemnity Payment is a Predecessor of Policyholder Notification.\nDamage Reporting triggers Claim Registration.\nClaim Registration triggers Damage Assessment.\nDamage Assessment triggers Decision on the Claim.\nDecision on the Claim triggers Indemnity Payment.\nDecision on the Claim triggers Policyholder Notification.\nApproved allows Indemnity Payment.\nRejected prevents Indemnity Payment.\n\n**Other relations**\n\nPolicyholder is the Owner of Damaged Vehicle.\nInsurance Policy covers Damaged Vehicle.\nInsurance Policy is related to Insurance Claim.\nPayment Order is sent to Bank.\nDecision Letter is made available to Policyholder by Client Portal.",
+   "opl": "**Objects and their states**\n\nInsurance Claim is an Entity.\nClaim File is an Information Entity.\nClaim File is a Container of Insurance Claim in Claims System.\nClaim Status is an Attribute of Insurance Claim.\nDamage Description is an Attribute of Insurance Claim.\nPhoto Documentation is an Attribute of Insurance Claim.\nIndemnity Amount is an Attribute of Insurance Claim.\nReported is a State of Insurance Claim.\nRegistered is a State of Insurance Claim.\nAssessed is a State of Insurance Claim.\nApproved is a State of Insurance Claim.\nRejected is a State of Insurance Claim.\nPaid is a State of Insurance Claim.\nInsurance Policy is an Entity.\nPolicy Number is an Attribute of Insurance Policy.\nScope of Cover is an Attribute of Insurance Policy.\nDeductible is an Attribute of Insurance Policy.\nValid Insurance Policy is a State of Insurance Policy.\nInvalid Insurance Policy is a State of Insurance Policy.\nPayment Order is an Entity.\nAmount is an Attribute of Payment Order.\nPayee Account is an Attribute of Payment Order.\nPayment Reference is an Attribute of Payment Order.\nDecision Letter is an Entity.\nClaim Outcome is an Attribute of Decision Letter.\nDamage Report Form is an Entity.\nPolicyholder is an Entity.\nClaims Adjuster is an Entity.\nDamaged Vehicle is an Entity.\nClient Portal is an Entity.\nClaims System is an Entity.\nPayment System is an Entity.\nBank is an Entity.\n\n**Processes**\n\nClaim Handling is a Process.\nDamage Reporting is a Process.\nDamage Reporting is a Subprocess of Claim Handling.\nClaim Registration is a Process.\nClaim Registration is a Subprocess of Claim Handling.\nPolicy Validity Check is a Process.\nPolicy Validity Check is a Subprocess of Claim Registration.\nDamage Assessment is a Process.\nDamage Assessment is a Subprocess of Claim Handling.\nDecision on the Claim is a Process.\nDecision on the Claim is a Subprocess of Claim Handling.\nIndemnity Payment is a Process.\nIndemnity Payment is a Subprocess of Claim Handling.\nPolicyholder Notification is a Process.\nPolicyholder Notification is a Subprocess of Claim Handling.\n\n**Agents**\n\nPolicyholder performs Damage Reporting.\nClaims System performs Claim Registration.\nClaims System performs Policy Validity Check.\nClaims Adjuster performs Damage Assessment.\nClaims Adjuster performs Decision on the Claim.\nPayment System performs Indemnity Payment.\nClaims System performs Policyholder Notification.\nPolicyholder is the Agent of Damage Reporting.\nClaims Adjuster is the Agent of Damage Assessment.\nClaims Adjuster is the Agent of Decision on the Claim.\n\n**Medium**\n\nClient Portal is the Medium of Damage Reporting.\nClaims System is the Medium of Claim Registration.\nClaims System is the Medium of Policy Validity Check.\nClaims System is the Medium of Damage Assessment.\nClaims System is the Medium of Decision on the Claim.\nPayment System is the Medium of Indemnity Payment.\nClient Portal is the Medium of Policyholder Notification.\n\n**Input and output relations**\n\nDamaged Vehicle is an Input to Damage Reporting.\nDamage Report Form is an Output of Damage Reporting.\nPhoto Documentation is an Output of Damage Reporting.\nDamage Description is an Output of Damage Reporting.\nInsurance Claim is an Output of Damage Reporting.\nDamage Report Form is an Input to Claim Registration.\nInsurance Policy is an Input to Policy Validity Check.\nInsurance Policy is an Input to Claim Registration.\nInsurance Claim is an Input to Claim Registration.\nClaim File is an Output of Claim Registration.\nDamaged Vehicle is an Input to Damage Assessment.\nIndemnity Amount is an Output of Damage Assessment.\nIndemnity Amount is an Input to Decision on the Claim.\nInsurance Policy is an Input to Decision on the Claim.\nClaim Decision is an Output of Decision on the Claim.\nDecision Letter is an Output of Decision on the Claim.\nInsurance Claim is an Input to Indemnity Payment.\nIndemnity Amount is an Input to Indemnity Payment.\nPayment Order is an Output of Indemnity Payment.\nBank is an Output of Indemnity Payment.\nInsurance Claim is an Input to Policyholder Notification.\nDecision Letter is an Input to Policyholder Notification.\n\n**State setting**\n\nDamage Reporting sets Reported.\nClaim Registration sets Registered.\nPolicy Validity Check sets Valid Insurance Policy.\nPolicy Validity Check sets Invalid Insurance Policy.\nDamage Assessment sets Assessed.\nDecision on the Claim sets Approved.\nDecision on the Claim sets Rejected.\nIndemnity Payment sets Paid.\n\n**Causal relations**\n\nReported is a Pre-State of Claim Registration.\nReported is a Post-State of Damage Reporting.\nRegistered is a Post-State of Claim Registration.\nRegistered is a Pre-State of Damage Assessment.\nAssessed is a Post-State of Damage Assessment.\nAssessed is a Pre-State of Decision on the Claim.\nApproved is a Post-State of Decision on the Claim.\nApproved is a Pre-State of Indemnity Payment.\nApproved is a Pre-State of Policyholder Notification.\nRejected is a Post-State of Decision on the Claim.\nRejected is a Pre-State of Policyholder Notification.\nPaid is a Post-State of Indemnity Payment.\nValid Insurance Policy is a Pre-State of Claim Registration.\nInvalid Insurance Policy prevents Claim Registration.\nDamage Reporting is a Predecessor of Claim Registration.\nClaim Registration is a Predecessor of Damage Assessment.\nDamage Assessment is a Predecessor of Decision on the Claim.\nDecision on the Claim is a Predecessor of Indemnity Payment.\nDecision on the Claim is a Predecessor of Policyholder Notification.\nIndemnity Payment is a Predecessor of Policyholder Notification.\nDamage Reporting triggers Claim Registration.\nClaim Registration triggers Damage Assessment.\nDamage Assessment triggers Decision on the Claim.\nDecision on the Claim triggers Indemnity Payment.\nDecision on the Claim triggers Policyholder Notification.\nApproved allows Indemnity Payment.\nRejected prevents Indemnity Payment.\n\n**Other relations**\n\nPolicyholder is the Owner of Damaged Vehicle.\nInsurance Policy covers Damaged Vehicle.\nInsurance Policy is related to Insurance Claim.\nPayment Order is sent to Bank.\nDecision Letter is made available to Policyholder by Client Portal.",
+   "report": {
+    "sentences": 135,
+    "unreadable": 47,
+    "E": 77,
+    "W": 0,
+    "I": 3,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-10-050) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "**Objects and their states**",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"**Objects and their state\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 5,
+      "column": 1,
+      "sentence": "Claim File is a Container of Insurance Claim in Claims System",
+      "message": "\"Container\" is used as a feature of \"Insurance Claim in Claims System\", but \"Insurance Claim in Claims System\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Insurance Claim in Claims System exhibits Container.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 6,
+      "column": 1,
+      "sentence": "Claim Status is an Attribute of Insurance Claim",
+      "message": "\"Attribute\" is used as a feature of \"Insurance Claim\", but \"Insurance Claim\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Insurance Claim exhibits Attribute.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 15,
+      "sentence": "Reported is a State of Insurance Claim",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \"State of Insurance Claim\"; expected <Name>, <expression>, <number>, <parameter>, <physical|informatical|systemic|environmental>, <relation>, <state>, An.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 17,
+      "sentence": "Registered is a State of Insurance Claim",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \"State of Insurance Claim\"; expected <Name>, <expression>, <number>, <parameter>, <physical|informatical|systemic|environmental>, <relation>, <state>, An.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 15,
+      "sentence": "Assessed is a State of Insurance Claim",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \"State of Insurance Claim\"; expected <Name>, <expression>, <number>, <parameter>, <physical|informatical|systemic|environmental>, <relation>, <state>, An.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 15,
+      "sentence": "Approved is a State of Insurance Claim",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \"State of Insurance Claim\"; expected <Name>, <expression>, <number>, <parameter>, <physical|informatical|systemic|environmental>, <relation>, <state>, An.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 15,
+      "sentence": "Rejected is a State of Insurance Claim",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \"State of Insurance Claim\"; expected <Name>, <expression>, <number>, <parameter>, <physical|informatical|systemic|environmental>, <relation>, <state>, An.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 11,
+      "sentence": "Paid is a State of Insurance Claim",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \"State of Insurance Claim\"; expected <Name>, <expression>, <number>, <parameter>, <physical|informatical|systemic|environmental>, <relation>, <state>, An.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 17,
+      "column": 1,
+      "sentence": "Policy Number is an Attribute of Insurance Policy",
+      "message": "\"Attribute\" is used as a feature of \"Insurance Policy\", but \"Insurance Policy\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Insurance Policy exhibits Attribute.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 18,
+      "column": 1,
+      "sentence": "Scope of Cover is an Attribute of Insurance Policy",
+      "message": "\"Scope\" is used as a feature of \"Cover\", but \"Cover\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Cover exhibits Scope.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 29,
+      "sentence": "Valid Insurance Policy is a State of Insurance Policy",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \"State of Insurance Policy\"; expected <Name>, <expression>, <number>, <parameter>, <physical|informatical|systemic|environmental>, <relation>, <state>, An.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 31,
+      "sentence": "Invalid Insurance Policy is a State of Insurance Policy",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \"State of Insurance Policy\"; expected <Name>, <expression>, <number>, <parameter>, <physical|informatical|systemic|environmental>, <relation>, <state>, An.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 23,
+      "column": 1,
+      "sentence": "Amount is an Attribute of Payment Order",
+      "message": "\"Attribute\" is used as a feature of \"Payment Order\", but \"Payment Order\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Payment Order exhibits Attribute.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 27,
+      "column": 1,
+      "sentence": "Claim Outcome is an Attribute of Decision Letter",
+      "message": "\"Attribute\" is used as a feature of \"Decision Letter\", but \"Decision Letter\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Decision Letter exhibits Attribute.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 1,
+      "sentence": "**Processes**",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"**Processes**\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 45,
+      "column": 1,
+      "sentence": "Policy Validity Check is a Subprocess of Claim Registration",
+      "message": "\"Subprocess\" is used as a feature of \"Claim Registration\", but \"Claim Registration\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Claim Registration exhibits Subprocess.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 23,
+      "sentence": "Decision on the Claim is a Process",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"is a Process\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 23,
+      "sentence": "Decision on the Claim is a Subprocess of Claim Handling",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"is a Subprocess of Claim \"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 1,
+      "sentence": "**Agents**",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"**Agents**\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 35,
+      "sentence": "Claims Adjuster performs Decision on the Claim",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"on the Claim\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 64,
+      "column": 1,
+      "sentence": "Policyholder is the Agent of Damage Reporting",
+      "message": "\"Agent\" is used as a feature of \"Damage Reporting\", but \"Damage Reporting\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Damage Reporting exhibits Agent.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 65,
+      "column": 1,
+      "sentence": "Claims Adjuster is the Agent of Damage Assessment",
+      "message": "\"Agent\" is used as a feature of \"Damage Assessment\", but \"Damage Assessment\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Damage Assessment exhibits Agent.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 66,
+      "column": 42,
+      "sentence": "Claims Adjuster is the Agent of Decision on the Claim",
+      "message": "Not a valid OPL sentence: reading stopped at column 42, near \"on the Claim\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 68,
+      "column": 1,
+      "sentence": "**Medium**",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"**Medium**\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 70,
+      "column": 1,
+      "sentence": "Client Portal is the Medium of Damage Reporting",
+      "message": "\"Medium\" is used as a feature of \"Damage Reporting\", but \"Damage Reporting\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Damage Reporting exhibits Medium.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 71,
+      "column": 1,
+      "sentence": "Claims System is the Medium of Claim Registration",
+      "message": "\"Medium\" is used as a feature of \"Claim Registration\", but \"Claim Registration\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Claim Registration exhibits Medium.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 72,
+      "column": 1,
+      "sentence": "Claims System is the Medium of Policy Validity Check",
+      "message": "\"Medium\" is used as a feature of \"Policy Validity Check\", but \"Policy Validity Check\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Policy Validity Check exhibits Medium.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 73,
+      "column": 1,
+      "sentence": "Claims System is the Medium of Damage Assessment",
+      "message": "\"Medium\" is used as a feature of \"Damage Assessment\", but \"Damage Assessment\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Damage Assessment exhibits Medium.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 74,
+      "column": 41,
+      "sentence": "Claims System is the Medium of Decision on the Claim",
+      "message": "Not a valid OPL sentence: reading stopped at column 41, near \"on the Claim\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 75,
+      "column": 1,
+      "sentence": "Payment System is the Medium of Indemnity Payment",
+      "message": "\"Medium\" is used as a feature of \"Indemnity Payment\", but \"Indemnity Payment\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Indemnity Payment exhibits Medium.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 76,
+      "column": 1,
+      "sentence": "Client Portal is the Medium of Policyholder Notification",
+      "message": "\"Medium\" is used as a feature of \"Policyholder Notification\", but \"Policyholder Notification\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Policyholder Notification exhibits Medium.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 78,
+      "column": 1,
+      "sentence": "**Input and output relations**",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"**Input and output relati\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 80,
+      "column": 29,
+      "sentence": "Damaged Vehicle is an Input to Damage Reporting",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \"to Damage Reporting\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 81,
+      "column": 1,
+      "sentence": "Damage Report Form is an Output of Damage Reporting",
+      "message": "\"Output\" is used as a feature of \"Damage Reporting\", but \"Damage Reporting\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Damage Reporting exhibits Output.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 85,
+      "column": 32,
+      "sentence": "Damage Report Form is an Input to Claim Registration",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"to Claim Registration\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 86,
+      "column": 30,
+      "sentence": "Insurance Policy is an Input to Policy Validity Check",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"to Policy Validity Check\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 87,
+      "column": 30,
+      "sentence": "Insurance Policy is an Input to Claim Registration",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"to Claim Registration\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 88,
+      "column": 29,
+      "sentence": "Insurance Claim is an Input to Claim Registration",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \"to Claim Registration\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 89,
+      "column": 1,
+      "sentence": "Claim File is an Output of Claim Registration",
+      "message": "\"Output\" is used as a feature of \"Claim Registration\", but \"Claim Registration\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Claim Registration exhibits Output.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 90,
+      "column": 29,
+      "sentence": "Damaged Vehicle is an Input to Damage Assessment",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \"to Damage Assessment\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 91,
+      "column": 1,
+      "sentence": "Indemnity Amount is an Output of Damage Assessment",
+      "message": "\"Output\" is used as a feature of \"Damage Assessment\", but \"Damage Assessment\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Damage Assessment exhibits Output.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 92,
+      "column": 30,
+      "sentence": "Indemnity Amount is an Input to Decision on the Claim",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"to Decision on the Claim\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 93,
+      "column": 30,
+      "sentence": "Insurance Policy is an Input to Decision on the Claim",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"to Decision on the Claim\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 94,
+      "column": 41,
+      "sentence": "Claim Decision is an Output of Decision on the Claim",
+      "message": "Not a valid OPL sentence: reading stopped at column 41, near \"on the Claim\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 95,
+      "column": 42,
+      "sentence": "Decision Letter is an Output of Decision on the Claim",
+      "message": "Not a valid OPL sentence: reading stopped at column 42, near \"on the Claim\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 96,
+      "column": 29,
+      "sentence": "Insurance Claim is an Input to Indemnity Payment",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \"to Indemnity Payment\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 97,
+      "column": 30,
+      "sentence": "Indemnity Amount is an Input to Indemnity Payment",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"to Indemnity Payment\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 98,
+      "column": 1,
+      "sentence": "Payment Order is an Output of Indemnity Payment",
+      "message": "\"Output\" is used as a feature of \"Indemnity Payment\", but \"Indemnity Payment\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Indemnity Payment exhibits Output.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 100,
+      "column": 29,
+      "sentence": "Insurance Claim is an Input to Policyholder Notification",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \"to Policyholder Notificat\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 101,
+      "column": 29,
+      "sentence": "Decision Letter is an Input to Policyholder Notification",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \"to Policyholder Notificat\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 103,
+      "column": 1,
+      "sentence": "**State setting**",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"**State setting**\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 110,
+      "column": 23,
+      "sentence": "Decision on the Claim sets Approved",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"sets Approved\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 111,
+      "column": 23,
+      "sentence": "Decision on the Claim sets Rejected",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"sets Rejected\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 114,
+      "column": 1,
+      "sentence": "**Causal relations**",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"**Causal relations**\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 116,
+      "column": 1,
+      "sentence": "Reported is a Pre-State of Claim Registration",
+      "message": "\"Pre-State\" is used as a feature of \"Claim Registration\", but \"Claim Registration\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Claim Registration exhibits Pre-State.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 117,
+      "column": 1,
+      "sentence": "Reported is a Post-State of Damage Reporting",
+      "message": "\"Post-State\" is used as a feature of \"Damage Reporting\", but \"Damage Reporting\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Damage Reporting exhibits Post-State.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 118,
+      "column": 1,
+      "sentence": "Registered is a Post-State of Claim Registration",
+      "message": "\"Post-State\" is used as a feature of \"Claim Registration\", but \"Claim Registration\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Claim Registration exhibits Post-State.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 119,
+      "column": 1,
+      "sentence": "Registered is a Pre-State of Damage Assessment",
+      "message": "\"Pre-State\" is used as a feature of \"Damage Assessment\", but \"Damage Assessment\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Damage Assessment exhibits Pre-State.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 120,
+      "column": 1,
+      "sentence": "Assessed is a Post-State of Damage Assessment",
+      "message": "\"Post-State\" is used as a feature of \"Damage Assessment\", but \"Damage Assessment\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Damage Assessment exhibits Post-State.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 121,
+      "column": 37,
+      "sentence": "Assessed is a Pre-State of Decision on the Claim",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"on the Claim\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 122,
+      "column": 38,
+      "sentence": "Approved is a Post-State of Decision on the Claim",
+      "message": "Not a valid OPL sentence: reading stopped at column 38, near \"on the Claim\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 123,
+      "column": 1,
+      "sentence": "Approved is a Pre-State of Indemnity Payment",
+      "message": "\"Pre-State\" is used as a feature of \"Indemnity Payment\", but \"Indemnity Payment\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Indemnity Payment exhibits Pre-State.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 124,
+      "column": 1,
+      "sentence": "Approved is a Pre-State of Policyholder Notification",
+      "message": "\"Pre-State\" is used as a feature of \"Policyholder Notification\", but \"Policyholder Notification\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Policyholder Notification exhibits Pre-State.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 125,
+      "column": 38,
+      "sentence": "Rejected is a Post-State of Decision on the Claim",
+      "message": "Not a valid OPL sentence: reading stopped at column 38, near \"on the Claim\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 127,
+      "column": 1,
+      "sentence": "Paid is a Post-State of Indemnity Payment",
+      "message": "\"Post-State\" is used as a feature of \"Indemnity Payment\", but \"Indemnity Payment\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Indemnity Payment exhibits Post-State.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 130,
+      "column": 1,
+      "sentence": "Damage Reporting is a Predecessor of Claim Registration",
+      "message": "\"Predecessor\" is used as a feature of \"Claim Registration\", but \"Claim Registration\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Claim Registration exhibits Predecessor.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 131,
+      "column": 1,
+      "sentence": "Claim Registration is a Predecessor of Damage Assessment",
+      "message": "\"Predecessor\" is used as a feature of \"Damage Assessment\", but \"Damage Assessment\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Damage Assessment exhibits Predecessor.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 132,
+      "column": 48,
+      "sentence": "Damage Assessment is a Predecessor of Decision on the Claim",
+      "message": "Not a valid OPL sentence: reading stopped at column 48, near \"on the Claim\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 133,
+      "column": 23,
+      "sentence": "Decision on the Claim is a Predecessor of Indemnity Payment",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"is a Predecessor of Indem\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 134,
+      "column": 23,
+      "sentence": "Decision on the Claim is a Predecessor of Policyholder Notification",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"is a Predecessor of Polic\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 138,
+      "column": 37,
+      "sentence": "Damage Assessment triggers Decision on the Claim",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"on the Claim\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 139,
+      "column": 23,
+      "sentence": "Decision on the Claim triggers Indemnity Payment",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"triggers Indemnity Paymen\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 140,
+      "column": 23,
+      "sentence": "Decision on the Claim triggers Policyholder Notification",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"triggers Policyholder Not\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 144,
+      "column": 1,
+      "sentence": "**Other relations**",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"**Other relations**\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 146,
+      "column": 1,
+      "sentence": "Policyholder is the Owner of Damaged Vehicle",
+      "message": "\"Owner\" is used as a feature of \"Damaged Vehicle\", but \"Damaged Vehicle\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Damaged Vehicle exhibits Owner.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 150,
+      "column": 51,
+      "sentence": "Decision Letter is made available to Policyholder by Client Portal",
+      "message": "State \"Policyholder\" in \"Decision Letter is made available to Policyholder by Client Portal\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"Decision Letter is made available to policyholder by Client Portal\"."
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 119.7,
+   "usage": {
+    "input": 9502,
+    "output": 8915,
+    "cached": 1770,
+    "reasoning": 7585
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Insurance Claim is an Entity.\nClaim File is an Information Entity.\nDamage Report Form is an Information Entity.\nInsurance Policy is an Entity.\nDamaged Vehicle is an Entity.\nPolicyholder is an Entity.\nClaims Adjuster is an Entity.\nClient Portal is an Entity.\nClaims System is an Entity.\nPayment System is an Entity.\nBank is an Entity.\nPayment Order is an Information Entity.\nDecision Letter is an Information Entity.\nDecision Record is an Information Entity.\n\nInsurance Claim exhibits Attribute.\nClaim Status is an Attribute of Insurance Claim.\nReported is an Attribute of Insurance Claim.\nRegistered is an Attribute of Insurance Claim.\nAssessed is an Attribute of Insurance Claim.\nApproved is an Attribute of Insurance Claim.\nRejected is an Attribute of Insurance Claim.\nPaid is an Attribute of Insurance Claim.\nDamage Description is an Attribute of Insurance Claim.\nPhoto Documentation is an Attribute of Insurance Claim.\nIndemnity Amount is an Attribute of Insurance Claim.\n\nInsurance Policy exhibits Attribute.\nPolicy Number is an Attribute of Insurance Policy.\nCover Scope is an Attribute of Insurance Policy.\nDeductible is an Attribute of Insurance Policy.\nPolicy Status is an Attribute of Insurance Policy.\nValid is an Attribute of Insurance Policy.\nInvalid is an Attribute of Insurance Policy.\n\nPayment Order exhibits Attribute.\nPayment Amount is an Attribute of Payment Order.\nPayee Account is an Attribute of Payment Order.\nPayment Reference is an Attribute of Payment Order.\n\nDecision Letter exhibits Attribute.\nClaim Outcome is an Attribute of Decision Letter.\n\nClaim Handling is a Process.\nClaim Handling exhibits Subprocess.\nDamage Reporting is a Process.\nDamage Reporting is a Subprocess of Claim Handling.\nClaim Registration is a Process.\nClaim Registration is a Subprocess of Claim Handling.\nPolicy Validity Check is a Process.\nPolicy Validity Check is a Subprocess of Claim Handling.\nDamage Assessment is a Process.\nDamage Assessment is a Subprocess of Claim Handling.\nClaim Decision is a Process.\nClaim Decision is a Subprocess of Claim Handling.\nIndemnity Payment is a Process.\nIndemnity Payment is a Subprocess of Claim Handling.\nPolicyholder Notification is a Process.\nPolicyholder Notification is a Subprocess of Claim Handling.\n\nPolicyholder performs Damage Reporting.\nClaims System performs Claim Registration.\nClaims System performs Policy Validity Check.\nClaims Adjuster performs Damage Assessment.\nClaims Adjuster performs Claim Decision.\nPayment System performs Indemnity Payment.\nClaims System performs Policyholder Notification.\n\nDamage Reporting exhibits Medium.\nClient Portal is the Medium of Damage Reporting.\nClaim Registration exhibits Medium.\nClaims System is the Medium of Claim Registration.\nPolicy Validity Check exhibits Medium.\nClaims System is the Medium of Policy Validity Check.\nDamage Assessment exhibits Medium.\nClaims System is the Medium of Damage Assessment.\nClaim Decision exhibits Medium.\nClaims System is the Medium of Claim Decision.\nIndemnity Payment exhibits Medium.\nPayment System is the Medium of Indemnity Payment.\nPolicyholder Notification exhibits Medium.\nClient Portal is the Medium of Policyholder Notification.\n\nDamage Reporting exhibits Input.\nDamaged Vehicle is an Input of Damage Reporting.\nInsurance Policy is an Input of Damage Reporting.\nDamage Reporting exhibits Output.\nDamage Report Form is an Output of Damage Reporting.\nInsurance Claim is an Output of Damage Reporting.\nClaim Registration exhibits Input.\nInsurance Claim is an Input of Claim Registration.\nInsurance Policy is an Input of Claim Registration.\nClaim Registration exhibits Output.\nClaim File is an Output of Claim Registration.\nPolicy Validity Check exhibits Input.\nInsurance Policy is an Input of Policy Validity Check.\nPolicy Validity Check exhibits Output.\nClaim File is an Output of Policy Validity Check.\nDamage Assessment exhibits Input.\nDamaged Vehicle is an Input of Damage Assessment.\nClaim File is an Input of Damage Assessment.\nDamage Assessment exhibits Output.\nIndemnity Amount is an Output of Damage Assessment.\nClaim Decision exhibits Input.\nInsurance Policy is an Input of Claim Decision.\nIndemnity Amount is an Input of Claim Decision.\nClaim File is an Input of Claim Decision.\nClaim Decision exhibits Output.\nDecision Record is an Output of Claim Decision.\nIndemnity Payment exhibits Input.\nIndemnity Amount is an Input of Indemnity Payment.\nClaim File is an Input of Indemnity Payment.\nIndemnity Payment exhibits Output.\nPayment Order is an Output of Indemnity Payment.\nPolicyholder Notification exhibits Input.\nDecision Record is an Input of Policyholder Notification.\nClaim File is an Input of Policyholder Notification.\nPolicyholder Notification exhibits Output.\nDecision Letter is an Output of Policyholder Notification.\n\nDamage Reporting exhibits Post State.\nReported is a Post State of Damage Reporting.\nClaim Registration exhibits Pre State.\nReported is a Pre State of Claim Registration.\nClaim Registration exhibits Post State.\nRegistered is a Post State of Claim Registration.\nDamage Assessment exhibits Pre State.\nRegistered is a Pre State of Damage Assessment.\nDamage Assessment exhibits Post State.\nAssessed is a Post State of Damage Assessment.\nClaim Decision exhibits Pre State.\nAssessed is a Pre State of Claim Decision.\nClaim Decision exhibits Post State.\nApproved is a Post State of Claim Decision.\nRejected is a Post State of Claim Decision.\nIndemnity Payment exhibits Pre State.\nApproved is a Pre State of Indemnity Payment.\nIndemnity Payment exhibits Post State.\nPaid is a Post State of Indemnity Payment.\nPolicyholder Notification exhibits Pre State.\nApproved is a Pre State of Policyholder Notification.\nRejected is a Pre State of Policyholder Notification.\n\nClaim Registration exhibits Predecessor.\nDamage Reporting is a Predecessor of Claim Registration.\nClaim Registration is a Predecessor of Policy Validity Check.\nDamage Assessment exhibits Predecessor.\nClaim Registration is a Predecessor of Damage Assessment.\nClaim Decision exhibits Predecessor.\nDamage Assessment is a Predecessor of Claim Decision.\nIndemnity Payment exhibits Predecessor.\nClaim Decision is a Predecessor of Indemnity Payment.\nPolicyholder Notification exhibits Predecessor.\nIndemnity Payment is a Predecessor of Policyholder Notification.\nClaim Decision is a Predecessor of Policyholder Notification.",
+   "opl": "Insurance Claim is an Entity.\nClaim File is an Information Entity.\nDamage Report Form is an Information Entity.\nInsurance Policy is an Entity.\nDamaged Vehicle is an Entity.\nPolicyholder is an Entity.\nClaims Adjuster is an Entity.\nClient Portal is an Entity.\nClaims System is an Entity.\nPayment System is an Entity.\nBank is an Entity.\nPayment Order is an Information Entity.\nDecision Letter is an Information Entity.\nDecision Record is an Information Entity.\n\nInsurance Claim exhibits Attribute.\nClaim Status is an Attribute of Insurance Claim.\nReported is an Attribute of Insurance Claim.\nRegistered is an Attribute of Insurance Claim.\nAssessed is an Attribute of Insurance Claim.\nApproved is an Attribute of Insurance Claim.\nRejected is an Attribute of Insurance Claim.\nPaid is an Attribute of Insurance Claim.\nDamage Description is an Attribute of Insurance Claim.\nPhoto Documentation is an Attribute of Insurance Claim.\nIndemnity Amount is an Attribute of Insurance Claim.\n\nInsurance Policy exhibits Attribute.\nPolicy Number is an Attribute of Insurance Policy.\nCover Scope is an Attribute of Insurance Policy.\nDeductible is an Attribute of Insurance Policy.\nPolicy Status is an Attribute of Insurance Policy.\nValid is an Attribute of Insurance Policy.\nInvalid is an Attribute of Insurance Policy.\n\nPayment Order exhibits Attribute.\nPayment Amount is an Attribute of Payment Order.\nPayee Account is an Attribute of Payment Order.\nPayment Reference is an Attribute of Payment Order.\n\nDecision Letter exhibits Attribute.\nClaim Outcome is an Attribute of Decision Letter.\n\nClaim Handling is a Process.\nClaim Handling exhibits Subprocess.\nDamage Reporting is a Process.\nDamage Reporting is a Subprocess of Claim Handling.\nClaim Registration is a Process.\nClaim Registration is a Subprocess of Claim Handling.\nPolicy Validity Check is a Process.\nPolicy Validity Check is a Subprocess of Claim Handling.\nDamage Assessment is a Process.\nDamage Assessment is a Subprocess of Claim Handling.\nClaim Decision is a Process.\nClaim Decision is a Subprocess of Claim Handling.\nIndemnity Payment is a Process.\nIndemnity Payment is a Subprocess of Claim Handling.\nPolicyholder Notification is a Process.\nPolicyholder Notification is a Subprocess of Claim Handling.\n\nPolicyholder performs Damage Reporting.\nClaims System performs Claim Registration.\nClaims System performs Policy Validity Check.\nClaims Adjuster performs Damage Assessment.\nClaims Adjuster performs Claim Decision.\nPayment System performs Indemnity Payment.\nClaims System performs Policyholder Notification.\n\nDamage Reporting exhibits Medium.\nClient Portal is the Medium of Damage Reporting.\nClaim Registration exhibits Medium.\nClaims System is the Medium of Claim Registration.\nPolicy Validity Check exhibits Medium.\nClaims System is the Medium of Policy Validity Check.\nDamage Assessment exhibits Medium.\nClaims System is the Medium of Damage Assessment.\nClaim Decision exhibits Medium.\nClaims System is the Medium of Claim Decision.\nIndemnity Payment exhibits Medium.\nPayment System is the Medium of Indemnity Payment.\nPolicyholder Notification exhibits Medium.\nClient Portal is the Medium of Policyholder Notification.\n\nDamage Reporting exhibits Input.\nDamaged Vehicle is an Input of Damage Reporting.\nInsurance Policy is an Input of Damage Reporting.\nDamage Reporting exhibits Output.\nDamage Report Form is an Output of Damage Reporting.\nInsurance Claim is an Output of Damage Reporting.\nClaim Registration exhibits Input.\nInsurance Claim is an Input of Claim Registration.\nInsurance Policy is an Input of Claim Registration.\nClaim Registration exhibits Output.\nClaim File is an Output of Claim Registration.\nPolicy Validity Check exhibits Input.\nInsurance Policy is an Input of Policy Validity Check.\nPolicy Validity Check exhibits Output.\nClaim File is an Output of Policy Validity Check.\nDamage Assessment exhibits Input.\nDamaged Vehicle is an Input of Damage Assessment.\nClaim File is an Input of Damage Assessment.\nDamage Assessment exhibits Output.\nIndemnity Amount is an Output of Damage Assessment.\nClaim Decision exhibits Input.\nInsurance Policy is an Input of Claim Decision.\nIndemnity Amount is an Input of Claim Decision.\nClaim File is an Input of Claim Decision.\nClaim Decision exhibits Output.\nDecision Record is an Output of Claim Decision.\nIndemnity Payment exhibits Input.\nIndemnity Amount is an Input of Indemnity Payment.\nClaim File is an Input of Indemnity Payment.\nIndemnity Payment exhibits Output.\nPayment Order is an Output of Indemnity Payment.\nPolicyholder Notification exhibits Input.\nDecision Record is an Input of Policyholder Notification.\nClaim File is an Input of Policyholder Notification.\nPolicyholder Notification exhibits Output.\nDecision Letter is an Output of Policyholder Notification.\n\nDamage Reporting exhibits Post State.\nReported is a Post State of Damage Reporting.\nClaim Registration exhibits Pre State.\nReported is a Pre State of Claim Registration.\nClaim Registration exhibits Post State.\nRegistered is a Post State of Claim Registration.\nDamage Assessment exhibits Pre State.\nRegistered is a Pre State of Damage Assessment.\nDamage Assessment exhibits Post State.\nAssessed is a Post State of Damage Assessment.\nClaim Decision exhibits Pre State.\nAssessed is a Pre State of Claim Decision.\nClaim Decision exhibits Post State.\nApproved is a Post State of Claim Decision.\nRejected is a Post State of Claim Decision.\nIndemnity Payment exhibits Pre State.\nApproved is a Pre State of Indemnity Payment.\nIndemnity Payment exhibits Post State.\nPaid is a Post State of Indemnity Payment.\nPolicyholder Notification exhibits Pre State.\nApproved is a Pre State of Policyholder Notification.\nRejected is a Pre State of Policyholder Notification.\n\nClaim Registration exhibits Predecessor.\nDamage Reporting is a Predecessor of Claim Registration.\nClaim Registration is a Predecessor of Policy Validity Check.\nDamage Assessment exhibits Predecessor.\nClaim Registration is a Predecessor of Damage Assessment.\nClaim Decision exhibits Predecessor.\nDamage Assessment is a Predecessor of Claim Decision.\nIndemnity Payment exhibits Predecessor.\nClaim Decision is a Predecessor of Indemnity Payment.\nPolicyholder Notification exhibits Predecessor.\nIndemnity Payment is a Predecessor of Policyholder Notification.\nClaim Decision is a Predecessor of Policyholder Notification.",
+   "report": {
+    "sentences": 145,
+    "unreadable": 0,
+    "E": 1,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 146,
+      "column": 1,
+      "sentence": "Claim Registration is a Predecessor of Policy Validity Check",
+      "message": "\"Predecessor\" is used as a feature of \"Policy Validity Check\", but \"Policy Validity Check\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Policy Validity Check exhibits Predecessor.\" or correct the owner after \"of\"."
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "kind": "repair",
+   "seconds": 15.2,
+   "usage": {
+    "input": 3780,
+    "output": 1381,
+    "cached": 1770,
+    "reasoning": 57
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nInsurance Claim is an Entity.\nClaim File is an Information Entity.\nDamage Report Form is an Information Entity.\nInsurance Policy is an Entity.\nDamaged Vehicle is an Entity.\nPolicyholder is an Entity.\nClaims Adjuster is an Entity.\nClient Portal is an Entity.\nClaims System is an Entity.\nPayment System is an Entity.\nBank is an Entity.\nPayment Order is an Information Entity.\nDecision Letter is an Information Entity.\nDecision Record is an Information Entity.\n\nInsurance Claim exhibits Attribute.\nClaim Status is an Attribute of Insurance Claim.\nReported is an Attribute of Insurance Claim.\nRegistered is an Attribute of Insurance Claim.\nAssessed is an Attribute of Insurance Claim.\nApproved is an Attribute of Insurance Claim.\nRejected is an Attribute of Insurance Claim.\nPaid is an Attribute of Insurance Claim.\nDamage Description is an Attribute of Insurance Claim.\nPhoto Documentation is an Attribute of Insurance Claim.\nIndemnity Amount is an Attribute of Insurance Claim.\n\nInsurance Policy exhibits Attribute.\nPolicy Number is an Attribute of Insurance Policy.\nCover Scope is an Attribute of Insurance Policy.\nDeductible is an Attribute of Insurance Policy.\nPolicy Status is an Attribute of Insurance Policy.\nValid is an Attribute of Insurance Policy.\nInvalid is an Attribute of Insurance Policy.\n\nPayment Order exhibits Attribute.\nPayment Amount is an Attribute of Payment Order.\nPayee Account is an Attribute of Payment Order.\nPayment Reference is an Attribute of Payment Order.\n\nDecision Letter exhibits Attribute.\nClaim Outcome is an Attribute of Decision Letter.\n\nClaim Handling is a Process.\nClaim Handling exhibits Subprocess.\nDamage Reporting is a Process.\nDamage Reporting is a Subprocess of Claim Handling.\nClaim Registration is a Process.\nClaim Registration is a Subprocess of Claim Handling.\nPolicy Validity Check is a Process.\nPolicy Validity Check is a Subprocess of Claim Handling.\nDamage Assessment is a Process.\nDamage Assessment is a Subprocess of Claim Handling.\nClaim Decision is a Process.\nClaim Decision is a Subprocess of Claim Handling.\nIndemnity Payment is a Process.\nIndemnity Payment is a Subprocess of Claim Handling.\nPolicyholder Notification is a Process.\nPolicyholder Notification is a Subprocess of Claim Handling.\n\nPolicyholder performs Damage Reporting.\nClaims System performs Claim Registration.\nClaims System performs Policy Validity Check.\nClaims Adjuster performs Damage Assessment.\nClaims Adjuster performs Claim Decision.\nPayment System performs Indemnity Payment.\nClaims System performs Policyholder Notification.\n\nDamage Reporting exhibits Medium.\nClient Portal is the Medium of Damage Reporting.\nClaim Registration exhibits Medium.\nClaims System is the Medium of Claim Registration.\nPolicy Validity Check exhibits Medium.\nClaims System is the Medium of Policy Validity Check.\nDamage Assessment exhibits Medium.\nClaims System is the Medium of Damage Assessment.\nClaim Decision exhibits Medium.\nClaims System is the Medium of Claim Decision.\nIndemnity Payment exhibits Medium.\nPayment System is the Medium of Indemnity Payment.\nPolicyholder Notification exhibits Medium.\nClient Portal is the Medium of Policyholder Notification.\n\nDamage Reporting exhibits Input.\nDamaged Vehicle is an Input of Damage Reporting.\nInsurance Policy is an Input of Damage Reporting.\nDamage Reporting exhibits Output.\nDamage Report Form is an Output of Damage Reporting.\nInsurance Claim is an Output of Damage Reporting.\nClaim Registration exhibits Input.\nInsurance Claim is an Input of Claim Registration.\nInsurance Policy is an Input of Claim Registration.\nClaim Registration exhibits Output.\nClaim File is an Output of Claim Registration.\nPolicy Validity Check exhibits Input.\nInsurance Policy is an Input of Policy Validity Check.\nPolicy Validity Check exhibits Output.\nClaim File is an Output of Policy Validity Check.\nDamage Assessment exhibits Input.\nDamaged Vehicle is an Input of Damage Assessment.\nClaim File is an Input of Damage Assessment.\nDamage Assessment exhibits Output.\nIndemnity Amount is an Output of Damage Assessment.\nClaim Decision exhibits Input.\nInsurance Policy is an Input of Claim Decision.\nIndemnity Amount is an Input of Claim Decision.\nClaim File is an Input of Claim Decision.\nClaim Decision exhibits Output.\nDecision Record is an Output of Claim Decision.\nIndemnity Payment exhibits Input.\nIndemnity Amount is an Input of Indemnity Payment.\nClaim File is an Input of Indemnity Payment.\nIndemnity Payment exhibits Output.\nPayment Order is an Output of Indemnity Payment.\nPolicyholder Notification exhibits Input.\nDecision Record is an Input of Policyholder Notification.\nClaim File is an Input of Policyholder Notification.\nPolicyholder Notification exhibits Output.\nDecision Letter is an Output of Policyholder Notification.\n\nDamage Reporting exhibits Post State.\nReported is a Post State of Damage Reporting.\nClaim Registration exhibits Pre State.\nReported is a Pre State of Claim Registration.\nClaim Registration exhibits Post State.\nRegistered is a Post State of Claim Registration.\nDamage Assessment exhibits Pre State.\nRegistered is a Pre State of Damage Assessment.\nDamage Assessment exhibits Post State.\nAssessed is a Post State of Damage Assessment.\nClaim Decision exhibits Pre State.\nAssessed is a Pre State of Claim Decision.\nClaim Decision exhibits Post State.\nApproved is a Post State of Claim Decision.\nRejected is a Post State of Claim Decision.\nIndemnity Payment exhibits Pre State.\nApproved is a Pre State of Indemnity Payment.\nIndemnity Payment exhibits Post State.\nPaid is a Post State of Indemnity Payment.\nPolicyholder Notification exhibits Pre State.\nApproved is a Pre State of Policyholder Notification.\nRejected is a Pre State of Policyholder Notification.\n\nClaim Registration exhibits Predecessor.\nDamage Reporting is a Predecessor of Claim Registration.\nDamage Assessment exhibits Predecessor.\nClaim Registration is a Predecessor of Damage Assessment.\nClaim Decision exhibits Predecessor.\nDamage Assessment is a Predecessor of Claim Decision.\nIndemnity Payment exhibits Predecessor.\nClaim Decision is a Predecessor of Indemnity Payment.\nPolicyholder Notification exhibits Predecessor.\nIndemnity Payment is a Predecessor of Policyholder Notification.\nClaim Decision is a Predecessor of Policyholder Notification.\n</opl>",
+   "opl": "Insurance Claim is an Entity.\nClaim File is an Information Entity.\nDamage Report Form is an Information Entity.\nInsurance Policy is an Entity.\nDamaged Vehicle is an Entity.\nPolicyholder is an Entity.\nClaims Adjuster is an Entity.\nClient Portal is an Entity.\nClaims System is an Entity.\nPayment System is an Entity.\nBank is an Entity.\nPayment Order is an Information Entity.\nDecision Letter is an Information Entity.\nDecision Record is an Information Entity.\n\nInsurance Claim exhibits Attribute.\nClaim Status is an Attribute of Insurance Claim.\nReported is an Attribute of Insurance Claim.\nRegistered is an Attribute of Insurance Claim.\nAssessed is an Attribute of Insurance Claim.\nApproved is an Attribute of Insurance Claim.\nRejected is an Attribute of Insurance Claim.\nPaid is an Attribute of Insurance Claim.\nDamage Description is an Attribute of Insurance Claim.\nPhoto Documentation is an Attribute of Insurance Claim.\nIndemnity Amount is an Attribute of Insurance Claim.\n\nInsurance Policy exhibits Attribute.\nPolicy Number is an Attribute of Insurance Policy.\nCover Scope is an Attribute of Insurance Policy.\nDeductible is an Attribute of Insurance Policy.\nPolicy Status is an Attribute of Insurance Policy.\nValid is an Attribute of Insurance Policy.\nInvalid is an Attribute of Insurance Policy.\n\nPayment Order exhibits Attribute.\nPayment Amount is an Attribute of Payment Order.\nPayee Account is an Attribute of Payment Order.\nPayment Reference is an Attribute of Payment Order.\n\nDecision Letter exhibits Attribute.\nClaim Outcome is an Attribute of Decision Letter.\n\nClaim Handling is a Process.\nClaim Handling exhibits Subprocess.\nDamage Reporting is a Process.\nDamage Reporting is a Subprocess of Claim Handling.\nClaim Registration is a Process.\nClaim Registration is a Subprocess of Claim Handling.\nPolicy Validity Check is a Process.\nPolicy Validity Check is a Subprocess of Claim Handling.\nDamage Assessment is a Process.\nDamage Assessment is a Subprocess of Claim Handling.\nClaim Decision is a Process.\nClaim Decision is a Subprocess of Claim Handling.\nIndemnity Payment is a Process.\nIndemnity Payment is a Subprocess of Claim Handling.\nPolicyholder Notification is a Process.\nPolicyholder Notification is a Subprocess of Claim Handling.\n\nPolicyholder performs Damage Reporting.\nClaims System performs Claim Registration.\nClaims System performs Policy Validity Check.\nClaims Adjuster performs Damage Assessment.\nClaims Adjuster performs Claim Decision.\nPayment System performs Indemnity Payment.\nClaims System performs Policyholder Notification.\n\nDamage Reporting exhibits Medium.\nClient Portal is the Medium of Damage Reporting.\nClaim Registration exhibits Medium.\nClaims System is the Medium of Claim Registration.\nPolicy Validity Check exhibits Medium.\nClaims System is the Medium of Policy Validity Check.\nDamage Assessment exhibits Medium.\nClaims System is the Medium of Damage Assessment.\nClaim Decision exhibits Medium.\nClaims System is the Medium of Claim Decision.\nIndemnity Payment exhibits Medium.\nPayment System is the Medium of Indemnity Payment.\nPolicyholder Notification exhibits Medium.\nClient Portal is the Medium of Policyholder Notification.\n\nDamage Reporting exhibits Input.\nDamaged Vehicle is an Input of Damage Reporting.\nInsurance Policy is an Input of Damage Reporting.\nDamage Reporting exhibits Output.\nDamage Report Form is an Output of Damage Reporting.\nInsurance Claim is an Output of Damage Reporting.\nClaim Registration exhibits Input.\nInsurance Claim is an Input of Claim Registration.\nInsurance Policy is an Input of Claim Registration.\nClaim Registration exhibits Output.\nClaim File is an Output of Claim Registration.\nPolicy Validity Check exhibits Input.\nInsurance Policy is an Input of Policy Validity Check.\nPolicy Validity Check exhibits Output.\nClaim File is an Output of Policy Validity Check.\nDamage Assessment exhibits Input.\nDamaged Vehicle is an Input of Damage Assessment.\nClaim File is an Input of Damage Assessment.\nDamage Assessment exhibits Output.\nIndemnity Amount is an Output of Damage Assessment.\nClaim Decision exhibits Input.\nInsurance Policy is an Input of Claim Decision.\nIndemnity Amount is an Input of Claim Decision.\nClaim File is an Input of Claim Decision.\nClaim Decision exhibits Output.\nDecision Record is an Output of Claim Decision.\nIndemnity Payment exhibits Input.\nIndemnity Amount is an Input of Indemnity Payment.\nClaim File is an Input of Indemnity Payment.\nIndemnity Payment exhibits Output.\nPayment Order is an Output of Indemnity Payment.\nPolicyholder Notification exhibits Input.\nDecision Record is an Input of Policyholder Notification.\nClaim File is an Input of Policyholder Notification.\nPolicyholder Notification exhibits Output.\nDecision Letter is an Output of Policyholder Notification.\n\nDamage Reporting exhibits Post State.\nReported is a Post State of Damage Reporting.\nClaim Registration exhibits Pre State.\nReported is a Pre State of Claim Registration.\nClaim Registration exhibits Post State.\nRegistered is a Post State of Claim Registration.\nDamage Assessment exhibits Pre State.\nRegistered is a Pre State of Damage Assessment.\nDamage Assessment exhibits Post State.\nAssessed is a Post State of Damage Assessment.\nClaim Decision exhibits Pre State.\nAssessed is a Pre State of Claim Decision.\nClaim Decision exhibits Post State.\nApproved is a Post State of Claim Decision.\nRejected is a Post State of Claim Decision.\nIndemnity Payment exhibits Pre State.\nApproved is a Pre State of Indemnity Payment.\nIndemnity Payment exhibits Post State.\nPaid is a Post State of Indemnity Payment.\nPolicyholder Notification exhibits Pre State.\nApproved is a Pre State of Policyholder Notification.\nRejected is a Pre State of Policyholder Notification.\n\nClaim Registration exhibits Predecessor.\nDamage Reporting is a Predecessor of Claim Registration.\nDamage Assessment exhibits Predecessor.\nClaim Registration is a Predecessor of Damage Assessment.\nClaim Decision exhibits Predecessor.\nDamage Assessment is a Predecessor of Claim Decision.\nIndemnity Payment exhibits Predecessor.\nClaim Decision is a Predecessor of Indemnity Payment.\nPolicyholder Notification exhibits Predecessor.\nIndemnity Payment is a Predecessor of Policyholder Notification.\nClaim Decision is a Predecessor of Policyholder Notification.",
+   "report": {
+    "sentences": 144,
+    "unreadable": 0,
+    "E": 0,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     }
+    ]
+   }
+  }
+ ],
+ "model_file": {
+  "publisher": "unsloth",
+  "key": "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+  "format": "gguf",
+  "quantization": "UD-IQ4_XS",
+  "size_bytes": 32036540704,
+  "engine": "llama.cpp b13171-88405c1af"
+ },
+ "finished": "2026-12-16T20:58:06",
+ "calls_to_pass": 3
+}

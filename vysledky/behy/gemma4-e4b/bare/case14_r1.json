@@ -1,0 +1,2956 @@
+{
+ "model": "gemma4-e4b",
+ "model_id": "google/gemma-4-e4b",
+ "provider": "local",
+ "settings": {},
+ "quant": "Q4_K_M",
+ "load": {
+  "context_length": 32768,
+  "gpu": "auto",
+  "parallel": 1
+ },
+ "style": "bare",
+ "document": "case14",
+ "repetition": 1,
+ "prompt_sha256": "bdb492dd912f1d1d",
+ "validator": "2.0",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "pc1",
+ "started": "2026-12-09T08:09:46",
+ "status": "failed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 12.4,
+   "usage": {
+    "input": 369,
+    "output": 478,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "object Company\nobject Underwriter\nobject Issue\nobject RegistrationStatement\nobject StateBlueSkyLaw\nobject SEC\n\nprocess SelectUnderwriters(company: Company): Underwriter\nprocess PrepareRegistrationStatement(underwriter: Underwriter, issue: Issue): RegistrationStatement\nprocess CheckStateCompliance(registration_statement: RegistrationStatement, state: StateBlueSkyLaw): boolean\nprocess FirmIssuePrice(underwriter: Underwriter, registration_statement: RegistrationStatement): float\nprocess ConductRoadShow(underwriter: Underwriter): void\nprocess EnterFirmCommitment(underwriter: Underwriter, issue: Issue): boolean\n\nstate AwaitingSECApproval\nstate CompliantWithStateLaws\nstate PriceBeingFirmedUp\nstate ReadyToOfferPublic\n\nstart_process SelectUnderwriters\n    initiate underwriter from company\nend_process\n\nselect_underwriters {\n    input company : Company;\n    output underwriter : Underwriter;\n    // Assume initial selection based on reputation criteria (implicitly modeled)\n}\n\nprepare_registration_statement {\n    input underwriter : Underwriter, issue : Issue;\n    output statement : RegistrationStatement;\n    // Logic: Prepare documentation for SEC and state laws\n    check_state_compliance(statement, state_law);\n}\n\ncheck_state_compliance {\n    input registration_statement : RegistrationStatement, state : StateBlueSkyLaw;\n    output compliant : boolean;\n    // Checks blue-sky law compliance\n}\n\nawait_sec_approval {\n    input statement : RegistrationStatement;\n    on receive clearance from SEC -> transition to final_stage;\n    wait until approval is received for statement;\n}\n\nfirm_issue_price {\n    input underwriter : Underwriter, statement : RegistrationStatement;\n    output price: float;\n    // Occurs while awaiting SEC approval\n    arrange road show();\n    calculate price based on market input;\n}\n\nenter_firm_commitment {\n    input underwriter : Underwriter, issue : Issue;\n    on receive final clearance from SEC -> execute commitment;\n}\n\noffer_to_public {\n    input underwriter: Underwriter, issue: Issue;\n    precondition: entered firm commitment for the issue.\n    action: sell stock to public;\n}",
+   "opl": "object Company\nobject Underwriter\nobject Issue\nobject RegistrationStatement\nobject StateBlueSkyLaw\nobject SEC\n\nprocess SelectUnderwriters(company: Company): Underwriter\nprocess PrepareRegistrationStatement(underwriter: Underwriter, issue: Issue): RegistrationStatement\nprocess CheckStateCompliance(registration_statement: RegistrationStatement, state: StateBlueSkyLaw): boolean\nprocess FirmIssuePrice(underwriter: Underwriter, registration_statement: RegistrationStatement): float\nprocess ConductRoadShow(underwriter: Underwriter): void\nprocess EnterFirmCommitment(underwriter: Underwriter, issue: Issue): boolean\n\nstate AwaitingSECApproval\nstate CompliantWithStateLaws\nstate PriceBeingFirmedUp\nstate ReadyToOfferPublic\n\nstart_process SelectUnderwriters\n    initiate underwriter from company\nend_process\n\nselect_underwriters {\n    input company : Company;\n    output underwriter : Underwriter;\n    // Assume initial selection based on reputation criteria (implicitly modeled)\n}\n\nprepare_registration_statement {\n    input underwriter : Underwriter, issue : Issue;\n    output statement : RegistrationStatement;\n    // Logic: Prepare documentation for SEC and state laws\n    check_state_compliance(statement, state_law);\n}\n\ncheck_state_compliance {\n    input registration_statement : RegistrationStatement, state : StateBlueSkyLaw;\n    output compliant : boolean;\n    // Checks blue-sky law compliance\n}\n\nawait_sec_approval {\n    input statement : RegistrationStatement;\n    on receive clearance from SEC -> transition to final_stage;\n    wait until approval is received for statement;\n}\n\nfirm_issue_price {\n    input underwriter : Underwriter, statement : RegistrationStatement;\n    output price: float;\n    // Occurs while awaiting SEC approval\n    arrange road show();\n    calculate price based on market input;\n}\n\nenter_firm_commitment {\n    input underwriter : Underwriter, issue : Issue;\n    on receive final clearance from SEC -> execute commitment;\n}\n\noffer_to_public {\n    input underwriter: Underwriter, issue: Issue;\n    precondition: entered firm commitment for the issue.\n    action: sell stock to public;\n}",
+   "report": {
+    "sentences": 56,
+    "unreadable": 56,
+    "E": 56,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 15,
+      "sentence": "object Company",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 19,
+      "sentence": "object Underwriter",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 13,
+      "sentence": "object Issue",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 29,
+      "sentence": "object RegistrationStatement",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 23,
+      "sentence": "object StateBlueSkyLaw",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 11,
+      "sentence": "object SEC",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 27,
+      "sentence": "process SelectUnderwriters(company: Company): Underwriter",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"(company: Company): Under\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 37,
+      "sentence": "process PrepareRegistrationStatement(underwriter: Underwriter, issue: Issue): RegistrationStatement",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"(underwriter: Underwriter\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 29,
+      "sentence": "process CheckStateCompliance(registration_statement: RegistrationStatement, state: StateBlueSkyLaw): boolean",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \"(registration_statement: \"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 23,
+      "sentence": "process FirmIssuePrice(underwriter: Underwriter, registration_statement: RegistrationStatement): float",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"(underwriter: Underwriter\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 24,
+      "sentence": "process ConductRoadShow(underwriter: Underwriter): void",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(underwriter: Underwriter\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 28,
+      "sentence": "process EnterFirmCommitment(underwriter: Underwriter, issue: Issue): boolean",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \"(underwriter: Underwriter\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 26,
+      "sentence": "state AwaitingSECApproval",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 29,
+      "sentence": "state CompliantWithStateLaws",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 25,
+      "sentence": "state PriceBeingFirmedUp",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 25,
+      "sentence": "state ReadyToOfferPublic",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 33,
+      "sentence": "start_process SelectUnderwriters",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 21,
+      "column": 38,
+      "sentence": "initiate underwriter from company",
+      "message": "Name \"initiate underwriter from company\" in \"initiate underwriter from company\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Initiate Underwriter from Company\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 12,
+      "sentence": "end_process",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 21,
+      "sentence": "select_underwriters {",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 19,
+      "sentence": "input company : Company;",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \": Company;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 24,
+      "sentence": "output underwriter : Underwriter;",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \": Underwriter;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 5,
+      "sentence": "// Assume initial selection based on reputation criteria (implicitly modeled)",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"// Assume initial selecti\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 32,
+      "sentence": "prepare_registration_statement {",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 23,
+      "sentence": "input underwriter : Underwriter, issue : Issue;",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \": Underwriter, issue : Is\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 22,
+      "sentence": "output statement : RegistrationStatement;",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": RegistrationStatement;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 5,
+      "sentence": "// Logic: Prepare documentation for SEC and state laws",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"// Logic: Prepare documen\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 27,
+      "sentence": "check_state_compliance(statement, state_law);",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"(statement, state_law);\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 24,
+      "sentence": "check_state_compliance {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 34,
+      "sentence": "input registration_statement : RegistrationStatement, state : StateBlueSkyLaw;",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \": RegistrationStatement, \"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 22,
+      "sentence": "output compliant : boolean;",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": boolean;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 5,
+      "sentence": "// Checks blue-sky law compliance",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"// Checks blue-sky law co\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 20,
+      "sentence": "await_sec_approval {",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 21,
+      "sentence": "input statement : RegistrationStatement;",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \": RegistrationStatement;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 26,
+      "sentence": "on receive clearance from SEC -> transition to final_stage;",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"from SEC -> transition to\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 50,
+      "sentence": "wait until approval is received for statement;",
+      "message": "Not a valid OPL sentence: reading stopped at column 50, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 18,
+      "sentence": "firm_issue_price {",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 23,
+      "sentence": "input underwriter : Underwriter, statement : RegistrationStatement;",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \": Underwriter, statement \"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 17,
+      "sentence": "output price: float;",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \": float;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 5,
+      "sentence": "// Occurs while awaiting SEC approval",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"// Occurs while awaiting \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 22,
+      "sentence": "arrange road show();",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"();\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 42,
+      "sentence": "calculate price based on market input;",
+      "message": "Not a valid OPL sentence: reading stopped at column 42, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 23,
+      "sentence": "enter_firm_commitment {",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 23,
+      "sentence": "input underwriter : Underwriter, issue : Issue;",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \": Underwriter, issue : Is\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 32,
+      "sentence": "on receive final clearance from SEC -> execute commitment;",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"from SEC -> execute commi\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 17,
+      "sentence": "offer_to_public {",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 22,
+      "sentence": "input underwriter: Underwriter, issue: Issue;",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": Underwriter, issue: Iss\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 64,
+      "column": 17,
+      "sentence": "precondition: entered firm commitment for the issue",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \": entered firm commitment\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 65,
+      "column": 11,
+      "sentence": "action: sell stock to public;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": sell stock to public;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 66,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 20.2,
+   "usage": {
+    "input": 4248,
+    "output": 445,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nobject Company\nobject Underwriter\nobject Issue\nobject RegistrationStatement\nobject StateBlueSkyLaw\nobject SEC\n\nprocess SelectUnderwriters(company: Company): Underwriter\nprocess PrepareRegistrationStatement(underwriter: Underwriter, issue: Issue): RegistrationStatement\nprocess CheckStateCompliance(registration_statement: RegistrationStatement, state: StateBlueSkyLaw): boolean\nprocess FirmIssuePrice(underwriter: Underwriter, registration_statement: RegistrationStatement): float\nprocess ConductRoadShow(underwriter: Underwriter): void\nprocess EnterFirmCommitment(underwriter: Underwriter, issue: Issue): boolean\n\nstate AwaitingSECApproval\nstate CompliantWithStateLaws\nstate PriceBeingFirmedUp\nstate ReadyToOfferPublic\n\nstart_process SelectUnderwriters\n    initiate underwriter from company\nend_process\n\nselect_underwriters {\n    input company : Company;\n    output underwriter : Underwriter;\n}\n\nprepare_registration_statement {\n    input underwriter : Underwriter, issue : Issue;\n    output statement : RegistrationStatement;\n    check_state_compliance(statement, state_law);\n}\n\ncheck_state_compliance {\n    input registration_statement : RegistrationStatement, state : StateBlueSkyLaw;\n    output compliant : boolean;\n}\n\nawait_sec_approval {\n    input statement : RegistrationStatement;\n    on receive clearance from SEC -> transition to ReadyToOfferPublic;\n    wait until approval is received for statement;\n}\n\nfirm_issue_price {\n    input underwriter : Underwriter, statement : RegistrationStatement;\n    output price: float;\n    conduct_road_show();\n    calculate price based on market input;\n}\n\nenter_firm_commitment {\n    input underwriter : Underwriter, issue : Issue;\n    on receive final clearance from SEC -> execute commitment;\n}\n\noffer_to_public {\n    input underwriter: Underwriter, issue: Issue;\n    precondition: entered firm commitment for the issue;\n    action: sell stock to public;\n}\n</opl>",
+   "opl": "<opl>\nobject Company\nobject Underwriter\nobject Issue\nobject RegistrationStatement\nobject StateBlueSkyLaw\nobject SEC\n\nprocess SelectUnderwriters(company: Company): Underwriter\nprocess PrepareRegistrationStatement(underwriter: Underwriter, issue: Issue): RegistrationStatement\nprocess CheckStateCompliance(registration_statement: RegistrationStatement, state: StateBlueSkyLaw): boolean\nprocess FirmIssuePrice(underwriter: Underwriter, registration_statement: RegistrationStatement): float\nprocess ConductRoadShow(underwriter: Underwriter): void\nprocess EnterFirmCommitment(underwriter: Underwriter, issue: Issue): boolean\n\nstate AwaitingSECApproval\nstate CompliantWithStateLaws\nstate PriceBeingFirmedUp\nstate ReadyToOfferPublic\n\nstart_process SelectUnderwriters\n    initiate underwriter from company\nend_process\n\nselect_underwriters {\n    input company : Company;\n    output underwriter : Underwriter;\n}\n\nprepare_registration_statement {\n    input underwriter : Underwriter, issue : Issue;\n    output statement : RegistrationStatement;\n    check_state_compliance(statement, state_law);\n}\n\ncheck_state_compliance {\n    input registration_statement : RegistrationStatement, state : StateBlueSkyLaw;\n    output compliant : boolean;\n}\n\nawait_sec_approval {\n    input statement : RegistrationStatement;\n    on receive clearance from SEC -> transition to ReadyToOfferPublic;\n    wait until approval is received for statement;\n}\n\nfirm_issue_price {\n    input underwriter : Underwriter, statement : RegistrationStatement;\n    output price: float;\n    conduct_road_show();\n    calculate price based on market input;\n}\n\nenter_firm_commitment {\n    input underwriter : Underwriter, issue : Issue;\n    on receive final clearance from SEC -> execute commitment;\n}\n\noffer_to_public {\n    input underwriter: Underwriter, issue: Issue;\n    precondition: entered firm commitment for the issue;\n    action: sell stock to public;\n}\n</opl>",
+   "report": {
+    "sentences": 54,
+    "unreadable": 54,
+    "E": 54,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 15,
+      "sentence": "object Company",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 19,
+      "sentence": "object Underwriter",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 13,
+      "sentence": "object Issue",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 29,
+      "sentence": "object RegistrationStatement",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 23,
+      "sentence": "object StateBlueSkyLaw",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 11,
+      "sentence": "object SEC",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 27,
+      "sentence": "process SelectUnderwriters(company: Company): Underwriter",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"(company: Company): Under\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 37,
+      "sentence": "process PrepareRegistrationStatement(underwriter: Underwriter, issue: Issue): RegistrationStatement",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"(underwriter: Underwriter\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 29,
+      "sentence": "process CheckStateCompliance(registration_statement: RegistrationStatement, state: StateBlueSkyLaw): boolean",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \"(registration_statement: \"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 23,
+      "sentence": "process FirmIssuePrice(underwriter: Underwriter, registration_statement: RegistrationStatement): float",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"(underwriter: Underwriter\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 24,
+      "sentence": "process ConductRoadShow(underwriter: Underwriter): void",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(underwriter: Underwriter\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 28,
+      "sentence": "process EnterFirmCommitment(underwriter: Underwriter, issue: Issue): boolean",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \"(underwriter: Underwriter\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 26,
+      "sentence": "state AwaitingSECApproval",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 29,
+      "sentence": "state CompliantWithStateLaws",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 25,
+      "sentence": "state PriceBeingFirmedUp",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 25,
+      "sentence": "state ReadyToOfferPublic",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 33,
+      "sentence": "start_process SelectUnderwriters",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 22,
+      "column": 38,
+      "sentence": "initiate underwriter from company",
+      "message": "Name \"initiate underwriter from company\" in \"initiate underwriter from company\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Initiate Underwriter from Company\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 12,
+      "sentence": "end_process",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 21,
+      "sentence": "select_underwriters {",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 19,
+      "sentence": "input company : Company;",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \": Company;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 24,
+      "sentence": "output underwriter : Underwriter;",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \": Underwriter;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 32,
+      "sentence": "prepare_registration_statement {",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 23,
+      "sentence": "input underwriter : Underwriter, issue : Issue;",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \": Underwriter, issue : Is\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 22,
+      "sentence": "output statement : RegistrationStatement;",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": RegistrationStatement;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 27,
+      "sentence": "check_state_compliance(statement, state_law);",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"(statement, state_law);\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 24,
+      "sentence": "check_state_compliance {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 34,
+      "sentence": "input registration_statement : RegistrationStatement, state : StateBlueSkyLaw;",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \": RegistrationStatement, \"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 22,
+      "sentence": "output compliant : boolean;",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": boolean;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 20,
+      "sentence": "await_sec_approval {",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 21,
+      "sentence": "input statement : RegistrationStatement;",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \": RegistrationStatement;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 26,
+      "sentence": "on receive clearance from SEC -> transition to ReadyToOfferPublic;",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"from SEC -> transition to\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 50,
+      "sentence": "wait until approval is received for statement;",
+      "message": "Not a valid OPL sentence: reading stopped at column 50, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 18,
+      "sentence": "firm_issue_price {",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 23,
+      "sentence": "input underwriter : Underwriter, statement : RegistrationStatement;",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \": Underwriter, statement \"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 17,
+      "sentence": "output price: float;",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \": float;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 22,
+      "sentence": "conduct_road_show();",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"();\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 42,
+      "sentence": "calculate price based on market input;",
+      "message": "Not a valid OPL sentence: reading stopped at column 42, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 23,
+      "sentence": "enter_firm_commitment {",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 23,
+      "sentence": "input underwriter : Underwriter, issue : Issue;",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \": Underwriter, issue : Is\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 32,
+      "sentence": "on receive final clearance from SEC -> execute commitment;",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"from SEC -> execute commi\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 17,
+      "sentence": "offer_to_public {",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 22,
+      "sentence": "input underwriter: Underwriter, issue: Issue;",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": Underwriter, issue: Iss\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 17,
+      "sentence": "precondition: entered firm commitment for the issue;",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \": entered firm commitment\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 11,
+      "sentence": "action: sell stock to public;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": sell stock to public;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 64,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "kind": "repair",
+   "seconds": 19.8,
+   "usage": {
+    "input": 4048,
+    "output": 439,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "object Company\nobject Underwriter\nobject Issue\nobject RegistrationStatement\nobject StateBlueSkyLaw\nobject SEC\n\nprocess SelectUnderwriters(company: Company): Underwriter\nprocess PrepareRegistrationStatement(underwriter: Underwriter, issue: Issue): RegistrationStatement\nprocess CheckStateCompliance(registration_statement: RegistrationStatement, state: StateBlueSkyLaw): boolean\nprocess FirmIssuePrice(underwriter: Underwriter, registration_statement: RegistrationStatement): float\nprocess ConductRoadShow(underwriter: Underwriter): void\nprocess EnterFirmCommitment(underwriter: Underwriter, issue: Issue): boolean\n\nstate AwaitingSECApproval\nstate CompliantWithStateLaws\nstate PriceBeingFirmedUp\nstate ReadyToOfferPublic\n\nstart_process SelectUnderwriters\n    initiate underwriter from company\nend_process\n\nselect_underwriters {\n    input company : Company;\n    output underwriter : Underwriter;\n}\n\nprepare_registration_statement {\n    input underwriter : Underwriter, issue : Issue;\n    output statement : RegistrationStatement;\n    check_state_compliance(statement, state_law);\n}\n\ncheck_state_compliance {\n    input registration_statement : RegistrationStatement, state : StateBlueSkyLaw;\n    output compliant : boolean;\n}\n\nawait_sec_approval {\n    input statement : RegistrationStatement;\n    on receive SEC\\_Clearance -> transition to ReadyToOfferPublic;\n    wait until approval is received for statement;\n}\n\nfirm_issue_price {\n    input underwriter : Underwriter, statement : RegistrationStatement;\n    output price: float;\n    conduct_road_show();\n    calculate price based on market input;\n}\n\nenter_firm_commitment {\n    input underwriter : Underwriter, issue : Issue;\n    on receive SEC\\_FinalClearance -> execute commitment;\n}\n\noffer_to_public {\n    input underwriter: Underwriter, issue: Issue;\n    precondition: entered firm commitment for the issue;\n    action: sell stock to public;\n}",
+   "opl": "object Company\nobject Underwriter\nobject Issue\nobject RegistrationStatement\nobject StateBlueSkyLaw\nobject SEC\n\nprocess SelectUnderwriters(company: Company): Underwriter\nprocess PrepareRegistrationStatement(underwriter: Underwriter, issue: Issue): RegistrationStatement\nprocess CheckStateCompliance(registration_statement: RegistrationStatement, state: StateBlueSkyLaw): boolean\nprocess FirmIssuePrice(underwriter: Underwriter, registration_statement: RegistrationStatement): float\nprocess ConductRoadShow(underwriter: Underwriter): void\nprocess EnterFirmCommitment(underwriter: Underwriter, issue: Issue): boolean\n\nstate AwaitingSECApproval\nstate CompliantWithStateLaws\nstate PriceBeingFirmedUp\nstate ReadyToOfferPublic\n\nstart_process SelectUnderwriters\n    initiate underwriter from company\nend_process\n\nselect_underwriters {\n    input company : Company;\n    output underwriter : Underwriter;\n}\n\nprepare_registration_statement {\n    input underwriter : Underwriter, issue : Issue;\n    output statement : RegistrationStatement;\n    check_state_compliance(statement, state_law);\n}\n\ncheck_state_compliance {\n    input registration_statement : RegistrationStatement, state : StateBlueSkyLaw;\n    output compliant : boolean;\n}\n\nawait_sec_approval {\n    input statement : RegistrationStatement;\n    on receive SEC\\_Clearance -> transition to ReadyToOfferPublic;\n    wait until approval is received for statement;\n}\n\nfirm_issue_price {\n    input underwriter : Underwriter, statement : RegistrationStatement;\n    output price: float;\n    conduct_road_show();\n    calculate price based on market input;\n}\n\nenter_firm_commitment {\n    input underwriter : Underwriter, issue : Issue;\n    on receive SEC\\_FinalClearance -> execute commitment;\n}\n\noffer_to_public {\n    input underwriter: Underwriter, issue: Issue;\n    precondition: entered firm commitment for the issue;\n    action: sell stock to public;\n}",
+   "report": {
+    "sentences": 52,
+    "unreadable": 52,
+    "E": 52,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 15,
+      "sentence": "object Company",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 19,
+      "sentence": "object Underwriter",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 13,
+      "sentence": "object Issue",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 29,
+      "sentence": "object RegistrationStatement",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 23,
+      "sentence": "object StateBlueSkyLaw",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 11,
+      "sentence": "object SEC",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 27,
+      "sentence": "process SelectUnderwriters(company: Company): Underwriter",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"(company: Company): Under\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 37,
+      "sentence": "process PrepareRegistrationStatement(underwriter: Underwriter, issue: Issue): RegistrationStatement",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"(underwriter: Underwriter\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 29,
+      "sentence": "process CheckStateCompliance(registration_statement: RegistrationStatement, state: StateBlueSkyLaw): boolean",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \"(registration_statement: \"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 23,
+      "sentence": "process FirmIssuePrice(underwriter: Underwriter, registration_statement: RegistrationStatement): float",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"(underwriter: Underwriter\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 24,
+      "sentence": "process ConductRoadShow(underwriter: Underwriter): void",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(underwriter: Underwriter\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 28,
+      "sentence": "process EnterFirmCommitment(underwriter: Underwriter, issue: Issue): boolean",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \"(underwriter: Underwriter\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 26,
+      "sentence": "state AwaitingSECApproval",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 29,
+      "sentence": "state CompliantWithStateLaws",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 25,
+      "sentence": "state PriceBeingFirmedUp",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 25,
+      "sentence": "state ReadyToOfferPublic",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 33,
+      "sentence": "start_process SelectUnderwriters",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 21,
+      "column": 38,
+      "sentence": "initiate underwriter from company",
+      "message": "Name \"initiate underwriter from company\" in \"initiate underwriter from company\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Initiate Underwriter from Company\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 12,
+      "sentence": "end_process",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 21,
+      "sentence": "select_underwriters {",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 19,
+      "sentence": "input company : Company;",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \": Company;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 24,
+      "sentence": "output underwriter : Underwriter;",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \": Underwriter;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 32,
+      "sentence": "prepare_registration_statement {",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 23,
+      "sentence": "input underwriter : Underwriter, issue : Issue;",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \": Underwriter, issue : Is\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 22,
+      "sentence": "output statement : RegistrationStatement;",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": RegistrationStatement;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 27,
+      "sentence": "check_state_compliance(statement, state_law);",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"(statement, state_law);\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 24,
+      "sentence": "check_state_compliance {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 34,
+      "sentence": "input registration_statement : RegistrationStatement, state : StateBlueSkyLaw;",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \": RegistrationStatement, \"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 22,
+      "sentence": "output compliant : boolean;",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": boolean;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 20,
+      "sentence": "await_sec_approval {",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 21,
+      "sentence": "input statement : RegistrationStatement;",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \": RegistrationStatement;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 19,
+      "sentence": "on receive SEC\\_Clearance -> transition to ReadyToOfferPublic;",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"\\_Clearance -> transition\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 50,
+      "sentence": "wait until approval is received for statement;",
+      "message": "Not a valid OPL sentence: reading stopped at column 50, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 18,
+      "sentence": "firm_issue_price {",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 23,
+      "sentence": "input underwriter : Underwriter, statement : RegistrationStatement;",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \": Underwriter, statement \"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 17,
+      "sentence": "output price: float;",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \": float;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 22,
+      "sentence": "conduct_road_show();",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"();\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 42,
+      "sentence": "calculate price based on market input;",
+      "message": "Not a valid OPL sentence: reading stopped at column 42, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 23,
+      "sentence": "enter_firm_commitment {",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 23,
+      "sentence": "input underwriter : Underwriter, issue : Issue;",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \": Underwriter, issue : Is\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 19,
+      "sentence": "on receive SEC\\_FinalClearance -> execute commitment;",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"\\_FinalClearance -> execu\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 17,
+      "sentence": "offer_to_public {",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 22,
+      "sentence": "input underwriter: Underwriter, issue: Issue;",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": Underwriter, issue: Iss\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 17,
+      "sentence": "precondition: entered firm commitment for the issue;",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \": entered firm commitment\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 11,
+      "sentence": "action: sell stock to public;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": sell stock to public;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "kind": "repair",
+   "seconds": 19.6,
+   "usage": {
+    "input": 3943,
+    "output": 447,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nobject Company\nobject Underwriter\nobject Issue\nobject RegistrationStatement\nobject StateBlueSkyLaw\nobject SEC\n\nprocess SelectUnderwriters(company: Company): Underwriter\nprocess PrepareRegistrationStatement(underwriter: Underwriter, issue: Issue): RegistrationStatement\nprocess CheckStateCompliance(registration_statement: RegistrationStatement, state: StateBlueSkyLaw): boolean\nprocess FirmIssuePrice(underwriter: Underwriter, registration_statement: RegistrationStatement): float\nprocess ConductRoadShow(underwriter: Underwriter): void\nprocess EnterFirmCommitment(underwriter: Underwriter, issue: Issue): boolean\n\nstate AwaitingSECApproval\nstate CompliantWithStateLaws\nstate PriceBeingFirmedUp\nstate ReadyToOfferPublic\n\nstart_process SelectUnderwriters\n    initiate underwriter from company\nend_process\n\nselect_underwriters {\n    input company : Company;\n    output underwriter : Underwriter;\n}\n\nprepare_registration_statement {\n    input underwriter : Underwriter, issue : Issue;\n    output statement : RegistrationStatement;\n    check_state_compliance(statement, state_law);\n}\n\ncheck_state_compliance {\n    input registration_statement : RegistrationStatement, state : StateBlueSkyLaw;\n    output compliant : boolean;\n}\n\nawait_sec_approval {\n    input statement : RegistrationStatement;\n    on receive SEC_Clearance -> transition to ReadyToOfferPublic;\n    wait until approval is received for statement;\n}\n\nfirm_issue_price {\n    input underwriter : Underwriter, statement : RegistrationStatement;\n    output price: float;\n    conduct_road_show();\n    calculate price based on market input;\n}\n\nenter_firm_commitment {\n    input underwriter : Underwriter, issue : Issue;\n    on receive SEC_FinalClearance -> execute commitment;\n}\n\noffer_to_public {\n    input underwriter: Underwriter, issue: Issue;\n    precondition: entered firm commitment for the issue;\n    action: sell stock to public;\n}\n</opl>",
+   "opl": "<opl>\nobject Company\nobject Underwriter\nobject Issue\nobject RegistrationStatement\nobject StateBlueSkyLaw\nobject SEC\n\nprocess SelectUnderwriters(company: Company): Underwriter\nprocess PrepareRegistrationStatement(underwriter: Underwriter, issue: Issue): RegistrationStatement\nprocess CheckStateCompliance(registration_statement: RegistrationStatement, state: StateBlueSkyLaw): boolean\nprocess FirmIssuePrice(underwriter: Underwriter, registration_statement: RegistrationStatement): float\nprocess ConductRoadShow(underwriter: Underwriter): void\nprocess EnterFirmCommitment(underwriter: Underwriter, issue: Issue): boolean\n\nstate AwaitingSECApproval\nstate CompliantWithStateLaws\nstate PriceBeingFirmedUp\nstate ReadyToOfferPublic\n\nstart_process SelectUnderwriters\n    initiate underwriter from company\nend_process\n\nselect_underwriters {\n    input company : Company;\n    output underwriter : Underwriter;\n}\n\nprepare_registration_statement {\n    input underwriter : Underwriter, issue : Issue;\n    output statement : RegistrationStatement;\n    check_state_compliance(statement, state_law);\n}\n\ncheck_state_compliance {\n    input registration_statement : RegistrationStatement, state : StateBlueSkyLaw;\n    output compliant : boolean;\n}\n\nawait_sec_approval {\n    input statement : RegistrationStatement;\n    on receive SEC_Clearance -> transition to ReadyToOfferPublic;\n    wait until approval is received for statement;\n}\n\nfirm_issue_price {\n    input underwriter : Underwriter, statement : RegistrationStatement;\n    output price: float;\n    conduct_road_show();\n    calculate price based on market input;\n}\n\nenter_firm_commitment {\n    input underwriter : Underwriter, issue : Issue;\n    on receive SEC_FinalClearance -> execute commitment;\n}\n\noffer_to_public {\n    input underwriter: Underwriter, issue: Issue;\n    precondition: entered firm commitment for the issue;\n    action: sell stock to public;\n}\n</opl>",
+   "report": {
+    "sentences": 54,
+    "unreadable": 54,
+    "E": 54,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 15,
+      "sentence": "object Company",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 19,
+      "sentence": "object Underwriter",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 13,
+      "sentence": "object Issue",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 29,
+      "sentence": "object RegistrationStatement",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 23,
+      "sentence": "object StateBlueSkyLaw",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 11,
+      "sentence": "object SEC",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 27,
+      "sentence": "process SelectUnderwriters(company: Company): Underwriter",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"(company: Company): Under\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 37,
+      "sentence": "process PrepareRegistrationStatement(underwriter: Underwriter, issue: Issue): RegistrationStatement",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"(underwriter: Underwriter\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 29,
+      "sentence": "process CheckStateCompliance(registration_statement: RegistrationStatement, state: StateBlueSkyLaw): boolean",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \"(registration_statement: \"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 23,
+      "sentence": "process FirmIssuePrice(underwriter: Underwriter, registration_statement: RegistrationStatement): float",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"(underwriter: Underwriter\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 24,
+      "sentence": "process ConductRoadShow(underwriter: Underwriter): void",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(underwriter: Underwriter\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 28,
+      "sentence": "process EnterFirmCommitment(underwriter: Underwriter, issue: Issue): boolean",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \"(underwriter: Underwriter\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 26,
+      "sentence": "state AwaitingSECApproval",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 29,
+      "sentence": "state CompliantWithStateLaws",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 25,
+      "sentence": "state PriceBeingFirmedUp",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 25,
+      "sentence": "state ReadyToOfferPublic",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 33,
+      "sentence": "start_process SelectUnderwriters",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 22,
+      "column": 38,
+      "sentence": "initiate underwriter from company",
+      "message": "Name \"initiate underwriter from company\" in \"initiate underwriter from company\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Initiate Underwriter from Company\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 12,
+      "sentence": "end_process",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 21,
+      "sentence": "select_underwriters {",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 19,
+      "sentence": "input company : Company;",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \": Company;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 24,
+      "sentence": "output underwriter : Underwriter;",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \": Underwriter;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 32,
+      "sentence": "prepare_registration_statement {",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 23,
+      "sentence": "input underwriter : Underwriter, issue : Issue;",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \": Underwriter, issue : Is\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 22,
+      "sentence": "output statement : RegistrationStatement;",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": RegistrationStatement;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 27,
+      "sentence": "check_state_compliance(statement, state_law);",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"(statement, state_law);\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 24,
+      "sentence": "check_state_compliance {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 34,
+      "sentence": "input registration_statement : RegistrationStatement, state : StateBlueSkyLaw;",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \": RegistrationStatement, \"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 22,
+      "sentence": "output compliant : boolean;",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": boolean;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 20,
+      "sentence": "await_sec_approval {",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 21,
+      "sentence": "input statement : RegistrationStatement;",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \": RegistrationStatement;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 30,
+      "sentence": "on receive SEC_Clearance -> transition to ReadyToOfferPublic;",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"-> transition to ReadyToO\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 50,
+      "sentence": "wait until approval is received for statement;",
+      "message": "Not a valid OPL sentence: reading stopped at column 50, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 18,
+      "sentence": "firm_issue_price {",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 23,
+      "sentence": "input underwriter : Underwriter, statement : RegistrationStatement;",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \": Underwriter, statement \"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 17,
+      "sentence": "output price: float;",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \": float;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 22,
+      "sentence": "conduct_road_show();",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"();\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 42,
+      "sentence": "calculate price based on market input;",
+      "message": "Not a valid OPL sentence: reading stopped at column 42, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 23,
+      "sentence": "enter_firm_commitment {",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 23,
+      "sentence": "input underwriter : Underwriter, issue : Issue;",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \": Underwriter, issue : Is\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 35,
+      "sentence": "on receive SEC_FinalClearance -> execute commitment;",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"-> execute commitment;\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 17,
+      "sentence": "offer_to_public {",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 22,
+      "sentence": "input underwriter: Underwriter, issue: Issue;",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": Underwriter, issue: Iss\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 17,
+      "sentence": "precondition: entered firm commitment for the issue;",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \": entered firm commitment\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 11,
+      "sentence": "action: sell stock to public;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": sell stock to public;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 64,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "kind": "repair",
+   "seconds": 20.1,
+   "usage": {
+    "input": 4076,
+    "output": 447,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nobject Company\nobject Underwriter\nobject Issue\nobject RegistrationStatement\nobject StateBlueSkyLaw\nobject SEC\n\nprocess SelectUnderwriters(company: Company): Underwriter\nprocess PrepareRegistrationStatement(underwriter: Underwriter, issue: Issue): RegistrationStatement\nprocess CheckStateCompliance(registration_statement: RegistrationStatement, state: StateBlueSkyLaw): boolean\nprocess FirmIssuePrice(underwriter: Underwriter, registration_statement: RegistrationStatement): float\nprocess ConductRoadShow(underwriter: Underwriter): void\nprocess EnterFirmCommitment(underwriter: Underwriter, issue: Issue): boolean\n\nstate AwaitingSECApproval\nstate CompliantWithStateLaws\nstate PriceBeingFirmedUp\nstate ReadyToOfferPublic\n\nstart_process SelectUnderwriters\n    initiate underwriter from company\nend_process\n\nselect_underwriters {\n    input company : Company;\n    output underwriter : Underwriter;\n}\n\nprepare_registration_statement {\n    input underwriter : Underwriter, issue : Issue;\n    output statement : RegistrationStatement;\n    check_state_compliance(statement, state_law);\n}\n\ncheck_state_compliance {\n    input registration_statement : RegistrationStatement, state : StateBlueSkyLaw;\n    output compliant : boolean;\n}\n\nawait_sec_approval {\n    input statement : RegistrationStatement;\n    on receive SEC_Clearance -> transition to ReadyToOfferPublic;\n    wait until approval is received for statement;\n}\n\nfirm_issue_price {\n    input underwriter : Underwriter, statement : RegistrationStatement;\n    output price: float;\n    conduct_road_show();\n    calculate price based on market input;\n}\n\nenter_firm_commitment {\n    input underwriter : Underwriter, issue : Issue;\n    on receive SEC_FinalClearance -> execute commitment;\n}\n\noffer_to_public {\n    input underwriter: Underwriter, issue: Issue;\n    precondition: entered firm commitment for the issue;\n    action: sell stock to public;\n}\n</opl>",
+   "opl": "<opl>\nobject Company\nobject Underwriter\nobject Issue\nobject RegistrationStatement\nobject StateBlueSkyLaw\nobject SEC\n\nprocess SelectUnderwriters(company: Company): Underwriter\nprocess PrepareRegistrationStatement(underwriter: Underwriter, issue: Issue): RegistrationStatement\nprocess CheckStateCompliance(registration_statement: RegistrationStatement, state: StateBlueSkyLaw): boolean\nprocess FirmIssuePrice(underwriter: Underwriter, registration_statement: RegistrationStatement): float\nprocess ConductRoadShow(underwriter: Underwriter): void\nprocess EnterFirmCommitment(underwriter: Underwriter, issue: Issue): boolean\n\nstate AwaitingSECApproval\nstate CompliantWithStateLaws\nstate PriceBeingFirmedUp\nstate ReadyToOfferPublic\n\nstart_process SelectUnderwriters\n    initiate underwriter from company\nend_process\n\nselect_underwriters {\n    input company : Company;\n    output underwriter : Underwriter;\n}\n\nprepare_registration_statement {\n    input underwriter : Underwriter, issue : Issue;\n    output statement : RegistrationStatement;\n    check_state_compliance(statement, state_law);\n}\n\ncheck_state_compliance {\n    input registration_statement : RegistrationStatement, state : StateBlueSkyLaw;\n    output compliant : boolean;\n}\n\nawait_sec_approval {\n    input statement : RegistrationStatement;\n    on receive SEC_Clearance -> transition to ReadyToOfferPublic;\n    wait until approval is received for statement;\n}\n\nfirm_issue_price {\n    input underwriter : Underwriter, statement : RegistrationStatement;\n    output price: float;\n    conduct_road_show();\n    calculate price based on market input;\n}\n\nenter_firm_commitment {\n    input underwriter : Underwriter, issue : Issue;\n    on receive SEC_FinalClearance -> execute commitment;\n}\n\noffer_to_public {\n    input underwriter: Underwriter, issue: Issue;\n    precondition: entered firm commitment for the issue;\n    action: sell stock to public;\n}\n</opl>",
+   "report": {
+    "sentences": 54,
+    "unreadable": 54,
+    "E": 54,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 15,
+      "sentence": "object Company",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 19,
+      "sentence": "object Underwriter",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 13,
+      "sentence": "object Issue",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 29,
+      "sentence": "object RegistrationStatement",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 23,
+      "sentence": "object StateBlueSkyLaw",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 11,
+      "sentence": "object SEC",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 27,
+      "sentence": "process SelectUnderwriters(company: Company): Underwriter",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"(company: Company): Under\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 37,
+      "sentence": "process PrepareRegistrationStatement(underwriter: Underwriter, issue: Issue): RegistrationStatement",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"(underwriter: Underwriter\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 29,
+      "sentence": "process CheckStateCompliance(registration_statement: RegistrationStatement, state: StateBlueSkyLaw): boolean",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \"(registration_statement: \"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 23,
+      "sentence": "process FirmIssuePrice(underwriter: Underwriter, registration_statement: RegistrationStatement): float",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"(underwriter: Underwriter\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 24,
+      "sentence": "process ConductRoadShow(underwriter: Underwriter): void",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(underwriter: Underwriter\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 28,
+      "sentence": "process EnterFirmCommitment(underwriter: Underwriter, issue: Issue): boolean",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \"(underwriter: Underwriter\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 26,
+      "sentence": "state AwaitingSECApproval",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 29,
+      "sentence": "state CompliantWithStateLaws",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 25,
+      "sentence": "state PriceBeingFirmedUp",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 25,
+      "sentence": "state ReadyToOfferPublic",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 33,
+      "sentence": "start_process SelectUnderwriters",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 22,
+      "column": 38,
+      "sentence": "initiate underwriter from company",
+      "message": "Name \"initiate underwriter from company\" in \"initiate underwriter from company\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Initiate Underwriter from Company\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 12,
+      "sentence": "end_process",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 21,
+      "sentence": "select_underwriters {",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 19,
+      "sentence": "input company : Company;",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \": Company;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 24,
+      "sentence": "output underwriter : Underwriter;",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \": Underwriter;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 32,
+      "sentence": "prepare_registration_statement {",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 23,
+      "sentence": "input underwriter : Underwriter, issue : Issue;",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \": Underwriter, issue : Is\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 22,
+      "sentence": "output statement : RegistrationStatement;",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": RegistrationStatement;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 27,
+      "sentence": "check_state_compliance(statement, state_law);",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"(statement, state_law);\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 24,
+      "sentence": "check_state_compliance {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 34,
+      "sentence": "input registration_statement : RegistrationStatement, state : StateBlueSkyLaw;",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \": RegistrationStatement, \"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 22,
+      "sentence": "output compliant : boolean;",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": boolean;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 20,
+      "sentence": "await_sec_approval {",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 21,
+      "sentence": "input statement : RegistrationStatement;",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \": RegistrationStatement;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 30,
+      "sentence": "on receive SEC_Clearance -> transition to ReadyToOfferPublic;",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"-> transition to ReadyToO\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 50,
+      "sentence": "wait until approval is received for statement;",
+      "message": "Not a valid OPL sentence: reading stopped at column 50, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 18,
+      "sentence": "firm_issue_price {",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 23,
+      "sentence": "input underwriter : Underwriter, statement : RegistrationStatement;",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \": Underwriter, statement \"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 17,
+      "sentence": "output price: float;",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \": float;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 22,
+      "sentence": "conduct_road_show();",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"();\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 42,
+      "sentence": "calculate price based on market input;",
+      "message": "Not a valid OPL sentence: reading stopped at column 42, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 23,
+      "sentence": "enter_firm_commitment {",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 23,
+      "sentence": "input underwriter : Underwriter, issue : Issue;",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \": Underwriter, issue : Is\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 35,
+      "sentence": "on receive SEC_FinalClearance -> execute commitment;",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"-> execute commitment;\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 17,
+      "sentence": "offer_to_public {",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 22,
+      "sentence": "input underwriter: Underwriter, issue: Issue;",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": Underwriter, issue: Iss\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 17,
+      "sentence": "precondition: entered firm commitment for the issue;",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \": entered firm commitment\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 11,
+      "sentence": "action: sell stock to public;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": sell stock to public;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 64,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  }
+ ],
+ "finished": "2026-12-09T08:11:22",
+ "calls_to_pass": null
+}

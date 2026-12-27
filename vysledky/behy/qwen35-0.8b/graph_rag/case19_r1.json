@@ -1,0 +1,716 @@
+{
+ "model": "qwen35-0.8b",
+ "model_id": "qwen3.5-0.8b",
+ "provider": "local",
+ "settings": {},
+ "quant": "Q4_K_M",
+ "load": {
+  "context_length": 32768,
+  "gpu": "auto",
+  "parallel": 1
+ },
+ "style": "graph_rag",
+ "document": "case19",
+ "repetition": 1,
+ "prompt_sha256": "0ffb262f57f5a2bf",
+ "validator": "2.0",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "pc1",
+ "started": "2026-12-09T01:28:17",
+ "status": "failed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 4.9,
+   "usage": {
+    "input": 5070,
+    "output": 81,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "SD1\nManager checks open leads from SD into Process Checking Leads.\nProcess Checking Leads requires Manager and Sales Assistant.\nSales Assistant handles Process Checking Leads.\nProcess Checking Leads yields Note to Manager.\nNote to Manager is an informatical and systemic object.\nManager processes Lead.\nLead is a physical and environmental object.\nProcess Processing Lead changes Lead from open to any other state.",
+   "opl": "SD1\nManager checks open leads from SD into Process Checking Leads.\nProcess Checking Leads requires Manager and Sales Assistant.\nSales Assistant handles Process Checking Leads.\nProcess Checking Leads yields Note to Manager.\nNote to Manager is an informatical and systemic object.\nManager processes Lead.\nLead is a physical and environmental object.\nProcess Processing Lead changes Lead from open to any other state.",
+   "report": {
+    "sentences": 8,
+    "unreadable": 3,
+    "E": 6,
+    "W": 3,
+    "I": 3,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-8-002, OPM-9-036) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-14-062",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD1",
+      "message": "OPD \"SD1\" has no refinement sentence naming its parent OPD: every OPD except SD refines exactly one thing of one parent OPD.",
+      "iso": "14.2.2.6.1.1",
+      "hint": "Add the refinement sentence (\"SD is refined by in-zooming <Process> in SD1.\") or remove the extra one."
+     },
+     {
+      "code": "OPM-14-066",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD1",
+      "message": "The root OPD paragraph is labelled \"SD1\"; it must be \"SD\".",
+      "iso": "14.2.2.6.1.3",
+      "hint": "Label the root paragraph \"SD: <name>\"."
+     },
+     {
+      "code": "OPM-14-078",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD1",
+      "message": "The OPL specification has no title (\"OPL specification of <System>\").",
+      "iso": "14.2.2.6.2",
+      "hint": "Start with \"OPL specification of <System>\" and end with \"End of OPL specification of <System>\"."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 2,
+      "column": 35,
+      "sentence": "Manager checks open leads from SD into Process Checking Leads",
+      "message": "State \"SD\" in \"Manager checks open leads from SD into Process Checking Leads\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"Manager checks open leads from sD into Process Checking Leads\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Process Checking Leads requires Manager and Sales Assistant",
+      "message": "Process name \"Process Checking Leads\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 4,
+      "column": 1,
+      "sentence": "Sales Assistant handles Process Checking Leads",
+      "message": "\"Sales Assistant\" is linked to \"Process Checking Leads\" twice (instrument in line 3, agent in line 4); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only \"changes\" it."
+     },
+     {
+      "code": "OPM-9-014",
+      "severity": "E",
+      "line": 5,
+      "column": 36,
+      "sentence": "Process Checking Leads yields Note to Manager",
+      "message": "Not a valid result sentence: \"Process Checking Leads yields Note to Manager\". Expected \"<Process> yields <Object>.\" (reading stopped at column 36, near \"to Manager\"; expected ,, and, at, in, of, or, with).",
+      "iso": "9.1.3",
+      "hint": "The creating process is the subject; the created object follows \"yields\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 17,
+      "sentence": "Note to Manager is an informatical and systemic object",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \"is an informatical and sy\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 9,
+      "column": 1,
+      "sentence": "Process Processing Lead changes Lead from open to any other state",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Process Processing Lead changes Lead from open to any other state",
+      "message": "Process name \"Process Processing Lead\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 2.4,
+   "usage": {
+    "input": 5754,
+    "output": 80,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "SD\nManager checks open leads from SD into Process Checking Leads.\nProcess Checking Leads requires Manager and Sales Assistant.\nSales Assistant handles Process Checking Leads.\nProcess Checking Leads yields Note to Manager.\nNote to Manager is an informatical and systemic object.\nManager processes Lead.\nLead is a physical and environmental object.\nProcess Processing Lead changes Lead from open to any other state.",
+   "opl": "SD\nManager checks open leads from SD into Process Checking Leads.\nProcess Checking Leads requires Manager and Sales Assistant.\nSales Assistant handles Process Checking Leads.\nProcess Checking Leads yields Note to Manager.\nNote to Manager is an informatical and systemic object.\nManager processes Lead.\nLead is a physical and environmental object.\nProcess Processing Lead changes Lead from open to any other state.",
+   "report": {
+    "sentences": 8,
+    "unreadable": 3,
+    "E": 5,
+    "W": 3,
+    "I": 3,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-8-002, OPM-9-036) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-14-068",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "SD contains 2 systemic processes (Process Checking Leads, Process Processing Lead); it must contain exactly one, the system function.",
+      "iso": "14.2.2.6.1.3",
+      "hint": "Keep the main function in SD and move the others into its refinement, or declare them environmental (\"<Process> is environmental.\")."
+     },
+     {
+      "code": "OPM-14-078",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "The OPL specification has no title (\"OPL specification of <System>\").",
+      "iso": "14.2.2.6.2",
+      "hint": "Start with \"OPL specification of <System>\" and end with \"End of OPL specification of <System>\"."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 2,
+      "column": 35,
+      "sentence": "Manager checks open leads from SD into Process Checking Leads",
+      "message": "State \"SD\" in \"Manager checks open leads from SD into Process Checking Leads\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"Manager checks open leads from sD into Process Checking Leads\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Process Checking Leads requires Manager and Sales Assistant",
+      "message": "Process name \"Process Checking Leads\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 4,
+      "column": 1,
+      "sentence": "Sales Assistant handles Process Checking Leads",
+      "message": "\"Sales Assistant\" is linked to \"Process Checking Leads\" twice (instrument in line 3, agent in line 4); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only \"changes\" it."
+     },
+     {
+      "code": "OPM-9-014",
+      "severity": "E",
+      "line": 5,
+      "column": 36,
+      "sentence": "Process Checking Leads yields Note to Manager",
+      "message": "Not a valid result sentence: \"Process Checking Leads yields Note to Manager\". Expected \"<Process> yields <Object>.\" (reading stopped at column 36, near \"to Manager\"; expected ,, and, at, in, of, or, with).",
+      "iso": "9.1.3",
+      "hint": "The creating process is the subject; the created object follows \"yields\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 17,
+      "sentence": "Note to Manager is an informatical and systemic object",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \"is an informatical and sy\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 9,
+      "column": 1,
+      "sentence": "Process Processing Lead changes Lead from open to any other state",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Process Processing Lead changes Lead from open to any other state",
+      "message": "Process name \"Process Processing Lead\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "kind": "repair",
+   "seconds": 2.3,
+   "usage": {
+    "input": 5675,
+    "output": 80,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "SD\nManager checks open leads from SD into Process Checking Leads.\nProcess Checking Leads requires Manager and Sales Assistant.\nSales Assistant handles Process Checking Leads.\nProcess Checking Leads yields Note to Manager.\nNote to Manager is an informatical and systemic object.\nManager processes Lead.\nLead is a physical and environmental object.\nProcess Processing Lead changes Lead from open to any other state.",
+   "opl": "SD\nManager checks open leads from SD into Process Checking Leads.\nProcess Checking Leads requires Manager and Sales Assistant.\nSales Assistant handles Process Checking Leads.\nProcess Checking Leads yields Note to Manager.\nNote to Manager is an informatical and systemic object.\nManager processes Lead.\nLead is a physical and environmental object.\nProcess Processing Lead changes Lead from open to any other state.",
+   "report": {
+    "sentences": 8,
+    "unreadable": 3,
+    "E": 5,
+    "W": 3,
+    "I": 3,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-8-002, OPM-9-036) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-14-068",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "SD contains 2 systemic processes (Process Checking Leads, Process Processing Lead); it must contain exactly one, the system function.",
+      "iso": "14.2.2.6.1.3",
+      "hint": "Keep the main function in SD and move the others into its refinement, or declare them environmental (\"<Process> is environmental.\")."
+     },
+     {
+      "code": "OPM-14-078",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "The OPL specification has no title (\"OPL specification of <System>\").",
+      "iso": "14.2.2.6.2",
+      "hint": "Start with \"OPL specification of <System>\" and end with \"End of OPL specification of <System>\"."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 2,
+      "column": 35,
+      "sentence": "Manager checks open leads from SD into Process Checking Leads",
+      "message": "State \"SD\" in \"Manager checks open leads from SD into Process Checking Leads\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"Manager checks open leads from sD into Process Checking Leads\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Process Checking Leads requires Manager and Sales Assistant",
+      "message": "Process name \"Process Checking Leads\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 4,
+      "column": 1,
+      "sentence": "Sales Assistant handles Process Checking Leads",
+      "message": "\"Sales Assistant\" is linked to \"Process Checking Leads\" twice (instrument in line 3, agent in line 4); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only \"changes\" it."
+     },
+     {
+      "code": "OPM-9-014",
+      "severity": "E",
+      "line": 5,
+      "column": 36,
+      "sentence": "Process Checking Leads yields Note to Manager",
+      "message": "Not a valid result sentence: \"Process Checking Leads yields Note to Manager\". Expected \"<Process> yields <Object>.\" (reading stopped at column 36, near \"to Manager\"; expected ,, and, at, in, of, or, with).",
+      "iso": "9.1.3",
+      "hint": "The creating process is the subject; the created object follows \"yields\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 17,
+      "sentence": "Note to Manager is an informatical and systemic object",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \"is an informatical and sy\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 9,
+      "column": 1,
+      "sentence": "Process Processing Lead changes Lead from open to any other state",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Process Processing Lead changes Lead from open to any other state",
+      "message": "Process name \"Process Processing Lead\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "kind": "repair",
+   "seconds": 0.4,
+   "usage": {
+    "input": 5675,
+    "output": 80,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "SD\nManager checks open leads from SD into Process Checking Leads.\nProcess Checking Leads requires Manager and Sales Assistant.\nSales Assistant handles Process Checking Leads.\nProcess Checking Leads yields Note to Manager.\nNote to Manager is an informatical and systemic object.\nManager processes Lead.\nLead is a physical and environmental object.\nProcess Processing Lead changes Lead from open to any other state.",
+   "opl": "SD\nManager checks open leads from SD into Process Checking Leads.\nProcess Checking Leads requires Manager and Sales Assistant.\nSales Assistant handles Process Checking Leads.\nProcess Checking Leads yields Note to Manager.\nNote to Manager is an informatical and systemic object.\nManager processes Lead.\nLead is a physical and environmental object.\nProcess Processing Lead changes Lead from open to any other state.",
+   "report": {
+    "sentences": 8,
+    "unreadable": 3,
+    "E": 5,
+    "W": 3,
+    "I": 3,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-8-002, OPM-9-036) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-14-068",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "SD contains 2 systemic processes (Process Checking Leads, Process Processing Lead); it must contain exactly one, the system function.",
+      "iso": "14.2.2.6.1.3",
+      "hint": "Keep the main function in SD and move the others into its refinement, or declare them environmental (\"<Process> is environmental.\")."
+     },
+     {
+      "code": "OPM-14-078",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "The OPL specification has no title (\"OPL specification of <System>\").",
+      "iso": "14.2.2.6.2",
+      "hint": "Start with \"OPL specification of <System>\" and end with \"End of OPL specification of <System>\"."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 2,
+      "column": 35,
+      "sentence": "Manager checks open leads from SD into Process Checking Leads",
+      "message": "State \"SD\" in \"Manager checks open leads from SD into Process Checking Leads\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"Manager checks open leads from sD into Process Checking Leads\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Process Checking Leads requires Manager and Sales Assistant",
+      "message": "Process name \"Process Checking Leads\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 4,
+      "column": 1,
+      "sentence": "Sales Assistant handles Process Checking Leads",
+      "message": "\"Sales Assistant\" is linked to \"Process Checking Leads\" twice (instrument in line 3, agent in line 4); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only \"changes\" it."
+     },
+     {
+      "code": "OPM-9-014",
+      "severity": "E",
+      "line": 5,
+      "column": 36,
+      "sentence": "Process Checking Leads yields Note to Manager",
+      "message": "Not a valid result sentence: \"Process Checking Leads yields Note to Manager\". Expected \"<Process> yields <Object>.\" (reading stopped at column 36, near \"to Manager\"; expected ,, and, at, in, of, or, with).",
+      "iso": "9.1.3",
+      "hint": "The creating process is the subject; the created object follows \"yields\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 17,
+      "sentence": "Note to Manager is an informatical and systemic object",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \"is an informatical and sy\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 9,
+      "column": 1,
+      "sentence": "Process Processing Lead changes Lead from open to any other state",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Process Processing Lead changes Lead from open to any other state",
+      "message": "Process name \"Process Processing Lead\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "kind": "repair",
+   "seconds": 0.4,
+   "usage": {
+    "input": 5675,
+    "output": 80,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "SD\nManager checks open leads from SD into Process Checking Leads.\nProcess Checking Leads requires Manager and Sales Assistant.\nSales Assistant handles Process Checking Leads.\nProcess Checking Leads yields Note to Manager.\nNote to Manager is an informatical and systemic object.\nManager processes Lead.\nLead is a physical and environmental object.\nProcess Processing Lead changes Lead from open to any other state.",
+   "opl": "SD\nManager checks open leads from SD into Process Checking Leads.\nProcess Checking Leads requires Manager and Sales Assistant.\nSales Assistant handles Process Checking Leads.\nProcess Checking Leads yields Note to Manager.\nNote to Manager is an informatical and systemic object.\nManager processes Lead.\nLead is a physical and environmental object.\nProcess Processing Lead changes Lead from open to any other state.",
+   "report": {
+    "sentences": 8,
+    "unreadable": 3,
+    "E": 5,
+    "W": 3,
+    "I": 3,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-8-002, OPM-9-036) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-14-068",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "SD contains 2 systemic processes (Process Checking Leads, Process Processing Lead); it must contain exactly one, the system function.",
+      "iso": "14.2.2.6.1.3",
+      "hint": "Keep the main function in SD and move the others into its refinement, or declare them environmental (\"<Process> is environmental.\")."
+     },
+     {
+      "code": "OPM-14-078",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "The OPL specification has no title (\"OPL specification of <System>\").",
+      "iso": "14.2.2.6.2",
+      "hint": "Start with \"OPL specification of <System>\" and end with \"End of OPL specification of <System>\"."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 2,
+      "column": 35,
+      "sentence": "Manager checks open leads from SD into Process Checking Leads",
+      "message": "State \"SD\" in \"Manager checks open leads from SD into Process Checking Leads\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"Manager checks open leads from sD into Process Checking Leads\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Process Checking Leads requires Manager and Sales Assistant",
+      "message": "Process name \"Process Checking Leads\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 4,
+      "column": 1,
+      "sentence": "Sales Assistant handles Process Checking Leads",
+      "message": "\"Sales Assistant\" is linked to \"Process Checking Leads\" twice (instrument in line 3, agent in line 4); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only \"changes\" it."
+     },
+     {
+      "code": "OPM-9-014",
+      "severity": "E",
+      "line": 5,
+      "column": 36,
+      "sentence": "Process Checking Leads yields Note to Manager",
+      "message": "Not a valid result sentence: \"Process Checking Leads yields Note to Manager\". Expected \"<Process> yields <Object>.\" (reading stopped at column 36, near \"to Manager\"; expected ,, and, at, in, of, or, with).",
+      "iso": "9.1.3",
+      "hint": "The creating process is the subject; the created object follows \"yields\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 17,
+      "sentence": "Note to Manager is an informatical and systemic object",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \"is an informatical and sy\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 9,
+      "column": 1,
+      "sentence": "Process Processing Lead changes Lead from open to any other state",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Process Processing Lead changes Lead from open to any other state",
+      "message": "Process name \"Process Processing Lead\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     }
+    ]
+   }
+  }
+ ],
+ "finished": "2026-12-09T01:28:30",
+ "calls_to_pass": null
+}

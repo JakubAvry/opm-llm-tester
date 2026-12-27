@@ -1,0 +1,280 @@
+{
+ "model": "sol62",
+ "model_id": "gpt-6.2-sol",
+ "provider": "openai",
+ "settings": {
+  "reasoning_effort": "medium"
+ },
+ "quant": null,
+ "load": null,
+ "style": "bare",
+ "document": "case8",
+ "repetition": 1,
+ "prompt_sha256": "4de9ace09fa05dcb",
+ "validator": "2.0.2",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "pc1",
+ "started": "2026-12-11T21:33:41",
+ "status": "passed",
+ "calls": [
+  {
+   "seconds": 20.7,
+   "usage": {
+    "input": 289,
+    "output": 1186,
+    "cached": 0,
+    "reasoning": 778
+   },
+   "finish": "stop",
+   "attempts": 1,
+   "raw": "Sales Department consists of at least one Sales Department Member.\nOrder can be received, accepted, or rejected.\nPart List can be pending or processed.\nPart List consists of at least one Part List Item.\nPart List Item can be unchecked, available, unavailable, reserved, or back-ordered.\nPart List Item exhibits Required Quantity.\nAssembly Preparation can be pending or complete.\nCustomized Bicycle can be assembled or shipped.\n\nSales Department handles Order Receiving.\nOrder Receiving yields received Order and Fulfillment Instance.\nOrder Receiving invokes Order Reviewing.\n\nSales Department Member handles Order Reviewing.\nOrder Reviewing changes Order from received to accepted or rejected.\nRejected Order triggers Rejected Order Closing.\nRejected Order Closing consumes Fulfillment Instance.\n\nAccepted Order triggers Department Notifying.\nDepartment Notifying yields Storehouse Notice and Engineering Notice.\nStorehouse Notice triggers Part List Processing.\nEngineering Notice triggers Assembly Preparing.\n\nOrder consists of Part List.\nStorehouse handles Part List Processing.\nPart List Processing changes Part List from pending to processed.\nPart List Processing zooms into Part List Item Handling.\nPart List Item Handling zooms into Required Quantity Checking, Part Reserving, and Part Back-Ordering.\nRequired Quantity Checking requires Required Quantity.\nRequired Quantity Checking changes Part List Item from unchecked to available or unavailable.\nAvailable Part List Item triggers Part Reserving.\nPart Reserving changes Part List Item from available to reserved.\nUnavailable Part List Item triggers Part Back-Ordering.\nPart Back-Ordering changes Part List Item from unavailable to back-ordered.\n\nEngineering Department handles Assembly Preparing.\nAssembly Preparing changes Assembly Preparation from pending to complete.\nPart List Processing invokes Bicycle Assembling.\nAssembly Preparing invokes Bicycle Assembling.\nEngineering Department handles Bicycle Assembling.\nBicycle Assembling requires processed Part List and complete Assembly Preparation.\nBicycle Assembling yields assembled Customized Bicycle.\nBicycle Assembling invokes Bicycle Shipping to Customer.\n\nSales Department handles Bicycle Shipping to Customer.\nBicycle Shipping to Customer changes Customized Bicycle from assembled to shipped.\nBicycle Shipping to Customer consumes Fulfillment Instance.",
+   "opl": "Sales Department consists of at least one Sales Department Member.\nOrder can be received, accepted, or rejected.\nPart List can be pending or processed.\nPart List consists of at least one Part List Item.\nPart List Item can be unchecked, available, unavailable, reserved, or back-ordered.\nPart List Item exhibits Required Quantity.\nAssembly Preparation can be pending or complete.\nCustomized Bicycle can be assembled or shipped.\n\nSales Department handles Order Receiving.\nOrder Receiving yields received Order and Fulfillment Instance.\nOrder Receiving invokes Order Reviewing.\n\nSales Department Member handles Order Reviewing.\nOrder Reviewing changes Order from received to accepted or rejected.\nRejected Order triggers Rejected Order Closing.\nRejected Order Closing consumes Fulfillment Instance.\n\nAccepted Order triggers Department Notifying.\nDepartment Notifying yields Storehouse Notice and Engineering Notice.\nStorehouse Notice triggers Part List Processing.\nEngineering Notice triggers Assembly Preparing.\n\nOrder consists of Part List.\nStorehouse handles Part List Processing.\nPart List Processing changes Part List from pending to processed.\nPart List Processing zooms into Part List Item Handling.\nPart List Item Handling zooms into Required Quantity Checking, Part Reserving, and Part Back-Ordering.\nRequired Quantity Checking requires Required Quantity.\nRequired Quantity Checking changes Part List Item from unchecked to available or unavailable.\nAvailable Part List Item triggers Part Reserving.\nPart Reserving changes Part List Item from available to reserved.\nUnavailable Part List Item triggers Part Back-Ordering.\nPart Back-Ordering changes Part List Item from unavailable to back-ordered.\n\nEngineering Department handles Assembly Preparing.\nAssembly Preparing changes Assembly Preparation from pending to complete.\nPart List Processing invokes Bicycle Assembling.\nAssembly Preparing invokes Bicycle Assembling.\nEngineering Department handles Bicycle Assembling.\nBicycle Assembling requires processed Part List and complete Assembly Preparation.\nBicycle Assembling yields assembled Customized Bicycle.\nBicycle Assembling invokes Bicycle Shipping to Customer.\n\nSales Department handles Bicycle Shipping to Customer.\nBicycle Shipping to Customer changes Customized Bicycle from assembled to shipped.\nBicycle Shipping to Customer consumes Fulfillment Instance.",
+   "n": 1,
+   "kind": "generate",
+   "cost_usd": 0.0,
+   "error": null,
+   "reused_from": "vysledky/behy/sol62/bare/case8_r1.json",
+   "cost_usd_original": 0.012438,
+   "validator_original": "2.0",
+   "report": {
+    "sentences": 41,
+    "unreadable": 4,
+    "E": 15,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 15,
+      "column": 1,
+      "sentence": "Order Reviewing changes Order from received to accepted or rejected",
+      "message": "State not possible: \"Order Reviewing changes Order from received to accepted or rejected\" uses the state \"accepted or rejected\", which is not a declared state of \"Order\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"Order can be ... or accepted or rejected.\") or use one of the declared states of \"Order\": accepted, received, rejected."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 16,
+      "column": 1,
+      "sentence": "Rejected Order triggers Rejected Order Closing",
+      "message": "Link not possible: \"Rejected Order triggers Rejected Order Closing\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "An object that starts a process is an event link, not a structural one: \"Order initiates Rejected Order Closing, which requires Order.\" (or \"which consumes\" / \"which affects\")."
+     },
+     {
+      "code": "OPM-8-010",
+      "severity": "E",
+      "line": 16,
+      "column": 1,
+      "sentence": "Rejected Order triggers Rejected Order Closing",
+      "message": "\"Rejected Order Closing\" has no output: it yields, affects or uses nothing after it completes.",
+      "iso": "8.2.2",
+      "hint": "Add what \"Rejected Order Closing\" yields or changes."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 19,
+      "column": 1,
+      "sentence": "Accepted Order triggers Department Notifying",
+      "message": "Link not possible: \"Accepted Order triggers Department Notifying\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "An object that starts a process is an event link, not a structural one: \"Order initiates Department Notifying, which requires Order.\" (or \"which consumes\" / \"which affects\")."
+     },
+     {
+      "code": "OPM-8-008",
+      "severity": "E",
+      "line": 19,
+      "column": 1,
+      "sentence": "Accepted Order triggers Department Notifying",
+      "message": "\"Department Notifying\" has no input: nothing is consumed, affected, or needed by it.",
+      "iso": "8.2.2",
+      "hint": "Add what \"Department Notifying\" needs or works on, e.g. \"<Agent> handles Department Notifying.\" or \"Department Notifying requires <Instrument>.\""
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 21,
+      "column": 1,
+      "sentence": "Storehouse Notice triggers Part List Processing",
+      "message": "Link not possible: \"Storehouse Notice triggers Part List Processing\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "An object that starts a process is an event link, not a structural one: \"Storehouse Notice initiates Part List Processing, which requires Storehouse Notice.\" (or \"which consumes\" / \"which affects\")."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 22,
+      "column": 1,
+      "sentence": "Engineering Notice triggers Assembly Preparing",
+      "message": "Link not possible: \"Engineering Notice triggers Assembly Preparing\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "An object that starts a process is an event link, not a structural one: \"Engineering Notice initiates Assembly Preparing, which requires Engineering Notice.\" (or \"which consumes\" / \"which affects\")."
+     },
+     {
+      "code": "OPM-14-035",
+      "severity": "E",
+      "line": 28,
+      "column": 1,
+      "sentence": "Part List Item Handling zooms into Required Quantity Checking, Part Reserving, and Part Back-Ordering",
+      "message": "Not a valid in-zoom sentence: \"Part List Item Handling zooms into Required Quantity Checking, Part Reserving, and Part Back-Ordering\" (the list does not end with \", in that sequence\", so it states no order; parallel ones are written \"zooms into parallel A and B\").",
+      "iso": "14.2.1.3",
+      "hint": "List the subprocesses in their order and end with \", in that sequence\"."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 30,
+      "column": 1,
+      "sentence": "Required Quantity Checking changes Part List Item from unchecked to available or unavailable",
+      "message": "State not possible: \"Required Quantity Checking changes Part List Item from unchecked to available or unavailable\" uses the state \"available or unavailable\", which is not a declared state of \"Part List Item\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"Part List Item can be ... or available or unavailable.\") or use one of the declared states of \"Part List Item\": available, back-ordered, reserved, unavailable, unchecked."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 31,
+      "column": 1,
+      "sentence": "Available Part List Item triggers Part Reserving",
+      "message": "Link not possible: \"Available Part List Item triggers Part Reserving\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "An object that starts a process is an event link, not a structural one: \"Part List Item initiates Part Reserving, which requires Part List Item.\" (or \"which consumes\" / \"which affects\")."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 33,
+      "column": 1,
+      "sentence": "Unavailable Part List Item triggers Part Back-Ordering",
+      "message": "Link not possible: \"Unavailable Part List Item triggers Part Back-Ordering\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "An object that starts a process is an event link, not a structural one: \"Part List Item initiates Part Back-Ordering, which requires Part List Item.\" (or \"which consumes\" / \"which affects\")."
+     },
+     {
+      "code": "OPM-9-125",
+      "severity": "E",
+      "line": 43,
+      "column": 45,
+      "sentence": "Bicycle Assembling invokes Bicycle Shipping to Customer",
+      "message": "Not a valid invocation sentence: \"Bicycle Assembling invokes Bicycle Shipping to Customer\". Expected \"<Process> invokes <Process>.\" (reading stopped at column 45, near \"to Customer\"; expected ,, and, at, in, of).",
+      "iso": "9.5.2.5.1",
+      "hint": "The invoking process is the subject; the invoked process follows \"invokes\"."
+     },
+     {
+      "code": "OPM-9-031",
+      "severity": "E",
+      "line": 45,
+      "column": 43,
+      "sentence": "Sales Department handles Bicycle Shipping to Customer",
+      "message": "Not a valid agent sentence: \"Sales Department handles Bicycle Shipping to Customer\". Expected \"<Agent> handles <Process>.\" (reading stopped at column 43, near \"to Customer\"; expected ,, and, at, if, in, of).",
+      "iso": "9.2.2",
+      "hint": "The agent is the subject; the process it handles follows \"handles\"."
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 46,
+      "column": 30,
+      "sentence": "Bicycle Shipping to Customer changes Customized Bicycle from assembled to shipped",
+      "message": "Not a valid change sentence: \"Bicycle Shipping to Customer changes Customized Bicycle from assembled to shipped\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 30, near \"changes Customized Bicycl\"; expected ,, at, in, of).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 47,
+      "column": 30,
+      "sentence": "Bicycle Shipping to Customer consumes Fulfillment Instance",
+      "message": "State \"Customer\" in \"Bicycle Shipping to Customer consumes Fulfillment Instance\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"Bicycle Shipping to customer consumes Fulfillment Instance\"."
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 29.5,
+   "usage": {
+    "input": 1802,
+    "output": 1842,
+    "cached": 0,
+    "reasoning": 1299
+   },
+   "cost_usd": 0.022024,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Sales Department consists of at least one Sales Department Member.\nOrder can be received, accepted, or rejected.\nOrder consists of Part List.\nFulfillment Instance can be open or closed.\nPart List can be pending or processed.\nPart List consists of at least one Part List Item.\nPart List Item can be unchecked, available, unavailable, reserved, or back-ordered.\nPart List Item exhibits Required Quantity and Stock Availability.\nStock Availability can be sufficient or insufficient.\nAssembly Preparation can be pending or complete.\nCustomized Bicycle can be assembled or shipped.\n\nSales Department handles Order Receiving.\nOrder Receiving yields received Order and open Fulfillment Instance.\nOrder Receiving invokes Order Accepting.\nOrder Receiving invokes Order Rejecting.\n\nSales Department Member handles Order Accepting.\nOrder Accepting changes Order from received to accepted.\nOrder Accepting invokes Department Notifying.\n\nSales Department Member handles Order Rejecting.\nOrder Rejecting changes Order from received to rejected.\nOrder Rejecting invokes Rejected Order Closing.\nRejected Order Closing requires rejected Order.\nRejected Order Closing changes Fulfillment Instance from open to closed.\n\nDepartment Notifying requires accepted Order.\nDepartment Notifying yields Storehouse Notice, Engineering Notice, and pending Assembly Preparation.\nDepartment Notifying invokes Fulfillment Preparing.\nFulfillment Preparing zooms into parallel Part List Processing and Assembly Preparing.\n\nStorehouse handles Part List Processing.\nPart List Processing requires Storehouse Notice.\nPart List Processing changes Part List from pending to processed.\nPart List Processing zooms into Part List Item Handling.\nPart List Item Handling zooms into Required Quantity Checking and Part Dispositioning, in that sequence.\nRequired Quantity Checking zooms into parallel Availability Confirming and Shortage Confirming.\nAvailability Confirming requires Required Quantity and sufficient Stock Availability.\nAvailability Confirming changes Part List Item from unchecked to available.\nShortage Confirming requires Required Quantity and insufficient Stock Availability.\nShortage Confirming changes Part List Item from unchecked to unavailable.\nPart Dispositioning zooms into parallel Part Reserving and Part Back-Ordering.\nPart Reserving changes Part List Item from available to reserved.\nPart Back-Ordering changes Part List Item from unavailable to back-ordered.\n\nEngineering Department handles Assembly Preparing.\nAssembly Preparing requires Engineering Notice.\nAssembly Preparing changes Assembly Preparation from pending to complete.\n\nFulfillment Preparing invokes Bicycle Assembling.\nEngineering Department handles Bicycle Assembling.\nBicycle Assembling requires processed Part List and complete Assembly Preparation.\nBicycle Assembling yields assembled Customized Bicycle.\nBicycle Assembling invokes Bicycle Shipping.\n\nSales Department handles Bicycle Shipping.\nBicycle Shipping requires Customer.\nBicycle Shipping changes Customized Bicycle from assembled to shipped.\nBicycle Shipping changes Fulfillment Instance from open to closed.",
+   "opl": "Sales Department consists of at least one Sales Department Member.\nOrder can be received, accepted, or rejected.\nOrder consists of Part List.\nFulfillment Instance can be open or closed.\nPart List can be pending or processed.\nPart List consists of at least one Part List Item.\nPart List Item can be unchecked, available, unavailable, reserved, or back-ordered.\nPart List Item exhibits Required Quantity and Stock Availability.\nStock Availability can be sufficient or insufficient.\nAssembly Preparation can be pending or complete.\nCustomized Bicycle can be assembled or shipped.\n\nSales Department handles Order Receiving.\nOrder Receiving yields received Order and open Fulfillment Instance.\nOrder Receiving invokes Order Accepting.\nOrder Receiving invokes Order Rejecting.\n\nSales Department Member handles Order Accepting.\nOrder Accepting changes Order from received to accepted.\nOrder Accepting invokes Department Notifying.\n\nSales Department Member handles Order Rejecting.\nOrder Rejecting changes Order from received to rejected.\nOrder Rejecting invokes Rejected Order Closing.\nRejected Order Closing requires rejected Order.\nRejected Order Closing changes Fulfillment Instance from open to closed.\n\nDepartment Notifying requires accepted Order.\nDepartment Notifying yields Storehouse Notice, Engineering Notice, and pending Assembly Preparation.\nDepartment Notifying invokes Fulfillment Preparing.\nFulfillment Preparing zooms into parallel Part List Processing and Assembly Preparing.\n\nStorehouse handles Part List Processing.\nPart List Processing requires Storehouse Notice.\nPart List Processing changes Part List from pending to processed.\nPart List Processing zooms into Part List Item Handling.\nPart List Item Handling zooms into Required Quantity Checking and Part Dispositioning, in that sequence.\nRequired Quantity Checking zooms into parallel Availability Confirming and Shortage Confirming.\nAvailability Confirming requires Required Quantity and sufficient Stock Availability.\nAvailability Confirming changes Part List Item from unchecked to available.\nShortage Confirming requires Required Quantity and insufficient Stock Availability.\nShortage Confirming changes Part List Item from unchecked to unavailable.\nPart Dispositioning zooms into parallel Part Reserving and Part Back-Ordering.\nPart Reserving changes Part List Item from available to reserved.\nPart Back-Ordering changes Part List Item from unavailable to back-ordered.\n\nEngineering Department handles Assembly Preparing.\nAssembly Preparing requires Engineering Notice.\nAssembly Preparing changes Assembly Preparation from pending to complete.\n\nFulfillment Preparing invokes Bicycle Assembling.\nEngineering Department handles Bicycle Assembling.\nBicycle Assembling requires processed Part List and complete Assembly Preparation.\nBicycle Assembling yields assembled Customized Bicycle.\nBicycle Assembling invokes Bicycle Shipping.\n\nSales Department handles Bicycle Shipping.\nBicycle Shipping requires Customer.\nBicycle Shipping changes Customized Bicycle from assembled to shipped.\nBicycle Shipping changes Fulfillment Instance from open to closed.",
+   "report": {
+    "sentences": 52,
+    "unreadable": 0,
+    "E": 0,
+    "W": 0,
+    "I": 3,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 60,
+      "column": 1,
+      "sentence": "Bicycle Shipping changes Fulfillment Instance from open to closed",
+      "message": "Links with AND semantics in separate sentences: \"Bicycle Shipping changes Fulfillment Instance from open to closed\" and the sentence on line 59 (\"Bicycle Shipping changes Customized Bicycle from assembled to shipped\") both give change (changes) links of \"Bicycle Shipping\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Bicycle Shipping changes Customized Bicycle from assembled to shipped and Fulfillment Instance from open to closed.\" (more things: \"A, B, and C\")."
+     }
+    ]
+   }
+  }
+ ],
+ "feedback": "errors",
+ "finished": "2026-12-11T21:34:21",
+ "calls_to_pass": 2
+}

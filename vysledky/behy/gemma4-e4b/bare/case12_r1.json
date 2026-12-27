@@ -1,0 +1,2126 @@
+{
+ "model": "gemma4-e4b",
+ "model_id": "google/gemma-4-e4b",
+ "provider": "local",
+ "settings": {},
+ "quant": "Q4_K_M",
+ "load": {
+  "context_length": 32768,
+  "gpu": "auto",
+  "parallel": 1
+ },
+ "style": "bare",
+ "document": "case12",
+ "repetition": 1,
+ "prompt_sha256": "db9a42298d0575f3",
+ "validator": "2.0",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "pc1",
+ "started": "2026-12-09T08:03:14",
+ "status": "failed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 7.4,
+   "usage": {
+    "input": 219,
+    "output": 283,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "```opl\nobject JobDescription {\n  attribute status: String;\n}\n\nprocess CreateJobDescription {\n  input VacancyReport;\n  output JobDescription;\n\n  state InitialState;\n  transition to ClarifyDepartmentRequest (VacancyReport) {\n    if (needsClarification(VacancyReport)) {\n      send RequestInformationToDepartment();\n      return null; // Indicates waiting for external input\n    } else {\n      JobDescription jobDesc = createJobDescriptionFromInfo(VacancyReport);\n      setJobDescriptionStatus(jobDesc, \"SubmittedForConsideration\");\n      return jobDesc;\n    }\n  }\n\n  state SubmittedForConsideration {\n    transition to WaitForApproval() {}\n    on timeout do RejectRequest(); // Placeholder for potential time-out/external trigger\n  }\n\n  state RejectedForCorrection {\n    input CorrectionDetails;\n    transition correctAndResubmit (CorrectionDetails) {\n      JobDescription jobDesc = updateJobDescription(this.jobDescription, CorrectionDetails);\n      setJobDescriptionStatus(jobDesc, \"SubmittedForConsideration\");\n      return jobDesc;\n    }\n  }\n\n  state Approved {\n    transition postJob() {\n      postJobPosting();\n      return null; // Process ends upon successful posting\n    }\n  }\n}\n```",
+   "opl": "object JobDescription {\n  attribute status: String;\n}\n\nprocess CreateJobDescription {\n  input VacancyReport;\n  output JobDescription;\n\n  state InitialState;\n  transition to ClarifyDepartmentRequest (VacancyReport) {\n    if (needsClarification(VacancyReport)) {\n      send RequestInformationToDepartment();\n      return null; // Indicates waiting for external input\n    } else {\n      JobDescription jobDesc = createJobDescriptionFromInfo(VacancyReport);\n      setJobDescriptionStatus(jobDesc, \"SubmittedForConsideration\");\n      return jobDesc;\n    }\n  }\n\n  state SubmittedForConsideration {\n    transition to WaitForApproval() {}\n    on timeout do RejectRequest(); // Placeholder for potential time-out/external trigger\n  }\n\n  state RejectedForCorrection {\n    input CorrectionDetails;\n    transition correctAndResubmit (CorrectionDetails) {\n      JobDescription jobDesc = updateJobDescription(this.jobDescription, CorrectionDetails);\n      setJobDescriptionStatus(jobDesc, \"SubmittedForConsideration\");\n      return jobDesc;\n    }\n  }\n\n  state Approved {\n    transition postJob() {\n      postJobPosting();\n      return null; // Process ends upon successful posting\n    }\n  }\n}",
+   "report": {
+    "sentences": 36,
+    "unreadable": 36,
+    "E": 36,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 23,
+      "sentence": "object JobDescription {",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 19,
+      "sentence": "attribute status: String;",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \": String;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 30,
+      "sentence": "process CreateJobDescription {",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 22,
+      "sentence": "input VacancyReport;",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 24,
+      "sentence": "output JobDescription;",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 21,
+      "sentence": "state InitialState;",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 14,
+      "sentence": "transition to ClarifyDepartmentRequest (VacancyReport) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 14, near \"to ClarifyDepartmentReque\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 8,
+      "sentence": "if (needsClarification(VacancyReport)) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \"(needsClarification(Vacan\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 42,
+      "sentence": "send RequestInformationToDepartment();",
+      "message": "Not a valid OPL sentence: reading stopped at column 42, near \"();\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 18,
+      "sentence": "return null; // Indicates waiting for external input",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \"; // Indicates waiting fo\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 5,
+      "sentence": "} else {",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"} else {\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 30,
+      "sentence": "JobDescription jobDesc = createJobDescriptionFromInfo(VacancyReport);",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"= createJobDescriptionFro\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 30,
+      "sentence": "setJobDescriptionStatus(jobDesc, \"SubmittedForConsideration\");",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"(jobDesc, \"SubmittedForCo\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 21,
+      "sentence": "return jobDesc;",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 5,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 35,
+      "sentence": "state SubmittedForConsideration {",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 16,
+      "sentence": "transition to WaitForApproval() {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"to WaitForApproval() {}\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 32,
+      "sentence": "on timeout do RejectRequest(); // Placeholder for potential time-out/external trigger",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"(); // Placeholder for po\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 31,
+      "sentence": "state RejectedForCorrection {",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 28,
+      "sentence": "input CorrectionDetails;",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 35,
+      "sentence": "transition correctAndResubmit (CorrectionDetails) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"(CorrectionDetails) {\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 30,
+      "sentence": "JobDescription jobDesc = updateJobDescription(this.jobDescription, CorrectionDetails);",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"= updateJobDescription(th\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 30,
+      "sentence": "setJobDescriptionStatus(jobDesc, \"SubmittedForConsideration\");",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"(jobDesc, \"SubmittedForCo\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 21,
+      "sentence": "return jobDesc;",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 5,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 18,
+      "sentence": "state Approved {",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 23,
+      "sentence": "transition postJob() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"() {\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 21,
+      "sentence": "postJobPosting();",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"();\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 18,
+      "sentence": "return null; // Process ends upon successful posting",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \"; // Process ends upon su\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 5,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 11.5,
+   "usage": {
+    "input": 2731,
+    "output": 268,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nobject JobDescription {\n  attribute status: String;\n}\n\nprocess CreateJobDescription {\n  input VacancyReport;\n  output JobDescription;\n\n  state InitialState {\n    transition to ClarifyDepartmentRequest (VacancyReport) {\n      if (needsClarification(VacancyReport)) {\n        send RequestInformationToDepartment();\n        return null; \n      } else {\n        JobDescription jobDesc = createJobDescriptionFromInfo(VacancyReport);\n        setJobDescriptionStatus(jobDesc, \"SubmittedForConsideration\");\n        return jobDesc;\n      }\n    }\n\n    state SubmittedForConsideration {\n      transition to WaitForApproval() {}\n      on timeout do RejectRequest(); \n    }\n\n    state RejectedForCorrection {\n      input CorrectionDetails;\n      transition correctAndResubmit (CorrectionDetails) {\n        JobDescription jobDesc = updateJobDescription(this.jobDescription, CorrectionDetails);\n        setJobDescriptionStatus(jobDesc, \"SubmittedForConsideration\");\n        return jobDesc;\n      }\n    }\n\n    state Approved {\n      transition postJob() {\n        postJobPosting();\n        return null; \n      }\n    }\n  }\n</opl>",
+   "opl": "<opl>\nobject JobDescription {\n  attribute status: String;\n}\n\nprocess CreateJobDescription {\n  input VacancyReport;\n  output JobDescription;\n\n  state InitialState {\n    transition to ClarifyDepartmentRequest (VacancyReport) {\n      if (needsClarification(VacancyReport)) {\n        send RequestInformationToDepartment();\n        return null; \n      } else {\n        JobDescription jobDesc = createJobDescriptionFromInfo(VacancyReport);\n        setJobDescriptionStatus(jobDesc, \"SubmittedForConsideration\");\n        return jobDesc;\n      }\n    }\n\n    state SubmittedForConsideration {\n      transition to WaitForApproval() {}\n      on timeout do RejectRequest(); \n    }\n\n    state RejectedForCorrection {\n      input CorrectionDetails;\n      transition correctAndResubmit (CorrectionDetails) {\n        JobDescription jobDesc = updateJobDescription(this.jobDescription, CorrectionDetails);\n        setJobDescriptionStatus(jobDesc, \"SubmittedForConsideration\");\n        return jobDesc;\n      }\n    }\n\n    state Approved {\n      transition postJob() {\n        postJobPosting();\n        return null; \n      }\n    }\n  }\n</opl>",
+   "report": {
+    "sentences": 38,
+    "unreadable": 38,
+    "E": 38,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 23,
+      "sentence": "object JobDescription {",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 19,
+      "sentence": "attribute status: String;",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \": String;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 30,
+      "sentence": "process CreateJobDescription {",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 22,
+      "sentence": "input VacancyReport;",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 24,
+      "sentence": "output JobDescription;",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 22,
+      "sentence": "state InitialState {",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 16,
+      "sentence": "transition to ClarifyDepartmentRequest (VacancyReport) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"to ClarifyDepartmentReque\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 10,
+      "sentence": "if (needsClarification(VacancyReport)) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"(needsClarification(Vacan\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 44,
+      "sentence": "send RequestInformationToDepartment();",
+      "message": "Not a valid OPL sentence: reading stopped at column 44, near \"();\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 20,
+      "sentence": "return null;",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 7,
+      "sentence": "} else {",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"} else {\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 32,
+      "sentence": "JobDescription jobDesc = createJobDescriptionFromInfo(VacancyReport);",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"= createJobDescriptionFro\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 32,
+      "sentence": "setJobDescriptionStatus(jobDesc, \"SubmittedForConsideration\");",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"(jobDesc, \"SubmittedForCo\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 23,
+      "sentence": "return jobDesc;",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 7,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 5,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 37,
+      "sentence": "state SubmittedForConsideration {",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 18,
+      "sentence": "transition to WaitForApproval() {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \"to WaitForApproval() {}\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 34,
+      "sentence": "on timeout do RejectRequest();",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \"();\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 5,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 33,
+      "sentence": "state RejectedForCorrection {",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 30,
+      "sentence": "input CorrectionDetails;",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 37,
+      "sentence": "transition correctAndResubmit (CorrectionDetails) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"(CorrectionDetails) {\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 32,
+      "sentence": "JobDescription jobDesc = updateJobDescription(this.jobDescription, CorrectionDetails);",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"= updateJobDescription(th\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 32,
+      "sentence": "setJobDescriptionStatus(jobDesc, \"SubmittedForConsideration\");",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"(jobDesc, \"SubmittedForCo\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 23,
+      "sentence": "return jobDesc;",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 7,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 5,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 20,
+      "sentence": "state Approved {",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 25,
+      "sentence": "transition postJob() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"() {\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 23,
+      "sentence": "postJobPosting();",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"();\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 20,
+      "sentence": "return null;",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 7,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 5,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "kind": "repair",
+   "seconds": 11.7,
+   "usage": {
+    "input": 2814,
+    "output": 262,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "object JobDescription {\n  attribute status: String;\n}\n\nprocess CreateJobDescription {\n  input VacancyReport;\n  output JobDescription;\n\n  state InitialState {\n    transition to ClarifyDepartmentRequest (VacancyReport) {\n      if (needsClarification(VacancyReport)) {\n        send RequestInformationToDepartment();\n        return null; \n      } else {\n        JobDescription jobDesc = createJobDescriptionFromInfo(VacancyReport);\n        setJobDescriptionStatus(jobDesc, \"SubmittedForConsideration\");\n        return jobDesc;\n      }\n    }\n\n    state SubmittedForConsideration {\n      transition to WaitForApproval() {}\n      on timeout do RejectRequest(); \n    }\n\n    state RejectedForCorrection {\n      input CorrectionDetails;\n      transition correctAndResubmit (CorrectionDetails) {\n        JobDescription jobDesc = updateJobDescription(this.jobDescription, CorrectionDetails);\n        setJobDescriptionStatus(jobDesc, \"SubmittedForConsideration\");\n        return jobDesc;\n      }\n    }\n\n    state Approved {\n      transition postJob() {\n        postJobPosting();\n        return null; \n      }\n    }\n  }\n}",
+   "opl": "object JobDescription {\n  attribute status: String;\n}\n\nprocess CreateJobDescription {\n  input VacancyReport;\n  output JobDescription;\n\n  state InitialState {\n    transition to ClarifyDepartmentRequest (VacancyReport) {\n      if (needsClarification(VacancyReport)) {\n        send RequestInformationToDepartment();\n        return null; \n      } else {\n        JobDescription jobDesc = createJobDescriptionFromInfo(VacancyReport);\n        setJobDescriptionStatus(jobDesc, \"SubmittedForConsideration\");\n        return jobDesc;\n      }\n    }\n\n    state SubmittedForConsideration {\n      transition to WaitForApproval() {}\n      on timeout do RejectRequest(); \n    }\n\n    state RejectedForCorrection {\n      input CorrectionDetails;\n      transition correctAndResubmit (CorrectionDetails) {\n        JobDescription jobDesc = updateJobDescription(this.jobDescription, CorrectionDetails);\n        setJobDescriptionStatus(jobDesc, \"SubmittedForConsideration\");\n        return jobDesc;\n      }\n    }\n\n    state Approved {\n      transition postJob() {\n        postJobPosting();\n        return null; \n      }\n    }\n  }\n}",
+   "report": {
+    "sentences": 37,
+    "unreadable": 37,
+    "E": 37,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 23,
+      "sentence": "object JobDescription {",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 19,
+      "sentence": "attribute status: String;",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \": String;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 30,
+      "sentence": "process CreateJobDescription {",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 22,
+      "sentence": "input VacancyReport;",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 24,
+      "sentence": "output JobDescription;",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 22,
+      "sentence": "state InitialState {",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 16,
+      "sentence": "transition to ClarifyDepartmentRequest (VacancyReport) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"to ClarifyDepartmentReque\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 10,
+      "sentence": "if (needsClarification(VacancyReport)) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"(needsClarification(Vacan\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 44,
+      "sentence": "send RequestInformationToDepartment();",
+      "message": "Not a valid OPL sentence: reading stopped at column 44, near \"();\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 20,
+      "sentence": "return null;",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 7,
+      "sentence": "} else {",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"} else {\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 32,
+      "sentence": "JobDescription jobDesc = createJobDescriptionFromInfo(VacancyReport);",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"= createJobDescriptionFro\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 32,
+      "sentence": "setJobDescriptionStatus(jobDesc, \"SubmittedForConsideration\");",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"(jobDesc, \"SubmittedForCo\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 23,
+      "sentence": "return jobDesc;",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 7,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 5,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 37,
+      "sentence": "state SubmittedForConsideration {",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 18,
+      "sentence": "transition to WaitForApproval() {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \"to WaitForApproval() {}\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 34,
+      "sentence": "on timeout do RejectRequest();",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \"();\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 5,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 33,
+      "sentence": "state RejectedForCorrection {",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 30,
+      "sentence": "input CorrectionDetails;",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 37,
+      "sentence": "transition correctAndResubmit (CorrectionDetails) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"(CorrectionDetails) {\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 32,
+      "sentence": "JobDescription jobDesc = updateJobDescription(this.jobDescription, CorrectionDetails);",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"= updateJobDescription(th\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 32,
+      "sentence": "setJobDescriptionStatus(jobDesc, \"SubmittedForConsideration\");",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"(jobDesc, \"SubmittedForCo\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 23,
+      "sentence": "return jobDesc;",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 7,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 5,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 20,
+      "sentence": "state Approved {",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 25,
+      "sentence": "transition postJob() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"() {\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 23,
+      "sentence": "postJobPosting();",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"();\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 20,
+      "sentence": "return null;",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 7,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 5,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "kind": "repair",
+   "seconds": 11.8,
+   "usage": {
+    "input": 2742,
+    "output": 270,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nobject JobDescription {\n  attribute status: String;\n}\n\nprocess CreateJobDescription {\n  input VacancyReport;\n  output JobDescription;\n\n  state InitialState {\n    transition to ClarifyDepartmentRequest (VacancyReport) {\n      if (needsClarification(VacancyReport)) {\n        send RequestInformationToDepartment();\n        return null; \n      } else {\n        JobDescription jobDesc = createJobDescriptionFromInfo(VacancyReport);\n        setJobDescriptionStatus(jobDesc, \"SubmittedForConsideration\");\n        return jobDesc;\n      }\n    }\n\n    state SubmittedForConsideration {\n      transition to WaitForApproval() {}\n      on timeout do RejectRequest(); \n    }\n\n    state RejectedForCorrection {\n      input CorrectionDetails;\n      transition correctAndResubmit (CorrectionDetails) {\n        JobDescription jobDesc = updateJobDescription(this.jobDescription, CorrectionDetails);\n        setJobDescriptionStatus(jobDesc, \"SubmittedForConsideration\");\n        return jobDesc;\n      }\n    }\n\n    state Approved {\n      transition postJob() {\n        postJobPosting();\n        return null; \n      }\n    }\n  }\n}\n</opl>",
+   "opl": "<opl>\nobject JobDescription {\n  attribute status: String;\n}\n\nprocess CreateJobDescription {\n  input VacancyReport;\n  output JobDescription;\n\n  state InitialState {\n    transition to ClarifyDepartmentRequest (VacancyReport) {\n      if (needsClarification(VacancyReport)) {\n        send RequestInformationToDepartment();\n        return null; \n      } else {\n        JobDescription jobDesc = createJobDescriptionFromInfo(VacancyReport);\n        setJobDescriptionStatus(jobDesc, \"SubmittedForConsideration\");\n        return jobDesc;\n      }\n    }\n\n    state SubmittedForConsideration {\n      transition to WaitForApproval() {}\n      on timeout do RejectRequest(); \n    }\n\n    state RejectedForCorrection {\n      input CorrectionDetails;\n      transition correctAndResubmit (CorrectionDetails) {\n        JobDescription jobDesc = updateJobDescription(this.jobDescription, CorrectionDetails);\n        setJobDescriptionStatus(jobDesc, \"SubmittedForConsideration\");\n        return jobDesc;\n      }\n    }\n\n    state Approved {\n      transition postJob() {\n        postJobPosting();\n        return null; \n      }\n    }\n  }\n}\n</opl>",
+   "report": {
+    "sentences": 39,
+    "unreadable": 39,
+    "E": 39,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 23,
+      "sentence": "object JobDescription {",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 19,
+      "sentence": "attribute status: String;",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \": String;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 30,
+      "sentence": "process CreateJobDescription {",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 22,
+      "sentence": "input VacancyReport;",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 24,
+      "sentence": "output JobDescription;",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 22,
+      "sentence": "state InitialState {",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 16,
+      "sentence": "transition to ClarifyDepartmentRequest (VacancyReport) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"to ClarifyDepartmentReque\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 10,
+      "sentence": "if (needsClarification(VacancyReport)) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"(needsClarification(Vacan\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 44,
+      "sentence": "send RequestInformationToDepartment();",
+      "message": "Not a valid OPL sentence: reading stopped at column 44, near \"();\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 20,
+      "sentence": "return null;",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 7,
+      "sentence": "} else {",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"} else {\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 32,
+      "sentence": "JobDescription jobDesc = createJobDescriptionFromInfo(VacancyReport);",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"= createJobDescriptionFro\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 32,
+      "sentence": "setJobDescriptionStatus(jobDesc, \"SubmittedForConsideration\");",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"(jobDesc, \"SubmittedForCo\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 23,
+      "sentence": "return jobDesc;",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 7,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 5,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 37,
+      "sentence": "state SubmittedForConsideration {",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 18,
+      "sentence": "transition to WaitForApproval() {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \"to WaitForApproval() {}\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 34,
+      "sentence": "on timeout do RejectRequest();",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \"();\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 5,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 33,
+      "sentence": "state RejectedForCorrection {",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 30,
+      "sentence": "input CorrectionDetails;",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 37,
+      "sentence": "transition correctAndResubmit (CorrectionDetails) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"(CorrectionDetails) {\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 32,
+      "sentence": "JobDescription jobDesc = updateJobDescription(this.jobDescription, CorrectionDetails);",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"= updateJobDescription(th\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 32,
+      "sentence": "setJobDescriptionStatus(jobDesc, \"SubmittedForConsideration\");",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"(jobDesc, \"SubmittedForCo\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 23,
+      "sentence": "return jobDesc;",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 7,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 5,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 20,
+      "sentence": "state Approved {",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 25,
+      "sentence": "transition postJob() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"() {\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 23,
+      "sentence": "postJobPosting();",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"();\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 20,
+      "sentence": "return null;",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 7,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 5,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "kind": "repair",
+   "seconds": 12.0,
+   "usage": {
+    "input": 2878,
+    "output": 262,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "object JobDescription {\n  attribute status: String;\n}\n\nprocess CreateJobDescription {\n  input VacancyReport;\n  output JobDescription;\n\n  state InitialState {\n    transition to ClarifyDepartmentRequest (VacancyReport) {\n      if (needsClarification(VacancyReport)) {\n        send RequestInformationToDepartment();\n        return null; \n      } else {\n        JobDescription jobDesc = createJobDescriptionFromInfo(VacancyReport);\n        setJobDescriptionStatus(jobDesc, \"SubmittedForConsideration\");\n        return jobDesc;\n      }\n    }\n\n    state SubmittedForConsideration {\n      transition to WaitForApproval() {}\n      on timeout do RejectRequest(); \n    }\n\n    state RejectedForCorrection {\n      input CorrectionDetails;\n      transition correctAndResubmit (CorrectionDetails) {\n        JobDescription jobDesc = updateJobDescription(this.jobDescription, CorrectionDetails);\n        setJobDescriptionStatus(jobDesc, \"SubmittedForConsideration\");\n        return jobDesc;\n      }\n    }\n\n    state Approved {\n      transition postJob() {\n        postJobPosting();\n        return null; \n      }\n    }\n  }\n}",
+   "opl": "object JobDescription {\n  attribute status: String;\n}\n\nprocess CreateJobDescription {\n  input VacancyReport;\n  output JobDescription;\n\n  state InitialState {\n    transition to ClarifyDepartmentRequest (VacancyReport) {\n      if (needsClarification(VacancyReport)) {\n        send RequestInformationToDepartment();\n        return null; \n      } else {\n        JobDescription jobDesc = createJobDescriptionFromInfo(VacancyReport);\n        setJobDescriptionStatus(jobDesc, \"SubmittedForConsideration\");\n        return jobDesc;\n      }\n    }\n\n    state SubmittedForConsideration {\n      transition to WaitForApproval() {}\n      on timeout do RejectRequest(); \n    }\n\n    state RejectedForCorrection {\n      input CorrectionDetails;\n      transition correctAndResubmit (CorrectionDetails) {\n        JobDescription jobDesc = updateJobDescription(this.jobDescription, CorrectionDetails);\n        setJobDescriptionStatus(jobDesc, \"SubmittedForConsideration\");\n        return jobDesc;\n      }\n    }\n\n    state Approved {\n      transition postJob() {\n        postJobPosting();\n        return null; \n      }\n    }\n  }\n}",
+   "report": {
+    "sentences": 37,
+    "unreadable": 37,
+    "E": 37,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 23,
+      "sentence": "object JobDescription {",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 19,
+      "sentence": "attribute status: String;",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \": String;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 30,
+      "sentence": "process CreateJobDescription {",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 22,
+      "sentence": "input VacancyReport;",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 24,
+      "sentence": "output JobDescription;",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 22,
+      "sentence": "state InitialState {",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 16,
+      "sentence": "transition to ClarifyDepartmentRequest (VacancyReport) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"to ClarifyDepartmentReque\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 10,
+      "sentence": "if (needsClarification(VacancyReport)) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"(needsClarification(Vacan\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 44,
+      "sentence": "send RequestInformationToDepartment();",
+      "message": "Not a valid OPL sentence: reading stopped at column 44, near \"();\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 20,
+      "sentence": "return null;",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 7,
+      "sentence": "} else {",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"} else {\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 32,
+      "sentence": "JobDescription jobDesc = createJobDescriptionFromInfo(VacancyReport);",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"= createJobDescriptionFro\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 32,
+      "sentence": "setJobDescriptionStatus(jobDesc, \"SubmittedForConsideration\");",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"(jobDesc, \"SubmittedForCo\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 23,
+      "sentence": "return jobDesc;",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 7,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 5,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 37,
+      "sentence": "state SubmittedForConsideration {",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 18,
+      "sentence": "transition to WaitForApproval() {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \"to WaitForApproval() {}\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 34,
+      "sentence": "on timeout do RejectRequest();",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \"();\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 5,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 33,
+      "sentence": "state RejectedForCorrection {",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 30,
+      "sentence": "input CorrectionDetails;",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 37,
+      "sentence": "transition correctAndResubmit (CorrectionDetails) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"(CorrectionDetails) {\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 32,
+      "sentence": "JobDescription jobDesc = updateJobDescription(this.jobDescription, CorrectionDetails);",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"= updateJobDescription(th\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 32,
+      "sentence": "setJobDescriptionStatus(jobDesc, \"SubmittedForConsideration\");",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"(jobDesc, \"SubmittedForCo\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 23,
+      "sentence": "return jobDesc;",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 7,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 5,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 20,
+      "sentence": "state Approved {",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 25,
+      "sentence": "transition postJob() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"() {\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 23,
+      "sentence": "postJobPosting();",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"();\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 20,
+      "sentence": "return null;",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 7,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 5,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  }
+ ],
+ "finished": "2026-12-09T08:04:10",
+ "calls_to_pass": null
+}

@@ -1,0 +1,2189 @@
+{
+ "model": "qwen4-35b-low",
+ "model_id": "qwen4-35b-a3b-iq4xs",
+ "provider": "local",
+ "settings": {
+  "thinking": true,
+  "reasoning_effort": "low",
+  "thinking_budget": 24000
+ },
+ "quant": "UD-IQ4_XS",
+ "load": {
+  "context_length": 65536,
+  "gpu": "max",
+  "parallel": 1,
+  "mtp": 2
+ },
+ "style": "bare",
+ "document": "case21",
+ "repetition": 2,
+ "prompt_sha256": "c1b632abc1832d94",
+ "validator": "2.0.2",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "gcp1",
+ "started": "2026-12-16T21:09:28",
+ "status": "passed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 35.4,
+   "usage": {
+    "input": 251,
+    "output": 3127,
+    "cached": 13,
+    "reasoning": 1675
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "**OPL – Business Process Model (Payment Office / SSP)**\n\n---\n\n**Objects and states**\n\nThere is a Payment Office.\n\nThere is a Vendor.\n\nThere is a Client.\n\nThere is a Registry Office.\n\nThere is an Accounts Receivable Department.\n\nThere is a Payment Report.\n\nThe Payment Report has the state Generated.\n\nThe Payment Report has the state Sent.\n\nThere is a Payment Invoice.\n\nThe Payment Invoice has the state Attached to the Sent Payment Report.\n\nThere is a Payment.\n\nThe Payment has the state Paid.\n\nThe Payment has the state Tracked.\n\nThere is a Monthly Invoice.\n\nThe Monthly Invoice has the state Generated.\n\nThere is a Charge.\n\nThe Charge has the state $35 per Invoice.\n\nThere is a Notification.\n\nThe Notification has the state Sent.\n\nThere is a Paper-Based Invoice.\n\nThe Paper-Based Invoice has the state Paid.\n\nThe Paper-Based Invoice has the state Selected.\n\nThe Paper-Based Invoice has the state Archived.\n\nThere are Payment Data.\n\n---\n\n**Processes**\n\nThere is a Generating Payment Report process.\n\nThere is a Paying Vendor process.\n\nThere is a Sending Payment Report to Clients process.\n\nThere is a Sending Payment Report to Registry Office process.\n\nThere is a Sending Payment Report to Accounts Receivable Department process.\n\nThere is a Generating Monthly Invoice process.\n\nThere is a Charging Client process.\n\nThere is a Notifying Client process.\n\nThere is a Selecting Paid Paper-Based Invoices process.\n\nThere is a Archiving Invoices per Vendor and Payment Data process.\n\nThere is a Tracking Payment process.\n\n---\n\n**Agentic links**\n\nThe Payment Office is the agent of the Generating Payment Report process.\n\nThe Payment Office is the agent of the Paying Vendor process.\n\nThe Payment Office is the agent of the Sending Payment Report to Clients process.\n\nThe Payment Report is the agent of the Sending Payment Report to Registry Office process.\n\nThe Payment Report is the agent of the Sending Payment Report to Accounts Receivable Department process.\n\nThe Accounts Receivable Department is the agent of the Generating Monthly Invoice process.\n\nThe Accounts Receivable Department is the agent of the Charging Client process.\n\nThe Accounts Receivable Department is the agent of the Notifying Client process.\n\nThe Registry Office is the agent of the Selecting Paid Paper-Based Invoices process.\n\nThe Registry Office is the agent of the Archiving Invoices per Vendor and Payment Data process.\n\nThe Registry Office is the agent of the Tracking Payment process.\n\n---\n\n**Directional links – Generating Payment Report**\n\nThe Generating Payment Report process has the output object Payment Report.\n\nThe Generating Payment Report process causes the state Generated of the Payment Report.\n\n---\n\n**Directional links – Paying Vendor**\n\nThe Payment Report is input to the Paying Vendor process.\n\nThe Paying Vendor process has the output object Payment.\n\nThe Paying Vendor process has the input object Vendor.\n\nThe Paying Vendor process causes the state Paid of the Payment.\n\n---\n\n**Directional links – Sending Payment Report to Clients**\n\nThe Payment Report is input to the Sending Payment Report to Clients process.\n\nThe Sending Payment Report to Clients process has the output object Client.\n\nThe Sending Payment Report to Clients process has the output object Payment Invoice.\n\nThe Sending Payment Report to Clients process causes the state Sent of the Payment Report.\n\nThe Sending Payment Report to Clients process causes the state Attached to the Sent Payment Report of the Payment Invoice.\n\n---\n\n**Directional links – Sending Payment Report to Registry Office**\n\nThe Payment Report is input to the Sending Payment Report to Registry Office process.\n\nThe Sending Payment Report to Registry Office process has the output object Registry Office.\n\nThe Sending Payment Report to Registry Office process causes the state Sent of the Payment Report.\n\n---\n\n**Directional links – Sending Payment Report to Accounts Receivable Department**\n\nThe Payment Report is input to the Sending Payment Report to Accounts Receivable Department process.\n\nThe Sending Payment Report to Accounts Receivable Department process has the output object Accounts Receivable Department.\n\nThe Sending Payment Report to Accounts Receivable Department process causes the state Sent of the Payment Report.\n\n---\n\n**Directional links – Generating Monthly Invoice**\n\nThe Accounts Receivable Department is input to the Generating Monthly Invoice process.\n\nThe Generating Monthly Invoice process has the output object Monthly Invoice.\n\nThe Generating Monthly Invoice process causes the state Generated of the Monthly Invoice.\n\n---\n\n**Directional links – Charging Client**\n\nThe Monthly Invoice is input to the Charging Client process.\n\nThe Charging Client process has the output object Charge.\n\nThe Charging Client process causes the state $35 per Invoice of the Charge.\n\n---\n\n**Directional links – Notifying Client**\n\nThe Charge is input to the Notifying Client process.\n\nThe Notifying Client process has the output object Notification.\n\nThe Notifying Client process has the output object Client.\n\nThe Notifying Client process causes the state Sent of the Notification.\n\n---\n\n**Directional links – Selecting Paid Paper-Based Invoices**\n\nThe Paper-Based Invoice is input to the Selecting Paid Paper-Based Invoices process.\n\nThe Payment is input to the Selecting Paid Paper-Based Invoices process.\n\nThe Selecting Paid Paper-Based Invoices process has the output object Paper-Based Invoice.\n\nThe Selecting Paid Paper-Based Invoices process causes the state Selected of the Paper-Based Invoice.\n\n---\n\n**Directional links – Archiving Invoices per Vendor and Payment Data**\n\nThe Paper-Based Invoice is input to the Archiving Invoices per Vendor and Payment Data process.\n\nThe Vendor is input to the Archiving Invoices per Vendor and Payment Data process.\n\nThe Payment Data is input to the Archiving Invoices per Vendor and Payment Data process.\n\nThe Archiving Invoices per Vendor and Payment Data process has the output object Paper-Based Invoice.\n\nThe Archiving Invoices per Vendor and Payment Data process causes the state Archived of the Paper-Based Invoice.\n\n---\n\n**Directional links – Tracking Payment**\n\nThe Payment is input to the Tracking Payment process.\n\nThe Tracking Payment process has the output object Payment.\n\nThe Tracking Payment process causes the state Tracked of the Payment.\n\n---\n\n**Causal links between processes**\n\nThe Generating Payment Report process causes the Paying Vendor process.\n\nThe Paying Vendor process causes the Sending Payment Report to Clients process.\n\nThe Paying Vendor process causes the Sending Payment Report to Registry Office process.\n\nThe Paying Vendor process causes the Sending Payment Report to Accounts Receivable Department process.\n\nThe Sending Payment Report to Accounts Receivable Department process causes the Generating Monthly Invoice process.\n\nThe Generating Monthly Invoice process causes the Charging Client process.\n\nThe Charging Client process causes the Notifying Client process.\n\nThe Paying Vendor process causes the Selecting Paid Paper-Based Invoices process.\n\nThe Selecting Paid Paper-Based Invoices process causes the Archiving Invoices per Vendor and Payment Data process.\n\nThe Paying Vendor process causes the Tracking Payment process.",
+   "opl": "**OPL – Business Process Model (Payment Office / SSP)**\n\n---\n\n**Objects and states**\n\nThere is a Payment Office.\n\nThere is a Vendor.\n\nThere is a Client.\n\nThere is a Registry Office.\n\nThere is an Accounts Receivable Department.\n\nThere is a Payment Report.\n\nThe Payment Report has the state Generated.\n\nThe Payment Report has the state Sent.\n\nThere is a Payment Invoice.\n\nThe Payment Invoice has the state Attached to the Sent Payment Report.\n\nThere is a Payment.\n\nThe Payment has the state Paid.\n\nThe Payment has the state Tracked.\n\nThere is a Monthly Invoice.\n\nThe Monthly Invoice has the state Generated.\n\nThere is a Charge.\n\nThe Charge has the state $35 per Invoice.\n\nThere is a Notification.\n\nThe Notification has the state Sent.\n\nThere is a Paper-Based Invoice.\n\nThe Paper-Based Invoice has the state Paid.\n\nThe Paper-Based Invoice has the state Selected.\n\nThe Paper-Based Invoice has the state Archived.\n\nThere are Payment Data.\n\n---\n\n**Processes**\n\nThere is a Generating Payment Report process.\n\nThere is a Paying Vendor process.\n\nThere is a Sending Payment Report to Clients process.\n\nThere is a Sending Payment Report to Registry Office process.\n\nThere is a Sending Payment Report to Accounts Receivable Department process.\n\nThere is a Generating Monthly Invoice process.\n\nThere is a Charging Client process.\n\nThere is a Notifying Client process.\n\nThere is a Selecting Paid Paper-Based Invoices process.\n\nThere is a Archiving Invoices per Vendor and Payment Data process.\n\nThere is a Tracking Payment process.\n\n---\n\n**Agentic links**\n\nThe Payment Office is the agent of the Generating Payment Report process.\n\nThe Payment Office is the agent of the Paying Vendor process.\n\nThe Payment Office is the agent of the Sending Payment Report to Clients process.\n\nThe Payment Report is the agent of the Sending Payment Report to Registry Office process.\n\nThe Payment Report is the agent of the Sending Payment Report to Accounts Receivable Department process.\n\nThe Accounts Receivable Department is the agent of the Generating Monthly Invoice process.\n\nThe Accounts Receivable Department is the agent of the Charging Client process.\n\nThe Accounts Receivable Department is the agent of the Notifying Client process.\n\nThe Registry Office is the agent of the Selecting Paid Paper-Based Invoices process.\n\nThe Registry Office is the agent of the Archiving Invoices per Vendor and Payment Data process.\n\nThe Registry Office is the agent of the Tracking Payment process.\n\n---\n\n**Directional links – Generating Payment Report**\n\nThe Generating Payment Report process has the output object Payment Report.\n\nThe Generating Payment Report process causes the state Generated of the Payment Report.\n\n---\n\n**Directional links – Paying Vendor**\n\nThe Payment Report is input to the Paying Vendor process.\n\nThe Paying Vendor process has the output object Payment.\n\nThe Paying Vendor process has the input object Vendor.\n\nThe Paying Vendor process causes the state Paid of the Payment.\n\n---\n\n**Directional links – Sending Payment Report to Clients**\n\nThe Payment Report is input to the Sending Payment Report to Clients process.\n\nThe Sending Payment Report to Clients process has the output object Client.\n\nThe Sending Payment Report to Clients process has the output object Payment Invoice.\n\nThe Sending Payment Report to Clients process causes the state Sent of the Payment Report.\n\nThe Sending Payment Report to Clients process causes the state Attached to the Sent Payment Report of the Payment Invoice.\n\n---\n\n**Directional links – Sending Payment Report to Registry Office**\n\nThe Payment Report is input to the Sending Payment Report to Registry Office process.\n\nThe Sending Payment Report to Registry Office process has the output object Registry Office.\n\nThe Sending Payment Report to Registry Office process causes the state Sent of the Payment Report.\n\n---\n\n**Directional links – Sending Payment Report to Accounts Receivable Department**\n\nThe Payment Report is input to the Sending Payment Report to Accounts Receivable Department process.\n\nThe Sending Payment Report to Accounts Receivable Department process has the output object Accounts Receivable Department.\n\nThe Sending Payment Report to Accounts Receivable Department process causes the state Sent of the Payment Report.\n\n---\n\n**Directional links – Generating Monthly Invoice**\n\nThe Accounts Receivable Department is input to the Generating Monthly Invoice process.\n\nThe Generating Monthly Invoice process has the output object Monthly Invoice.\n\nThe Generating Monthly Invoice process causes the state Generated of the Monthly Invoice.\n\n---\n\n**Directional links – Charging Client**\n\nThe Monthly Invoice is input to the Charging Client process.\n\nThe Charging Client process has the output object Charge.\n\nThe Charging Client process causes the state $35 per Invoice of the Charge.\n\n---\n\n**Directional links – Notifying Client**\n\nThe Charge is input to the Notifying Client process.\n\nThe Notifying Client process has the output object Notification.\n\nThe Notifying Client process has the output object Client.\n\nThe Notifying Client process causes the state Sent of the Notification.\n\n---\n\n**Directional links – Selecting Paid Paper-Based Invoices**\n\nThe Paper-Based Invoice is input to the Selecting Paid Paper-Based Invoices process.\n\nThe Payment is input to the Selecting Paid Paper-Based Invoices process.\n\nThe Selecting Paid Paper-Based Invoices process has the output object Paper-Based Invoice.\n\nThe Selecting Paid Paper-Based Invoices process causes the state Selected of the Paper-Based Invoice.\n\n---\n\n**Directional links – Archiving Invoices per Vendor and Payment Data**\n\nThe Paper-Based Invoice is input to the Archiving Invoices per Vendor and Payment Data process.\n\nThe Vendor is input to the Archiving Invoices per Vendor and Payment Data process.\n\nThe Payment Data is input to the Archiving Invoices per Vendor and Payment Data process.\n\nThe Archiving Invoices per Vendor and Payment Data process has the output object Paper-Based Invoice.\n\nThe Archiving Invoices per Vendor and Payment Data process causes the state Archived of the Paper-Based Invoice.\n\n---\n\n**Directional links – Tracking Payment**\n\nThe Payment is input to the Tracking Payment process.\n\nThe Tracking Payment process has the output object Payment.\n\nThe Tracking Payment process causes the state Tracked of the Payment.\n\n---\n\n**Causal links between processes**\n\nThe Generating Payment Report process causes the Paying Vendor process.\n\nThe Paying Vendor process causes the Sending Payment Report to Clients process.\n\nThe Paying Vendor process causes the Sending Payment Report to Registry Office process.\n\nThe Paying Vendor process causes the Sending Payment Report to Accounts Receivable Department process.\n\nThe Sending Payment Report to Accounts Receivable Department process causes the Generating Monthly Invoice process.\n\nThe Generating Monthly Invoice process causes the Charging Client process.\n\nThe Charging Client process causes the Notifying Client process.\n\nThe Paying Vendor process causes the Selecting Paid Paper-Based Invoices process.\n\nThe Selecting Paid Paper-Based Invoices process causes the Archiving Invoices per Vendor and Payment Data process.\n\nThe Paying Vendor process causes the Tracking Payment process.",
+   "report": {
+    "sentences": 126,
+    "unreadable": 113,
+    "E": 113,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "**OPL – Business Process Model (Payment Office / SSP)**",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"**OPL – Business Process \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 1,
+      "sentence": "---",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"---\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 1,
+      "sentence": "**Objects and states**",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"**Objects and states**\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 5,
+      "sentence": "The Payment Report has the state Generated",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Payment Report has the st\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 5,
+      "sentence": "The Payment Report has the state Sent",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Payment Report has the st\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 5,
+      "sentence": "The Payment Invoice has the state Attached to the Sent Payment Report",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Payment Invoice has the s\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 5,
+      "sentence": "The Payment has the state Paid",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Payment has the state Pai\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 5,
+      "sentence": "The Payment has the state Tracked",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Payment has the state Tra\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 5,
+      "sentence": "The Monthly Invoice has the state Generated",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Monthly Invoice has the s\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 5,
+      "sentence": "The Charge has the state $35 per Invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Charge has the state $35 \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 5,
+      "sentence": "The Notification has the state Sent",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Notification has the stat\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 5,
+      "sentence": "The Paper-Based Invoice has the state Paid",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Paper-Based Invoice has t\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 5,
+      "sentence": "The Paper-Based Invoice has the state Selected",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Paper-Based Invoice has t\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 5,
+      "sentence": "The Paper-Based Invoice has the state Archived",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Paper-Based Invoice has t\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 1,
+      "sentence": "---",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"---\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 1,
+      "sentence": "**Processes**",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"**Processes**\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 38,
+      "sentence": "There is a Generating Payment Report process",
+      "message": "Not a valid OPL sentence: reading stopped at column 38, near \"process\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 26,
+      "sentence": "There is a Paying Vendor process",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"process\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 35,
+      "sentence": "There is a Sending Payment Report to Clients process",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"to Clients process\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 65,
+      "column": 35,
+      "sentence": "There is a Sending Payment Report to Registry Office process",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"to Registry Office proces\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 67,
+      "column": 35,
+      "sentence": "There is a Sending Payment Report to Accounts Receivable Department process",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"to Accounts Receivable De\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 69,
+      "column": 39,
+      "sentence": "There is a Generating Monthly Invoice process",
+      "message": "Not a valid OPL sentence: reading stopped at column 39, near \"process\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 71,
+      "column": 28,
+      "sentence": "There is a Charging Client process",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \"process\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 73,
+      "column": 29,
+      "sentence": "There is a Notifying Client process",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \"process\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 75,
+      "column": 48,
+      "sentence": "There is a Selecting Paid Paper-Based Invoices process",
+      "message": "Not a valid OPL sentence: reading stopped at column 48, near \"process\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 77,
+      "column": 31,
+      "sentence": "There is a Archiving Invoices per Vendor and Payment Data process",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \"per Vendor and Payment Da\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 79,
+      "column": 29,
+      "sentence": "There is a Tracking Payment process",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \"process\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 81,
+      "column": 1,
+      "sentence": "---",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"---\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 83,
+      "column": 1,
+      "sentence": "**Agentic links**",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"**Agentic links**\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 85,
+      "column": 5,
+      "sentence": "The Payment Office is the agent of the Generating Payment Report process",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Payment Office is the age\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 87,
+      "column": 5,
+      "sentence": "The Payment Office is the agent of the Paying Vendor process",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Payment Office is the age\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 89,
+      "column": 5,
+      "sentence": "The Payment Office is the agent of the Sending Payment Report to Clients process",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Payment Office is the age\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 91,
+      "column": 5,
+      "sentence": "The Payment Report is the agent of the Sending Payment Report to Registry Office process",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Payment Report is the age\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 93,
+      "column": 5,
+      "sentence": "The Payment Report is the agent of the Sending Payment Report to Accounts Receivable Department process",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Payment Report is the age\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 95,
+      "column": 5,
+      "sentence": "The Accounts Receivable Department is the agent of the Generating Monthly Invoice process",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Accounts Receivable Depar\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 97,
+      "column": 5,
+      "sentence": "The Accounts Receivable Department is the agent of the Charging Client process",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Accounts Receivable Depar\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 99,
+      "column": 5,
+      "sentence": "The Accounts Receivable Department is the agent of the Notifying Client process",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Accounts Receivable Depar\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 101,
+      "column": 5,
+      "sentence": "The Registry Office is the agent of the Selecting Paid Paper-Based Invoices process",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Registry Office is the ag\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 103,
+      "column": 5,
+      "sentence": "The Registry Office is the agent of the Archiving Invoices per Vendor and Payment Data process",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Registry Office is the ag\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 105,
+      "column": 5,
+      "sentence": "The Registry Office is the agent of the Tracking Payment process",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Registry Office is the ag\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 107,
+      "column": 1,
+      "sentence": "---",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"---\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 109,
+      "column": 1,
+      "sentence": "**Directional links – Generating Payment Report**",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"**Directional links – Gen\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 111,
+      "column": 5,
+      "sentence": "The Generating Payment Report process has the output object Payment Report",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Generating Payment Report\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 113,
+      "column": 5,
+      "sentence": "The Generating Payment Report process causes the state Generated of the Payment Report",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Generating Payment Report\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 115,
+      "column": 1,
+      "sentence": "---",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"---\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 117,
+      "column": 1,
+      "sentence": "**Directional links – Paying Vendor**",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"**Directional links – Pay\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 119,
+      "column": 5,
+      "sentence": "The Payment Report is input to the Paying Vendor process",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Payment Report is input t\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 121,
+      "column": 5,
+      "sentence": "The Paying Vendor process has the output object Payment",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Paying Vendor process has\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 123,
+      "column": 5,
+      "sentence": "The Paying Vendor process has the input object Vendor",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Paying Vendor process has\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 125,
+      "column": 5,
+      "sentence": "The Paying Vendor process causes the state Paid of the Payment",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Paying Vendor process cau\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 127,
+      "column": 1,
+      "sentence": "---",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"---\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 129,
+      "column": 1,
+      "sentence": "**Directional links – Sending Payment Report to Clients**",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"**Directional links – Sen\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 131,
+      "column": 5,
+      "sentence": "The Payment Report is input to the Sending Payment Report to Clients process",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Payment Report is input t\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 133,
+      "column": 5,
+      "sentence": "The Sending Payment Report to Clients process has the output object Client",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Sending Payment Report to\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 135,
+      "column": 5,
+      "sentence": "The Sending Payment Report to Clients process has the output object Payment Invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Sending Payment Report to\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 137,
+      "column": 5,
+      "sentence": "The Sending Payment Report to Clients process causes the state Sent of the Payment Report",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Sending Payment Report to\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 139,
+      "column": 5,
+      "sentence": "The Sending Payment Report to Clients process causes the state Attached to the Sent Payment Report of the Payment Invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Sending Payment Report to\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 141,
+      "column": 1,
+      "sentence": "---",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"---\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 143,
+      "column": 1,
+      "sentence": "**Directional links – Sending Payment Report to Registry Office**",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"**Directional links – Sen\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 145,
+      "column": 5,
+      "sentence": "The Payment Report is input to the Sending Payment Report to Registry Office process",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Payment Report is input t\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 147,
+      "column": 5,
+      "sentence": "The Sending Payment Report to Registry Office process has the output object Registry Office",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Sending Payment Report to\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 149,
+      "column": 5,
+      "sentence": "The Sending Payment Report to Registry Office process causes the state Sent of the Payment Report",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Sending Payment Report to\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 151,
+      "column": 1,
+      "sentence": "---",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"---\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 153,
+      "column": 1,
+      "sentence": "**Directional links – Sending Payment Report to Accounts Receivable Department**",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"**Directional links – Sen\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 155,
+      "column": 5,
+      "sentence": "The Payment Report is input to the Sending Payment Report to Accounts Receivable Department process",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Payment Report is input t\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 157,
+      "column": 5,
+      "sentence": "The Sending Payment Report to Accounts Receivable Department process has the output object Accounts Receivable Department",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Sending Payment Report to\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 159,
+      "column": 5,
+      "sentence": "The Sending Payment Report to Accounts Receivable Department process causes the state Sent of the Payment Report",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Sending Payment Report to\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 161,
+      "column": 1,
+      "sentence": "---",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"---\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 163,
+      "column": 1,
+      "sentence": "**Directional links – Generating Monthly Invoice**",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"**Directional links – Gen\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 165,
+      "column": 5,
+      "sentence": "The Accounts Receivable Department is input to the Generating Monthly Invoice process",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Accounts Receivable Depar\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 167,
+      "column": 5,
+      "sentence": "The Generating Monthly Invoice process has the output object Monthly Invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Generating Monthly Invoic\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 169,
+      "column": 5,
+      "sentence": "The Generating Monthly Invoice process causes the state Generated of the Monthly Invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Generating Monthly Invoic\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 171,
+      "column": 1,
+      "sentence": "---",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"---\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 173,
+      "column": 1,
+      "sentence": "**Directional links – Charging Client**",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"**Directional links – Cha\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 175,
+      "column": 5,
+      "sentence": "The Monthly Invoice is input to the Charging Client process",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Monthly Invoice is input \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 177,
+      "column": 5,
+      "sentence": "The Charging Client process has the output object Charge",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Charging Client process h\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 179,
+      "column": 5,
+      "sentence": "The Charging Client process causes the state $35 per Invoice of the Charge",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Charging Client process c\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 181,
+      "column": 1,
+      "sentence": "---",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"---\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 183,
+      "column": 1,
+      "sentence": "**Directional links – Notifying Client**",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"**Directional links – Not\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 185,
+      "column": 5,
+      "sentence": "The Charge is input to the Notifying Client process",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Charge is input to the No\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 187,
+      "column": 5,
+      "sentence": "The Notifying Client process has the output object Notification",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Notifying Client process \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 189,
+      "column": 5,
+      "sentence": "The Notifying Client process has the output object Client",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Notifying Client process \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 191,
+      "column": 5,
+      "sentence": "The Notifying Client process causes the state Sent of the Notification",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Notifying Client process \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 193,
+      "column": 1,
+      "sentence": "---",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"---\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 195,
+      "column": 1,
+      "sentence": "**Directional links – Selecting Paid Paper-Based Invoices**",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"**Directional links – Sel\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 197,
+      "column": 5,
+      "sentence": "The Paper-Based Invoice is input to the Selecting Paid Paper-Based Invoices process",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Paper-Based Invoice is in\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 199,
+      "column": 5,
+      "sentence": "The Payment is input to the Selecting Paid Paper-Based Invoices process",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Payment is input to the S\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 201,
+      "column": 5,
+      "sentence": "The Selecting Paid Paper-Based Invoices process has the output object Paper-Based Invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Selecting Paid Paper-Base\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 203,
+      "column": 5,
+      "sentence": "The Selecting Paid Paper-Based Invoices process causes the state Selected of the Paper-Based Invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Selecting Paid Paper-Base\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 205,
+      "column": 1,
+      "sentence": "---",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"---\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 207,
+      "column": 1,
+      "sentence": "**Directional links – Archiving Invoices per Vendor and Payment Data**",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"**Directional links – Arc\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 209,
+      "column": 5,
+      "sentence": "The Paper-Based Invoice is input to the Archiving Invoices per Vendor and Payment Data process",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Paper-Based Invoice is in\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 211,
+      "column": 5,
+      "sentence": "The Vendor is input to the Archiving Invoices per Vendor and Payment Data process",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Vendor is input to the Ar\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 213,
+      "column": 5,
+      "sentence": "The Payment Data is input to the Archiving Invoices per Vendor and Payment Data process",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Payment Data is input to \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 215,
+      "column": 5,
+      "sentence": "The Archiving Invoices per Vendor and Payment Data process has the output object Paper-Based Invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Archiving Invoices per Ve\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 217,
+      "column": 5,
+      "sentence": "The Archiving Invoices per Vendor and Payment Data process causes the state Archived of the Paper-Based Invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Archiving Invoices per Ve\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 219,
+      "column": 1,
+      "sentence": "---",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"---\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 221,
+      "column": 1,
+      "sentence": "**Directional links – Tracking Payment**",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"**Directional links – Tra\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 223,
+      "column": 5,
+      "sentence": "The Payment is input to the Tracking Payment process",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Payment is input to the T\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 225,
+      "column": 5,
+      "sentence": "The Tracking Payment process has the output object Payment",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Tracking Payment process \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 227,
+      "column": 5,
+      "sentence": "The Tracking Payment process causes the state Tracked of the Payment",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Tracking Payment process \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 229,
+      "column": 1,
+      "sentence": "---",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"---\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 231,
+      "column": 1,
+      "sentence": "**Causal links between processes**",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"**Causal links between pr\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 233,
+      "column": 5,
+      "sentence": "The Generating Payment Report process causes the Paying Vendor process",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Generating Payment Report\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 235,
+      "column": 5,
+      "sentence": "The Paying Vendor process causes the Sending Payment Report to Clients process",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Paying Vendor process cau\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 237,
+      "column": 5,
+      "sentence": "The Paying Vendor process causes the Sending Payment Report to Registry Office process",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Paying Vendor process cau\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 239,
+      "column": 5,
+      "sentence": "The Paying Vendor process causes the Sending Payment Report to Accounts Receivable Department process",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Paying Vendor process cau\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 241,
+      "column": 5,
+      "sentence": "The Sending Payment Report to Accounts Receivable Department process causes the Generating Monthly Invoice process",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Sending Payment Report to\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 243,
+      "column": 5,
+      "sentence": "The Generating Monthly Invoice process causes the Charging Client process",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Generating Monthly Invoic\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 245,
+      "column": 5,
+      "sentence": "The Charging Client process causes the Notifying Client process",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Charging Client process c\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 247,
+      "column": 5,
+      "sentence": "The Paying Vendor process causes the Selecting Paid Paper-Based Invoices process",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Paying Vendor process cau\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 249,
+      "column": 5,
+      "sentence": "The Selecting Paid Paper-Based Invoices process causes the Archiving Invoices per Vendor and Payment Data process",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Selecting Paid Paper-Base\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 251,
+      "column": 5,
+      "sentence": "The Paying Vendor process causes the Tracking Payment process",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Paying Vendor process cau\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 213.8,
+   "usage": {
+    "input": 8982,
+    "output": 15920,
+    "cached": 13,
+    "reasoning": 15092
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "There is a Payment Office.\nThere is a Vendor.\nThere is a Client.\nThere is a Registry Office.\nThere is an Accounts Receivable Department.\nThere is a Payment Report.\nThere is a Payment Invoice.\nThere is a Payment.\nThere is a Monthly Invoice.\nThere is a Charge.\nThere is a Notification.\nThere is a Paper Invoice.\nThere is a Payment Data.\nThere is a Generated.\nThere is a Sent.\nThere is a Paid.\nThere is a Charged.\nThere is a Notified.\nThere is a Selected.\nThere is an Archived.\nThere is a Tracked.\nThe Payment Report has the Payment Invoice.\nThe Payment Report is Generated.\nThe Payment Report is Sent.\nThe Payment is Paid.\nThe Payment is Tracked.\nThe Monthly Invoice is Generated.\nThe Charge is Charged.\nThe Notification is Notified.\nThe Paper Invoice is Paid.\nThe Paper Invoice is Selected.\nThe Paper Invoice is Archived.\nThere is a Generating Payment Report.\nThere is a Paying Vendor.\nThere is an Automatic Client Payment Report Sending.\nThere is a Registry Office Payment Report Sending.\nThere is an Accounts Receivable Department Payment Report Sending.\nThere is a Generating Monthly Invoice.\nThere is a Charging Client.\nThere is a Notifying Client.\nThere is a Selecting Paid Paper Invoice.\nThere is an Archiving Paid Paper Invoice.\nThere is a Tracking Payment.\nThe Payment Office is the agent of the Generating Payment Report.\nThe Payment Office is the agent of the Paying Vendor.\nThe Payment Office is the agent of the Automatic Client Payment Report Sending.\nThe Registry Office is the agent of the Registry Office Payment Report Sending.\nThe Registry Office is the agent of the Accounts Receivable Department Payment Report Sending.\nThe Accounts Receivable Department is the agent of the Generating Monthly Invoice.\nThe Accounts Receivable Department is the agent of the Charging Client.\nThe Accounts Receivable Department is the agent of the Notifying Client.\nThe Registry Office is the agent of the Selecting Paid Paper Invoice.\nThe Registry Office is the agent of the Archiving Paid Paper Invoice.\nThe Registry Office is the agent of the Tracking Payment.\nThe Generating Payment Report has the Payment Report.\nThe Paying Vendor has the Payment.\nThe Automatic Client Payment Report Sending has the Payment Invoice.\nThe Automatic Client Payment Report Sending has the Notification.\nThe Generating Monthly Invoice has the Monthly Invoice.\nThe Charging Client has the Charge.\nThe Notifying Client has the Notification.\nThe Selecting Paid Paper Invoice has the Paper Invoice.\nThe Archiving Paid Paper Invoice has the Paper Invoice.\nThe Tracking Payment has the Payment.\nThe Payment Report is input to the Paying Vendor.\nThe Payment Report is input to the Automatic Client Payment Report Sending.\nThe Payment Report is input to the Registry Office Payment Report Sending.\nThe Payment Report is input to the Accounts Receivable Department Payment Report Sending.\nThe Payment Report is input to the Selecting Paid Paper Invoice.\nThe Monthly Invoice is input to the Charging Client.\nThe Charge is input to the Notifying Client.\nThe Vendor is input to the Archiving Paid Paper Invoice.\nThe Payment Data is input to the Archiving Paid Paper Invoice.\nThe Payment is input to the Tracking Payment.\nThe Generating Payment Report causes the Paying Vendor.\nThe Paying Vendor causes the Automatic Client Payment Report Sending.\nThe Paying Vendor causes the Registry Office Payment Report Sending.\nThe Paying Vendor causes the Accounts Receivable Department Payment Report Sending.\nThe Accounts Receivable Department Payment Report Sending causes the Generating Monthly Invoice.\nThe Generating Monthly Invoice causes the Charging Client.\nThe Charging Client causes the Notifying Client.\nThe Paying Vendor causes the Selecting Paid Paper Invoice.\nThe Selecting Paid Paper Invoice causes the Archiving Paid Paper Invoice.\nThe Paying Vendor causes the Tracking Payment.",
+   "opl": "There is a Payment Office.\nThere is a Vendor.\nThere is a Client.\nThere is a Registry Office.\nThere is an Accounts Receivable Department.\nThere is a Payment Report.\nThere is a Payment Invoice.\nThere is a Payment.\nThere is a Monthly Invoice.\nThere is a Charge.\nThere is a Notification.\nThere is a Paper Invoice.\nThere is a Payment Data.\nThere is a Generated.\nThere is a Sent.\nThere is a Paid.\nThere is a Charged.\nThere is a Notified.\nThere is a Selected.\nThere is an Archived.\nThere is a Tracked.\nThe Payment Report has the Payment Invoice.\nThe Payment Report is Generated.\nThe Payment Report is Sent.\nThe Payment is Paid.\nThe Payment is Tracked.\nThe Monthly Invoice is Generated.\nThe Charge is Charged.\nThe Notification is Notified.\nThe Paper Invoice is Paid.\nThe Paper Invoice is Selected.\nThe Paper Invoice is Archived.\nThere is a Generating Payment Report.\nThere is a Paying Vendor.\nThere is an Automatic Client Payment Report Sending.\nThere is a Registry Office Payment Report Sending.\nThere is an Accounts Receivable Department Payment Report Sending.\nThere is a Generating Monthly Invoice.\nThere is a Charging Client.\nThere is a Notifying Client.\nThere is a Selecting Paid Paper Invoice.\nThere is an Archiving Paid Paper Invoice.\nThere is a Tracking Payment.\nThe Payment Office is the agent of the Generating Payment Report.\nThe Payment Office is the agent of the Paying Vendor.\nThe Payment Office is the agent of the Automatic Client Payment Report Sending.\nThe Registry Office is the agent of the Registry Office Payment Report Sending.\nThe Registry Office is the agent of the Accounts Receivable Department Payment Report Sending.\nThe Accounts Receivable Department is the agent of the Generating Monthly Invoice.\nThe Accounts Receivable Department is the agent of the Charging Client.\nThe Accounts Receivable Department is the agent of the Notifying Client.\nThe Registry Office is the agent of the Selecting Paid Paper Invoice.\nThe Registry Office is the agent of the Archiving Paid Paper Invoice.\nThe Registry Office is the agent of the Tracking Payment.\nThe Generating Payment Report has the Payment Report.\nThe Paying Vendor has the Payment.\nThe Automatic Client Payment Report Sending has the Payment Invoice.\nThe Automatic Client Payment Report Sending has the Notification.\nThe Generating Monthly Invoice has the Monthly Invoice.\nThe Charging Client has the Charge.\nThe Notifying Client has the Notification.\nThe Selecting Paid Paper Invoice has the Paper Invoice.\nThe Archiving Paid Paper Invoice has the Paper Invoice.\nThe Tracking Payment has the Payment.\nThe Payment Report is input to the Paying Vendor.\nThe Payment Report is input to the Automatic Client Payment Report Sending.\nThe Payment Report is input to the Registry Office Payment Report Sending.\nThe Payment Report is input to the Accounts Receivable Department Payment Report Sending.\nThe Payment Report is input to the Selecting Paid Paper Invoice.\nThe Monthly Invoice is input to the Charging Client.\nThe Charge is input to the Notifying Client.\nThe Vendor is input to the Archiving Paid Paper Invoice.\nThe Payment Data is input to the Archiving Paid Paper Invoice.\nThe Payment is input to the Tracking Payment.\nThe Generating Payment Report causes the Paying Vendor.\nThe Paying Vendor causes the Automatic Client Payment Report Sending.\nThe Paying Vendor causes the Registry Office Payment Report Sending.\nThe Paying Vendor causes the Accounts Receivable Department Payment Report Sending.\nThe Accounts Receivable Department Payment Report Sending causes the Generating Monthly Invoice.\nThe Generating Monthly Invoice causes the Charging Client.\nThe Charging Client causes the Notifying Client.\nThe Paying Vendor causes the Selecting Paid Paper Invoice.\nThe Selecting Paid Paper Invoice causes the Archiving Paid Paper Invoice.\nThe Paying Vendor causes the Tracking Payment.",
+   "report": {
+    "sentences": 84,
+    "unreadable": 52,
+    "E": 52,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 5,
+      "sentence": "The Payment Report has the Payment Invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Payment Report has the Pa\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 5,
+      "sentence": "The Payment Report is Generated",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Payment Report is Generat\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 5,
+      "sentence": "The Payment Report is Sent",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Payment Report is Sent\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 5,
+      "sentence": "The Payment is Paid",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Payment is Paid\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 5,
+      "sentence": "The Payment is Tracked",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Payment is Tracked\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 5,
+      "sentence": "The Monthly Invoice is Generated",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Monthly Invoice is Genera\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 5,
+      "sentence": "The Charge is Charged",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Charge is Charged\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 5,
+      "sentence": "The Notification is Notified",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Notification is Notified\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 5,
+      "sentence": "The Paper Invoice is Paid",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Paper Invoice is Paid\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 5,
+      "sentence": "The Paper Invoice is Selected",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Paper Invoice is Selected\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 5,
+      "sentence": "The Paper Invoice is Archived",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Paper Invoice is Archived\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 5,
+      "sentence": "The Payment Office is the agent of the Generating Payment Report",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Payment Office is the age\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 5,
+      "sentence": "The Payment Office is the agent of the Paying Vendor",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Payment Office is the age\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 5,
+      "sentence": "The Payment Office is the agent of the Automatic Client Payment Report Sending",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Payment Office is the age\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 5,
+      "sentence": "The Registry Office is the agent of the Registry Office Payment Report Sending",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Registry Office is the ag\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 5,
+      "sentence": "The Registry Office is the agent of the Accounts Receivable Department Payment Report Sending",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Registry Office is the ag\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 5,
+      "sentence": "The Accounts Receivable Department is the agent of the Generating Monthly Invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Accounts Receivable Depar\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 5,
+      "sentence": "The Accounts Receivable Department is the agent of the Charging Client",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Accounts Receivable Depar\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 5,
+      "sentence": "The Accounts Receivable Department is the agent of the Notifying Client",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Accounts Receivable Depar\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 5,
+      "sentence": "The Registry Office is the agent of the Selecting Paid Paper Invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Registry Office is the ag\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 5,
+      "sentence": "The Registry Office is the agent of the Archiving Paid Paper Invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Registry Office is the ag\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 5,
+      "sentence": "The Registry Office is the agent of the Tracking Payment",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Registry Office is the ag\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 5,
+      "sentence": "The Generating Payment Report has the Payment Report",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Generating Payment Report\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 5,
+      "sentence": "The Paying Vendor has the Payment",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Paying Vendor has the Pay\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 5,
+      "sentence": "The Automatic Client Payment Report Sending has the Payment Invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Automatic Client Payment \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 5,
+      "sentence": "The Automatic Client Payment Report Sending has the Notification",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Automatic Client Payment \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 5,
+      "sentence": "The Generating Monthly Invoice has the Monthly Invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Generating Monthly Invoic\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 5,
+      "sentence": "The Charging Client has the Charge",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Charging Client has the C\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 5,
+      "sentence": "The Notifying Client has the Notification",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Notifying Client has the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 5,
+      "sentence": "The Selecting Paid Paper Invoice has the Paper Invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Selecting Paid Paper Invo\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 5,
+      "sentence": "The Archiving Paid Paper Invoice has the Paper Invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Archiving Paid Paper Invo\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 64,
+      "column": 5,
+      "sentence": "The Tracking Payment has the Payment",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Tracking Payment has the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 65,
+      "column": 5,
+      "sentence": "The Payment Report is input to the Paying Vendor",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Payment Report is input t\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 66,
+      "column": 5,
+      "sentence": "The Payment Report is input to the Automatic Client Payment Report Sending",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Payment Report is input t\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 67,
+      "column": 5,
+      "sentence": "The Payment Report is input to the Registry Office Payment Report Sending",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Payment Report is input t\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 68,
+      "column": 5,
+      "sentence": "The Payment Report is input to the Accounts Receivable Department Payment Report Sending",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Payment Report is input t\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 69,
+      "column": 5,
+      "sentence": "The Payment Report is input to the Selecting Paid Paper Invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Payment Report is input t\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 70,
+      "column": 5,
+      "sentence": "The Monthly Invoice is input to the Charging Client",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Monthly Invoice is input \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 71,
+      "column": 5,
+      "sentence": "The Charge is input to the Notifying Client",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Charge is input to the No\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 72,
+      "column": 5,
+      "sentence": "The Vendor is input to the Archiving Paid Paper Invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Vendor is input to the Ar\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 73,
+      "column": 5,
+      "sentence": "The Payment Data is input to the Archiving Paid Paper Invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Payment Data is input to \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 74,
+      "column": 5,
+      "sentence": "The Payment is input to the Tracking Payment",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Payment is input to the T\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 75,
+      "column": 5,
+      "sentence": "The Generating Payment Report causes the Paying Vendor",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Generating Payment Report\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 76,
+      "column": 5,
+      "sentence": "The Paying Vendor causes the Automatic Client Payment Report Sending",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Paying Vendor causes the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 77,
+      "column": 5,
+      "sentence": "The Paying Vendor causes the Registry Office Payment Report Sending",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Paying Vendor causes the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 78,
+      "column": 5,
+      "sentence": "The Paying Vendor causes the Accounts Receivable Department Payment Report Sending",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Paying Vendor causes the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 79,
+      "column": 5,
+      "sentence": "The Accounts Receivable Department Payment Report Sending causes the Generating Monthly Invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Accounts Receivable Depar\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 80,
+      "column": 5,
+      "sentence": "The Generating Monthly Invoice causes the Charging Client",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Generating Monthly Invoic\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 81,
+      "column": 5,
+      "sentence": "The Charging Client causes the Notifying Client",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Charging Client causes th\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 82,
+      "column": 5,
+      "sentence": "The Paying Vendor causes the Selecting Paid Paper Invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Paying Vendor causes the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 83,
+      "column": 5,
+      "sentence": "The Selecting Paid Paper Invoice causes the Archiving Paid Paper Invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Selecting Paid Paper Invo\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 84,
+      "column": 5,
+      "sentence": "The Paying Vendor causes the Tracking Payment",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Paying Vendor causes the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "kind": "repair",
+   "seconds": 223.6,
+   "usage": {
+    "input": 4167,
+    "output": 16038,
+    "cached": 13,
+    "reasoning": 15757
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "There is a Payment Office.\nThere is a Registry Office.\nThere is an Accounts Receivable Department.\nThere is a Vendor.\nThere is a Client.\nThere is a Payment Report.\nThere is a Payment Invoice.\nThere is a Payment.\nThere is a Monthly Invoice.\nThere is a Charge.\nThere is a Notification.\nThere is a Paper Invoice.\nThere is a Payment Data.\nThere is a Vendor Archive.\nThere is a Payment Data Archive.\nThere is a Generating a Payment Report.\nThere is a Paying a Vendor.\nThere is a Sending a Payment Report to a Client.\nThere is a Sending a Payment Report to a Registry Office.\nThere is a Sending a Payment Report to an Accounts Receivable Department.\nThere is a Generating a Monthly Invoice.\nThere is a Charging a Client.\nThere is a Notifying a Client.\nThere is a Selecting Paid Paper Invoices.\nThere is a Archiving Paper Invoices per Vendor.\nThere is a Archiving Paper Invoices per Payment Data.\nThere is a Tracking a Payment.\nThere is a Generated.\nThere is a Sent.\nThere is a Paid.\nThere is a Charged.\nThere is a Notified.\nThere is a Selected.\nThere is an Archived.\nThere is a Tracked.",
+   "opl": "There is a Payment Office.\nThere is a Registry Office.\nThere is an Accounts Receivable Department.\nThere is a Vendor.\nThere is a Client.\nThere is a Payment Report.\nThere is a Payment Invoice.\nThere is a Payment.\nThere is a Monthly Invoice.\nThere is a Charge.\nThere is a Notification.\nThere is a Paper Invoice.\nThere is a Payment Data.\nThere is a Vendor Archive.\nThere is a Payment Data Archive.\nThere is a Generating a Payment Report.\nThere is a Paying a Vendor.\nThere is a Sending a Payment Report to a Client.\nThere is a Sending a Payment Report to a Registry Office.\nThere is a Sending a Payment Report to an Accounts Receivable Department.\nThere is a Generating a Monthly Invoice.\nThere is a Charging a Client.\nThere is a Notifying a Client.\nThere is a Selecting Paid Paper Invoices.\nThere is a Archiving Paper Invoices per Vendor.\nThere is a Archiving Paper Invoices per Payment Data.\nThere is a Tracking a Payment.\nThere is a Generated.\nThere is a Sent.\nThere is a Paid.\nThere is a Charged.\nThere is a Notified.\nThere is a Selected.\nThere is an Archived.\nThere is a Tracked.",
+   "report": {
+    "sentences": 35,
+    "unreadable": 11,
+    "E": 11,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 23,
+      "sentence": "There is a Generating a Payment Report",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"a Payment Report\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 19,
+      "sentence": "There is a Paying a Vendor",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"a Vendor\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 20,
+      "sentence": "There is a Sending a Payment Report to a Client",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"a Payment Report to a Cli\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 20,
+      "sentence": "There is a Sending a Payment Report to a Registry Office",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"a Payment Report to a Reg\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 20,
+      "sentence": "There is a Sending a Payment Report to an Accounts Receivable Department",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"a Payment Report to an Ac\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 23,
+      "sentence": "There is a Generating a Monthly Invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"a Monthly Invoice\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 21,
+      "sentence": "There is a Charging a Client",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"a Client\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 22,
+      "sentence": "There is a Notifying a Client",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"a Client\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 25,
+      "column": 37,
+      "sentence": "There is a Archiving Paper Invoices per Vendor",
+      "message": "Name \"per\" in \"There is a Archiving Paper Invoices per Vendor\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"There is a Archiving Paper Invoices Per Vendor\"."
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 26,
+      "column": 37,
+      "sentence": "There is a Archiving Paper Invoices per Payment Data",
+      "message": "Name \"per\" in \"There is a Archiving Paper Invoices per Payment Data\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"There is a Archiving Paper Invoices Per Payment Data\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 21,
+      "sentence": "There is a Tracking a Payment",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"a Payment\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "kind": "repair",
+   "seconds": 33.2,
+   "usage": {
+    "input": 1297,
+    "output": 2661,
+    "cached": 13,
+    "reasoning": 1884
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "There is a Payment Office.\nThere is a Registry Office.\nThere is an Accounts Receivable Department.\nThere is a Vendor.\nThere is a Client.\nThere is a Payment Report.\nThere is a Payment Invoice.\nThere is a Payment.\nThere is a Monthly Invoice.\nThere is a Charge.\nThere is a Client Notification.\nThere is a Paper Invoice.\nThere is a Payment Data.\nThere is a Generated.\nThere is a Sent.\nThere is a Paid.\nThere is a Charged.\nThere is a Notified.\nThere is a Selected.\nThere is a Archived.\nThere is a Tracked.\nThere is a Payment Report Generation.\nThere is a Vendor Payment.\nThere is a Payment Report Sending to Client.\nThere is a Payment Report Sending to Registry Office.\nThere is a Payment Report Sending to Accounts Receivable Department.\nThere is a Monthly Invoice Generation.\nThere is a Client Charging.\nThere is a Client Notification.\nThere is a Paid Paper Invoice Selection.\nThere is a Paper Invoice Archiving Per Vendor.\nThere is a Paper Invoice Archiving Per Payment Data.\nThere is a Payment Tracking.\nThere is a Weekly Period.\nPayment Office is actor of Payment Report Generation.\nPayment Report is object of Payment Report Generation.\nPayment Report Generation is in state of Generated.\nPayment Office is actor of Vendor Payment.\nVendor is object of Vendor Payment.\nPayment is effect of Vendor Payment.\nVendor Payment is in state of Paid.\nPayment Office is actor of Payment Report Sending to Client.\nPayment Report is object of Payment Report Sending to Client.\nPayment Invoice is object of Payment Report Sending to Client.\nClient is recipient of Payment Report Sending to Client.\nPayment Report Sending to Client is in state of Sent.\nPayment Office is actor of Payment Report Sending to Registry Office.\nPayment Report is object of Payment Report Sending to Registry Office.\nRegistry Office is recipient of Payment Report Sending to Registry Office.\nPayment Report Sending to Registry Office is in state of Sent.\nPayment Office is actor of Payment Report Sending to Accounts Receivable Department.\nPayment Report is object of Payment Report Sending to Accounts Receivable Department.\nAccounts Receivable Department is recipient of Payment Report Sending to Accounts Receivable Department.\nPayment Report Sending to Accounts Receivable Department is in state of Sent.\nAccounts Receivable Department is actor of Monthly Invoice Generation.\nPayment Report is source of Monthly Invoice Generation.\nMonthly Invoice is object of Monthly Invoice Generation.\nMonthly Invoice Generation is in state of Generated.\nAccounts Receivable Department is actor of Client Charging.\nCharge is object of Client Charging.\nClient is recipient of Client Charging.\nClient Charging is in state of Charged.\nAccounts Receivable Department is actor of Client Notification.\nClient Notification is object of Client Notification.\nClient is recipient of Client Notification.\nClient Notification is in state of Notified.\nRegistry Office is actor of Paid Paper Invoice Selection.\nPaper Invoice is object of Paid Paper Invoice Selection.\nPaid Paper Invoice Selection is in state of Selected.\nRegistry Office is actor of Paper Invoice Archiving Per Vendor.\nPaper Invoice is object of Paper Invoice Archiving Per Vendor.\nVendor is source of Paper Invoice Archiving Per Vendor.\nPaper Invoice Archiving Per Vendor is in state of Archived.\nRegistry Office is actor of Paper Invoice Archiving Per Payment Data.\nPaper Invoice is object of Paper Invoice Archiving Per Payment Data.\nPayment Data is source of Paper Invoice Archiving Per Payment Data.\nPaper Invoice Archiving Per Payment Data is in state of Archived.\nRegistry Office is actor of Payment Tracking.\nPayment is object of Payment Tracking.\nPayment Tracking is in state of Tracked.",
+   "opl": "There is a Payment Office.\nThere is a Registry Office.\nThere is an Accounts Receivable Department.\nThere is a Vendor.\nThere is a Client.\nThere is a Payment Report.\nThere is a Payment Invoice.\nThere is a Payment.\nThere is a Monthly Invoice.\nThere is a Charge.\nThere is a Client Notification.\nThere is a Paper Invoice.\nThere is a Payment Data.\nThere is a Generated.\nThere is a Sent.\nThere is a Paid.\nThere is a Charged.\nThere is a Notified.\nThere is a Selected.\nThere is a Archived.\nThere is a Tracked.\nThere is a Payment Report Generation.\nThere is a Vendor Payment.\nThere is a Payment Report Sending to Client.\nThere is a Payment Report Sending to Registry Office.\nThere is a Payment Report Sending to Accounts Receivable Department.\nThere is a Monthly Invoice Generation.\nThere is a Client Charging.\nThere is a Client Notification.\nThere is a Paid Paper Invoice Selection.\nThere is a Paper Invoice Archiving Per Vendor.\nThere is a Paper Invoice Archiving Per Payment Data.\nThere is a Payment Tracking.\nThere is a Weekly Period.\nPayment Office is actor of Payment Report Generation.\nPayment Report is object of Payment Report Generation.\nPayment Report Generation is in state of Generated.\nPayment Office is actor of Vendor Payment.\nVendor is object of Vendor Payment.\nPayment is effect of Vendor Payment.\nVendor Payment is in state of Paid.\nPayment Office is actor of Payment Report Sending to Client.\nPayment Report is object of Payment Report Sending to Client.\nPayment Invoice is object of Payment Report Sending to Client.\nClient is recipient of Payment Report Sending to Client.\nPayment Report Sending to Client is in state of Sent.\nPayment Office is actor of Payment Report Sending to Registry Office.\nPayment Report is object of Payment Report Sending to Registry Office.\nRegistry Office is recipient of Payment Report Sending to Registry Office.\nPayment Report Sending to Registry Office is in state of Sent.\nPayment Office is actor of Payment Report Sending to Accounts Receivable Department.\nPayment Report is object of Payment Report Sending to Accounts Receivable Department.\nAccounts Receivable Department is recipient of Payment Report Sending to Accounts Receivable Department.\nPayment Report Sending to Accounts Receivable Department is in state of Sent.\nAccounts Receivable Department is actor of Monthly Invoice Generation.\nPayment Report is source of Monthly Invoice Generation.\nMonthly Invoice is object of Monthly Invoice Generation.\nMonthly Invoice Generation is in state of Generated.\nAccounts Receivable Department is actor of Client Charging.\nCharge is object of Client Charging.\nClient is recipient of Client Charging.\nClient Charging is in state of Charged.\nAccounts Receivable Department is actor of Client Notification.\nClient Notification is object of Client Notification.\nClient is recipient of Client Notification.\nClient Notification is in state of Notified.\nRegistry Office is actor of Paid Paper Invoice Selection.\nPaper Invoice is object of Paid Paper Invoice Selection.\nPaid Paper Invoice Selection is in state of Selected.\nRegistry Office is actor of Paper Invoice Archiving Per Vendor.\nPaper Invoice is object of Paper Invoice Archiving Per Vendor.\nVendor is source of Paper Invoice Archiving Per Vendor.\nPaper Invoice Archiving Per Vendor is in state of Archived.\nRegistry Office is actor of Paper Invoice Archiving Per Payment Data.\nPaper Invoice is object of Paper Invoice Archiving Per Payment Data.\nPayment Data is source of Paper Invoice Archiving Per Payment Data.\nPaper Invoice Archiving Per Payment Data is in state of Archived.\nRegistry Office is actor of Payment Tracking.\nPayment is object of Payment Tracking.\nPayment Tracking is in state of Tracked.",
+   "report": {
+    "sentences": 80,
+    "unreadable": 16,
+    "E": 16,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 35,
+      "sentence": "There is a Payment Report Sending to Client",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"to Client\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 35,
+      "sentence": "There is a Payment Report Sending to Registry Office",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"to Registry Office\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 35,
+      "sentence": "There is a Payment Report Sending to Accounts Receivable Department",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"to Accounts Receivable De\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 51,
+      "sentence": "Payment Office is actor of Payment Report Sending to Client",
+      "message": "Not a valid OPL sentence: reading stopped at column 51, near \"to Client\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 52,
+      "sentence": "Payment Report is object of Payment Report Sending to Client",
+      "message": "Not a valid OPL sentence: reading stopped at column 52, near \"to Client\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 53,
+      "sentence": "Payment Invoice is object of Payment Report Sending to Client",
+      "message": "Not a valid OPL sentence: reading stopped at column 53, near \"to Client\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 47,
+      "sentence": "Client is recipient of Payment Report Sending to Client",
+      "message": "Not a valid OPL sentence: reading stopped at column 47, near \"to Client\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 46,
+      "column": 34,
+      "sentence": "Payment Report Sending to Client is in state of Sent",
+      "message": "State \"Client\" in \"Payment Report Sending to Client is in state of Sent\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"Payment Report Sending to client is in state of Sent\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 51,
+      "sentence": "Payment Office is actor of Payment Report Sending to Registry Office",
+      "message": "Not a valid OPL sentence: reading stopped at column 51, near \"to Registry Office\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 52,
+      "sentence": "Payment Report is object of Payment Report Sending to Registry Office",
+      "message": "Not a valid OPL sentence: reading stopped at column 52, near \"to Registry Office\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 56,
+      "sentence": "Registry Office is recipient of Payment Report Sending to Registry Office",
+      "message": "Not a valid OPL sentence: reading stopped at column 56, near \"to Registry Office\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 50,
+      "column": 43,
+      "sentence": "Payment Report Sending to Registry Office is in state of Sent",
+      "message": "State \"Registry Office\" in \"Payment Report Sending to Registry Office is in state of Sent\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"Payment Report Sending to registry office is in state of Sent\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 51,
+      "sentence": "Payment Office is actor of Payment Report Sending to Accounts Receivable Department",
+      "message": "Not a valid OPL sentence: reading stopped at column 51, near \"to Accounts Receivable De\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 52,
+      "sentence": "Payment Report is object of Payment Report Sending to Accounts Receivable Department",
+      "message": "Not a valid OPL sentence: reading stopped at column 52, near \"to Accounts Receivable De\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 71,
+      "sentence": "Accounts Receivable Department is recipient of Payment Report Sending to Accounts Receivable Department",
+      "message": "Not a valid OPL sentence: reading stopped at column 71, near \"to Accounts Receivable De\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 54,
+      "column": 58,
+      "sentence": "Payment Report Sending to Accounts Receivable Department is in state of Sent",
+      "message": "State \"Accounts Receivable Department\" in \"Payment Report Sending to Accounts Receivable Department is in state of Sent\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"Payment Report Sending to accounts receivable department is in state of Sent\"."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "kind": "repair",
+   "seconds": 12.4,
+   "usage": {
+    "input": 2159,
+    "output": 1028,
+    "cached": 13,
+    "reasoning": 227
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "There is a Payment Office.\nThere is a Registry Office.\nThere is an Accounts Receivable Department.\nThere is a Vendor.\nThere is a Client.\nThere is a Payment Report.\nThere is a Payment Invoice.\nThere is a Payment.\nThere is a Monthly Invoice.\nThere is a Charge.\nThere is a Client Notification.\nThere is a Paper Invoice.\nThere is a Payment Data.\nThere is a Generated.\nThere is a Sent.\nThere is a Paid.\nThere is a Charged.\nThere is a Notified.\nThere is a Selected.\nThere is a Archived.\nThere is a Tracked.\nThere is a Weekly.\nThere is a Monthly.\nThere is a Payment Report Generation.\nThere is a Vendor Payment.\nThere is a Client Payment Report Sending.\nThere is a Registry Office Payment Report Sending.\nThere is a Accounts Receivable Department Payment Report Sending.\nThere is a Monthly Invoice Generation.\nThere is a Client Charging.\nThere is a Client Notifying.\nThere is a Paid Paper Invoice Selection.\nThere is a Per Vendor Paper Invoice Archiving.\nThere is a Per Payment Data Paper Invoice Archiving.\nThere is a Payment Tracking.\nPayment Report Generation is in state of Weekly.\nPayment Office is actor of Payment Report Generation.\nPayment Report is object of Payment Report Generation.\nPayment Report Generation is in state of Generated.\nPayment Office is actor of Vendor Payment.\nVendor is object of Vendor Payment.\nVendor Payment is effect of Payment.\nVendor Payment is in state of Paid.\nPayment Office is actor of Client Payment Report Sending.\nPayment Report is object of Client Payment Report Sending.\nPayment Invoice is object of Client Payment Report Sending.\nClient is recipient of Client Payment Report Sending.\nClient Payment Report Sending is in state of Sent.\nPayment Office is actor of Registry Office Payment Report Sending.\nPayment Report is object of Registry Office Payment Report Sending.\nRegistry Office is recipient of Registry Office Payment Report Sending.\nRegistry Office Payment Report Sending is in state of Sent.\nPayment Office is actor of Accounts Receivable Department Payment Report Sending.\nPayment Report is object of Accounts Receivable Department Payment Report Sending.\nAccounts Receivable Department is recipient of Accounts Receivable Department Payment Report Sending.\nAccounts Receivable Department Payment Report Sending is in state of Sent.\nAccounts Receivable Department is actor of Monthly Invoice Generation.\nMonthly Invoice Generation is in state of Monthly.\nPayment Report is source of Monthly Invoice Generation.\nMonthly Invoice is object of Monthly Invoice Generation.\nMonthly Invoice Generation is in state of Generated.\nAccounts Receivable Department is actor of Client Charging.\nCharge is object of Client Charging.\nClient is recipient of Client Charging.\nClient Charging is in state of Charged.\nAccounts Receivable Department is actor of Client Notifying.\nClient is recipient of Client Notifying.\nClient Notification is object of Client Notifying.\nClient Notifying is in state of Notified.\nRegistry Office is actor of Paid Paper Invoice Selection.\nPaper Invoice is object of Paid Paper Invoice Selection.\nPayment is source of Paid Paper Invoice Selection.\nPaid Paper Invoice Selection is in state of Selected.\nRegistry Office is actor of Per Vendor Paper Invoice Archiving.\nPaper Invoice is object of Per Vendor Paper Invoice Archiving.\nVendor is source of Per Vendor Paper Invoice Archiving.\nPer Vendor Paper Invoice Archiving is in state of Archived.\nRegistry Office is actor of Per Payment Data Paper Invoice Archiving.\nPaper Invoice is object of Per Payment Data Paper Invoice Archiving.\nPayment Data is source of Per Payment Data Paper Invoice Archiving.\nPer Payment Data Paper Invoice Archiving is in state of Archived.\nRegistry Office is actor of Payment Tracking.\nPayment is object of Payment Tracking.\nPayment Tracking is in state of Tracked.",
+   "opl": "There is a Payment Office.\nThere is a Registry Office.\nThere is an Accounts Receivable Department.\nThere is a Vendor.\nThere is a Client.\nThere is a Payment Report.\nThere is a Payment Invoice.\nThere is a Payment.\nThere is a Monthly Invoice.\nThere is a Charge.\nThere is a Client Notification.\nThere is a Paper Invoice.\nThere is a Payment Data.\nThere is a Generated.\nThere is a Sent.\nThere is a Paid.\nThere is a Charged.\nThere is a Notified.\nThere is a Selected.\nThere is a Archived.\nThere is a Tracked.\nThere is a Weekly.\nThere is a Monthly.\nThere is a Payment Report Generation.\nThere is a Vendor Payment.\nThere is a Client Payment Report Sending.\nThere is a Registry Office Payment Report Sending.\nThere is a Accounts Receivable Department Payment Report Sending.\nThere is a Monthly Invoice Generation.\nThere is a Client Charging.\nThere is a Client Notifying.\nThere is a Paid Paper Invoice Selection.\nThere is a Per Vendor Paper Invoice Archiving.\nThere is a Per Payment Data Paper Invoice Archiving.\nThere is a Payment Tracking.\nPayment Report Generation is in state of Weekly.\nPayment Office is actor of Payment Report Generation.\nPayment Report is object of Payment Report Generation.\nPayment Report Generation is in state of Generated.\nPayment Office is actor of Vendor Payment.\nVendor is object of Vendor Payment.\nVendor Payment is effect of Payment.\nVendor Payment is in state of Paid.\nPayment Office is actor of Client Payment Report Sending.\nPayment Report is object of Client Payment Report Sending.\nPayment Invoice is object of Client Payment Report Sending.\nClient is recipient of Client Payment Report Sending.\nClient Payment Report Sending is in state of Sent.\nPayment Office is actor of Registry Office Payment Report Sending.\nPayment Report is object of Registry Office Payment Report Sending.\nRegistry Office is recipient of Registry Office Payment Report Sending.\nRegistry Office Payment Report Sending is in state of Sent.\nPayment Office is actor of Accounts Receivable Department Payment Report Sending.\nPayment Report is object of Accounts Receivable Department Payment Report Sending.\nAccounts Receivable Department is recipient of Accounts Receivable Department Payment Report Sending.\nAccounts Receivable Department Payment Report Sending is in state of Sent.\nAccounts Receivable Department is actor of Monthly Invoice Generation.\nMonthly Invoice Generation is in state of Monthly.\nPayment Report is source of Monthly Invoice Generation.\nMonthly Invoice is object of Monthly Invoice Generation.\nMonthly Invoice Generation is in state of Generated.\nAccounts Receivable Department is actor of Client Charging.\nCharge is object of Client Charging.\nClient is recipient of Client Charging.\nClient Charging is in state of Charged.\nAccounts Receivable Department is actor of Client Notifying.\nClient is recipient of Client Notifying.\nClient Notification is object of Client Notifying.\nClient Notifying is in state of Notified.\nRegistry Office is actor of Paid Paper Invoice Selection.\nPaper Invoice is object of Paid Paper Invoice Selection.\nPayment is source of Paid Paper Invoice Selection.\nPaid Paper Invoice Selection is in state of Selected.\nRegistry Office is actor of Per Vendor Paper Invoice Archiving.\nPaper Invoice is object of Per Vendor Paper Invoice Archiving.\nVendor is source of Per Vendor Paper Invoice Archiving.\nPer Vendor Paper Invoice Archiving is in state of Archived.\nRegistry Office is actor of Per Payment Data Paper Invoice Archiving.\nPaper Invoice is object of Per Payment Data Paper Invoice Archiving.\nPayment Data is source of Per Payment Data Paper Invoice Archiving.\nPer Payment Data Paper Invoice Archiving is in state of Archived.\nRegistry Office is actor of Payment Tracking.\nPayment is object of Payment Tracking.\nPayment Tracking is in state of Tracked.",
+   "report": {
+    "sentences": 84,
+    "unreadable": 0,
+    "E": 0,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     }
+    ]
+   }
+  }
+ ],
+ "model_file": {
+  "publisher": "unsloth",
+  "key": "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+  "format": "gguf",
+  "quantization": "UD-IQ4_XS",
+  "size_bytes": 32036540704,
+  "engine": "llama.cpp b13171-88405c1af"
+ },
+ "finished": "2026-12-16T21:18:26",
+ "calls_to_pass": 5
+}

@@ -1,0 +1,370 @@
+{
+ "model": "gemini4h",
+ "model_id": "gemini-4-hydrogen",
+ "provider": "google",
+ "settings": {
+  "thinking_level": "medium"
+ },
+ "quant": null,
+ "load": null,
+ "style": "bare",
+ "document": "case12",
+ "repetition": 1,
+ "prompt_sha256": "db9a42298d0575f3",
+ "validator": "2.0.2",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "pc1",
+ "started": "2026-12-11T21:23:27",
+ "status": "passed",
+ "calls": [
+  {
+   "seconds": 19.0,
+   "usage": {
+    "input": 243,
+    "output": 4692,
+    "cached": 0,
+    "reasoning": 4382
+   },
+   "finish": "STOP",
+   "attempts": 1,
+   "raw": "HR Clerk is physical.\nDepartment is physical.\nVacancy Message can be unclear or clear.\nJob Description can be created, submitted, rejected, corrected, or approved.\nHR Clerk handles Vacancy Handling.\nDepartment handles Vacancy Handling.\nVacancy Handling zooms into Reporting Vacancy, Asking Department, Creating Job Description, Submitting Job Description, Approving Job Description, Rejecting Job Description, Correcting Job Description, and Posting Job.\nDepartment handles Reporting Vacancy.\nReporting Vacancy yields Vacancy Message.\nHR Clerk handles Asking Department.\nDepartment handles Asking Department.\nAsking Department occurs if Vacancy Message is unclear.\nAsking Department changes Vacancy Message from unclear to clear.\nHR Clerk handles Creating Job Description.\nCreating Job Description requires clear Vacancy Message.\nCreating Job Description yields created Job Description.\nHR Clerk handles Submitting Job Description.\nSubmitting Job Description changes Job Description from created to submitted.\nSubmitting Job Description changes Job Description from corrected to submitted.\nDepartment handles Approving Job Description.\nApproving Job Description changes Job Description from submitted to approved.\nDepartment handles Rejecting Job Description.\nRejecting Job Description changes Job Description from submitted to rejected.\nRejecting Job Description yields Correction Request.\nHR Clerk handles Correcting Job Description.\nCorrecting Job Description consumes Correction Request.\nCorrecting Job Description changes Job Description from rejected to corrected.\nCorrecting Job Description invokes Submitting Job Description.\nHR Clerk handles Posting Job.\nPosting Job occurs if Job Description is approved.\nPosting Job yields Job Posting.",
+   "opl": "HR Clerk is physical.\nDepartment is physical.\nVacancy Message can be unclear or clear.\nJob Description can be created, submitted, rejected, corrected, or approved.\nHR Clerk handles Vacancy Handling.\nDepartment handles Vacancy Handling.\nVacancy Handling zooms into Reporting Vacancy, Asking Department, Creating Job Description, Submitting Job Description, Approving Job Description, Rejecting Job Description, Correcting Job Description, and Posting Job.\nDepartment handles Reporting Vacancy.\nReporting Vacancy yields Vacancy Message.\nHR Clerk handles Asking Department.\nDepartment handles Asking Department.\nAsking Department occurs if Vacancy Message is unclear.\nAsking Department changes Vacancy Message from unclear to clear.\nHR Clerk handles Creating Job Description.\nCreating Job Description requires clear Vacancy Message.\nCreating Job Description yields created Job Description.\nHR Clerk handles Submitting Job Description.\nSubmitting Job Description changes Job Description from created to submitted.\nSubmitting Job Description changes Job Description from corrected to submitted.\nDepartment handles Approving Job Description.\nApproving Job Description changes Job Description from submitted to approved.\nDepartment handles Rejecting Job Description.\nRejecting Job Description changes Job Description from submitted to rejected.\nRejecting Job Description yields Correction Request.\nHR Clerk handles Correcting Job Description.\nCorrecting Job Description consumes Correction Request.\nCorrecting Job Description changes Job Description from rejected to corrected.\nCorrecting Job Description invokes Submitting Job Description.\nHR Clerk handles Posting Job.\nPosting Job occurs if Job Description is approved.\nPosting Job yields Job Posting.",
+   "n": 1,
+   "kind": "generate",
+   "cost_usd": 0.0,
+   "error": null,
+   "reused_from": "vysledky/behy/gemini4h/bare/case12_r1.json",
+   "cost_usd_original": 0.035555,
+   "validator_original": "2.0",
+   "report": {
+    "sentences": 31,
+    "unreadable": 2,
+    "E": 4,
+    "W": 8,
+    "I": 5,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 6,
+      "column": 1,
+      "sentence": "Department handles Vacancy Handling",
+      "message": "Links with AND semantics in separate sentences: \"Department handles Vacancy Handling\" and the sentence on line 5 (\"HR Clerk handles Vacancy Handling\") both give agent (handles) links of \"Vacancy Handling\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"HR Clerk and Department handle Vacancy Handling.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-14-035",
+      "severity": "E",
+      "line": 7,
+      "column": 1,
+      "sentence": "Vacancy Handling zooms into Reporting Vacancy, Asking Department, Creating Job Description, Submitting Job Description, Approving Job Description, Rejecting Job Description, Correcting Job Description, and Posting Job",
+      "message": "Not a valid in-zoom sentence: \"Vacancy Handling zooms into Reporting Vacancy, Asking Department, Creating Job Description, Submitting Job Description, Approving Job Description, Rejecting Job Description, Correcting Job Description, and Posting Job\" (the list does not end with \", in that sequence\", so it states no order; parallel ones are written \"zooms into parallel A and B\").",
+      "iso": "14.2.1.3",
+      "hint": "List the subprocesses in their order and end with \", in that sequence\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Department handles Reporting Vacancy",
+      "message": "Process name \"Reporting Vacancy\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "HR Clerk handles Asking Department",
+      "message": "Process name \"Asking Department\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 11,
+      "column": 1,
+      "sentence": "Department handles Asking Department",
+      "message": "Links with AND semantics in separate sentences: \"Department handles Asking Department\" and the sentence on line 10 (\"HR Clerk handles Asking Department\") both give agent (handles) links of \"Asking Department\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"HR Clerk and Department handle Asking Department.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-9-160",
+      "severity": "E",
+      "line": 12,
+      "column": 55,
+      "sentence": "Asking Department occurs if Vacancy Message is unclear",
+      "message": "Not a valid condition instrument sentence: \"Asking Department occurs if Vacancy Message is unclear\". Expected \"<Process> occurs if <Instrument> is <state>, otherwise <Process> is skipped.\" (reading stopped at column 55, at the end; expected ,).",
+      "iso": "9.5.3.4.2",
+      "hint": "Use one of the two forms of 9.5.3.4.2."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 14,
+      "column": 1,
+      "sentence": "HR Clerk handles Creating Job Description",
+      "message": "Process name \"Creating Job Description\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 17,
+      "column": 1,
+      "sentence": "HR Clerk handles Submitting Job Description",
+      "message": "Process name \"Submitting Job Description\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 19,
+      "column": 1,
+      "sentence": "Submitting Job Description changes Job Description from corrected to submitted",
+      "message": "Links with AND semantics in separate sentences: \"Submitting Job Description changes Job Description from corrected to submitted\" and the sentence on line 18 (\"Submitting Job Description changes Job Description from created to submitted\") both give change (changes) links of \"Submitting Job Description\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Submitting Job Description changes Job Description from created to submitted and Job Description from corrected to submitted.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 19,
+      "column": 1,
+      "sentence": "Submitting Job Description changes Job Description from corrected to submitted",
+      "message": "\"Job Description\" is linked to \"Submitting Job Description\" twice (effect in line 18, effect in line 19); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only affects it: \"Submitting Job Description affects Job Description.\" (with \"changes ... from ... to ...\" only between declared states of the object)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 20,
+      "column": 1,
+      "sentence": "Department handles Approving Job Description",
+      "message": "Process name \"Approving Job Description\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 22,
+      "column": 1,
+      "sentence": "Department handles Rejecting Job Description",
+      "message": "Process name \"Rejecting Job Description\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 25,
+      "column": 1,
+      "sentence": "HR Clerk handles Correcting Job Description",
+      "message": "Process name \"Correcting Job Description\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 29,
+      "column": 1,
+      "sentence": "HR Clerk handles Posting Job",
+      "message": "Process name \"Posting Job\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-9-160",
+      "severity": "E",
+      "line": 30,
+      "column": 50,
+      "sentence": "Posting Job occurs if Job Description is approved",
+      "message": "Not a valid condition instrument sentence: \"Posting Job occurs if Job Description is approved\". Expected \"<Process> occurs if <Instrument> is <state>, otherwise <Process> is skipped.\" (reading stopped at column 50, at the end; expected ,).",
+      "iso": "9.5.3.4.2",
+      "hint": "Use one of the two forms of 9.5.3.4.2."
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 8.4,
+   "usage": {
+    "input": 1158,
+    "output": 2145,
+    "cached": 0,
+    "reasoning": 1851
+   },
+   "cost_usd": 0.017825,
+   "finish": "STOP",
+   "error": null,
+   "attempts": 1,
+   "raw": "HR Clerk is physical.\nDepartment is physical.\nVacancy Message can be unclear or clear.\nJob Description can be created, submitted, rejected, corrected, or approved.\nHR Clerk handles Vacancy Handling.\nDepartment handles Vacancy Handling.\nVacancy Handling zooms into Reporting Vacancy, Asking Department, Creating Job Description, Submitting Job Description, Approving Job Description, Rejecting Job Description, Correcting Job Description, and Posting Job, in that sequence.\nDepartment handles Reporting Vacancy.\nReporting Vacancy yields Vacancy Message.\nHR Clerk handles Asking Department.\nDepartment handles Asking Department.\nAsking Department changes Vacancy Message from unclear to clear.\nHR Clerk handles Creating Job Description.\nCreating Job Description requires clear Vacancy Message.\nCreating Job Description yields created Job Description.\nHR Clerk handles Submitting Job Description.\nSubmitting Job Description affects Job Description.\nDepartment handles Approving Job Description.\nApproving Job Description changes Job Description from submitted to approved.\nDepartment handles Rejecting Job Description.\nRejecting Job Description changes Job Description from submitted to rejected.\nRejecting Job Description yields Correction Request.\nHR Clerk handles Correcting Job Description.\nCorrecting Job Description consumes Correction Request.\nCorrecting Job Description changes Job Description from rejected to corrected.\nCorrecting Job Description invokes Submitting Job Description.\nHR Clerk handles Posting Job.\nPosting Job occurs if Job Description is approved, otherwise Posting Job is skipped.\nPosting Job yields Job Posting.",
+   "opl": "HR Clerk is physical.\nDepartment is physical.\nVacancy Message can be unclear or clear.\nJob Description can be created, submitted, rejected, corrected, or approved.\nHR Clerk handles Vacancy Handling.\nDepartment handles Vacancy Handling.\nVacancy Handling zooms into Reporting Vacancy, Asking Department, Creating Job Description, Submitting Job Description, Approving Job Description, Rejecting Job Description, Correcting Job Description, and Posting Job, in that sequence.\nDepartment handles Reporting Vacancy.\nReporting Vacancy yields Vacancy Message.\nHR Clerk handles Asking Department.\nDepartment handles Asking Department.\nAsking Department changes Vacancy Message from unclear to clear.\nHR Clerk handles Creating Job Description.\nCreating Job Description requires clear Vacancy Message.\nCreating Job Description yields created Job Description.\nHR Clerk handles Submitting Job Description.\nSubmitting Job Description affects Job Description.\nDepartment handles Approving Job Description.\nApproving Job Description changes Job Description from submitted to approved.\nDepartment handles Rejecting Job Description.\nRejecting Job Description changes Job Description from submitted to rejected.\nRejecting Job Description yields Correction Request.\nHR Clerk handles Correcting Job Description.\nCorrecting Job Description consumes Correction Request.\nCorrecting Job Description changes Job Description from rejected to corrected.\nCorrecting Job Description invokes Submitting Job Description.\nHR Clerk handles Posting Job.\nPosting Job occurs if Job Description is approved, otherwise Posting Job is skipped.\nPosting Job yields Job Posting.",
+   "report": {
+    "sentences": 29,
+    "unreadable": 0,
+    "E": 0,
+    "W": 8,
+    "I": 4,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 6,
+      "column": 1,
+      "sentence": "Department handles Vacancy Handling",
+      "message": "Links with AND semantics in separate sentences: \"Department handles Vacancy Handling\" and the sentence on line 5 (\"HR Clerk handles Vacancy Handling\") both give agent (handles) links of \"Vacancy Handling\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"HR Clerk and Department handle Vacancy Handling.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Department handles Reporting Vacancy",
+      "message": "Process name \"Reporting Vacancy\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "HR Clerk handles Asking Department",
+      "message": "Process name \"Asking Department\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 11,
+      "column": 1,
+      "sentence": "Department handles Asking Department",
+      "message": "Links with AND semantics in separate sentences: \"Department handles Asking Department\" and the sentence on line 10 (\"HR Clerk handles Asking Department\") both give agent (handles) links of \"Asking Department\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"HR Clerk and Department handle Asking Department.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 13,
+      "column": 1,
+      "sentence": "HR Clerk handles Creating Job Description",
+      "message": "Process name \"Creating Job Description\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 16,
+      "column": 1,
+      "sentence": "HR Clerk handles Submitting Job Description",
+      "message": "Process name \"Submitting Job Description\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 18,
+      "column": 1,
+      "sentence": "Department handles Approving Job Description",
+      "message": "Process name \"Approving Job Description\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 20,
+      "column": 1,
+      "sentence": "Department handles Rejecting Job Description",
+      "message": "Process name \"Rejecting Job Description\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 23,
+      "column": 1,
+      "sentence": "HR Clerk handles Correcting Job Description",
+      "message": "Process name \"Correcting Job Description\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 27,
+      "column": 1,
+      "sentence": "HR Clerk handles Posting Job",
+      "message": "Process name \"Posting Job\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     }
+    ]
+   }
+  }
+ ],
+ "feedback": "hints",
+ "finished": "2026-12-11T21:23:41",
+ "calls_to_pass": 2
+}

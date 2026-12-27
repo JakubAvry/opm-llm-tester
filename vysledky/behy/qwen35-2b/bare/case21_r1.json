@@ -1,0 +1,476 @@
+{
+ "model": "qwen35-2b",
+ "model_id": "qwen3.5-2b",
+ "provider": "local",
+ "settings": {},
+ "quant": "Q4_K_M",
+ "load": {
+  "context_length": 32768,
+  "gpu": "auto",
+  "parallel": 1
+ },
+ "style": "bare",
+ "document": "case21",
+ "repetition": 1,
+ "prompt_sha256": "c1b632abc1832d94",
+ "validator": "2.0",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "pc1",
+ "started": "2026-12-09T05:16:51",
+ "status": "failed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 0.8,
+   "usage": {
+    "input": 240,
+    "output": 100,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Payment Office generates Payment Report\nPayment Office pays Vendor\nPayment Report is sent to Clients (including Payment Invoice)\nPayment Report is sent to Registry Office\nPayment Report is sent to Accounts Receivable Department\nAccounts Receivable Department generates Monthly Invoice for Client\nAccounts Receivable Department charges $35 per Invoice and notifies Client\nRegistry Office selects Paper-based Invoices that have been Paid\nRegistry Office archives Invoices per Vendor\nRegistry Office archives Invoices per Payment Data\nRegistry Office tracks Down Payment",
+   "opl": "Payment Office generates Payment Report\nPayment Office pays Vendor\nPayment Report is sent to Clients (including Payment Invoice)\nPayment Report is sent to Registry Office\nPayment Report is sent to Accounts Receivable Department\nAccounts Receivable Department generates Monthly Invoice for Client\nAccounts Receivable Department charges $35 per Invoice and notifies Client\nRegistry Office selects Paper-based Invoices that have been Paid\nRegistry Office archives Invoices per Vendor\nRegistry Office archives Invoices per Payment Data\nRegistry Office tracks Down Payment",
+   "report": {
+    "sentences": 11,
+    "unreadable": 6,
+    "E": 6,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 35,
+      "sentence": "Payment Report is sent to Clients (including Payment Invoice)",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"(including Payment Invoic\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 6,
+      "column": 58,
+      "sentence": "Accounts Receivable Department generates Monthly Invoice for Client",
+      "message": "Name \"generates\" in \"Accounts Receivable Department generates Monthly Invoice for Client\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Accounts Receivable Department Generates Monthly Invoice for Client\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 40,
+      "sentence": "Accounts Receivable Department charges $35 per Invoice and notifies Client",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, near \"$35 per Invoice and notif\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 8,
+      "column": 46,
+      "sentence": "Registry Office selects Paper-based Invoices that have been Paid",
+      "message": "Name \"selects Paper-based Invoices that have been\" in \"Registry Office selects Paper-based Invoices that have been Paid\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Registry Office Selects Paper-based Invoices that Have Been Paid\"."
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 9,
+      "column": 35,
+      "sentence": "Registry Office archives Invoices per Vendor",
+      "message": "Name \"archives\" in \"Registry Office archives Invoices per Vendor\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Registry Office Archives Invoices per Vendor\"."
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 10,
+      "column": 35,
+      "sentence": "Registry Office archives Invoices per Payment Data",
+      "message": "Name \"archives\" in \"Registry Office archives Invoices per Payment Data\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Registry Office Archives Invoices per Payment Data\"."
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 1.2,
+   "usage": {
+    "input": 874,
+    "output": 103,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nPayment Office generates Payment Report\nPayment Office pays Vendor\nPayment Report is sent to Clients (including Payment Invoice)\nPayment Report is sent to Registry Office\nPayment Report is sent to Accounts Receivable Department\nAccounts Receivable Department Generates Monthly Invoice for Client\nAccounts Receivable Department charges $35 per Invoice and notifies Client\nRegistry Office Selects Paper-based Invoices that Have Been Paid\nRegistry Office Archives Invoices per Vendor\nRegistry Office Archives Invoices per Payment Data\n</opl>",
+   "opl": "<opl>\nPayment Office generates Payment Report\nPayment Office pays Vendor\nPayment Report is sent to Clients (including Payment Invoice)\nPayment Report is sent to Registry Office\nPayment Report is sent to Accounts Receivable Department\nAccounts Receivable Department Generates Monthly Invoice for Client\nAccounts Receivable Department charges $35 per Invoice and notifies Client\nRegistry Office Selects Paper-based Invoices that Have Been Paid\nRegistry Office Archives Invoices per Vendor\nRegistry Office Archives Invoices per Payment Data\n</opl>",
+   "report": {
+    "sentences": 12,
+    "unreadable": 4,
+    "E": 4,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 35,
+      "sentence": "Payment Report is sent to Clients (including Payment Invoice)",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"(including Payment Invoic\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 40,
+      "sentence": "Accounts Receivable Department charges $35 per Invoice and notifies Client",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, near \"$35 per Invoice and notif\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "kind": "repair",
+   "seconds": 1.1,
+   "usage": {
+    "input": 672,
+    "output": 103,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nPayment Office generates Payment Report\nPayment Office pays Vendor\nPayment Report is sent to Clients (including Payment Invoice)\nPayment Report is sent to Registry Office\nPayment Report is sent to Accounts Receivable Department\nAccounts Receivable Department Generates Monthly Invoice for Client\nAccounts Receivable Department charges $35 per Invoice and notifies Client\nRegistry Office Selects Paper-based Invoices that Have Been Paid\nRegistry Office Archives Invoices per Vendor\nRegistry Office Archives Invoices per Payment Data\n</opl>",
+   "opl": "<opl>\nPayment Office generates Payment Report\nPayment Office pays Vendor\nPayment Report is sent to Clients (including Payment Invoice)\nPayment Report is sent to Registry Office\nPayment Report is sent to Accounts Receivable Department\nAccounts Receivable Department Generates Monthly Invoice for Client\nAccounts Receivable Department charges $35 per Invoice and notifies Client\nRegistry Office Selects Paper-based Invoices that Have Been Paid\nRegistry Office Archives Invoices per Vendor\nRegistry Office Archives Invoices per Payment Data\n</opl>",
+   "report": {
+    "sentences": 12,
+    "unreadable": 4,
+    "E": 4,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 35,
+      "sentence": "Payment Report is sent to Clients (including Payment Invoice)",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"(including Payment Invoic\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 40,
+      "sentence": "Accounts Receivable Department charges $35 per Invoice and notifies Client",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, near \"$35 per Invoice and notif\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "kind": "repair",
+   "seconds": 0.7,
+   "usage": {
+    "input": 672,
+    "output": 103,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nPayment Office generates Payment Report\nPayment Office pays Vendor\nPayment Report is sent to Clients (including Payment Invoice)\nPayment Report is sent to Registry Office\nPayment Report is sent to Accounts Receivable Department\nAccounts Receivable Department Generates Monthly Invoice for Client\nAccounts Receivable Department charges $35 per Invoice and notifies Client\nRegistry Office Selects Paper-based Invoices that Have Been Paid\nRegistry Office Archives Invoices per Vendor\nRegistry Office Archives Invoices per Payment Data\n</opl>",
+   "opl": "<opl>\nPayment Office generates Payment Report\nPayment Office pays Vendor\nPayment Report is sent to Clients (including Payment Invoice)\nPayment Report is sent to Registry Office\nPayment Report is sent to Accounts Receivable Department\nAccounts Receivable Department Generates Monthly Invoice for Client\nAccounts Receivable Department charges $35 per Invoice and notifies Client\nRegistry Office Selects Paper-based Invoices that Have Been Paid\nRegistry Office Archives Invoices per Vendor\nRegistry Office Archives Invoices per Payment Data\n</opl>",
+   "report": {
+    "sentences": 12,
+    "unreadable": 4,
+    "E": 4,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 35,
+      "sentence": "Payment Report is sent to Clients (including Payment Invoice)",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"(including Payment Invoic\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 40,
+      "sentence": "Accounts Receivable Department charges $35 per Invoice and notifies Client",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, near \"$35 per Invoice and notif\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "kind": "repair",
+   "seconds": 0.7,
+   "usage": {
+    "input": 672,
+    "output": 103,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nPayment Office generates Payment Report\nPayment Office pays Vendor\nPayment Report is sent to Clients (including Payment Invoice)\nPayment Report is sent to Registry Office\nPayment Report is sent to Accounts Receivable Department\nAccounts Receivable Department Generates Monthly Invoice for Client\nAccounts Receivable Department charges $35 per Invoice and notifies Client\nRegistry Office Selects Paper-based Invoices that Have Been Paid\nRegistry Office Archives Invoices per Vendor\nRegistry Office Archives Invoices per Payment Data\n</opl>",
+   "opl": "<opl>\nPayment Office generates Payment Report\nPayment Office pays Vendor\nPayment Report is sent to Clients (including Payment Invoice)\nPayment Report is sent to Registry Office\nPayment Report is sent to Accounts Receivable Department\nAccounts Receivable Department Generates Monthly Invoice for Client\nAccounts Receivable Department charges $35 per Invoice and notifies Client\nRegistry Office Selects Paper-based Invoices that Have Been Paid\nRegistry Office Archives Invoices per Vendor\nRegistry Office Archives Invoices per Payment Data\n</opl>",
+   "report": {
+    "sentences": 12,
+    "unreadable": 4,
+    "E": 4,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 35,
+      "sentence": "Payment Report is sent to Clients (including Payment Invoice)",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"(including Payment Invoic\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 40,
+      "sentence": "Accounts Receivable Department charges $35 per Invoice and notifies Client",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, near \"$35 per Invoice and notif\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  }
+ ],
+ "finished": "2026-12-09T05:16:57",
+ "calls_to_pass": null
+}

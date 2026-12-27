@@ -1,0 +1,2266 @@
+{
+ "model": "gemma4-e2b",
+ "model_id": "google/gemma-4-e2b",
+ "provider": "local",
+ "settings": {},
+ "quant": "Q4_K_M",
+ "load": {
+  "context_length": 32768,
+  "gpu": "auto",
+  "parallel": 1
+ },
+ "style": "bare",
+ "document": "case8",
+ "repetition": 1,
+ "prompt_sha256": "4de9ace09fa05dcb",
+ "validator": "2.0",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "pc1",
+ "started": "2026-12-09T07:48:17",
+ "status": "failed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 3.8,
+   "usage": {
+    "input": 312,
+    "output": 274,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "process OrderReceived\nobject Order\nevent ReceiveOrder\ntransition OrderReceived to Decision\ndecision AcceptOrder or RejectOrder\n\ntransition AcceptOrder to EndProcess\ntransition RejectOrder to InformDepartments\n\nprocess HandleOrder\nobject Order\nevent StartHandling\ntransition StartHandling to ProcessPartList\nprocess ProcessPartList\nobject PartList\nevent CheckParts\ntransition CheckParts to CheckAvailability\ndecision PartAvailable or PartUnavailable\n\ntransition CheckAvailability to ReservePart\ntransition PartAvailable to PartReserved\ntransition PartUnavailable to BackOrderPart\n\nrepeat for each Item in PartList\n  if Part is Available in-house then\n    reserve Part\n  else\n    backOrder Part\n\nprocess PrepareAssembly\nobject Order\nevent StartPreparation\ntransition StartPreparation to InformEngineering\nprocess InformEngineering\nobject EngineeringDepartment\nevent ReceiveRequestForAssembly\ntransition ReceiveRequestForAssembly to PrepareParts\n\nprocess AssembleBicycle\nobject Order\nevent CheckReadiness\ntransition CheckReadiness to WaitForPartsAndPreparation\ndecision PartsReservedAndPrepared or NotReady\n\ntransition PartsReservedAndPrepared to AssembleBike\ntransition NotReady to Wait\n\nprocess ShipBicycle\nobject Order\nevent AssemblyFinished\ntransition AssemblyFinished to InformSales\nprocess InformSales\nobject SalesDepartment\nevent ReceiveAssembledBike\ntransition ReceiveAssembledBike to ShipOrder\ntransition ShipOrder to EndProcess",
+   "opl": "process OrderReceived\nobject Order\nevent ReceiveOrder\ntransition OrderReceived to Decision\ndecision AcceptOrder or RejectOrder\n\ntransition AcceptOrder to EndProcess\ntransition RejectOrder to InformDepartments\n\nprocess HandleOrder\nobject Order\nevent StartHandling\ntransition StartHandling to ProcessPartList\nprocess ProcessPartList\nobject PartList\nevent CheckParts\ntransition CheckParts to CheckAvailability\ndecision PartAvailable or PartUnavailable\n\ntransition CheckAvailability to ReservePart\ntransition PartAvailable to PartReserved\ntransition PartUnavailable to BackOrderPart\n\nrepeat for each Item in PartList\n  if Part is Available in-house then\n    reserve Part\n  else\n    backOrder Part\n\nprocess PrepareAssembly\nobject Order\nevent StartPreparation\ntransition StartPreparation to InformEngineering\nprocess InformEngineering\nobject EngineeringDepartment\nevent ReceiveRequestForAssembly\ntransition ReceiveRequestForAssembly to PrepareParts\n\nprocess AssembleBicycle\nobject Order\nevent CheckReadiness\ntransition CheckReadiness to WaitForPartsAndPreparation\ndecision PartsReservedAndPrepared or NotReady\n\ntransition PartsReservedAndPrepared to AssembleBike\ntransition NotReady to Wait\n\nprocess ShipBicycle\nobject Order\nevent AssemblyFinished\ntransition AssemblyFinished to InformSales\nprocess InformSales\nobject SalesDepartment\nevent ReceiveAssembledBike\ntransition ReceiveAssembledBike to ShipOrder\ntransition ShipOrder to EndProcess",
+   "report": {
+    "sentences": 48,
+    "unreadable": 28,
+    "E": 40,
+    "W": 0,
+    "I": 3,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-9-036) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 22,
+      "sentence": "process OrderReceived",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 13,
+      "sentence": "object Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 19,
+      "sentence": "event ReceiveOrder",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 5,
+      "column": 1,
+      "sentence": "decision AcceptOrder or RejectOrder",
+      "message": "State not possible: \"decision AcceptOrder or RejectOrder\" uses the state \"decision\", which is not a declared state of \"AcceptOrder\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"AcceptOrder can be ... or decision.\") or use one of the declared states of \"AcceptOrder\": none declared."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 7,
+      "column": 1,
+      "sentence": "transition AcceptOrder to EndProcess",
+      "message": "State not possible: \"transition AcceptOrder to EndProcess\" uses the state \"transition\", which is not a declared state of \"AcceptOrder\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"AcceptOrder can be ... or transition.\") or use one of the declared states of \"AcceptOrder\": none declared."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 8,
+      "column": 1,
+      "sentence": "transition RejectOrder to InformDepartments",
+      "message": "State not possible: \"transition RejectOrder to InformDepartments\" uses the state \"transition\", which is not a declared state of \"RejectOrder\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"RejectOrder can be ... or transition.\") or use one of the declared states of \"RejectOrder\": none declared."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 20,
+      "sentence": "process HandleOrder",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 13,
+      "sentence": "object Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 20,
+      "sentence": "event StartHandling",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 24,
+      "sentence": "process ProcessPartList",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 16,
+      "sentence": "object PartList",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 17,
+      "sentence": "event CheckParts",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 18,
+      "column": 1,
+      "sentence": "decision PartAvailable or PartUnavailable",
+      "message": "State not possible: \"decision PartAvailable or PartUnavailable\" uses the state \"decision\", which is not a declared state of \"PartAvailable\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"PartAvailable can be ... or decision.\") or use one of the declared states of \"PartAvailable\": none declared."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 20,
+      "column": 1,
+      "sentence": "transition CheckAvailability to ReservePart",
+      "message": "State not possible: \"transition CheckAvailability to ReservePart\" uses the state \"transition\", which is not a declared state of \"CheckAvailability\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"CheckAvailability can be ... or transition.\") or use one of the declared states of \"CheckAvailability\": none declared."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 21,
+      "column": 1,
+      "sentence": "transition PartAvailable to PartReserved",
+      "message": "State not possible: \"transition PartAvailable to PartReserved\" uses the state \"transition\", which is not a declared state of \"PartAvailable\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"PartAvailable can be ... or transition.\") or use one of the declared states of \"PartAvailable\": none declared."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 22,
+      "column": 1,
+      "sentence": "transition PartUnavailable to BackOrderPart",
+      "message": "State not possible: \"transition PartUnavailable to BackOrderPart\" uses the state \"transition\", which is not a declared state of \"PartUnavailable\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"PartUnavailable can be ... or transition.\") or use one of the declared states of \"PartUnavailable\": none declared."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 24,
+      "column": 1,
+      "sentence": "repeat for each Item in PartList",
+      "message": "State not possible: \"repeat for each Item in PartList\" uses the state \"repeat for each\", which is not a declared state of \"Item\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"Item can be ... or repeat for each.\") or use one of the declared states of \"Item\": none declared."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 24,
+      "sentence": "if Part is Available in-house then",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"in-house then\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 17,
+      "sentence": "reserve Part",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 7,
+      "sentence": "else",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 19,
+      "sentence": "backOrder Part",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 24,
+      "sentence": "process PrepareAssembly",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 13,
+      "sentence": "object Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 23,
+      "sentence": "event StartPreparation",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 26,
+      "sentence": "process InformEngineering",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 29,
+      "sentence": "object EngineeringDepartment",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 32,
+      "sentence": "event ReceiveRequestForAssembly",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 24,
+      "sentence": "process AssembleBicycle",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 13,
+      "sentence": "object Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 21,
+      "sentence": "event CheckReadiness",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 43,
+      "column": 1,
+      "sentence": "decision PartsReservedAndPrepared or NotReady",
+      "message": "State not possible: \"decision PartsReservedAndPrepared or NotReady\" uses the state \"decision\", which is not a declared state of \"PartsReservedAndPrepared\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"PartsReservedAndPrepared can be ... or decision.\") or use one of the declared states of \"PartsReservedAndPrepared\": none declared."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 45,
+      "column": 1,
+      "sentence": "transition PartsReservedAndPrepared to AssembleBike",
+      "message": "State not possible: \"transition PartsReservedAndPrepared to AssembleBike\" uses the state \"transition\", which is not a declared state of \"PartsReservedAndPrepared\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"PartsReservedAndPrepared can be ... or transition.\") or use one of the declared states of \"PartsReservedAndPrepared\": none declared."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 46,
+      "column": 1,
+      "sentence": "transition NotReady to Wait",
+      "message": "State not possible: \"transition NotReady to Wait\" uses the state \"transition\", which is not a declared state of \"NotReady\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"NotReady can be ... or transition.\") or use one of the declared states of \"NotReady\": none declared."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 20,
+      "sentence": "process ShipBicycle",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 13,
+      "sentence": "object Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 23,
+      "sentence": "event AssemblyFinished",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 20,
+      "sentence": "process InformSales",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 23,
+      "sentence": "object SalesDepartment",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 27,
+      "sentence": "event ReceiveAssembledBike",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 56,
+      "column": 1,
+      "sentence": "transition ShipOrder to EndProcess",
+      "message": "State not possible: \"transition ShipOrder to EndProcess\" uses the state \"transition\", which is not a declared state of \"ShipOrder\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"ShipOrder can be ... or transition.\") or use one of the declared states of \"ShipOrder\": none declared."
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 7.7,
+   "usage": {
+    "input": 3444,
+    "output": 265,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nobject Order\nevent ReceiveOrder\ntransition ReceiveOrder to Decision\ndecision AcceptOrder or RejectOrder\n\ntransition AcceptOrder to EndProcess\ntransition RejectOrder to InformDepartments\n\nprocess HandleOrder\nobject Order\nevent StartHandling\ntransition StartHandling to ProcessPartList\n\nprocess ProcessPartList\nobject PartList\nevent CheckParts\ntransition CheckParts to CheckAvailability\ndecision PartAvailable or PartUnavailable\n\ntransition PartAvailable to ReservePart\ntransition PartUnavailable to BackOrderPart\n\nrepeat for each Item in PartList\n  if Item is Available in-house then\n    reserve Item\n  else\n    backOrder Item\n\nprocess PrepareAssembly\nobject Order\nevent StartPreparation\ntransition StartPreparation to InformEngineering\n\nprocess InformEngineering\nobject EngineeringDepartment\nevent ReceiveRequestForAssembly\ntransition ReceiveRequestForAssembly to PrepareParts\n\nprocess PrepareParts\nobject Order\nevent PreparationFinished\ntransition PreparationFinished to CheckReadiness\n\ndecision PartsReservedAndPrepared or NotReady\n\ntransition PartsReservedAndPrepared to AssembleBike\ntransition NotReady to Wait\n\nprocess AssembleBike\nobject Order\nevent AssemblyFinished\ntransition AssemblyFinished to InformSales\n\nprocess InformSales\nobject SalesDepartment\nevent ReceiveAssembledBike\ntransition ReceiveAssembledBike to ShipOrder\ntransition ShipOrder to EndProcess\n</opl>",
+   "opl": "<opl>\nobject Order\nevent ReceiveOrder\ntransition ReceiveOrder to Decision\ndecision AcceptOrder or RejectOrder\n\ntransition AcceptOrder to EndProcess\ntransition RejectOrder to InformDepartments\n\nprocess HandleOrder\nobject Order\nevent StartHandling\ntransition StartHandling to ProcessPartList\n\nprocess ProcessPartList\nobject PartList\nevent CheckParts\ntransition CheckParts to CheckAvailability\ndecision PartAvailable or PartUnavailable\n\ntransition PartAvailable to ReservePart\ntransition PartUnavailable to BackOrderPart\n\nrepeat for each Item in PartList\n  if Item is Available in-house then\n    reserve Item\n  else\n    backOrder Item\n\nprocess PrepareAssembly\nobject Order\nevent StartPreparation\ntransition StartPreparation to InformEngineering\n\nprocess InformEngineering\nobject EngineeringDepartment\nevent ReceiveRequestForAssembly\ntransition ReceiveRequestForAssembly to PrepareParts\n\nprocess PrepareParts\nobject Order\nevent PreparationFinished\ntransition PreparationFinished to CheckReadiness\n\ndecision PartsReservedAndPrepared or NotReady\n\ntransition PartsReservedAndPrepared to AssembleBike\ntransition NotReady to Wait\n\nprocess AssembleBike\nobject Order\nevent AssemblyFinished\ntransition AssemblyFinished to InformSales\n\nprocess InformSales\nobject SalesDepartment\nevent ReceiveAssembledBike\ntransition ReceiveAssembledBike to ShipOrder\ntransition ShipOrder to EndProcess\n</opl>",
+   "report": {
+    "sentences": 48,
+    "unreadable": 29,
+    "E": 39,
+    "W": 0,
+    "I": 3,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-9-036) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 13,
+      "sentence": "object Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 19,
+      "sentence": "event ReceiveOrder",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 5,
+      "column": 1,
+      "sentence": "decision AcceptOrder or RejectOrder",
+      "message": "State not possible: \"decision AcceptOrder or RejectOrder\" uses the state \"decision\", which is not a declared state of \"AcceptOrder\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"AcceptOrder can be ... or decision.\") or use one of the declared states of \"AcceptOrder\": none declared."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 7,
+      "column": 1,
+      "sentence": "transition AcceptOrder to EndProcess",
+      "message": "State not possible: \"transition AcceptOrder to EndProcess\" uses the state \"transition\", which is not a declared state of \"AcceptOrder\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"AcceptOrder can be ... or transition.\") or use one of the declared states of \"AcceptOrder\": none declared."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 8,
+      "column": 1,
+      "sentence": "transition RejectOrder to InformDepartments",
+      "message": "State not possible: \"transition RejectOrder to InformDepartments\" uses the state \"transition\", which is not a declared state of \"RejectOrder\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"RejectOrder can be ... or transition.\") or use one of the declared states of \"RejectOrder\": none declared."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 20,
+      "sentence": "process HandleOrder",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 13,
+      "sentence": "object Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 20,
+      "sentence": "event StartHandling",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 24,
+      "sentence": "process ProcessPartList",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 16,
+      "sentence": "object PartList",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 17,
+      "sentence": "event CheckParts",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 19,
+      "column": 1,
+      "sentence": "decision PartAvailable or PartUnavailable",
+      "message": "State not possible: \"decision PartAvailable or PartUnavailable\" uses the state \"decision\", which is not a declared state of \"PartAvailable\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"PartAvailable can be ... or decision.\") or use one of the declared states of \"PartAvailable\": none declared."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 21,
+      "column": 1,
+      "sentence": "transition PartAvailable to ReservePart",
+      "message": "State not possible: \"transition PartAvailable to ReservePart\" uses the state \"transition\", which is not a declared state of \"PartAvailable\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"PartAvailable can be ... or transition.\") or use one of the declared states of \"PartAvailable\": none declared."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 22,
+      "column": 1,
+      "sentence": "transition PartUnavailable to BackOrderPart",
+      "message": "State not possible: \"transition PartUnavailable to BackOrderPart\" uses the state \"transition\", which is not a declared state of \"PartUnavailable\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"PartUnavailable can be ... or transition.\") or use one of the declared states of \"PartUnavailable\": none declared."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 24,
+      "sentence": "if Item is Available in-house then",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"in-house then\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 17,
+      "sentence": "reserve Item",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 7,
+      "sentence": "else",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 19,
+      "sentence": "backOrder Item",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 24,
+      "sentence": "process PrepareAssembly",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 13,
+      "sentence": "object Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 23,
+      "sentence": "event StartPreparation",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 26,
+      "sentence": "process InformEngineering",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 29,
+      "sentence": "object EngineeringDepartment",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 32,
+      "sentence": "event ReceiveRequestForAssembly",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 21,
+      "sentence": "process PrepareParts",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 13,
+      "sentence": "object Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 26,
+      "sentence": "event PreparationFinished",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 45,
+      "column": 1,
+      "sentence": "decision PartsReservedAndPrepared or NotReady",
+      "message": "State not possible: \"decision PartsReservedAndPrepared or NotReady\" uses the state \"decision\", which is not a declared state of \"PartsReservedAndPrepared\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"PartsReservedAndPrepared can be ... or decision.\") or use one of the declared states of \"PartsReservedAndPrepared\": none declared."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 47,
+      "column": 1,
+      "sentence": "transition PartsReservedAndPrepared to AssembleBike",
+      "message": "State not possible: \"transition PartsReservedAndPrepared to AssembleBike\" uses the state \"transition\", which is not a declared state of \"PartsReservedAndPrepared\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"PartsReservedAndPrepared can be ... or transition.\") or use one of the declared states of \"PartsReservedAndPrepared\": none declared."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 48,
+      "column": 1,
+      "sentence": "transition NotReady to Wait",
+      "message": "State not possible: \"transition NotReady to Wait\" uses the state \"transition\", which is not a declared state of \"NotReady\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"NotReady can be ... or transition.\") or use one of the declared states of \"NotReady\": none declared."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 21,
+      "sentence": "process AssembleBike",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 13,
+      "sentence": "object Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 23,
+      "sentence": "event AssemblyFinished",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 20,
+      "sentence": "process InformSales",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 23,
+      "sentence": "object SalesDepartment",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 27,
+      "sentence": "event ReceiveAssembledBike",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 59,
+      "column": 1,
+      "sentence": "transition ShipOrder to EndProcess",
+      "message": "State not possible: \"transition ShipOrder to EndProcess\" uses the state \"transition\", which is not a declared state of \"ShipOrder\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"ShipOrder can be ... or transition.\") or use one of the declared states of \"ShipOrder\": none declared."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "kind": "repair",
+   "seconds": 7.6,
+   "usage": {
+    "input": 3312,
+    "output": 270,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "```opl\n<opl>\nobject Order\nevent ReceiveOrder\ntransition ReceiveOrder to Decision\ndecision AcceptOrder or RejectOrder\n\ntransition AcceptOrder to EndProcess\ntransition RejectOrder to InformDepartments\n\nprocess HandleOrder\nobject Order\nevent StartHandling\ntransition StartHandling to ProcessPartList\n\nprocess ProcessPartList\nobject PartList\nevent CheckParts\ntransition CheckParts to CheckAvailability\ndecision PartAvailable or PartUnavailable\n\ntransition PartAvailable to ReservePart\ntransition PartUnavailable to BackOrderPart\n\nrepeat for each Item in PartList\n  if Item is Available in-house then\n    reserve Item\n  else\n    backOrder Item\n\nprocess PrepareAssembly\nobject Order\nevent StartPreparation\ntransition StartPreparation to InformEngineering\n\nprocess InformEngineering\nobject EngineeringDepartment\nevent ReceiveRequestForAssembly\ntransition ReceiveRequestForAssembly to PrepareParts\n\nprocess PrepareParts\nobject Order\nevent PreparationFinished\ntransition PreparationFinished to CheckReadiness\n\ndecision PartsReservedAndPrepared or NotReady\n\ntransition PartsReservedAndPrepared to AssembleBike\ntransition NotReady to Wait\n\nprocess AssembleBike\nobject Order\nevent AssemblyFinished\ntransition AssemblyFinished to InformSales\n\nprocess InformSales\nobject SalesDepartment\nevent ReceiveAssembledBike\ntransition ReceiveAssembledBike to ShipOrder\ntransition ShipOrder to EndProcess\n</opl>\n```",
+   "opl": "<opl>\nobject Order\nevent ReceiveOrder\ntransition ReceiveOrder to Decision\ndecision AcceptOrder or RejectOrder\n\ntransition AcceptOrder to EndProcess\ntransition RejectOrder to InformDepartments\n\nprocess HandleOrder\nobject Order\nevent StartHandling\ntransition StartHandling to ProcessPartList\n\nprocess ProcessPartList\nobject PartList\nevent CheckParts\ntransition CheckParts to CheckAvailability\ndecision PartAvailable or PartUnavailable\n\ntransition PartAvailable to ReservePart\ntransition PartUnavailable to BackOrderPart\n\nrepeat for each Item in PartList\n  if Item is Available in-house then\n    reserve Item\n  else\n    backOrder Item\n\nprocess PrepareAssembly\nobject Order\nevent StartPreparation\ntransition StartPreparation to InformEngineering\n\nprocess InformEngineering\nobject EngineeringDepartment\nevent ReceiveRequestForAssembly\ntransition ReceiveRequestForAssembly to PrepareParts\n\nprocess PrepareParts\nobject Order\nevent PreparationFinished\ntransition PreparationFinished to CheckReadiness\n\ndecision PartsReservedAndPrepared or NotReady\n\ntransition PartsReservedAndPrepared to AssembleBike\ntransition NotReady to Wait\n\nprocess AssembleBike\nobject Order\nevent AssemblyFinished\ntransition AssemblyFinished to InformSales\n\nprocess InformSales\nobject SalesDepartment\nevent ReceiveAssembledBike\ntransition ReceiveAssembledBike to ShipOrder\ntransition ShipOrder to EndProcess\n</opl>",
+   "report": {
+    "sentences": 48,
+    "unreadable": 29,
+    "E": 39,
+    "W": 0,
+    "I": 3,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-9-036) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 13,
+      "sentence": "object Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 19,
+      "sentence": "event ReceiveOrder",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 5,
+      "column": 1,
+      "sentence": "decision AcceptOrder or RejectOrder",
+      "message": "State not possible: \"decision AcceptOrder or RejectOrder\" uses the state \"decision\", which is not a declared state of \"AcceptOrder\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"AcceptOrder can be ... or decision.\") or use one of the declared states of \"AcceptOrder\": none declared."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 7,
+      "column": 1,
+      "sentence": "transition AcceptOrder to EndProcess",
+      "message": "State not possible: \"transition AcceptOrder to EndProcess\" uses the state \"transition\", which is not a declared state of \"AcceptOrder\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"AcceptOrder can be ... or transition.\") or use one of the declared states of \"AcceptOrder\": none declared."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 8,
+      "column": 1,
+      "sentence": "transition RejectOrder to InformDepartments",
+      "message": "State not possible: \"transition RejectOrder to InformDepartments\" uses the state \"transition\", which is not a declared state of \"RejectOrder\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"RejectOrder can be ... or transition.\") or use one of the declared states of \"RejectOrder\": none declared."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 20,
+      "sentence": "process HandleOrder",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 13,
+      "sentence": "object Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 20,
+      "sentence": "event StartHandling",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 24,
+      "sentence": "process ProcessPartList",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 16,
+      "sentence": "object PartList",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 17,
+      "sentence": "event CheckParts",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 19,
+      "column": 1,
+      "sentence": "decision PartAvailable or PartUnavailable",
+      "message": "State not possible: \"decision PartAvailable or PartUnavailable\" uses the state \"decision\", which is not a declared state of \"PartAvailable\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"PartAvailable can be ... or decision.\") or use one of the declared states of \"PartAvailable\": none declared."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 21,
+      "column": 1,
+      "sentence": "transition PartAvailable to ReservePart",
+      "message": "State not possible: \"transition PartAvailable to ReservePart\" uses the state \"transition\", which is not a declared state of \"PartAvailable\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"PartAvailable can be ... or transition.\") or use one of the declared states of \"PartAvailable\": none declared."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 22,
+      "column": 1,
+      "sentence": "transition PartUnavailable to BackOrderPart",
+      "message": "State not possible: \"transition PartUnavailable to BackOrderPart\" uses the state \"transition\", which is not a declared state of \"PartUnavailable\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"PartUnavailable can be ... or transition.\") or use one of the declared states of \"PartUnavailable\": none declared."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 24,
+      "sentence": "if Item is Available in-house then",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"in-house then\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 17,
+      "sentence": "reserve Item",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 7,
+      "sentence": "else",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 19,
+      "sentence": "backOrder Item",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 24,
+      "sentence": "process PrepareAssembly",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 13,
+      "sentence": "object Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 23,
+      "sentence": "event StartPreparation",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 26,
+      "sentence": "process InformEngineering",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 29,
+      "sentence": "object EngineeringDepartment",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 32,
+      "sentence": "event ReceiveRequestForAssembly",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 21,
+      "sentence": "process PrepareParts",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 13,
+      "sentence": "object Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 26,
+      "sentence": "event PreparationFinished",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 45,
+      "column": 1,
+      "sentence": "decision PartsReservedAndPrepared or NotReady",
+      "message": "State not possible: \"decision PartsReservedAndPrepared or NotReady\" uses the state \"decision\", which is not a declared state of \"PartsReservedAndPrepared\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"PartsReservedAndPrepared can be ... or decision.\") or use one of the declared states of \"PartsReservedAndPrepared\": none declared."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 47,
+      "column": 1,
+      "sentence": "transition PartsReservedAndPrepared to AssembleBike",
+      "message": "State not possible: \"transition PartsReservedAndPrepared to AssembleBike\" uses the state \"transition\", which is not a declared state of \"PartsReservedAndPrepared\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"PartsReservedAndPrepared can be ... or transition.\") or use one of the declared states of \"PartsReservedAndPrepared\": none declared."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 48,
+      "column": 1,
+      "sentence": "transition NotReady to Wait",
+      "message": "State not possible: \"transition NotReady to Wait\" uses the state \"transition\", which is not a declared state of \"NotReady\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"NotReady can be ... or transition.\") or use one of the declared states of \"NotReady\": none declared."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 21,
+      "sentence": "process AssembleBike",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 13,
+      "sentence": "object Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 23,
+      "sentence": "event AssemblyFinished",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 20,
+      "sentence": "process InformSales",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 23,
+      "sentence": "object SalesDepartment",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 27,
+      "sentence": "event ReceiveAssembledBike",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 59,
+      "column": 1,
+      "sentence": "transition ShipOrder to EndProcess",
+      "message": "State not possible: \"transition ShipOrder to EndProcess\" uses the state \"transition\", which is not a declared state of \"ShipOrder\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"ShipOrder can be ... or transition.\") or use one of the declared states of \"ShipOrder\": none declared."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "kind": "repair",
+   "seconds": 4.4,
+   "usage": {
+    "input": 3312,
+    "output": 273,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nobject Order\nevent ReceiveOrder\ntransition ReceiveOrder to DecideOrder\ndecision DecideOrder\ntransition DecideOrder to AcceptOrder or RejectOrder\n\nobject PartList\nevent CheckParts\ntransition CheckParts to CheckAvailability\ndecision CheckAvailability\ntransition CheckAvailability to ReservePart or BackOrderPart\n\nprocess HandleOrder\nobject Order\nevent StartHandling\ntransition StartHandling to ProcessPartList\n\nprocess ProcessPartList\nobject PartList\nevent CheckParts\ntransition CheckParts to CheckAvailability\ndecision CheckAvailability\ntransition CheckAvailability to ReservePart or BackOrderPart\n\nrepeat for each Item in PartList\n  if Item is Available in-house then\n    reserve Item\n  else\n    backOrder Item\n\nprocess PrepareAssembly\nobject Order\nevent StartPreparation\ntransition StartPreparation to InformEngineering\n\nprocess InformEngineering\nobject EngineeringDepartment\nevent ReceiveRequestForAssembly\ntransition ReceiveRequestForAssembly to PrepareParts\n\nprocess PrepareParts\nobject Order\nevent PreparationFinished\ntransition PreparationFinished to CheckReadiness\ndecision CheckReadiness\ntransition CheckReadiness to AssembleBike or Wait\n\nprocess AssembleBike\nobject Order\nevent AssemblyFinished\ntransition AssemblyFinished to InformSales\n\nprocess InformSales\nobject SalesDepartment\nevent ReceiveAssembledBike\ntransition ReceiveAssembledBike to ShipOrder\ntransition ShipOrder to EndProcess\n</opl>",
+   "opl": "<opl>\nobject Order\nevent ReceiveOrder\ntransition ReceiveOrder to DecideOrder\ndecision DecideOrder\ntransition DecideOrder to AcceptOrder or RejectOrder\n\nobject PartList\nevent CheckParts\ntransition CheckParts to CheckAvailability\ndecision CheckAvailability\ntransition CheckAvailability to ReservePart or BackOrderPart\n\nprocess HandleOrder\nobject Order\nevent StartHandling\ntransition StartHandling to ProcessPartList\n\nprocess ProcessPartList\nobject PartList\nevent CheckParts\ntransition CheckParts to CheckAvailability\ndecision CheckAvailability\ntransition CheckAvailability to ReservePart or BackOrderPart\n\nrepeat for each Item in PartList\n  if Item is Available in-house then\n    reserve Item\n  else\n    backOrder Item\n\nprocess PrepareAssembly\nobject Order\nevent StartPreparation\ntransition StartPreparation to InformEngineering\n\nprocess InformEngineering\nobject EngineeringDepartment\nevent ReceiveRequestForAssembly\ntransition ReceiveRequestForAssembly to PrepareParts\n\nprocess PrepareParts\nobject Order\nevent PreparationFinished\ntransition PreparationFinished to CheckReadiness\ndecision CheckReadiness\ntransition CheckReadiness to AssembleBike or Wait\n\nprocess AssembleBike\nobject Order\nevent AssemblyFinished\ntransition AssemblyFinished to InformSales\n\nprocess InformSales\nobject SalesDepartment\nevent ReceiveAssembledBike\ntransition ReceiveAssembledBike to ShipOrder\ntransition ShipOrder to EndProcess\n</opl>",
+   "report": {
+    "sentences": 50,
+    "unreadable": 39,
+    "E": 39,
+    "W": 0,
+    "I": 3,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-9-036) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 13,
+      "sentence": "object Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 19,
+      "sentence": "event ReceiveOrder",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 21,
+      "sentence": "decision DecideOrder",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 39,
+      "sentence": "transition DecideOrder to AcceptOrder or RejectOrder",
+      "message": "Not a valid OPL sentence: reading stopped at column 39, near \"or RejectOrder\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 16,
+      "sentence": "object PartList",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 17,
+      "sentence": "event CheckParts",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 27,
+      "sentence": "decision CheckAvailability",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 45,
+      "sentence": "transition CheckAvailability to ReservePart or BackOrderPart",
+      "message": "Not a valid OPL sentence: reading stopped at column 45, near \"or BackOrderPart\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 20,
+      "sentence": "process HandleOrder",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 13,
+      "sentence": "object Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 20,
+      "sentence": "event StartHandling",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 24,
+      "sentence": "process ProcessPartList",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 16,
+      "sentence": "object PartList",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 17,
+      "sentence": "event CheckParts",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 27,
+      "sentence": "decision CheckAvailability",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 45,
+      "sentence": "transition CheckAvailability to ReservePart or BackOrderPart",
+      "message": "Not a valid OPL sentence: reading stopped at column 45, near \"or BackOrderPart\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 24,
+      "sentence": "if Item is Available in-house then",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"in-house then\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 17,
+      "sentence": "reserve Item",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 7,
+      "sentence": "else",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 19,
+      "sentence": "backOrder Item",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 24,
+      "sentence": "process PrepareAssembly",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 13,
+      "sentence": "object Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 23,
+      "sentence": "event StartPreparation",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 26,
+      "sentence": "process InformEngineering",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 29,
+      "sentence": "object EngineeringDepartment",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 32,
+      "sentence": "event ReceiveRequestForAssembly",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 21,
+      "sentence": "process PrepareParts",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 13,
+      "sentence": "object Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 26,
+      "sentence": "event PreparationFinished",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 24,
+      "sentence": "decision CheckReadiness",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 43,
+      "sentence": "transition CheckReadiness to AssembleBike or Wait",
+      "message": "Not a valid OPL sentence: reading stopped at column 43, near \"or Wait\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 21,
+      "sentence": "process AssembleBike",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 13,
+      "sentence": "object Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 23,
+      "sentence": "event AssemblyFinished",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 20,
+      "sentence": "process InformSales",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 23,
+      "sentence": "object SalesDepartment",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 27,
+      "sentence": "event ReceiveAssembledBike",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "kind": "repair",
+   "seconds": 7.1,
+   "usage": {
+    "input": 2969,
+    "output": 270,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nobject Order\nevent ReceiveOrder\ntransition ReceiveOrder to DecideOrder\ndecision DecideOrder\ntransition DecideOrder to AcceptOrder or RejectOrder\n\nobject PartList\nevent CheckParts\ntransition CheckParts to CheckAvailability\ndecision CheckAvailability\ntransition CheckAvailability to ReservePart or BackOrderPart\n\nprocess HandleOrder\nobject Order\nevent StartHandling\ntransition StartHandling to ProcessPartList\n\nprocess ProcessPartList\nobject PartList\nevent CheckParts\ntransition CheckParts to CheckAvailability\ndecision CheckAvailability\ntransition CheckAvailability to ReservePart or BackOrderPart\n\nrepeat for each Item in PartList\n  if Item is Available then\n    reserve Item\n  else\n    backOrder Item\n\nprocess PrepareAssembly\nobject Order\nevent StartPreparation\ntransition StartPreparation to InformEngineering\n\nprocess InformEngineering\nobject EngineeringDepartment\nevent ReceiveRequestForAssembly\ntransition ReceiveRequestForAssembly to PrepareParts\n\nprocess PrepareParts\nobject Order\nevent PreparationFinished\ntransition PreparationFinished to CheckReadiness\ndecision CheckReadiness\ntransition CheckReadiness to AssembleBike or Wait\n\nprocess AssembleBike\nobject Order\nevent AssemblyFinished\ntransition AssemblyFinished to InformSales\n\nprocess InformSales\nobject SalesDepartment\nevent ReceiveAssembledBike\ntransition ReceiveAssembledBike to ShipOrder\ntransition ShipOrder to EndProcess\n</opl>",
+   "opl": "<opl>\nobject Order\nevent ReceiveOrder\ntransition ReceiveOrder to DecideOrder\ndecision DecideOrder\ntransition DecideOrder to AcceptOrder or RejectOrder\n\nobject PartList\nevent CheckParts\ntransition CheckParts to CheckAvailability\ndecision CheckAvailability\ntransition CheckAvailability to ReservePart or BackOrderPart\n\nprocess HandleOrder\nobject Order\nevent StartHandling\ntransition StartHandling to ProcessPartList\n\nprocess ProcessPartList\nobject PartList\nevent CheckParts\ntransition CheckParts to CheckAvailability\ndecision CheckAvailability\ntransition CheckAvailability to ReservePart or BackOrderPart\n\nrepeat for each Item in PartList\n  if Item is Available then\n    reserve Item\n  else\n    backOrder Item\n\nprocess PrepareAssembly\nobject Order\nevent StartPreparation\ntransition StartPreparation to InformEngineering\n\nprocess InformEngineering\nobject EngineeringDepartment\nevent ReceiveRequestForAssembly\ntransition ReceiveRequestForAssembly to PrepareParts\n\nprocess PrepareParts\nobject Order\nevent PreparationFinished\ntransition PreparationFinished to CheckReadiness\ndecision CheckReadiness\ntransition CheckReadiness to AssembleBike or Wait\n\nprocess AssembleBike\nobject Order\nevent AssemblyFinished\ntransition AssemblyFinished to InformSales\n\nprocess InformSales\nobject SalesDepartment\nevent ReceiveAssembledBike\ntransition ReceiveAssembledBike to ShipOrder\ntransition ShipOrder to EndProcess\n</opl>",
+   "report": {
+    "sentences": 50,
+    "unreadable": 39,
+    "E": 39,
+    "W": 0,
+    "I": 3,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-9-036) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 13,
+      "sentence": "object Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 19,
+      "sentence": "event ReceiveOrder",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 21,
+      "sentence": "decision DecideOrder",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 39,
+      "sentence": "transition DecideOrder to AcceptOrder or RejectOrder",
+      "message": "Not a valid OPL sentence: reading stopped at column 39, near \"or RejectOrder\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 16,
+      "sentence": "object PartList",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 17,
+      "sentence": "event CheckParts",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 27,
+      "sentence": "decision CheckAvailability",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 45,
+      "sentence": "transition CheckAvailability to ReservePart or BackOrderPart",
+      "message": "Not a valid OPL sentence: reading stopped at column 45, near \"or BackOrderPart\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 20,
+      "sentence": "process HandleOrder",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 13,
+      "sentence": "object Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 20,
+      "sentence": "event StartHandling",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 24,
+      "sentence": "process ProcessPartList",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 16,
+      "sentence": "object PartList",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 17,
+      "sentence": "event CheckParts",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 27,
+      "sentence": "decision CheckAvailability",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 45,
+      "sentence": "transition CheckAvailability to ReservePart or BackOrderPart",
+      "message": "Not a valid OPL sentence: reading stopped at column 45, near \"or BackOrderPart\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 24,
+      "sentence": "if Item is Available then",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"then\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 17,
+      "sentence": "reserve Item",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 7,
+      "sentence": "else",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 19,
+      "sentence": "backOrder Item",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 24,
+      "sentence": "process PrepareAssembly",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 13,
+      "sentence": "object Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 23,
+      "sentence": "event StartPreparation",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 26,
+      "sentence": "process InformEngineering",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 29,
+      "sentence": "object EngineeringDepartment",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 32,
+      "sentence": "event ReceiveRequestForAssembly",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 21,
+      "sentence": "process PrepareParts",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 13,
+      "sentence": "object Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 26,
+      "sentence": "event PreparationFinished",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 24,
+      "sentence": "decision CheckReadiness",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 43,
+      "sentence": "transition CheckReadiness to AssembleBike or Wait",
+      "message": "Not a valid OPL sentence: reading stopped at column 43, near \"or Wait\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 21,
+      "sentence": "process AssembleBike",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 13,
+      "sentence": "object Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 23,
+      "sentence": "event AssemblyFinished",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 20,
+      "sentence": "process InformSales",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 23,
+      "sentence": "object SalesDepartment",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 27,
+      "sentence": "event ReceiveAssembledBike",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  }
+ ],
+ "finished": "2026-12-09T07:48:51",
+ "calls_to_pass": null
+}

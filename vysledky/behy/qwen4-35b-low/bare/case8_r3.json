@@ -1,0 +1,997 @@
+{
+ "model": "qwen4-35b-low",
+ "model_id": "qwen4-35b-a3b-iq4xs",
+ "provider": "local",
+ "settings": {
+  "thinking": true,
+  "reasoning_effort": "low",
+  "thinking_budget": 24000
+ },
+ "quant": "UD-IQ4_XS",
+ "load": {
+  "context_length": 65536,
+  "gpu": "max",
+  "parallel": 1,
+  "mtp": 2
+ },
+ "style": "bare",
+ "document": "case8",
+ "repetition": 3,
+ "prompt_sha256": "4de9ace09fa05dcb",
+ "validator": "2.0.2",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "gcp1",
+ "started": "2026-12-16T22:35:52",
+ "status": "passed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 111.1,
+   "usage": {
+    "input": 324,
+    "output": 8899,
+    "cached": 13,
+    "reasoning": 7697
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "```\n\"Sales Department\" is an organization\n\"Storehouse\" is an organization\n\"Engineering Department\" is an organization\n\"Customer\" is a person\n\n\"Sales Department Member\" is an agent of \"Receive Order for a Customized Bike\"\n\"Order for a Customized Bike\" is a patient of \"Receive Order for a Customized Bike\"\n\"Receive Order for a Customized Bike\" causes \"Order Handling Process Instance\"\n\"Order Handling Process Instance\" is an instance of \"Order Handling Process\"\n\"Order Handling Process Instance\" is in the state \"Created\"\n\n\"Sales Department Member\" is an agent of \"Reject Order for a Customized Bike\"\n\"Order for a Customized Bike\" is a patient of \"Reject Order for a Customized Bike\"\n\"Reject Order for a Customized Bike\" causes \"Order for a Customized Bike\" in the state \"Rejected\"\n\"Reject Order for a Customized Bike\" causes \"Finish Order Handling Process Instance\"\n\n\"Sales Department Member\" is an agent of \"Accept Order for a Customized Bike\"\n\"Order for a Customized Bike\" is a patient of \"Accept Order for a Customized Bike\"\n\"Accept Order for a Customized Bike\" causes \"Order for a Customized Bike\" in the state \"Accepted\"\n\"Accept Order for a Customized Bike\" causes \"Inform Storehouse of the Order\"\n\"Accept Order for a Customized Bike\" causes \"Inform Engineering Department of the Order\"\n\n\"Inform Storehouse of the Order\" is a process\n\"Sales Department\" is an agent of \"Inform Storehouse of the Order\"\n\"Storehouse\" is a patient of \"Inform Storehouse of the Order\"\n\n\"Inform Engineering Department of the Order\" is a process\n\"Sales Department\" is an agent of \"Inform Engineering Department of the Order\"\n\"Engineering Department\" is a patient of \"Inform Engineering Department of the Order\"\n\n\"Inform Storehouse of the Order\" causes \"Process Part List of the Order\"\n\"Process Part List of the Order\" is a process\n\"Storehouse\" is an agent of \"Process Part List of the Order\"\n\"Part List of the Order\" is a patient of \"Process Part List of the Order\"\n\n\"Process Part List of the Order\" causes \"Check Quantity of Each Part\"\n\"Check Quantity of Each Part\" is a process\n\"Storehouse\" is an agent of \"Check Quantity of Each Part\"\n\"Part\" is a patient of \"Check Quantity of Each Part\"\n\"Check Quantity of Each Part\" is performed for \"every Item on the Part List of the Order\"\n\n\"Part\" is in the state \"Available in House\"\n\"Part\" in the state \"Available in House\" causes \"Reserve Part\"\n\"Part\" is in the state \"Not Available in House\"\n\"Part\" in the state \"Not Available in House\" causes \"Back-order Part\"\n\n\"Reserve Part\" is a process\n\"Storehouse\" is an agent of \"Reserve Part\"\n\"Part\" is a patient of \"Reserve Part\"\n\"Reserve Part\" causes \"Part\" in the state \"Reserved\"\n\n\"Back-order Part\" is a process\n\"Storehouse\" is an agent of \"Back-order Part\"\n\"Part\" is a patient of \"Back-order Part\"\n\"Back-order Part\" causes \"Part\" in the state \"Back-ordered\"\n\n\"Reserve Part\" is before \"Part List of the Order\" in the state \"All Items Reserved or Back-ordered\"\n\"Back-order Part\" is before \"Part List of the Order\" in the state \"All Items Reserved or Back-ordered\"\n\"Part List of the Order\" is in the state \"All Items Reserved or Back-ordered\"\n\n\"Inform Engineering Department of the Order\" causes \"Prepare the Assembly of the Customized Bike\"\n\"Prepare the Assembly of the Customized Bike\" is a process\n\"Engineering Department\" is an agent of \"Prepare the Assembly of the Customized Bike\"\n\"Prepare the Assembly of the Customized Bike\" causes \"Assembly Preparation\" in the state \"Finished\"\n\"Assembly Preparation\" is in the state \"Finished\"\n\n\"Part List of the Order\" in the state \"All Items Reserved or Back-ordered\" causes \"Assemble the Customized Bike\"\n\"Assembly Preparation\" in the state \"Finished\" causes \"Assemble the Customized Bike\"\n\"Assemble the Customized Bike\" is a process\n\"Engineering Department\" is an agent of \"Assemble the Customized Bike\"\n\"Customized Bicycle\" is a patient of \"Assemble the Customized Bike\"\n\"Assemble the Customized Bike\" causes \"Customized Bicycle\" in the state \"Assembled\"\n\n\"Assemble the Customized Bike\" is before \"Ship the Customized Bike to the Customer\"\n\"Ship the Customized Bike to the Customer\" is a process\n\"Sales Department\" is an agent of \"Ship the Customized Bike to the Customer\"\n\"Customized Bicycle\" is a patient of \"Ship the Customized Bike to the Customer\"\n\"Customer\" is a recipient of \"Ship the Customized Bike to the Customer\"\n\"Ship the Customized Bike to the Customer\" causes \"Customized Bicycle\" in the state \"Shipped to the Customer\"\n\n\"Ship the Customized Bike to the Customer\" is before \"Finish Order Handling Process Instance\"\n\"Finish Order Handling Process Instance\" is a process\n\"Sales Department\" is an agent of \"Finish Order Handling Process Instance\"\n\"Order Handling Process Instance\" is a patient of \"Finish Order Handling Process Instance\"\n\"Finish Order Handling Process Instance\" causes \"Order Handling Process Instance\" in the state \"Finished\"\n```",
+   "opl": "\"Sales Department\" is an organization\n\"Storehouse\" is an organization\n\"Engineering Department\" is an organization\n\"Customer\" is a person\n\n\"Sales Department Member\" is an agent of \"Receive Order for a Customized Bike\"\n\"Order for a Customized Bike\" is a patient of \"Receive Order for a Customized Bike\"\n\"Receive Order for a Customized Bike\" causes \"Order Handling Process Instance\"\n\"Order Handling Process Instance\" is an instance of \"Order Handling Process\"\n\"Order Handling Process Instance\" is in the state \"Created\"\n\n\"Sales Department Member\" is an agent of \"Reject Order for a Customized Bike\"\n\"Order for a Customized Bike\" is a patient of \"Reject Order for a Customized Bike\"\n\"Reject Order for a Customized Bike\" causes \"Order for a Customized Bike\" in the state \"Rejected\"\n\"Reject Order for a Customized Bike\" causes \"Finish Order Handling Process Instance\"\n\n\"Sales Department Member\" is an agent of \"Accept Order for a Customized Bike\"\n\"Order for a Customized Bike\" is a patient of \"Accept Order for a Customized Bike\"\n\"Accept Order for a Customized Bike\" causes \"Order for a Customized Bike\" in the state \"Accepted\"\n\"Accept Order for a Customized Bike\" causes \"Inform Storehouse of the Order\"\n\"Accept Order for a Customized Bike\" causes \"Inform Engineering Department of the Order\"\n\n\"Inform Storehouse of the Order\" is a process\n\"Sales Department\" is an agent of \"Inform Storehouse of the Order\"\n\"Storehouse\" is a patient of \"Inform Storehouse of the Order\"\n\n\"Inform Engineering Department of the Order\" is a process\n\"Sales Department\" is an agent of \"Inform Engineering Department of the Order\"\n\"Engineering Department\" is a patient of \"Inform Engineering Department of the Order\"\n\n\"Inform Storehouse of the Order\" causes \"Process Part List of the Order\"\n\"Process Part List of the Order\" is a process\n\"Storehouse\" is an agent of \"Process Part List of the Order\"\n\"Part List of the Order\" is a patient of \"Process Part List of the Order\"\n\n\"Process Part List of the Order\" causes \"Check Quantity of Each Part\"\n\"Check Quantity of Each Part\" is a process\n\"Storehouse\" is an agent of \"Check Quantity of Each Part\"\n\"Part\" is a patient of \"Check Quantity of Each Part\"\n\"Check Quantity of Each Part\" is performed for \"every Item on the Part List of the Order\"\n\n\"Part\" is in the state \"Available in House\"\n\"Part\" in the state \"Available in House\" causes \"Reserve Part\"\n\"Part\" is in the state \"Not Available in House\"\n\"Part\" in the state \"Not Available in House\" causes \"Back-order Part\"\n\n\"Reserve Part\" is a process\n\"Storehouse\" is an agent of \"Reserve Part\"\n\"Part\" is a patient of \"Reserve Part\"\n\"Reserve Part\" causes \"Part\" in the state \"Reserved\"\n\n\"Back-order Part\" is a process\n\"Storehouse\" is an agent of \"Back-order Part\"\n\"Part\" is a patient of \"Back-order Part\"\n\"Back-order Part\" causes \"Part\" in the state \"Back-ordered\"\n\n\"Reserve Part\" is before \"Part List of the Order\" in the state \"All Items Reserved or Back-ordered\"\n\"Back-order Part\" is before \"Part List of the Order\" in the state \"All Items Reserved or Back-ordered\"\n\"Part List of the Order\" is in the state \"All Items Reserved or Back-ordered\"\n\n\"Inform Engineering Department of the Order\" causes \"Prepare the Assembly of the Customized Bike\"\n\"Prepare the Assembly of the Customized Bike\" is a process\n\"Engineering Department\" is an agent of \"Prepare the Assembly of the Customized Bike\"\n\"Prepare the Assembly of the Customized Bike\" causes \"Assembly Preparation\" in the state \"Finished\"\n\"Assembly Preparation\" is in the state \"Finished\"\n\n\"Part List of the Order\" in the state \"All Items Reserved or Back-ordered\" causes \"Assemble the Customized Bike\"\n\"Assembly Preparation\" in the state \"Finished\" causes \"Assemble the Customized Bike\"\n\"Assemble the Customized Bike\" is a process\n\"Engineering Department\" is an agent of \"Assemble the Customized Bike\"\n\"Customized Bicycle\" is a patient of \"Assemble the Customized Bike\"\n\"Assemble the Customized Bike\" causes \"Customized Bicycle\" in the state \"Assembled\"\n\n\"Assemble the Customized Bike\" is before \"Ship the Customized Bike to the Customer\"\n\"Ship the Customized Bike to the Customer\" is a process\n\"Sales Department\" is an agent of \"Ship the Customized Bike to the Customer\"\n\"Customized Bicycle\" is a patient of \"Ship the Customized Bike to the Customer\"\n\"Customer\" is a recipient of \"Ship the Customized Bike to the Customer\"\n\"Ship the Customized Bike to the Customer\" causes \"Customized Bicycle\" in the state \"Shipped to the Customer\"\n\n\"Ship the Customized Bike to the Customer\" is before \"Finish Order Handling Process Instance\"\n\"Finish Order Handling Process Instance\" is a process\n\"Sales Department\" is an agent of \"Finish Order Handling Process Instance\"\n\"Order Handling Process Instance\" is a patient of \"Finish Order Handling Process Instance\"\n\"Finish Order Handling Process Instance\" causes \"Order Handling Process Instance\" in the state \"Finished\"",
+   "report": {
+    "sentences": 70,
+    "unreadable": 70,
+    "E": 70,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "\"Sales Department\" is an organization",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Sales Department\" is an \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 1,
+      "sentence": "\"Storehouse\" is an organization",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Storehouse\" is an organi\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 1,
+      "sentence": "\"Engineering Department\" is an organization",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Engineering Department\" \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 1,
+      "sentence": "\"Customer\" is a person",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Customer\" is a person\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 1,
+      "sentence": "\"Sales Department Member\" is an agent of \"Receive Order for a Customized Bike\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Sales Department Member\"\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 1,
+      "sentence": "\"Order for a Customized Bike\" is a patient of \"Receive Order for a Customized Bike\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Order for a Customized B\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 1,
+      "sentence": "\"Receive Order for a Customized Bike\" causes \"Order Handling Process Instance\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Receive Order for a Cust\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-10-072",
+      "severity": "E",
+      "line": 9,
+      "column": 1,
+      "sentence": "\"Order Handling Process Instance\" is an instance of \"Order Handling Process\"",
+      "message": "Not a valid instantiation sentence: \"\"Order Handling Process Instance\" is an instance of \"Order Handling Process\"\". Expected \"<Instance> is an instance of <Class>.\" (reading stopped at column 1, near \"\"Order Handling Process I\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At).",
+      "iso": "10.3.5.1",
+      "hint": "Write \"is an instance of\" between the instance and its class."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 1,
+      "sentence": "\"Order Handling Process Instance\" is in the state \"Created\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Order Handling Process I\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 1,
+      "sentence": "\"Sales Department Member\" is an agent of \"Reject Order for a Customized Bike\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Sales Department Member\"\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 1,
+      "sentence": "\"Order for a Customized Bike\" is a patient of \"Reject Order for a Customized Bike\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Order for a Customized B\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 1,
+      "sentence": "\"Reject Order for a Customized Bike\" causes \"Order for a Customized Bike\" in the state \"Rejected\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Reject Order for a Custo\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 1,
+      "sentence": "\"Reject Order for a Customized Bike\" causes \"Finish Order Handling Process Instance\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Reject Order for a Custo\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 1,
+      "sentence": "\"Sales Department Member\" is an agent of \"Accept Order for a Customized Bike\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Sales Department Member\"\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 1,
+      "sentence": "\"Order for a Customized Bike\" is a patient of \"Accept Order for a Customized Bike\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Order for a Customized B\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 1,
+      "sentence": "\"Accept Order for a Customized Bike\" causes \"Order for a Customized Bike\" in the state \"Accepted\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Accept Order for a Custo\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 1,
+      "sentence": "\"Accept Order for a Customized Bike\" causes \"Inform Storehouse of the Order\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Accept Order for a Custo\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 1,
+      "sentence": "\"Accept Order for a Customized Bike\" causes \"Inform Engineering Department of the Order\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Accept Order for a Custo\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 1,
+      "sentence": "\"Inform Storehouse of the Order\" is a process",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Inform Storehouse of the\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 1,
+      "sentence": "\"Sales Department\" is an agent of \"Inform Storehouse of the Order\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Sales Department\" is an \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 1,
+      "sentence": "\"Storehouse\" is a patient of \"Inform Storehouse of the Order\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Storehouse\" is a patient\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 1,
+      "sentence": "\"Inform Engineering Department of the Order\" is a process",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Inform Engineering Depar\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 1,
+      "sentence": "\"Sales Department\" is an agent of \"Inform Engineering Department of the Order\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Sales Department\" is an \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 1,
+      "sentence": "\"Engineering Department\" is a patient of \"Inform Engineering Department of the Order\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Engineering Department\" \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 1,
+      "sentence": "\"Inform Storehouse of the Order\" causes \"Process Part List of the Order\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Inform Storehouse of the\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 1,
+      "sentence": "\"Process Part List of the Order\" is a process",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Process Part List of the\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 1,
+      "sentence": "\"Storehouse\" is an agent of \"Process Part List of the Order\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Storehouse\" is an agent \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 1,
+      "sentence": "\"Part List of the Order\" is a patient of \"Process Part List of the Order\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Part List of the Order\" \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 1,
+      "sentence": "\"Process Part List of the Order\" causes \"Check Quantity of Each Part\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Process Part List of the\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 1,
+      "sentence": "\"Check Quantity of Each Part\" is a process",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Check Quantity of Each P\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 1,
+      "sentence": "\"Storehouse\" is an agent of \"Check Quantity of Each Part\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Storehouse\" is an agent \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 1,
+      "sentence": "\"Part\" is a patient of \"Check Quantity of Each Part\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Part\" is a patient of \"C\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 1,
+      "sentence": "\"Check Quantity of Each Part\" is performed for \"every Item on the Part List of the Order\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Check Quantity of Each P\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 1,
+      "sentence": "\"Part\" is in the state \"Available in House\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Part\" is in the state \"A\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 1,
+      "sentence": "\"Part\" in the state \"Available in House\" causes \"Reserve Part\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Part\" in the state \"Avai\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 1,
+      "sentence": "\"Part\" is in the state \"Not Available in House\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Part\" is in the state \"N\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 1,
+      "sentence": "\"Part\" in the state \"Not Available in House\" causes \"Back-order Part\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Part\" in the state \"Not \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 1,
+      "sentence": "\"Reserve Part\" is a process",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Reserve Part\" is a proce\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 1,
+      "sentence": "\"Storehouse\" is an agent of \"Reserve Part\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Storehouse\" is an agent \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 1,
+      "sentence": "\"Part\" is a patient of \"Reserve Part\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Part\" is a patient of \"R\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 1,
+      "sentence": "\"Reserve Part\" causes \"Part\" in the state \"Reserved\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Reserve Part\" causes \"Pa\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 1,
+      "sentence": "\"Back-order Part\" is a process",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Back-order Part\" is a pr\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 1,
+      "sentence": "\"Storehouse\" is an agent of \"Back-order Part\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Storehouse\" is an agent \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 1,
+      "sentence": "\"Part\" is a patient of \"Back-order Part\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Part\" is a patient of \"B\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 1,
+      "sentence": "\"Back-order Part\" causes \"Part\" in the state \"Back-ordered\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Back-order Part\" causes \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 1,
+      "sentence": "\"Reserve Part\" is before \"Part List of the Order\" in the state \"All Items Reserved or Back-ordered\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Reserve Part\" is before \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 1,
+      "sentence": "\"Back-order Part\" is before \"Part List of the Order\" in the state \"All Items Reserved or Back-ordered\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Back-order Part\" is befo\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 1,
+      "sentence": "\"Part List of the Order\" is in the state \"All Items Reserved or Back-ordered\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Part List of the Order\" \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 1,
+      "sentence": "\"Inform Engineering Department of the Order\" causes \"Prepare the Assembly of the Customized Bike\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Inform Engineering Depar\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 1,
+      "sentence": "\"Prepare the Assembly of the Customized Bike\" is a process",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Prepare the Assembly of \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 1,
+      "sentence": "\"Engineering Department\" is an agent of \"Prepare the Assembly of the Customized Bike\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Engineering Department\" \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 64,
+      "column": 1,
+      "sentence": "\"Prepare the Assembly of the Customized Bike\" causes \"Assembly Preparation\" in the state \"Finished\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Prepare the Assembly of \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 65,
+      "column": 1,
+      "sentence": "\"Assembly Preparation\" is in the state \"Finished\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Assembly Preparation\" is\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 67,
+      "column": 1,
+      "sentence": "\"Part List of the Order\" in the state \"All Items Reserved or Back-ordered\" causes \"Assemble the Customized Bike\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Part List of the Order\" \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 68,
+      "column": 1,
+      "sentence": "\"Assembly Preparation\" in the state \"Finished\" causes \"Assemble the Customized Bike\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Assembly Preparation\" in\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 69,
+      "column": 1,
+      "sentence": "\"Assemble the Customized Bike\" is a process",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Assemble the Customized \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 70,
+      "column": 1,
+      "sentence": "\"Engineering Department\" is an agent of \"Assemble the Customized Bike\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Engineering Department\" \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 71,
+      "column": 1,
+      "sentence": "\"Customized Bicycle\" is a patient of \"Assemble the Customized Bike\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Customized Bicycle\" is a\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 72,
+      "column": 1,
+      "sentence": "\"Assemble the Customized Bike\" causes \"Customized Bicycle\" in the state \"Assembled\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Assemble the Customized \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 74,
+      "column": 1,
+      "sentence": "\"Assemble the Customized Bike\" is before \"Ship the Customized Bike to the Customer\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Assemble the Customized \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 75,
+      "column": 1,
+      "sentence": "\"Ship the Customized Bike to the Customer\" is a process",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Ship the Customized Bike\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 76,
+      "column": 1,
+      "sentence": "\"Sales Department\" is an agent of \"Ship the Customized Bike to the Customer\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Sales Department\" is an \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 77,
+      "column": 1,
+      "sentence": "\"Customized Bicycle\" is a patient of \"Ship the Customized Bike to the Customer\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Customized Bicycle\" is a\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 78,
+      "column": 1,
+      "sentence": "\"Customer\" is a recipient of \"Ship the Customized Bike to the Customer\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Customer\" is a recipient\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 79,
+      "column": 1,
+      "sentence": "\"Ship the Customized Bike to the Customer\" causes \"Customized Bicycle\" in the state \"Shipped to the Customer\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Ship the Customized Bike\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 81,
+      "column": 1,
+      "sentence": "\"Ship the Customized Bike to the Customer\" is before \"Finish Order Handling Process Instance\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Ship the Customized Bike\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 82,
+      "column": 1,
+      "sentence": "\"Finish Order Handling Process Instance\" is a process",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Finish Order Handling Pr\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 83,
+      "column": 1,
+      "sentence": "\"Sales Department\" is an agent of \"Finish Order Handling Process Instance\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Sales Department\" is an \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 84,
+      "column": 1,
+      "sentence": "\"Order Handling Process Instance\" is a patient of \"Finish Order Handling Process Instance\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Order Handling Process I\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 85,
+      "column": 1,
+      "sentence": "\"Finish Order Handling Process Instance\" causes \"Order Handling Process Instance\" in the state \"Finished\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"\"Finish Order Handling Pr\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 85.8,
+   "usage": {
+    "input": 7352,
+    "output": 6469,
+    "cached": 13,
+    "reasoning": 5458
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Sales_Department is a Type\nStorehouse is a Type\nEngineering_Department is a Type\nSales_Department_Member is a Type\nCustomer is a Type\nOrder is a Type\nPart_List is a Type\nPart is a Type\nBicycle is a Type\nAssembly_Preparation is a Type\n\nOrder_Handling_Process is a Process\nReceive_Order is a Process\nReject_Order is a Process\nAccept_Order is a Process\nInform_Storehouse_of_the_Order is a Process\nInform_Engineering_Department_of_the_Order is a Process\nProcess_the_Part_List is a Process\nCheck_Part_Quantity is a Process\nReserve_Part is a Process\nBack_Order_Part is a Process\nPrepare_Assembly_of_the_Bicycle is a Process\nAssemble_the_Bicycle is a Process\nShip_the_Bicycle_to_the_Customer is a Process\nFinish_Order_Handling is a Process\n\nOrder_for_a_Customized_Bike is an instance of Order\nOrder_Handling_Process_Instance is an instance of Order_Handling_Process\nPart_List_of_the_Order is an instance of Part_List\nRequired_Part is an instance of Part\nCustomized_Bicycle is an instance of Bicycle\nAssembly_Preparation_of_the_Order is an instance of Assembly_Preparation\n\nCreated is a State\nAccepted is a State\nRejected is a State\nFinished is a State\nAvailable is a State\nNot_Available is a State\nReserved is a State\nBack_Ordered is a State\nAll_Items_Reserved_or_Back_Ordered is a State\nPreparation_Finished is a State\nAssembled is a State\nShipped is a State\n\nSales_Department_Member is an agent of Receive_Order\nOrder_for_a_Customized_Bike is a patient of Receive_Order\nReceive_Order causes Order_Handling_Process_Instance\nOrder_Handling_Process_Instance is in Created\n\nSales_Department_Member is an agent of Reject_Order\nOrder_for_a_Customized_Bike is a patient of Reject_Order\nReject_Order causes Order_for_a_Customized_Bike in Rejected\nReject_Order causes Finish_Order_Handling\n\nSales_Department_Member is an agent of Accept_Order\nOrder_for_a_Customized_Bike is a patient of Accept_Order\nAccept_Order causes Order_for_a_Customized_Bike in Accepted\nAccept_Order causes Inform_Storehouse_of_the_Order\nAccept_Order causes Inform_Engineering_Department_of_the_Order\n\nSales_Department is an agent of Inform_Storehouse_of_the_Order\nStorehouse is a patient of Inform_Storehouse_of_the_Order\nSales_Department is an agent of Inform_Engineering_Department_of_the_Order\nEngineering_Department is a patient of Inform_Engineering_Department_of_the_Order\n\nInform_Storehouse_of_the_Order causes Process_the_Part_List\nStorehouse is an agent of Process_the_Part_List\nPart_List_of_the_Order is a patient of Process_the_Part_List\n\nProcess_the_Part_List causes Check_Part_Quantity\nStorehouse is an agent of Check_Part_Quantity\nRequired_Part is a patient of Check_Part_Quantity\n\nRequired_Part is in Available\nRequired_Part is in Not_Available\nRequired_Part in Available causes Reserve_Part\nRequired_Part in Not_Available causes Back_Order_Part\n\nStorehouse is an agent of Reserve_Part\nRequired_Part is a patient of Reserve_Part\nReserve_Part causes Required_Part in Reserved\n\nStorehouse is an agent of Back_Order_Part\nRequired_Part is a patient of Back_Order_Part\nBack_Order_Part causes Required_Part in Back_Ordered\n\nPart_List_of_the_Order is in All_Items_Reserved_or_Back_Ordered\nAll_Items_Reserved_or_Back_Ordered causes Assemble_the_Bicycle\n\nInform_Engineering_Department_of_the_Order causes Prepare_Assembly_of_the_Bicycle\nEngineering_Department is an agent of Prepare_Assembly_of_the_Bicycle\nPrepare_Assembly_of_the_Bicycle causes Assembly_Preparation_of_the_Order in Preparation_Finished\nAssembly_Preparation_of_the_Order is in Preparation_Finished\nPreparation_Finished causes Assemble_the_Bicycle\n\nAll_Items_Reserved_or_Back_Ordered causes Assemble_the_Bicycle\nPreparation_Finished causes Assemble_the_Bicycle\nEngineering_Department is an agent of Assemble_the_Bicycle\nCustomized_Bicycle is a patient of Assemble_the_Bicycle\nAssemble_the_Bicycle causes Customized_Bicycle in Assembled\n\nAssemble_the_Bicycle before Ship_the_Bicycle_to_the_Customer\nSales_Department is an agent of Ship_the_Bicycle_to_the_Customer\nCustomized_Bicycle is a patient of Ship_the_Bicycle_to_the_Customer\nCustomer is a destination of Ship_the_Bicycle_to_the_Customer\nShip_the_Bicycle_to_the_Customer causes Customized_Bicycle in Shipped\n\nShip_the_Bicycle_to_the_Customer before Finish_Order_Handling\nSales_Department is an agent of Finish_Order_Handling\nOrder_Handling_Process_Instance is a patient of Finish_Order_Handling\nFinish_Order_Handling causes Order_Handling_Process_Instance in Finished",
+   "opl": "Sales_Department is a Type\nStorehouse is a Type\nEngineering_Department is a Type\nSales_Department_Member is a Type\nCustomer is a Type\nOrder is a Type\nPart_List is a Type\nPart is a Type\nBicycle is a Type\nAssembly_Preparation is a Type\n\nOrder_Handling_Process is a Process\nReceive_Order is a Process\nReject_Order is a Process\nAccept_Order is a Process\nInform_Storehouse_of_the_Order is a Process\nInform_Engineering_Department_of_the_Order is a Process\nProcess_the_Part_List is a Process\nCheck_Part_Quantity is a Process\nReserve_Part is a Process\nBack_Order_Part is a Process\nPrepare_Assembly_of_the_Bicycle is a Process\nAssemble_the_Bicycle is a Process\nShip_the_Bicycle_to_the_Customer is a Process\nFinish_Order_Handling is a Process\n\nOrder_for_a_Customized_Bike is an instance of Order\nOrder_Handling_Process_Instance is an instance of Order_Handling_Process\nPart_List_of_the_Order is an instance of Part_List\nRequired_Part is an instance of Part\nCustomized_Bicycle is an instance of Bicycle\nAssembly_Preparation_of_the_Order is an instance of Assembly_Preparation\n\nCreated is a State\nAccepted is a State\nRejected is a State\nFinished is a State\nAvailable is a State\nNot_Available is a State\nReserved is a State\nBack_Ordered is a State\nAll_Items_Reserved_or_Back_Ordered is a State\nPreparation_Finished is a State\nAssembled is a State\nShipped is a State\n\nSales_Department_Member is an agent of Receive_Order\nOrder_for_a_Customized_Bike is a patient of Receive_Order\nReceive_Order causes Order_Handling_Process_Instance\nOrder_Handling_Process_Instance is in Created\n\nSales_Department_Member is an agent of Reject_Order\nOrder_for_a_Customized_Bike is a patient of Reject_Order\nReject_Order causes Order_for_a_Customized_Bike in Rejected\nReject_Order causes Finish_Order_Handling\n\nSales_Department_Member is an agent of Accept_Order\nOrder_for_a_Customized_Bike is a patient of Accept_Order\nAccept_Order causes Order_for_a_Customized_Bike in Accepted\nAccept_Order causes Inform_Storehouse_of_the_Order\nAccept_Order causes Inform_Engineering_Department_of_the_Order\n\nSales_Department is an agent of Inform_Storehouse_of_the_Order\nStorehouse is a patient of Inform_Storehouse_of_the_Order\nSales_Department is an agent of Inform_Engineering_Department_of_the_Order\nEngineering_Department is a patient of Inform_Engineering_Department_of_the_Order\n\nInform_Storehouse_of_the_Order causes Process_the_Part_List\nStorehouse is an agent of Process_the_Part_List\nPart_List_of_the_Order is a patient of Process_the_Part_List\n\nProcess_the_Part_List causes Check_Part_Quantity\nStorehouse is an agent of Check_Part_Quantity\nRequired_Part is a patient of Check_Part_Quantity\n\nRequired_Part is in Available\nRequired_Part is in Not_Available\nRequired_Part in Available causes Reserve_Part\nRequired_Part in Not_Available causes Back_Order_Part\n\nStorehouse is an agent of Reserve_Part\nRequired_Part is a patient of Reserve_Part\nReserve_Part causes Required_Part in Reserved\n\nStorehouse is an agent of Back_Order_Part\nRequired_Part is a patient of Back_Order_Part\nBack_Order_Part causes Required_Part in Back_Ordered\n\nPart_List_of_the_Order is in All_Items_Reserved_or_Back_Ordered\nAll_Items_Reserved_or_Back_Ordered causes Assemble_the_Bicycle\n\nInform_Engineering_Department_of_the_Order causes Prepare_Assembly_of_the_Bicycle\nEngineering_Department is an agent of Prepare_Assembly_of_the_Bicycle\nPrepare_Assembly_of_the_Bicycle causes Assembly_Preparation_of_the_Order in Preparation_Finished\nAssembly_Preparation_of_the_Order is in Preparation_Finished\nPreparation_Finished causes Assemble_the_Bicycle\n\nAll_Items_Reserved_or_Back_Ordered causes Assemble_the_Bicycle\nPreparation_Finished causes Assemble_the_Bicycle\nEngineering_Department is an agent of Assemble_the_Bicycle\nCustomized_Bicycle is a patient of Assemble_the_Bicycle\nAssemble_the_Bicycle causes Customized_Bicycle in Assembled\n\nAssemble_the_Bicycle before Ship_the_Bicycle_to_the_Customer\nSales_Department is an agent of Ship_the_Bicycle_to_the_Customer\nCustomized_Bicycle is a patient of Ship_the_Bicycle_to_the_Customer\nCustomer is a destination of Ship_the_Bicycle_to_the_Customer\nShip_the_Bicycle_to_the_Customer causes Customized_Bicycle in Shipped\n\nShip_the_Bicycle_to_the_Customer before Finish_Order_Handling\nSales_Department is an agent of Finish_Order_Handling\nOrder_Handling_Process_Instance is a patient of Finish_Order_Handling\nFinish_Order_Handling causes Order_Handling_Process_Instance in Finished",
+   "report": {
+    "sentences": 96,
+    "unreadable": 12,
+    "E": 12,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 14,
+      "sentence": "Created is a State",
+      "message": "Not a valid OPL sentence: reading stopped at column 14, near \"State\"; expected <Name>, <expression>, <number>, <parameter>, <physical|informatical|systemic|environmental>, <relation>, <state>, An.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 15,
+      "sentence": "Accepted is a State",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \"State\"; expected <Name>, <expression>, <number>, <parameter>, <physical|informatical|systemic|environmental>, <relation>, <state>, An.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 15,
+      "sentence": "Rejected is a State",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \"State\"; expected <Name>, <expression>, <number>, <parameter>, <physical|informatical|systemic|environmental>, <relation>, <state>, An.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 15,
+      "sentence": "Finished is a State",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \"State\"; expected <Name>, <expression>, <number>, <parameter>, <physical|informatical|systemic|environmental>, <relation>, <state>, An.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 16,
+      "sentence": "Available is a State",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"State\"; expected <Name>, <expression>, <number>, <parameter>, <physical|informatical|systemic|environmental>, <relation>, <state>, An.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 20,
+      "sentence": "Not_Available is a State",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"State\"; expected <Name>, <expression>, <number>, <parameter>, <physical|informatical|systemic|environmental>, <relation>, <state>, An.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 15,
+      "sentence": "Reserved is a State",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \"State\"; expected <Name>, <expression>, <number>, <parameter>, <physical|informatical|systemic|environmental>, <relation>, <state>, An.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 19,
+      "sentence": "Back_Ordered is a State",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"State\"; expected <Name>, <expression>, <number>, <parameter>, <physical|informatical|systemic|environmental>, <relation>, <state>, An.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 41,
+      "sentence": "All_Items_Reserved_or_Back_Ordered is a State",
+      "message": "Not a valid OPL sentence: reading stopped at column 41, near \"State\"; expected <Name>, <expression>, <number>, <parameter>, <physical|informatical|systemic|environmental>, <relation>, <state>, An.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 27,
+      "sentence": "Preparation_Finished is a State",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"State\"; expected <Name>, <expression>, <number>, <parameter>, <physical|informatical|systemic|environmental>, <relation>, <state>, An.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 16,
+      "sentence": "Assembled is a State",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"State\"; expected <Name>, <expression>, <number>, <parameter>, <physical|informatical|systemic|environmental>, <relation>, <state>, An.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 14,
+      "sentence": "Shipped is a State",
+      "message": "Not a valid OPL sentence: reading stopped at column 14, near \"State\"; expected <Name>, <expression>, <number>, <parameter>, <physical|informatical|systemic|environmental>, <relation>, <state>, An.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "kind": "repair",
+   "seconds": 21.2,
+   "usage": {
+    "input": 2339,
+    "output": 1631,
+    "cached": 13,
+    "reasoning": 733
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Sales_Department is a Type\nStorehouse is a Type\nEngineering_Department is a Type\nSales_Department_Member is a Type\nCustomer is a Type\nOrder is a Type\nPart_List is a Type\nPart is a Type\nBicycle is a Type\nAssembly_Preparation is a Type\n\nOrder_Handling_Process is a Process\nReceive_Order is a Process\nReject_Order is a Process\nAccept_Order is a Process\nInform_Storehouse_of_the_Order is a Process\nInform_Engineering_Department_of_the_Order is a Process\nProcess_the_Part_List is a Process\nCheck_Part_Quantity is a Process\nReserve_Part is a Process\nBack_Order_Part is a Process\nPrepare_Assembly_of_the_Bicycle is a Process\nAssemble_the_Bicycle is a Process\nShip_the_Bicycle_to_the_Customer is a Process\nFinish_Order_Handling is a Process\n\nOrder_for_a_Customized_Bike is an instance of Order\nOrder_Handling_Process_Instance is an instance of Order_Handling_Process\nPart_List_of_the_Order is an instance of Part_List\nRequired_Part is an instance of Part\nCustomized_Bicycle is an instance of Bicycle\nAssembly_Preparation_of_the_Order is an instance of Assembly_Preparation\n\nSales_Department_Member is an agent of Receive_Order\nOrder_for_a_Customized_Bike is a patient of Receive_Order\nReceive_Order causes Order_Handling_Process_Instance\nOrder_Handling_Process_Instance is in Created\n\nSales_Department_Member is an agent of Reject_Order\nOrder_for_a_Customized_Bike is a patient of Reject_Order\nReject_Order causes Order_for_a_Customized_Bike in Rejected\nReject_Order causes Finish_Order_Handling\n\nSales_Department_Member is an agent of Accept_Order\nOrder_for_a_Customized_Bike is a patient of Accept_Order\nAccept_Order causes Order_for_a_Customized_Bike in Accepted\nAccept_Order causes Inform_Storehouse_of_the_Order\nAccept_Order causes Inform_Engineering_Department_of_the_Order\n\nSales_Department is an agent of Inform_Storehouse_of_the_Order\nStorehouse is a patient of Inform_Storehouse_of_the_Order\nSales_Department is an agent of Inform_Engineering_Department_of_the_Order\nEngineering_Department is a patient of Inform_Engineering_Department_of_the_Order\n\nInform_Storehouse_of_the_Order causes Process_the_Part_List\nStorehouse is an agent of Process_the_Part_List\nPart_List_of_the_Order is a patient of Process_the_Part_List\n\nProcess_the_Part_List causes Check_Part_Quantity\nStorehouse is an agent of Check_Part_Quantity\nRequired_Part is a patient of Check_Part_Quantity\n\nRequired_Part is in Available\nRequired_Part is in Not_Available\nRequired_Part in Available causes Reserve_Part\nRequired_Part in Not_Available causes Back_Order_Part\n\nStorehouse is an agent of Reserve_Part\nRequired_Part is a patient of Reserve_Part\nReserve_Part causes Required_Part in Reserved\n\nStorehouse is an agent of Back_Order_Part\nRequired_Part is a patient of Back_Order_Part\nBack_Order_Part causes Required_Part in Back_Ordered\n\nPart_List_of_the_Order is in All_Items_Reserved_or_Back_Ordered\n\nInform_Engineering_Department_of_the_Order causes Prepare_Assembly_of_the_Bicycle\nEngineering_Department is an agent of Prepare_Assembly_of_the_Bicycle\nPrepare_Assembly_of_the_Bicycle causes Assembly_Preparation_of_the_Order in Preparation_Finished\n\nAll_Items_Reserved_or_Back_Ordered causes Assemble_the_Bicycle\nPreparation_Finished causes Assemble_the_Bicycle\nEngineering_Department is an agent of Assemble_the_Bicycle\nCustomized_Bicycle is a patient of Assemble_the_Bicycle\nAssemble_the_Bicycle causes Customized_Bicycle in Assembled\n\nAssemble_the_Bicycle before Ship_the_Bicycle_to_the_Customer\nSales_Department is an agent of Ship_the_Bicycle_to_the_Customer\nCustomized_Bicycle is a patient of Ship_the_Bicycle_to_the_Customer\nCustomer is a destination of Ship_the_Bicycle_to_the_Customer\nShip_the_Bicycle_to_the_Customer causes Customized_Bicycle in Shipped\n\nShip_the_Bicycle_to_the_Customer before Finish_Order_Handling\nSales_Department is an agent of Finish_Order_Handling\nOrder_Handling_Process_Instance is a patient of Finish_Order_Handling\nFinish_Order_Handling causes Order_Handling_Process_Instance in Finished",
+   "opl": "Sales_Department is a Type\nStorehouse is a Type\nEngineering_Department is a Type\nSales_Department_Member is a Type\nCustomer is a Type\nOrder is a Type\nPart_List is a Type\nPart is a Type\nBicycle is a Type\nAssembly_Preparation is a Type\n\nOrder_Handling_Process is a Process\nReceive_Order is a Process\nReject_Order is a Process\nAccept_Order is a Process\nInform_Storehouse_of_the_Order is a Process\nInform_Engineering_Department_of_the_Order is a Process\nProcess_the_Part_List is a Process\nCheck_Part_Quantity is a Process\nReserve_Part is a Process\nBack_Order_Part is a Process\nPrepare_Assembly_of_the_Bicycle is a Process\nAssemble_the_Bicycle is a Process\nShip_the_Bicycle_to_the_Customer is a Process\nFinish_Order_Handling is a Process\n\nOrder_for_a_Customized_Bike is an instance of Order\nOrder_Handling_Process_Instance is an instance of Order_Handling_Process\nPart_List_of_the_Order is an instance of Part_List\nRequired_Part is an instance of Part\nCustomized_Bicycle is an instance of Bicycle\nAssembly_Preparation_of_the_Order is an instance of Assembly_Preparation\n\nSales_Department_Member is an agent of Receive_Order\nOrder_for_a_Customized_Bike is a patient of Receive_Order\nReceive_Order causes Order_Handling_Process_Instance\nOrder_Handling_Process_Instance is in Created\n\nSales_Department_Member is an agent of Reject_Order\nOrder_for_a_Customized_Bike is a patient of Reject_Order\nReject_Order causes Order_for_a_Customized_Bike in Rejected\nReject_Order causes Finish_Order_Handling\n\nSales_Department_Member is an agent of Accept_Order\nOrder_for_a_Customized_Bike is a patient of Accept_Order\nAccept_Order causes Order_for_a_Customized_Bike in Accepted\nAccept_Order causes Inform_Storehouse_of_the_Order\nAccept_Order causes Inform_Engineering_Department_of_the_Order\n\nSales_Department is an agent of Inform_Storehouse_of_the_Order\nStorehouse is a patient of Inform_Storehouse_of_the_Order\nSales_Department is an agent of Inform_Engineering_Department_of_the_Order\nEngineering_Department is a patient of Inform_Engineering_Department_of_the_Order\n\nInform_Storehouse_of_the_Order causes Process_the_Part_List\nStorehouse is an agent of Process_the_Part_List\nPart_List_of_the_Order is a patient of Process_the_Part_List\n\nProcess_the_Part_List causes Check_Part_Quantity\nStorehouse is an agent of Check_Part_Quantity\nRequired_Part is a patient of Check_Part_Quantity\n\nRequired_Part is in Available\nRequired_Part is in Not_Available\nRequired_Part in Available causes Reserve_Part\nRequired_Part in Not_Available causes Back_Order_Part\n\nStorehouse is an agent of Reserve_Part\nRequired_Part is a patient of Reserve_Part\nReserve_Part causes Required_Part in Reserved\n\nStorehouse is an agent of Back_Order_Part\nRequired_Part is a patient of Back_Order_Part\nBack_Order_Part causes Required_Part in Back_Ordered\n\nPart_List_of_the_Order is in All_Items_Reserved_or_Back_Ordered\n\nInform_Engineering_Department_of_the_Order causes Prepare_Assembly_of_the_Bicycle\nEngineering_Department is an agent of Prepare_Assembly_of_the_Bicycle\nPrepare_Assembly_of_the_Bicycle causes Assembly_Preparation_of_the_Order in Preparation_Finished\n\nAll_Items_Reserved_or_Back_Ordered causes Assemble_the_Bicycle\nPreparation_Finished causes Assemble_the_Bicycle\nEngineering_Department is an agent of Assemble_the_Bicycle\nCustomized_Bicycle is a patient of Assemble_the_Bicycle\nAssemble_the_Bicycle causes Customized_Bicycle in Assembled\n\nAssemble_the_Bicycle before Ship_the_Bicycle_to_the_Customer\nSales_Department is an agent of Ship_the_Bicycle_to_the_Customer\nCustomized_Bicycle is a patient of Ship_the_Bicycle_to_the_Customer\nCustomer is a destination of Ship_the_Bicycle_to_the_Customer\nShip_the_Bicycle_to_the_Customer causes Customized_Bicycle in Shipped\n\nShip_the_Bicycle_to_the_Customer before Finish_Order_Handling\nSales_Department is an agent of Finish_Order_Handling\nOrder_Handling_Process_Instance is a patient of Finish_Order_Handling\nFinish_Order_Handling causes Order_Handling_Process_Instance in Finished",
+   "report": {
+    "sentences": 81,
+    "unreadable": 0,
+    "E": 0,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     }
+    ]
+   }
+  }
+ ],
+ "model_file": {
+  "publisher": "unsloth",
+  "key": "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+  "format": "gguf",
+  "quantization": "UD-IQ4_XS",
+  "size_bytes": 32036540704,
+  "engine": "llama.cpp b13171-88405c1af"
+ },
+ "finished": "2026-12-16T22:39:42",
+ "calls_to_pass": 3
+}

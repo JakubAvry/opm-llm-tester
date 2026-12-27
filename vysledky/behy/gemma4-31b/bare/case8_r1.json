@@ -1,0 +1,1523 @@
+{
+ "model": "gemma4-31b",
+ "model_id": "gemma-4-31b-it",
+ "provider": "local",
+ "settings": {},
+ "quant": "Q4_K_M",
+ "load": {
+  "context_length": 32768,
+  "gpu": "max",
+  "parallel": 1
+ },
+ "style": "bare",
+ "document": "case8",
+ "repetition": 1,
+ "prompt_sha256": "4de9ace09fa05dcb",
+ "validator": "2.0.2",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "gcp1",
+ "started": "2026-12-13T20:22:14",
+ "status": "failed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 19.9,
+   "usage": {
+    "input": 316,
+    "output": 225,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Object: Order\nObject: Bicycle\nObject: Part\nObject: ProcessInstance\n\nProcess: ReceiveOrder\nReceiveOrder consumes Order\nReceiveOrder creates ProcessInstance\n\nProcess: ReviewOrder\nReviewOrder consumes ProcessInstance\nReviewOrder handles ProcessInstance\n\nState: Rejected\nState: Accepted\n\nReviewOrder creates Rejected\nReviewOrder creates Accepted\n\nProcess: FinishProcess\nFinishProcess consumes Rejected\nFinishProcess consumes ProcessInstance\n\nProcess: InformDepartments\nInformDepartments consumes Accepted\n\nProcess: ProcessPartList\nProcessPartList handles Part\nInformDepartments triggers ProcessPartList\n\nState: Available\nState: NotAvailable\n\nProcess: ReservePart\nReservePart handles Part\nReservePart consumes Available\n\nProcess: BackOrderPart\nBackOrderPart handles Part\nBackOrderPart consumes NotAvailable\n\nProcess: PrepareAssembly\nPrepareAssembly handles Bicycle\nInformDepartments triggers PrepareAssembly\n\nProcess: AssembleBicycle\nAssembleBicycle consumes ProcessPartList\nAssembleBicycle consumes PrepareAssembly\nAssembleBicycle creates Bicycle\n\nProcess: ShipBicycle\nShipBicycle consumes Bicycle\nShipBicycle consumes ProcessInstance\nShipBicycle creates FinishProcess",
+   "opl": "Object: Order\nObject: Bicycle\nObject: Part\nObject: ProcessInstance\n\nProcess: ReceiveOrder\nReceiveOrder consumes Order\nReceiveOrder creates ProcessInstance\n\nProcess: ReviewOrder\nReviewOrder consumes ProcessInstance\nReviewOrder handles ProcessInstance\n\nState: Rejected\nState: Accepted\n\nReviewOrder creates Rejected\nReviewOrder creates Accepted\n\nProcess: FinishProcess\nFinishProcess consumes Rejected\nFinishProcess consumes ProcessInstance\n\nProcess: InformDepartments\nInformDepartments consumes Accepted\n\nProcess: ProcessPartList\nProcessPartList handles Part\nInformDepartments triggers ProcessPartList\n\nState: Available\nState: NotAvailable\n\nProcess: ReservePart\nReservePart handles Part\nReservePart consumes Available\n\nProcess: BackOrderPart\nBackOrderPart handles Part\nBackOrderPart consumes NotAvailable\n\nProcess: PrepareAssembly\nPrepareAssembly handles Bicycle\nInformDepartments triggers PrepareAssembly\n\nProcess: AssembleBicycle\nAssembleBicycle consumes ProcessPartList\nAssembleBicycle consumes PrepareAssembly\nAssembleBicycle creates Bicycle\n\nProcess: ShipBicycle\nShipBicycle consumes Bicycle\nShipBicycle consumes ProcessInstance\nShipBicycle creates FinishProcess",
+   "report": {
+    "sentences": 41,
+    "unreadable": 18,
+    "E": 25,
+    "W": 6,
+    "I": 8,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-8-002, OPM-8-010) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 7,
+      "sentence": "Object: Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Order\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 7,
+      "sentence": "Object: Bicycle",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Bicycle\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 7,
+      "sentence": "Object: Part",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Part\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 7,
+      "sentence": "Object: ProcessInstance",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": ProcessInstance\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 8,
+      "sentence": "Process: ReceiveOrder",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": ReceiveOrder\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "ReceiveOrder consumes Order",
+      "message": "Process name \"ReceiveOrder\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 8,
+      "sentence": "Process: ReviewOrder",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": ReviewOrder\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 12,
+      "column": 1,
+      "sentence": "ReviewOrder handles ProcessInstance",
+      "message": "\"ProcessInstance\" is used as an object in \"ReviewOrder consumes ProcessInstance\" (line 11) and as a process in \"ReviewOrder handles ProcessInstance\" (line 12); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 12,
+      "column": 1,
+      "sentence": "ReviewOrder handles ProcessInstance",
+      "message": "\"ReviewOrder\" is used as an object in \"ReviewOrder handles ProcessInstance\" (line 12) and as a process in \"ReviewOrder consumes ProcessInstance\" (line 11); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 6,
+      "sentence": "State: Rejected",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \": Rejected\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 6,
+      "sentence": "State: Accepted",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \": Accepted\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 8,
+      "sentence": "Process: FinishProcess",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": FinishProcess\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 21,
+      "column": 1,
+      "sentence": "FinishProcess consumes Rejected",
+      "message": "Process name \"FinishProcess\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 22,
+      "column": 1,
+      "sentence": "FinishProcess consumes ProcessInstance",
+      "message": "Links with AND semantics in separate sentences: \"FinishProcess consumes ProcessInstance\" and the sentence on line 21 (\"FinishProcess consumes Rejected\") both give consumption (consumes) links of \"FinishProcess\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"FinishProcess consumes Rejected and ProcessInstance.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 8,
+      "sentence": "Process: InformDepartments",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": InformDepartments\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 25,
+      "column": 1,
+      "sentence": "InformDepartments consumes Accepted",
+      "message": "Process name \"InformDepartments\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 8,
+      "sentence": "Process: ProcessPartList",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": ProcessPartList\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 28,
+      "column": 1,
+      "sentence": "ProcessPartList handles Part",
+      "message": "Process name \"Part\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 29,
+      "column": 1,
+      "sentence": "InformDepartments triggers ProcessPartList",
+      "message": "Link not possible: \"InformDepartments triggers ProcessPartList\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "An object that starts a process is an event link, not a structural one: \"ProcessPartList initiates InformDepartments, which requires ProcessPartList.\" (or \"which consumes\" / \"which affects\")."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 6,
+      "sentence": "State: Available",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \": Available\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 6,
+      "sentence": "State: NotAvailable",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \": NotAvailable\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 8,
+      "sentence": "Process: ReservePart",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": ReservePart\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 35,
+      "column": 1,
+      "sentence": "ReservePart handles Part",
+      "message": "Links with AND semantics in separate sentences: \"ReservePart handles Part\" and the sentence on line 28 (\"ProcessPartList handles Part\") both give agent (handles) links of \"Part\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ProcessPartList and ReservePart handle Part.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 36,
+      "column": 1,
+      "sentence": "ReservePart consumes Available",
+      "message": "\"ReservePart\" is used as an object in \"ReservePart handles Part\" (line 35) and as a process in \"ReservePart consumes Available\" (line 36); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 8,
+      "sentence": "Process: BackOrderPart",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": BackOrderPart\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 39,
+      "column": 1,
+      "sentence": "BackOrderPart handles Part",
+      "message": "Links with AND semantics in separate sentences: \"BackOrderPart handles Part\" and the sentence on line 28 (\"ProcessPartList handles Part\") both give agent (handles) links of \"Part\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ProcessPartList and BackOrderPart handle Part.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 40,
+      "column": 1,
+      "sentence": "BackOrderPart consumes NotAvailable",
+      "message": "\"BackOrderPart\" is used as an object in \"BackOrderPart handles Part\" (line 39) and as a process in \"BackOrderPart consumes NotAvailable\" (line 40); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 8,
+      "sentence": "Process: PrepareAssembly",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": PrepareAssembly\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 44,
+      "column": 1,
+      "sentence": "InformDepartments triggers PrepareAssembly",
+      "message": "Link not possible: \"InformDepartments triggers PrepareAssembly\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "An object that starts a process is an event link, not a structural one: \"PrepareAssembly initiates InformDepartments, which requires PrepareAssembly.\" (or \"which consumes\" / \"which affects\")."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 8,
+      "sentence": "Process: AssembleBicycle",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": AssembleBicycle\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 47,
+      "column": 1,
+      "sentence": "AssembleBicycle consumes ProcessPartList",
+      "message": "Process name \"AssembleBicycle\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 48,
+      "column": 1,
+      "sentence": "AssembleBicycle consumes PrepareAssembly",
+      "message": "Links with AND semantics in separate sentences: \"AssembleBicycle consumes PrepareAssembly\" and the sentence on line 47 (\"AssembleBicycle consumes ProcessPartList\") both give consumption (consumes) links of \"AssembleBicycle\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"AssembleBicycle consumes ProcessPartList and PrepareAssembly.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 8,
+      "sentence": "Process: ShipBicycle",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": ShipBicycle\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 52,
+      "column": 1,
+      "sentence": "ShipBicycle consumes Bicycle",
+      "message": "\"Bicycle\" is used as an object in \"ShipBicycle consumes Bicycle\" (line 52) and as a process in \"PrepareAssembly handles Bicycle\" (line 43); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 52,
+      "column": 1,
+      "sentence": "ShipBicycle consumes Bicycle",
+      "message": "Process name \"ShipBicycle\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 53,
+      "column": 1,
+      "sentence": "ShipBicycle consumes ProcessInstance",
+      "message": "Links with AND semantics in separate sentences: \"ShipBicycle consumes ProcessInstance\" and the sentence on line 52 (\"ShipBicycle consumes Bicycle\") both give consumption (consumes) links of \"ShipBicycle\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ShipBicycle consumes Bicycle and ProcessInstance.\" (more things: \"A, B, and C\")."
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 33.3,
+   "usage": {
+    "input": 2385,
+    "output": 340,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Order is an object.\nBicycle is an object.\nPart is an object.\nProcessInstance is an object.\n\nReceivingOrder is a process.\nReviewingOrder is a process.\nFinishingProcess is a process.\nInformingDepartments is a process.\nProcessingPartList is a process.\nReservingPart is a process.\nBackOrderingPart is a process.\nPreparingAssembly is a process.\nAssemblingBicycle is a process.\nShippingBicycle is a process.\n\nRejected is a state of ProcessInstance.\nAccepted is a state of ProcessInstance.\nAvailable is a state of Part.\nNotAvailable is a state of Part.\n\nReceivingOrder consumes Order.\nReceivingOrder creates ProcessInstance.\n\nReviewingOrder handles ProcessInstance.\nReviewingOrder changes ProcessInstance to Rejected.\nReviewingOrder changes ProcessInstance to Accepted.\n\nFinishingProcess consumes ProcessInstance.\nRejected initiates FinishingProcess.\n\nInformingDepartments consumes Accepted.\n\nProcessingPartList is initiated by InformingDepartments.\nProcessingPartList handles Part.\n\nReservingPart is initiated by ProcessingPartList.\nReservingPart handles Part.\nReservingPart consumes Available.\n\nBackOrderingPart is initiated by ProcessingPartList.\nBackOrderingPart handles Part.\nBackOrderingPart consumes NotAvailable.\n\nPreparingAssembly is initiated by InformingDepartments.\nPreparingAssembly handles Bicycle.\n\nAssemblingBicycle requires PreparingAssembly.\nAssemblingBicycle requires ProcessingPartList.\nAssemblingBicycle creates Bicycle.\n\nShippingBicycle handles Bicycle.\nShippingBicycle consumes ProcessInstance.\nShippingBicycle initiates FinishingProcess.",
+   "opl": "Order is an object.\nBicycle is an object.\nPart is an object.\nProcessInstance is an object.\n\nReceivingOrder is a process.\nReviewingOrder is a process.\nFinishingProcess is a process.\nInformingDepartments is a process.\nProcessingPartList is a process.\nReservingPart is a process.\nBackOrderingPart is a process.\nPreparingAssembly is a process.\nAssemblingBicycle is a process.\nShippingBicycle is a process.\n\nRejected is a state of ProcessInstance.\nAccepted is a state of ProcessInstance.\nAvailable is a state of Part.\nNotAvailable is a state of Part.\n\nReceivingOrder consumes Order.\nReceivingOrder creates ProcessInstance.\n\nReviewingOrder handles ProcessInstance.\nReviewingOrder changes ProcessInstance to Rejected.\nReviewingOrder changes ProcessInstance to Accepted.\n\nFinishingProcess consumes ProcessInstance.\nRejected initiates FinishingProcess.\n\nInformingDepartments consumes Accepted.\n\nProcessingPartList is initiated by InformingDepartments.\nProcessingPartList handles Part.\n\nReservingPart is initiated by ProcessingPartList.\nReservingPart handles Part.\nReservingPart consumes Available.\n\nBackOrderingPart is initiated by ProcessingPartList.\nBackOrderingPart handles Part.\nBackOrderingPart consumes NotAvailable.\n\nPreparingAssembly is initiated by InformingDepartments.\nPreparingAssembly handles Bicycle.\n\nAssemblingBicycle requires PreparingAssembly.\nAssemblingBicycle requires ProcessingPartList.\nAssemblingBicycle creates Bicycle.\n\nShippingBicycle handles Bicycle.\nShippingBicycle consumes ProcessInstance.\nShippingBicycle initiates FinishingProcess.",
+   "report": {
+    "sentences": 42,
+    "unreadable": 2,
+    "E": 15,
+    "W": 4,
+    "I": 6,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "ReceivingOrder is a process",
+      "message": "Process name \"ReceivingOrder\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "FinishingProcess is a process",
+      "message": "Process name \"FinishingProcess\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "InformingDepartments is a process",
+      "message": "Process name \"InformingDepartments\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 14,
+      "column": 1,
+      "sentence": "AssemblingBicycle is a process",
+      "message": "Process name \"AssemblingBicycle\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-8-010",
+      "severity": "E",
+      "line": 22,
+      "column": 1,
+      "sentence": "ReceivingOrder consumes Order",
+      "message": "\"ReceivingOrder\" has no output: it yields, affects or uses nothing after it completes.",
+      "iso": "8.2.2",
+      "hint": "Add what \"ReceivingOrder\" yields or changes."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 25,
+      "column": 1,
+      "sentence": "ReviewingOrder handles ProcessInstance",
+      "message": "\"ProcessInstance\" is used as an object in \"ProcessInstance is an object\" (line 4) and as a process in \"ReviewingOrder handles ProcessInstance\" (line 25); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 25,
+      "column": 1,
+      "sentence": "ReviewingOrder handles ProcessInstance",
+      "message": "\"ReviewingOrder\" is used as an object in \"ReviewingOrder handles ProcessInstance\" (line 25) and as a process in \"ReviewingOrder is a process\" (line 7); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 26,
+      "column": 43,
+      "sentence": "ReviewingOrder changes ProcessInstance to Rejected",
+      "message": "State \"Rejected\" in \"ReviewingOrder changes ProcessInstance to Rejected\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"ReviewingOrder changes ProcessInstance to rejected\"."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 27,
+      "column": 43,
+      "sentence": "ReviewingOrder changes ProcessInstance to Accepted",
+      "message": "State \"Accepted\" in \"ReviewingOrder changes ProcessInstance to Accepted\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"ReviewingOrder changes ProcessInstance to accepted\"."
+     },
+     {
+      "code": "OPM-8-010",
+      "severity": "E",
+      "line": 29,
+      "column": 1,
+      "sentence": "FinishingProcess consumes ProcessInstance",
+      "message": "\"FinishingProcess\" has no output: it yields, affects or uses nothing after it completes.",
+      "iso": "8.2.2",
+      "hint": "Add what \"FinishingProcess\" yields or changes."
+     },
+     {
+      "code": "OPM-8-010",
+      "severity": "E",
+      "line": 32,
+      "column": 1,
+      "sentence": "InformingDepartments consumes Accepted",
+      "message": "\"InformingDepartments\" has no output: it yields, affects or uses nothing after it completes.",
+      "iso": "8.2.2",
+      "hint": "Add what \"InformingDepartments\" yields or changes."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 35,
+      "column": 1,
+      "sentence": "ProcessingPartList handles Part",
+      "message": "\"Part\" is used as an object in \"Part is an object\" (line 3) and as a process in \"ProcessingPartList handles Part\" (line 35); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 35,
+      "column": 1,
+      "sentence": "ProcessingPartList handles Part",
+      "message": "\"ProcessingPartList\" is used as an object in \"ProcessingPartList handles Part\" (line 35) and as a process in \"ProcessingPartList is a process\" (line 10); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 38,
+      "column": 1,
+      "sentence": "ReservingPart handles Part",
+      "message": "Links with AND semantics in separate sentences: \"ReservingPart handles Part\" and the sentence on line 35 (\"ProcessingPartList handles Part\") both give agent (handles) links of \"Part\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ProcessingPartList and ReservingPart handle Part.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 38,
+      "column": 1,
+      "sentence": "ReservingPart handles Part",
+      "message": "\"ReservingPart\" is used as an object in \"ReservingPart handles Part\" (line 38) and as a process in \"ReservingPart is a process\" (line 11); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 42,
+      "column": 1,
+      "sentence": "BackOrderingPart handles Part",
+      "message": "Links with AND semantics in separate sentences: \"BackOrderingPart handles Part\" and the sentence on line 35 (\"ProcessingPartList handles Part\") both give agent (handles) links of \"Part\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ProcessingPartList and BackOrderingPart handle Part.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 42,
+      "column": 1,
+      "sentence": "BackOrderingPart handles Part",
+      "message": "\"BackOrderingPart\" is used as an object in \"BackOrderingPart handles Part\" (line 42) and as a process in \"BackOrderingPart is a process\" (line 12); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 46,
+      "column": 1,
+      "sentence": "PreparingAssembly handles Bicycle",
+      "message": "\"Bicycle\" is used as an object in \"Bicycle is an object\" (line 2) and as a process in \"PreparingAssembly handles Bicycle\" (line 46); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 46,
+      "column": 1,
+      "sentence": "PreparingAssembly handles Bicycle",
+      "message": "\"PreparingAssembly\" is used as an object in \"PreparingAssembly handles Bicycle\" (line 46) and as a process in \"PreparingAssembly is a process\" (line 13); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 48,
+      "column": 1,
+      "sentence": "AssemblingBicycle requires PreparingAssembly",
+      "message": "\"AssemblingBicycle\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"AssemblingBicycle\" creates, uses up or changes, e.g. \"AssemblingBicycle yields <Object>.\""
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 49,
+      "column": 1,
+      "sentence": "AssemblingBicycle requires ProcessingPartList",
+      "message": "Links with AND semantics in separate sentences: \"AssemblingBicycle requires ProcessingPartList\" and the sentence on line 48 (\"AssemblingBicycle requires PreparingAssembly\") both give instrument (requires) links of \"AssemblingBicycle\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"AssemblingBicycle requires PreparingAssembly and ProcessingPartList.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 52,
+      "column": 1,
+      "sentence": "ShippingBicycle handles Bicycle",
+      "message": "Links with AND semantics in separate sentences: \"ShippingBicycle handles Bicycle\" and the sentence on line 46 (\"PreparingAssembly handles Bicycle\") both give agent (handles) links of \"Bicycle\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"PreparingAssembly and ShippingBicycle handle Bicycle.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 52,
+      "column": 1,
+      "sentence": "ShippingBicycle handles Bicycle",
+      "message": "\"ShippingBicycle\" is used as an object in \"ShippingBicycle handles Bicycle\" (line 52) and as a process in \"ShippingBicycle is a process\" (line 15); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "kind": "repair",
+   "seconds": 35.1,
+   "usage": {
+    "input": 2166,
+    "output": 359,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Order is an object.\nBicycle is an object.\nPart is an object.\nProcessInstance is an object.\n\nReceivingOrder is a process.\nReviewingOrder is a process.\nFinishingProcess is a process.\nInformingDepartments is a process.\nProcessingPartList is a process.\nReservingPart is a process.\nBackOrderingPart is a process.\nPreparingAssembly is a process.\nAssemblingBicycle is a process.\nShippingBicycle is a process.\n\nrejected is a state of ProcessInstance.\naccepted is a state of ProcessInstance.\navailable is a state of Part.\nnotAvailable is a state of Part.\n\nReceivingOrder consumes Order.\nReceivingOrder creates ProcessInstance.\n\nReviewingOrder affects ProcessInstance.\nReviewingOrder changes ProcessInstance to rejected.\nReviewingOrder changes ProcessInstance to accepted.\n\nFinishingProcess consumes ProcessInstance.\nFinishingProcess yields Order.\n\nrejected initiates FinishingProcess.\n\nInformingDepartments affects ProcessInstance.\naccepted initiates InformingDepartments.\n\nProcessingPartList is initiated by InformingDepartments.\nProcessingPartList affects Part.\n\nReservingPart is initiated by ProcessingPartList.\nReservingPart affects Part.\nReservingPart changes Part to available.\n\nBackOrderingPart is initiated by ProcessingPartList.\nBackOrderingPart affects Part.\nBackOrderingPart changes Part to notAvailable.\n\nPreparingAssembly is initiated by InformingDepartments.\nPreparingAssembly affects Bicycle.\n\nAssemblingBicycle requires PreparingAssembly.\nAssemblingBicycle requires ProcessingPartList.\nAssemblingBicycle creates Bicycle.\n\nShippingBicycle affects Bicycle.\nShippingBicycle consumes ProcessInstance.\nShippingBicycle initiates FinishingProcess.",
+   "opl": "Order is an object.\nBicycle is an object.\nPart is an object.\nProcessInstance is an object.\n\nReceivingOrder is a process.\nReviewingOrder is a process.\nFinishingProcess is a process.\nInformingDepartments is a process.\nProcessingPartList is a process.\nReservingPart is a process.\nBackOrderingPart is a process.\nPreparingAssembly is a process.\nAssemblingBicycle is a process.\nShippingBicycle is a process.\n\nrejected is a state of ProcessInstance.\naccepted is a state of ProcessInstance.\navailable is a state of Part.\nnotAvailable is a state of Part.\n\nReceivingOrder consumes Order.\nReceivingOrder creates ProcessInstance.\n\nReviewingOrder affects ProcessInstance.\nReviewingOrder changes ProcessInstance to rejected.\nReviewingOrder changes ProcessInstance to accepted.\n\nFinishingProcess consumes ProcessInstance.\nFinishingProcess yields Order.\n\nrejected initiates FinishingProcess.\n\nInformingDepartments affects ProcessInstance.\naccepted initiates InformingDepartments.\n\nProcessingPartList is initiated by InformingDepartments.\nProcessingPartList affects Part.\n\nReservingPart is initiated by ProcessingPartList.\nReservingPart affects Part.\nReservingPart changes Part to available.\n\nBackOrderingPart is initiated by ProcessingPartList.\nBackOrderingPart affects Part.\nBackOrderingPart changes Part to notAvailable.\n\nPreparingAssembly is initiated by InformingDepartments.\nPreparingAssembly affects Bicycle.\n\nAssemblingBicycle requires PreparingAssembly.\nAssemblingBicycle requires ProcessingPartList.\nAssemblingBicycle creates Bicycle.\n\nShippingBicycle affects Bicycle.\nShippingBicycle consumes ProcessInstance.\nShippingBicycle initiates FinishingProcess.",
+   "report": {
+    "sentences": 44,
+    "unreadable": 6,
+    "E": 15,
+    "W": 8,
+    "I": 5,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-9-036) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "ReceivingOrder is a process",
+      "message": "Process name \"ReceivingOrder\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "ReviewingOrder is a process",
+      "message": "Process name \"ReviewingOrder\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "FinishingProcess is a process",
+      "message": "Process name \"FinishingProcess\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "InformingDepartments is a process",
+      "message": "Process name \"InformingDepartments\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "ReservingPart is a process",
+      "message": "Process name \"ReservingPart\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 12,
+      "column": 1,
+      "sentence": "BackOrderingPart is a process",
+      "message": "Process name \"BackOrderingPart\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 14,
+      "column": 1,
+      "sentence": "AssemblingBicycle is a process",
+      "message": "Process name \"AssemblingBicycle\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 15,
+      "column": 1,
+      "sentence": "ShippingBicycle is a process",
+      "message": "Process name \"ShippingBicycle\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 21,
+      "sentence": "rejected is a state of ProcessInstance",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"of ProcessInstance\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 21,
+      "sentence": "accepted is a state of ProcessInstance",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"of ProcessInstance\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 22,
+      "sentence": "available is a state of Part",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"of Part\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 25,
+      "sentence": "notAvailable is a state of Part",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"of Part\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-8-010",
+      "severity": "E",
+      "line": 22,
+      "column": 1,
+      "sentence": "ReceivingOrder consumes Order",
+      "message": "\"ReceivingOrder\" has no output: it yields, affects or uses nothing after it completes.",
+      "iso": "8.2.2",
+      "hint": "Add what \"ReceivingOrder\" yields or changes."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 23,
+      "column": 1,
+      "sentence": "ReceivingOrder creates ProcessInstance",
+      "message": "Link not possible: \"ReceivingOrder creates ProcessInstance\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "A process that creates an object is a result link, not a structural one: \"ReceivingOrder yields ProcessInstance.\""
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 26,
+      "column": 1,
+      "sentence": "ReviewingOrder changes ProcessInstance to rejected",
+      "message": "\"ProcessInstance\" is linked to \"ReviewingOrder\" twice (effect in line 25, effect in line 26, effect in line 27); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only affects it: \"ReviewingOrder affects ProcessInstance.\" (with \"changes ... from ... to ...\" only between declared states of the object)."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 27,
+      "column": 1,
+      "sentence": "ReviewingOrder changes ProcessInstance to accepted",
+      "message": "Links with AND semantics in separate sentences: \"ReviewingOrder changes ProcessInstance to accepted\" and the sentence on line 26 (\"ReviewingOrder changes ProcessInstance to rejected\") both give change (changes) links of \"ReviewingOrder\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ReviewingOrder changes ProcessInstance to rejected and ProcessInstance to accepted.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 36,
+      "sentence": "rejected initiates FinishingProcess",
+      "message": "Not a valid OPL sentence: reading stopped at column 36, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 40,
+      "sentence": "accepted initiates InformingDepartments",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 42,
+      "column": 1,
+      "sentence": "ReservingPart changes Part to available",
+      "message": "\"Part\" is linked to \"ReservingPart\" twice (effect in line 41, effect in line 42); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only affects it: \"ReservingPart affects Part.\" (with \"changes ... from ... to ...\" only between declared states of the object)."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 46,
+      "column": 1,
+      "sentence": "BackOrderingPart changes Part to notAvailable",
+      "message": "\"Part\" is linked to \"BackOrderingPart\" twice (effect in line 45, effect in line 46); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only affects it: \"BackOrderingPart affects Part.\" (with \"changes ... from ... to ...\" only between declared states of the object)."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 51,
+      "column": 1,
+      "sentence": "AssemblingBicycle requires PreparingAssembly",
+      "message": "\"PreparingAssembly\" is used as an object in \"AssemblingBicycle requires PreparingAssembly\" (line 51) and as a process in \"PreparingAssembly is a process\" (line 13); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 51,
+      "column": 1,
+      "sentence": "AssemblingBicycle requires PreparingAssembly",
+      "message": "\"AssemblingBicycle\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"AssemblingBicycle\" creates, uses up or changes, e.g. \"AssemblingBicycle yields <Object>.\""
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 52,
+      "column": 1,
+      "sentence": "AssemblingBicycle requires ProcessingPartList",
+      "message": "Links with AND semantics in separate sentences: \"AssemblingBicycle requires ProcessingPartList\" and the sentence on line 51 (\"AssemblingBicycle requires PreparingAssembly\") both give instrument (requires) links of \"AssemblingBicycle\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"AssemblingBicycle requires PreparingAssembly and ProcessingPartList.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 52,
+      "column": 1,
+      "sentence": "AssemblingBicycle requires ProcessingPartList",
+      "message": "\"ProcessingPartList\" is used as an object in \"AssemblingBicycle requires ProcessingPartList\" (line 52) and as a process in \"ProcessingPartList is a process\" (line 10); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 53,
+      "column": 1,
+      "sentence": "AssemblingBicycle creates Bicycle",
+      "message": "Link not possible: \"AssemblingBicycle creates Bicycle\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "A process that creates an object is a result link, not a structural one: \"AssemblingBicycle yields Bicycle.\""
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "kind": "repair",
+   "seconds": 33.7,
+   "usage": {
+    "input": 2088,
+    "output": 342,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nOrder is an object.\nBicycle is an object.\nPart is an object.\nProcessInstance is an object.\n\nReceivingOrder is a process.\nReviewingOrder is a process.\nFinishingProcess is a process.\nInformingDepartments is a process.\nProcessingPartList is a process.\nReservingPart is a process.\nBackOrderingPart is a process.\nPreparingAssembly is a process.\nAssemblingBicycle is a process.\nShippingBicycle is a process.\n\nrejected is a state of ProcessInstance.\naccepted is a state of ProcessInstance.\navailable is a state of Part.\nnotAvailable is a state of Part.\n\nReceivingOrder consumes Order.\nReceivingOrder yields ProcessInstance.\n\nReviewingOrder changes ProcessInstance to rejected.\nReviewingOrder changes ProcessInstance to accepted.\n\nFinishingProcess consumes ProcessInstance.\n\nrejected initiates FinishingProcess.\n\naccepted initiates InformingDepartments.\nInformingDepartments affects ProcessInstance.\n\nProcessingPartList is initiated by InformingDepartments.\nProcessingPartList affects Part.\n\nReservingPart is initiated by ProcessingPartList.\nReservingPart changes Part to available.\n\nBackOrderingPart is initiated by ProcessingPartList.\nBackOrderingPart changes Part to notAvailable.\n\nPreparingAssembly is initiated by InformingDepartments.\nPreparingAssembly affects Bicycle.\n\nAssemblingBicycle is initiated by PreparingAssembly.\nAssemblingBicycle is initiated by ProcessingPartList.\nAssemblingBicycle yields Bicycle.\n\nShippingBicycle affects Bicycle.\nShippingBicycle consumes ProcessInstance.\nShippingBicycle initiates FinishingProcess.\n</opl>",
+   "opl": "<opl>\nOrder is an object.\nBicycle is an object.\nPart is an object.\nProcessInstance is an object.\n\nReceivingOrder is a process.\nReviewingOrder is a process.\nFinishingProcess is a process.\nInformingDepartments is a process.\nProcessingPartList is a process.\nReservingPart is a process.\nBackOrderingPart is a process.\nPreparingAssembly is a process.\nAssemblingBicycle is a process.\nShippingBicycle is a process.\n\nrejected is a state of ProcessInstance.\naccepted is a state of ProcessInstance.\navailable is a state of Part.\nnotAvailable is a state of Part.\n\nReceivingOrder consumes Order.\nReceivingOrder yields ProcessInstance.\n\nReviewingOrder changes ProcessInstance to rejected.\nReviewingOrder changes ProcessInstance to accepted.\n\nFinishingProcess consumes ProcessInstance.\n\nrejected initiates FinishingProcess.\n\naccepted initiates InformingDepartments.\nInformingDepartments affects ProcessInstance.\n\nProcessingPartList is initiated by InformingDepartments.\nProcessingPartList affects Part.\n\nReservingPart is initiated by ProcessingPartList.\nReservingPart changes Part to available.\n\nBackOrderingPart is initiated by ProcessingPartList.\nBackOrderingPart changes Part to notAvailable.\n\nPreparingAssembly is initiated by InformingDepartments.\nPreparingAssembly affects Bicycle.\n\nAssemblingBicycle is initiated by PreparingAssembly.\nAssemblingBicycle is initiated by ProcessingPartList.\nAssemblingBicycle yields Bicycle.\n\nShippingBicycle affects Bicycle.\nShippingBicycle consumes ProcessInstance.\nShippingBicycle initiates FinishingProcess.\n</opl>",
+   "report": {
+    "sentences": 42,
+    "unreadable": 8,
+    "E": 9,
+    "W": 10,
+    "I": 4,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-8-010, OPM-9-036) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "ReceivingOrder is a process",
+      "message": "Process name \"ReceivingOrder\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "ReviewingOrder is a process",
+      "message": "Process name \"ReviewingOrder\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "FinishingProcess is a process",
+      "message": "Process name \"FinishingProcess\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "InformingDepartments is a process",
+      "message": "Process name \"InformingDepartments\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "ProcessingPartList is a process",
+      "message": "Process name \"ProcessingPartList\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 12,
+      "column": 1,
+      "sentence": "ReservingPart is a process",
+      "message": "Process name \"ReservingPart\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 13,
+      "column": 1,
+      "sentence": "BackOrderingPart is a process",
+      "message": "Process name \"BackOrderingPart\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 14,
+      "column": 1,
+      "sentence": "PreparingAssembly is a process",
+      "message": "Process name \"PreparingAssembly\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 15,
+      "column": 1,
+      "sentence": "AssemblingBicycle is a process",
+      "message": "Process name \"AssemblingBicycle\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 16,
+      "column": 1,
+      "sentence": "ShippingBicycle is a process",
+      "message": "Process name \"ShippingBicycle\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 21,
+      "sentence": "rejected is a state of ProcessInstance",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"of ProcessInstance\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 21,
+      "sentence": "accepted is a state of ProcessInstance",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"of ProcessInstance\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 22,
+      "sentence": "available is a state of Part",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"of Part\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 25,
+      "sentence": "notAvailable is a state of Part",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"of Part\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 27,
+      "column": 1,
+      "sentence": "ReviewingOrder changes ProcessInstance to accepted",
+      "message": "Links with AND semantics in separate sentences: \"ReviewingOrder changes ProcessInstance to accepted\" and the sentence on line 26 (\"ReviewingOrder changes ProcessInstance to rejected\") both give change (changes) links of \"ReviewingOrder\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ReviewingOrder changes ProcessInstance to rejected and ProcessInstance to accepted.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 36,
+      "sentence": "rejected initiates FinishingProcess",
+      "message": "Not a valid OPL sentence: reading stopped at column 36, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 40,
+      "sentence": "accepted initiates InformingDepartments",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-8-008",
+      "severity": "E",
+      "line": 48,
+      "column": 1,
+      "sentence": "AssemblingBicycle is initiated by PreparingAssembly",
+      "message": "\"AssemblingBicycle\" has no input: nothing is consumed, affected, or needed by it.",
+      "iso": "8.2.2",
+      "hint": "Add what \"AssemblingBicycle\" needs or works on, e.g. \"<Agent> handles AssemblingBicycle.\" or \"AssemblingBicycle requires <Instrument>.\""
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "kind": "repair",
+   "seconds": 32.3,
+   "usage": {
+    "input": 1278,
+    "output": 342,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Order is an object.\nBicycle is an object.\nPart is an object.\nProcessInstance is an object.\n\nReceivingOrder is a process.\nReviewingOrder is a process.\nFinishingProcess is a process.\nInformingDepartments is a process.\nProcessingPartList is a process.\nReservingPart is a process.\nBackOrderingPart is a process.\nPreparingAssembly is a process.\nAssemblingBicycle is a process.\nShippingBicycle is a process.\n\nProcessInstance rejected is a state.\nProcessInstance accepted is a state.\nPart available is a state.\nPart notAvailable is a state.\n\nReceivingOrder consumes Order.\nReceivingOrder yields ProcessInstance.\n\nReviewingOrder changes ProcessInstance to rejected.\nReviewingOrder changes ProcessInstance to accepted.\n\nFinishingProcess consumes ProcessInstance.\n\nProcessInstance rejected initiates FinishingProcess.\n\nProcessInstance accepted initiates InformingDepartments.\nInformingDepartments affects ProcessInstance.\n\nProcessingPartList is initiated by InformingDepartments.\nProcessingPartList affects Part.\n\nReservingPart is initiated by ProcessingPartList.\nReservingPart changes Part to available.\n\nBackOrderingPart is initiated by ProcessingPartList.\nBackOrderingPart changes Part to notAvailable.\n\nPreparingAssembly is initiated by InformingDepartments.\nPreparingAssembly affects Bicycle.\n\nAssemblingBicycle is initiated by PreparingAssembly.\nAssemblingBicycle is initiated by ProcessingPartList.\nAssemblingBicycle yields Bicycle.\nAssemblingBicycle affects Part.\n\nShippingBicycle affects Bicycle.\nShippingBicycle consumes ProcessInstance.\nShippingBicycle initiates FinishingProcess.",
+   "opl": "Order is an object.\nBicycle is an object.\nPart is an object.\nProcessInstance is an object.\n\nReceivingOrder is a process.\nReviewingOrder is a process.\nFinishingProcess is a process.\nInformingDepartments is a process.\nProcessingPartList is a process.\nReservingPart is a process.\nBackOrderingPart is a process.\nPreparingAssembly is a process.\nAssemblingBicycle is a process.\nShippingBicycle is a process.\n\nProcessInstance rejected is a state.\nProcessInstance accepted is a state.\nPart available is a state.\nPart notAvailable is a state.\n\nReceivingOrder consumes Order.\nReceivingOrder yields ProcessInstance.\n\nReviewingOrder changes ProcessInstance to rejected.\nReviewingOrder changes ProcessInstance to accepted.\n\nFinishingProcess consumes ProcessInstance.\n\nProcessInstance rejected initiates FinishingProcess.\n\nProcessInstance accepted initiates InformingDepartments.\nInformingDepartments affects ProcessInstance.\n\nProcessingPartList is initiated by InformingDepartments.\nProcessingPartList affects Part.\n\nReservingPart is initiated by ProcessingPartList.\nReservingPart changes Part to available.\n\nBackOrderingPart is initiated by ProcessingPartList.\nBackOrderingPart changes Part to notAvailable.\n\nPreparingAssembly is initiated by InformingDepartments.\nPreparingAssembly affects Bicycle.\n\nAssemblingBicycle is initiated by PreparingAssembly.\nAssemblingBicycle is initiated by ProcessingPartList.\nAssemblingBicycle yields Bicycle.\nAssemblingBicycle affects Part.\n\nShippingBicycle affects Bicycle.\nShippingBicycle consumes ProcessInstance.\nShippingBicycle initiates FinishingProcess.",
+   "report": {
+    "sentences": 41,
+    "unreadable": 4,
+    "E": 7,
+    "W": 10,
+    "I": 4,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-9-036) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "ReceivingOrder is a process",
+      "message": "Process name \"ReceivingOrder\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "ReviewingOrder is a process",
+      "message": "Process name \"ReviewingOrder\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "FinishingProcess is a process",
+      "message": "Process name \"FinishingProcess\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "InformingDepartments is a process",
+      "message": "Process name \"InformingDepartments\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "ProcessingPartList is a process",
+      "message": "Process name \"ProcessingPartList\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "ReservingPart is a process",
+      "message": "Process name \"ReservingPart\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 12,
+      "column": 1,
+      "sentence": "BackOrderingPart is a process",
+      "message": "Process name \"BackOrderingPart\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 13,
+      "column": 1,
+      "sentence": "PreparingAssembly is a process",
+      "message": "Process name \"PreparingAssembly\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 14,
+      "column": 1,
+      "sentence": "AssemblingBicycle is a process",
+      "message": "Process name \"AssemblingBicycle\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 15,
+      "column": 1,
+      "sentence": "ShippingBicycle is a process",
+      "message": "Process name \"ShippingBicycle\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 17,
+      "column": 36,
+      "sentence": "ProcessInstance rejected is a state",
+      "message": "Name \"rejected\" in \"ProcessInstance rejected is a state\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"ProcessInstance Rejected is a state\"."
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 18,
+      "column": 36,
+      "sentence": "ProcessInstance accepted is a state",
+      "message": "Name \"accepted\" in \"ProcessInstance accepted is a state\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"ProcessInstance Accepted is a state\"."
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 19,
+      "column": 26,
+      "sentence": "Part available is a state",
+      "message": "Name \"available\" in \"Part available is a state\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Part Available is a state\"."
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 20,
+      "column": 29,
+      "sentence": "Part notAvailable is a state",
+      "message": "Name \"notAvailable\" in \"Part notAvailable is a state\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Part NotAvailable is a state\"."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 26,
+      "column": 1,
+      "sentence": "ReviewingOrder changes ProcessInstance to accepted",
+      "message": "Links with AND semantics in separate sentences: \"ReviewingOrder changes ProcessInstance to accepted\" and the sentence on line 25 (\"ReviewingOrder changes ProcessInstance to rejected\") both give change (changes) links of \"ReviewingOrder\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ReviewingOrder changes ProcessInstance to rejected and ProcessInstance to accepted.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-8-010",
+      "severity": "E",
+      "line": 28,
+      "column": 1,
+      "sentence": "FinishingProcess consumes ProcessInstance",
+      "message": "\"FinishingProcess\" has no output: it yields, affects or uses nothing after it completes.",
+      "iso": "8.2.2",
+      "hint": "Add what \"FinishingProcess\" yields or changes."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 30,
+      "column": 1,
+      "sentence": "ProcessInstance rejected initiates FinishingProcess",
+      "message": "Link not possible: \"ProcessInstance rejected initiates FinishingProcess\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 32,
+      "column": 1,
+      "sentence": "ProcessInstance accepted initiates InformingDepartments",
+      "message": "Link not possible: \"ProcessInstance accepted initiates InformingDepartments\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     }
+    ]
+   }
+  }
+ ],
+ "model_file": {
+  "publisher": "unsloth",
+  "key": "gemma-4-31b-it",
+  "format": "gguf",
+  "quantization": "Q4_K_M",
+  "size_bytes": 18323733440
+ },
+ "finished": "2026-12-13T20:25:03",
+ "calls_to_pass": null
+}

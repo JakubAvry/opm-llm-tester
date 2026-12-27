@@ -1,0 +1,1763 @@
+{
+ "model": "gemma4-31b",
+ "model_id": "gemma-4-31b-it",
+ "provider": "local",
+ "settings": {},
+ "quant": "Q4_K_M",
+ "load": {
+  "context_length": 32768,
+  "gpu": "max",
+  "parallel": 1
+ },
+ "style": "bare",
+ "document": "case16",
+ "repetition": 1,
+ "prompt_sha256": "48c47d4079719418",
+ "validator": "2.0.2",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "gcp1",
+ "started": "2026-12-13T20:27:57",
+ "status": "failed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 31.2,
+   "usage": {
+    "input": 620,
+    "output": 350,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Object Invoice\nObject Docket\nObject Supplier\nObject CostCenterManager\nObject CommercialManager\nObject Board\nObject AccountingEmployee\nObject Secretariat\nProcess ReceiveInvoice\nProcess VisualInspection\nProcess CreateInvoiceInstance\nProcess AssignCostCenters\nProcess ReviewInvoiceContent\nProcess ClarifyWithVendor\nProcess CommercialAudit\nProcess GivePaymentInstructions\nState Received\nState Accurate\nState Rejected\nState Approved\n\nSecretariat handles ReceiveInvoice\nReceiveInvoice consumes Invoice\nReceiveInvoice creates Invoice [Received]\n\nSecretariat handles VisualInspection\nVisualInspection consumes Invoice [Received]\nVisualInspection creates Invoice [Received]\n\nAccountingEmployee handles CreateInvoiceInstance\nCreateInvoiceInstance consumes Invoice [Received]\nCreateInvoiceInstance creates Invoice\n\nAccountingEmployee handles AssignCostCenters\nAssignCostCenters consumes Invoice\nAssignCostCenters creates Docket\n\nCostCenterManager handles ReviewInvoiceContent\nReviewInvoiceContent consumes Invoice\nReviewInvoiceContent consumes Docket\nReviewInvoiceContent creates Invoice [Accurate]\nReviewInvoiceContent creates Docket [Accurate]\nReviewInvoiceContent creates Invoice [Rejected]\nReviewInvoiceContent creates Docket [Rejected]\n\nAccountingEmployee handles ClarifyWithVendor\nClarifyWithVendor consumes Invoice [Rejected]\nClarifyWithVendor consumes Docket [Rejected]\nClarifyWithVendor consumes Supplier\nClarifyWithVendor creates Invoice [Received]\n\nCommercialManager handles CommercialAudit\nCommercialAudit consumes Invoice [Accurate]\nCommercialAudit consumes Docket [Accurate]\nCommercialAudit creates Invoice [Approved]\n\nBoard handles CommercialAudit\nCommercialAudit consumes Invoice [Approved] if (amount > 20 EUR)\nCommercialAudit creates Invoice [Approved]\n\nAccountingEmployee handles GivePaymentInstructions\nGivePaymentInstructions consumes Invoice [Approved]\nGivePaymentInstructions creates Invoice [Approved]",
+   "opl": "Object Invoice\nObject Docket\nObject Supplier\nObject CostCenterManager\nObject CommercialManager\nObject Board\nObject AccountingEmployee\nObject Secretariat\nProcess ReceiveInvoice\nProcess VisualInspection\nProcess CreateInvoiceInstance\nProcess AssignCostCenters\nProcess ReviewInvoiceContent\nProcess ClarifyWithVendor\nProcess CommercialAudit\nProcess GivePaymentInstructions\nState Received\nState Accurate\nState Rejected\nState Approved\n\nSecretariat handles ReceiveInvoice\nReceiveInvoice consumes Invoice\nReceiveInvoice creates Invoice [Received]\n\nSecretariat handles VisualInspection\nVisualInspection consumes Invoice [Received]\nVisualInspection creates Invoice [Received]\n\nAccountingEmployee handles CreateInvoiceInstance\nCreateInvoiceInstance consumes Invoice [Received]\nCreateInvoiceInstance creates Invoice\n\nAccountingEmployee handles AssignCostCenters\nAssignCostCenters consumes Invoice\nAssignCostCenters creates Docket\n\nCostCenterManager handles ReviewInvoiceContent\nReviewInvoiceContent consumes Invoice\nReviewInvoiceContent consumes Docket\nReviewInvoiceContent creates Invoice [Accurate]\nReviewInvoiceContent creates Docket [Accurate]\nReviewInvoiceContent creates Invoice [Rejected]\nReviewInvoiceContent creates Docket [Rejected]\n\nAccountingEmployee handles ClarifyWithVendor\nClarifyWithVendor consumes Invoice [Rejected]\nClarifyWithVendor consumes Docket [Rejected]\nClarifyWithVendor consumes Supplier\nClarifyWithVendor creates Invoice [Received]\n\nCommercialManager handles CommercialAudit\nCommercialAudit consumes Invoice [Accurate]\nCommercialAudit consumes Docket [Accurate]\nCommercialAudit creates Invoice [Approved]\n\nBoard handles CommercialAudit\nCommercialAudit consumes Invoice [Approved] if (amount > 20 EUR)\nCommercialAudit creates Invoice [Approved]\n\nAccountingEmployee handles GivePaymentInstructions\nGivePaymentInstructions consumes Invoice [Approved]\nGivePaymentInstructions creates Invoice [Approved]",
+   "report": {
+    "sentences": 54,
+    "unreadable": 38,
+    "E": 40,
+    "W": 8,
+    "I": 5,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-8-002) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 15,
+      "sentence": "Object Invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 14,
+      "sentence": "Object Docket",
+      "message": "Not a valid OPL sentence: reading stopped at column 14, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 16,
+      "sentence": "Object Supplier",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 25,
+      "sentence": "Object CostCenterManager",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 25,
+      "sentence": "Object CommercialManager",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 13,
+      "sentence": "Object Board",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 26,
+      "sentence": "Object AccountingEmployee",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 19,
+      "sentence": "Object Secretariat",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 23,
+      "sentence": "Process ReceiveInvoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 25,
+      "sentence": "Process VisualInspection",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 30,
+      "sentence": "Process CreateInvoiceInstance",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 26,
+      "sentence": "Process AssignCostCenters",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 29,
+      "sentence": "Process ReviewInvoiceContent",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 26,
+      "sentence": "Process ClarifyWithVendor",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 24,
+      "sentence": "Process CommercialAudit",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 32,
+      "sentence": "Process GivePaymentInstructions",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 7,
+      "sentence": "State Received",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"Received\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 7,
+      "sentence": "State Accurate",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"Accurate\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 7,
+      "sentence": "State Rejected",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"Rejected\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 7,
+      "sentence": "State Approved",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"Approved\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 22,
+      "column": 1,
+      "sentence": "Secretariat handles ReceiveInvoice",
+      "message": "Process name \"ReceiveInvoice\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 32,
+      "sentence": "ReceiveInvoice creates Invoice [Received]",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"[Received]\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 26,
+      "column": 1,
+      "sentence": "Secretariat handles VisualInspection",
+      "message": "Process name \"VisualInspection\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-9-006",
+      "severity": "E",
+      "line": 27,
+      "column": 35,
+      "sentence": "VisualInspection consumes Invoice [Received]",
+      "message": "Not a valid consumption sentence: \"VisualInspection consumes Invoice [Received]\". Expected \"<Process> consumes <Object>.\" (reading stopped at column 35, near \"[Received]\"; expected ,, and, at, in, of).",
+      "iso": "9.1.2",
+      "hint": "The consuming process is the subject; the consumed object follows \"consumes\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 34,
+      "sentence": "VisualInspection creates Invoice [Received]",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \"[Received]\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 30,
+      "column": 1,
+      "sentence": "AccountingEmployee handles CreateInvoiceInstance",
+      "message": "Process name \"CreateInvoiceInstance\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-9-006",
+      "severity": "E",
+      "line": 31,
+      "column": 40,
+      "sentence": "CreateInvoiceInstance consumes Invoice [Received]",
+      "message": "Not a valid consumption sentence: \"CreateInvoiceInstance consumes Invoice [Received]\". Expected \"<Process> consumes <Object>.\" (reading stopped at column 40, near \"[Received]\"; expected ,, and, at, in, of).",
+      "iso": "9.1.2",
+      "hint": "The consuming process is the subject; the consumed object follows \"consumes\"."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 32,
+      "column": 1,
+      "sentence": "CreateInvoiceInstance creates Invoice",
+      "message": "Link not possible: \"CreateInvoiceInstance creates Invoice\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "A process that creates an object is a result link, not a structural one: \"CreateInvoiceInstance yields Invoice.\""
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 34,
+      "column": 1,
+      "sentence": "AccountingEmployee handles AssignCostCenters",
+      "message": "Process name \"AssignCostCenters\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 36,
+      "column": 1,
+      "sentence": "AssignCostCenters creates Docket",
+      "message": "Link not possible: \"AssignCostCenters creates Docket\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "A process that creates an object is a result link, not a structural one: \"AssignCostCenters yields Docket.\""
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 38,
+      "column": 1,
+      "sentence": "CostCenterManager handles ReviewInvoiceContent",
+      "message": "Process name \"ReviewInvoiceContent\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 40,
+      "column": 1,
+      "sentence": "ReviewInvoiceContent consumes Docket",
+      "message": "Links with AND semantics in separate sentences: \"ReviewInvoiceContent consumes Docket\" and the sentence on line 39 (\"ReviewInvoiceContent consumes Invoice\") both give consumption (consumes) links of \"ReviewInvoiceContent\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ReviewInvoiceContent consumes Invoice and Docket.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 38,
+      "sentence": "ReviewInvoiceContent creates Invoice [Accurate]",
+      "message": "Not a valid OPL sentence: reading stopped at column 38, near \"[Accurate]\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 37,
+      "sentence": "ReviewInvoiceContent creates Docket [Accurate]",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"[Accurate]\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 38,
+      "sentence": "ReviewInvoiceContent creates Invoice [Rejected]",
+      "message": "Not a valid OPL sentence: reading stopped at column 38, near \"[Rejected]\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 37,
+      "sentence": "ReviewInvoiceContent creates Docket [Rejected]",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"[Rejected]\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 46,
+      "column": 1,
+      "sentence": "AccountingEmployee handles ClarifyWithVendor",
+      "message": "Process name \"ClarifyWithVendor\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-9-006",
+      "severity": "E",
+      "line": 47,
+      "column": 36,
+      "sentence": "ClarifyWithVendor consumes Invoice [Rejected]",
+      "message": "Not a valid consumption sentence: \"ClarifyWithVendor consumes Invoice [Rejected]\". Expected \"<Process> consumes <Object>.\" (reading stopped at column 36, near \"[Rejected]\"; expected ,, and, at, in, of).",
+      "iso": "9.1.2",
+      "hint": "The consuming process is the subject; the consumed object follows \"consumes\"."
+     },
+     {
+      "code": "OPM-9-006",
+      "severity": "E",
+      "line": 48,
+      "column": 35,
+      "sentence": "ClarifyWithVendor consumes Docket [Rejected]",
+      "message": "Not a valid consumption sentence: \"ClarifyWithVendor consumes Docket [Rejected]\". Expected \"<Process> consumes <Object>.\" (reading stopped at column 35, near \"[Rejected]\"; expected ,, and, at, in, of).",
+      "iso": "9.1.2",
+      "hint": "The consuming process is the subject; the consumed object follows \"consumes\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 35,
+      "sentence": "ClarifyWithVendor creates Invoice [Received]",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"[Received]\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 52,
+      "column": 1,
+      "sentence": "CommercialManager handles CommercialAudit",
+      "message": "Process name \"CommercialAudit\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-9-006",
+      "severity": "E",
+      "line": 53,
+      "column": 34,
+      "sentence": "CommercialAudit consumes Invoice [Accurate]",
+      "message": "Not a valid consumption sentence: \"CommercialAudit consumes Invoice [Accurate]\". Expected \"<Process> consumes <Object>.\" (reading stopped at column 34, near \"[Accurate]\"; expected ,, and, at, in, of).",
+      "iso": "9.1.2",
+      "hint": "The consuming process is the subject; the consumed object follows \"consumes\"."
+     },
+     {
+      "code": "OPM-9-006",
+      "severity": "E",
+      "line": 54,
+      "column": 33,
+      "sentence": "CommercialAudit consumes Docket [Accurate]",
+      "message": "Not a valid consumption sentence: \"CommercialAudit consumes Docket [Accurate]\". Expected \"<Process> consumes <Object>.\" (reading stopped at column 33, near \"[Accurate]\"; expected ,, and, at, in, of).",
+      "iso": "9.1.2",
+      "hint": "The consuming process is the subject; the consumed object follows \"consumes\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 33,
+      "sentence": "CommercialAudit creates Invoice [Approved]",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, near \"[Approved]\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 57,
+      "column": 1,
+      "sentence": "Board handles CommercialAudit",
+      "message": "Links with AND semantics in separate sentences: \"Board handles CommercialAudit\" and the sentence on line 52 (\"CommercialManager handles CommercialAudit\") both give agent (handles) links of \"CommercialAudit\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"CommercialManager and Board handle CommercialAudit.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-9-006",
+      "severity": "E",
+      "line": 58,
+      "column": 34,
+      "sentence": "CommercialAudit consumes Invoice [Approved] if (amount > 20 EUR)",
+      "message": "Not a valid consumption sentence: \"CommercialAudit consumes Invoice [Approved] if (amount > 20 EUR)\". Expected \"<Process> consumes <Object>.\" (reading stopped at column 34, near \"[Approved] if (amount > 2\"; expected ,, and, at, in, of).",
+      "iso": "9.1.2",
+      "hint": "The consuming process is the subject; the consumed object follows \"consumes\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 33,
+      "sentence": "CommercialAudit creates Invoice [Approved]",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, near \"[Approved]\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 61,
+      "column": 1,
+      "sentence": "AccountingEmployee handles GivePaymentInstructions",
+      "message": "Process name \"GivePaymentInstructions\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-9-006",
+      "severity": "E",
+      "line": 62,
+      "column": 42,
+      "sentence": "GivePaymentInstructions consumes Invoice [Approved]",
+      "message": "Not a valid consumption sentence: \"GivePaymentInstructions consumes Invoice [Approved]\". Expected \"<Process> consumes <Object>.\" (reading stopped at column 42, near \"[Approved]\"; expected ,, and, at, in, of).",
+      "iso": "9.1.2",
+      "hint": "The consuming process is the subject; the consumed object follows \"consumes\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 41,
+      "sentence": "GivePaymentInstructions creates Invoice [Approved]",
+      "message": "Not a valid OPL sentence: reading stopped at column 41, near \"[Approved]\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 38.1,
+   "usage": {
+    "input": 3734,
+    "output": 373,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Invoice is object\nDocket is object\nSupplier is object\nCostCenterManager is object\nCommercialManager is object\nBoard is object\nAccountingEmployee is object\nSecretariat is object\n\nReceiveInvoice is process\nVisualInspection is process\nCreateInvoiceInstance is process\nAssignCostCenters is process\nReviewInvoiceContent is process\nClarifyWithVendor is process\nCommercialAudit is process\nGivePaymentInstructions is process\n\nReceived is state of Invoice\nAccurate is state of Invoice\nRejected is state of Invoice\nApproved is state of Invoice\n\nSecretariat handles ReceiveInvoice\nReceiveInvoice yields Invoice\nReceiveInvoice changes Invoice to Received\n\nSecretariat handles VisualInspection\nVisualInspection consumes Invoice\nVisualInspection yields Invoice\nVisualInspection changes Invoice to Received\n\nAccountingEmployee handles CreateInvoiceInstance\nCreateInvoiceInstance consumes Invoice\nCreateInvoiceInstance yields Invoice\n\nAccountingEmployee handles AssignCostCenters\nAssignCostCenters consumes Invoice\nAssignCostCenters yields Docket\n\nCostCenterManager handles ReviewInvoiceContent\nReviewInvoiceContent consumes Invoice\nReviewInvoiceContent consumes Docket\nReviewInvoiceContent yields Invoice\nReviewInvoiceContent yields Docket\nReviewInvoiceContent changes Invoice to Accurate\nReviewInvoiceContent changes Docket to Accurate\nReviewInvoiceContent changes Invoice to Rejected\nReviewInvoiceContent changes Docket to Rejected\n\nAccountingEmployee handles ClarifyWithVendor\nClarifyWithVendor consumes Invoice\nClarifyWithVendor consumes Docket\nClarifyWithVendor consumes Supplier\nClarifyWithVendor yields Invoice\nClarifyWithVendor changes Invoice to Received\n\nCommercialManager handles CommercialAudit\nCommercialAudit consumes Invoice\nCommercialAudit consumes Docket\nCommercialAudit yields Invoice\nCommercialAudit changes Invoice to Approved\n\nBoard handles CommercialAudit\nCommercialAudit consumes Invoice\nCommercialAudit yields Invoice\nCommercialAudit changes Invoice to Approved\n\nAccountingEmployee handles GivePaymentInstructions\nGivePaymentInstructions consumes Invoice\nGivePaymentInstructions yields Invoice\nGivePaymentInstructions changes Invoice to Approved",
+   "opl": "Invoice is object\nDocket is object\nSupplier is object\nCostCenterManager is object\nCommercialManager is object\nBoard is object\nAccountingEmployee is object\nSecretariat is object\n\nReceiveInvoice is process\nVisualInspection is process\nCreateInvoiceInstance is process\nAssignCostCenters is process\nReviewInvoiceContent is process\nClarifyWithVendor is process\nCommercialAudit is process\nGivePaymentInstructions is process\n\nReceived is state of Invoice\nAccurate is state of Invoice\nRejected is state of Invoice\nApproved is state of Invoice\n\nSecretariat handles ReceiveInvoice\nReceiveInvoice yields Invoice\nReceiveInvoice changes Invoice to Received\n\nSecretariat handles VisualInspection\nVisualInspection consumes Invoice\nVisualInspection yields Invoice\nVisualInspection changes Invoice to Received\n\nAccountingEmployee handles CreateInvoiceInstance\nCreateInvoiceInstance consumes Invoice\nCreateInvoiceInstance yields Invoice\n\nAccountingEmployee handles AssignCostCenters\nAssignCostCenters consumes Invoice\nAssignCostCenters yields Docket\n\nCostCenterManager handles ReviewInvoiceContent\nReviewInvoiceContent consumes Invoice\nReviewInvoiceContent consumes Docket\nReviewInvoiceContent yields Invoice\nReviewInvoiceContent yields Docket\nReviewInvoiceContent changes Invoice to Accurate\nReviewInvoiceContent changes Docket to Accurate\nReviewInvoiceContent changes Invoice to Rejected\nReviewInvoiceContent changes Docket to Rejected\n\nAccountingEmployee handles ClarifyWithVendor\nClarifyWithVendor consumes Invoice\nClarifyWithVendor consumes Docket\nClarifyWithVendor consumes Supplier\nClarifyWithVendor yields Invoice\nClarifyWithVendor changes Invoice to Received\n\nCommercialManager handles CommercialAudit\nCommercialAudit consumes Invoice\nCommercialAudit consumes Docket\nCommercialAudit yields Invoice\nCommercialAudit changes Invoice to Approved\n\nBoard handles CommercialAudit\nCommercialAudit consumes Invoice\nCommercialAudit yields Invoice\nCommercialAudit changes Invoice to Approved\n\nAccountingEmployee handles GivePaymentInstructions\nGivePaymentInstructions consumes Invoice\nGivePaymentInstructions yields Invoice\nGivePaymentInstructions changes Invoice to Approved",
+   "report": {
+    "sentences": 61,
+    "unreadable": 10,
+    "E": 25,
+    "W": 0,
+    "I": 9,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 24,
+      "column": 1,
+      "sentence": "Secretariat handles ReceiveInvoice",
+      "message": "\"ReceiveInvoice\" is used as an object in \"ReceiveInvoice is process\" (line 10) and as a process in \"Secretariat handles ReceiveInvoice\" (line 24); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 26,
+      "column": 35,
+      "sentence": "ReceiveInvoice changes Invoice to Received",
+      "message": "State \"Received\" in \"ReceiveInvoice changes Invoice to Received\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"ReceiveInvoice changes Invoice to received\"."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 28,
+      "column": 1,
+      "sentence": "Secretariat handles VisualInspection",
+      "message": "\"VisualInspection\" is used as an object in \"VisualInspection is process\" (line 11) and as a process in \"Secretariat handles VisualInspection\" (line 28); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-14-081",
+      "severity": "E",
+      "line": 30,
+      "column": 1,
+      "sentence": "VisualInspection yields Invoice",
+      "message": "Contradicting facts: \"VisualInspection consumes Invoice\" (line 29) and \"VisualInspection yields Invoice\" (line 30).",
+      "iso": "14.2.3",
+      "hint": "Keep the one that holds; if the object is consumed and created again, the process affects it."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 31,
+      "column": 37,
+      "sentence": "VisualInspection changes Invoice to Received",
+      "message": "State \"Received\" in \"VisualInspection changes Invoice to Received\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"VisualInspection changes Invoice to received\"."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 33,
+      "column": 1,
+      "sentence": "AccountingEmployee handles CreateInvoiceInstance",
+      "message": "\"CreateInvoiceInstance\" is used as an object in \"CreateInvoiceInstance is process\" (line 12) and as a process in \"AccountingEmployee handles CreateInvoiceInstance\" (line 33); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-14-081",
+      "severity": "E",
+      "line": 35,
+      "column": 1,
+      "sentence": "CreateInvoiceInstance yields Invoice",
+      "message": "Contradicting facts: \"CreateInvoiceInstance consumes Invoice\" (line 34) and \"CreateInvoiceInstance yields Invoice\" (line 35).",
+      "iso": "14.2.3",
+      "hint": "Keep the one that holds; if the object is consumed and created again, the process affects it."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 37,
+      "column": 1,
+      "sentence": "AccountingEmployee handles AssignCostCenters",
+      "message": "\"AssignCostCenters\" is used as an object in \"AssignCostCenters is process\" (line 13) and as a process in \"AccountingEmployee handles AssignCostCenters\" (line 37); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 41,
+      "column": 1,
+      "sentence": "CostCenterManager handles ReviewInvoiceContent",
+      "message": "\"ReviewInvoiceContent\" is used as an object in \"ReviewInvoiceContent is process\" (line 14) and as a process in \"CostCenterManager handles ReviewInvoiceContent\" (line 41); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 43,
+      "column": 1,
+      "sentence": "ReviewInvoiceContent consumes Docket",
+      "message": "Links with AND semantics in separate sentences: \"ReviewInvoiceContent consumes Docket\" and the sentence on line 42 (\"ReviewInvoiceContent consumes Invoice\") both give consumption (consumes) links of \"ReviewInvoiceContent\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ReviewInvoiceContent consumes Invoice and Docket.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-14-081",
+      "severity": "E",
+      "line": 44,
+      "column": 1,
+      "sentence": "ReviewInvoiceContent yields Invoice",
+      "message": "Contradicting facts: \"ReviewInvoiceContent consumes Invoice\" (line 42) and \"ReviewInvoiceContent yields Invoice\" (line 44).",
+      "iso": "14.2.3",
+      "hint": "Keep the one that holds; if the object is consumed and created again, the process affects it."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 45,
+      "column": 1,
+      "sentence": "ReviewInvoiceContent yields Docket",
+      "message": "Links with AND semantics in separate sentences: \"ReviewInvoiceContent yields Docket\" and the sentence on line 44 (\"ReviewInvoiceContent yields Invoice\") both give result (yields) links of \"ReviewInvoiceContent\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ReviewInvoiceContent yields Invoice and Docket.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-14-081",
+      "severity": "E",
+      "line": 45,
+      "column": 1,
+      "sentence": "ReviewInvoiceContent yields Docket",
+      "message": "Contradicting facts: \"ReviewInvoiceContent consumes Docket\" (line 43) and \"ReviewInvoiceContent yields Docket\" (line 45).",
+      "iso": "14.2.3",
+      "hint": "Keep the one that holds; if the object is consumed and created again, the process affects it."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 46,
+      "column": 41,
+      "sentence": "ReviewInvoiceContent changes Invoice to Accurate",
+      "message": "State \"Accurate\" in \"ReviewInvoiceContent changes Invoice to Accurate\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"ReviewInvoiceContent changes Invoice to accurate\"."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 47,
+      "column": 40,
+      "sentence": "ReviewInvoiceContent changes Docket to Accurate",
+      "message": "State \"Accurate\" in \"ReviewInvoiceContent changes Docket to Accurate\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"ReviewInvoiceContent changes Docket to accurate\"."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 48,
+      "column": 41,
+      "sentence": "ReviewInvoiceContent changes Invoice to Rejected",
+      "message": "State \"Rejected\" in \"ReviewInvoiceContent changes Invoice to Rejected\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"ReviewInvoiceContent changes Invoice to rejected\"."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 49,
+      "column": 40,
+      "sentence": "ReviewInvoiceContent changes Docket to Rejected",
+      "message": "State \"Rejected\" in \"ReviewInvoiceContent changes Docket to Rejected\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"ReviewInvoiceContent changes Docket to rejected\"."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 51,
+      "column": 1,
+      "sentence": "AccountingEmployee handles ClarifyWithVendor",
+      "message": "\"ClarifyWithVendor\" is used as an object in \"ClarifyWithVendor is process\" (line 15) and as a process in \"AccountingEmployee handles ClarifyWithVendor\" (line 51); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 53,
+      "column": 1,
+      "sentence": "ClarifyWithVendor consumes Docket",
+      "message": "Links with AND semantics in separate sentences: \"ClarifyWithVendor consumes Docket\" and the sentence on line 52 (\"ClarifyWithVendor consumes Invoice\") both give consumption (consumes) links of \"ClarifyWithVendor\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ClarifyWithVendor consumes Invoice and Docket.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 54,
+      "column": 1,
+      "sentence": "ClarifyWithVendor consumes Supplier",
+      "message": "Links with AND semantics in separate sentences: \"ClarifyWithVendor consumes Supplier\" and the sentence on line 52 (\"ClarifyWithVendor consumes Invoice\") both give consumption (consumes) links of \"ClarifyWithVendor\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ClarifyWithVendor consumes Invoice and Supplier.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-14-081",
+      "severity": "E",
+      "line": 55,
+      "column": 1,
+      "sentence": "ClarifyWithVendor yields Invoice",
+      "message": "Contradicting facts: \"ClarifyWithVendor consumes Invoice\" (line 52) and \"ClarifyWithVendor yields Invoice\" (line 55).",
+      "iso": "14.2.3",
+      "hint": "Keep the one that holds; if the object is consumed and created again, the process affects it."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 56,
+      "column": 38,
+      "sentence": "ClarifyWithVendor changes Invoice to Received",
+      "message": "State \"Received\" in \"ClarifyWithVendor changes Invoice to Received\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"ClarifyWithVendor changes Invoice to received\"."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 58,
+      "column": 1,
+      "sentence": "CommercialManager handles CommercialAudit",
+      "message": "\"CommercialAudit\" is used as an object in \"CommercialAudit is process\" (line 16) and as a process in \"CommercialManager handles CommercialAudit\" (line 58); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 60,
+      "column": 1,
+      "sentence": "CommercialAudit consumes Docket",
+      "message": "Links with AND semantics in separate sentences: \"CommercialAudit consumes Docket\" and the sentence on line 59 (\"CommercialAudit consumes Invoice\") both give consumption (consumes) links of \"CommercialAudit\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"CommercialAudit consumes Invoice and Docket.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-14-081",
+      "severity": "E",
+      "line": 61,
+      "column": 1,
+      "sentence": "CommercialAudit yields Invoice",
+      "message": "Contradicting facts: \"CommercialAudit consumes Invoice\" (line 59) and \"CommercialAudit yields Invoice\" (line 61).",
+      "iso": "14.2.3",
+      "hint": "Keep the one that holds; if the object is consumed and created again, the process affects it."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 62,
+      "column": 36,
+      "sentence": "CommercialAudit changes Invoice to Approved",
+      "message": "State \"Approved\" in \"CommercialAudit changes Invoice to Approved\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"CommercialAudit changes Invoice to approved\"."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 64,
+      "column": 1,
+      "sentence": "Board handles CommercialAudit",
+      "message": "Links with AND semantics in separate sentences: \"Board handles CommercialAudit\" and the sentence on line 58 (\"CommercialManager handles CommercialAudit\") both give agent (handles) links of \"CommercialAudit\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"CommercialManager and Board handle CommercialAudit.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 65,
+      "column": 1,
+      "sentence": "CommercialAudit consumes Invoice",
+      "message": "Links with AND semantics in separate sentences: \"CommercialAudit consumes Invoice\" and the sentence on line 60 (\"CommercialAudit consumes Docket\") both give consumption (consumes) links of \"CommercialAudit\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"CommercialAudit consumes Docket and Invoice.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 67,
+      "column": 36,
+      "sentence": "CommercialAudit changes Invoice to Approved",
+      "message": "State \"Approved\" in \"CommercialAudit changes Invoice to Approved\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"CommercialAudit changes Invoice to approved\"."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 69,
+      "column": 1,
+      "sentence": "AccountingEmployee handles GivePaymentInstructions",
+      "message": "\"GivePaymentInstructions\" is used as an object in \"GivePaymentInstructions is process\" (line 17) and as a process in \"AccountingEmployee handles GivePaymentInstructions\" (line 69); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-14-081",
+      "severity": "E",
+      "line": 71,
+      "column": 1,
+      "sentence": "GivePaymentInstructions yields Invoice",
+      "message": "Contradicting facts: \"GivePaymentInstructions consumes Invoice\" (line 70) and \"GivePaymentInstructions yields Invoice\" (line 71).",
+      "iso": "14.2.3",
+      "hint": "Keep the one that holds; if the object is consumed and created again, the process affects it."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 72,
+      "column": 44,
+      "sentence": "GivePaymentInstructions changes Invoice to Approved",
+      "message": "State \"Approved\" in \"GivePaymentInstructions changes Invoice to Approved\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"GivePaymentInstructions changes Invoice to approved\"."
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "kind": "repair",
+   "seconds": 37.2,
+   "usage": {
+    "input": 3357,
+    "output": 361,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nInvoice is object\nDocket is object\nSupplier is object\nCostCenterManager is object\nCommercialManager is object\nBoard is object\nAccountingEmployee is object\nSecretariat is object\n\nReceivingInvoice is process\nVisualInspecting is process\nCreatingInvoiceInstance is process\nAssigningCostCenters is process\nReviewingInvoiceContent is process\nClarifyingWithVendor is process\nPerformingCommercialAudit is process\nGivingPaymentInstructions is process\n\nreceived is state of Invoice\naccurate is state of Invoice\nrejected is state of Invoice\napproved is state of Invoice\n\nSecretariat handles ReceivingInvoice\nReceivingInvoice yields Invoice\nReceivingInvoice changes Invoice to received\n\nSecretariat handles VisualInspecting\nVisualInspecting affects Invoice\nVisualInspecting changes Invoice to received\n\nAccountingEmployee handles CreatingInvoiceInstance\nCreatingInvoiceInstance affects Invoice\n\nAccountingEmployee handles AssigningCostCenters\nAssigningCostCenters consumes Invoice\nAssigningCostCenters yields Docket\n\nCostCenterManager handles ReviewingInvoiceContent\nReviewingInvoiceContent affects Invoice\nReviewingInvoiceContent affects Docket\nReviewingInvoiceContent changes Invoice to accurate\nReviewingInvoiceContent changes Docket to accurate\nReviewingInvoiceContent changes Invoice to rejected\nReviewingInvoiceContent changes Docket to rejected\n\nAccountingEmployee handles ClarifyingWithVendor\nClarifyingWithVendor affects Invoice\nClarifyingWithVendor affects Docket\nClarifyingWithVendor affects Supplier\nClarifyingWithVendor changes Invoice to received\n\nCommercialManager handles PerformingCommercialAudit\nPerformingCommercialAudit affects Invoice\nPerformingCommercialAudit affects Docket\nPerformingCommercialAudit changes Invoice to approved\n\nBoard handles PerformingCommercialAudit\nPerformingCommercialAudit affects Invoice\nPerformingCommercialAudit changes Invoice to approved\n\nAccountingEmployee handles GivingPaymentInstructions\nGivingPaymentInstructions affects Invoice\nGivingPaymentInstructions changes Invoice to approved\n</opl>",
+   "opl": "<opl>\nInvoice is object\nDocket is object\nSupplier is object\nCostCenterManager is object\nCommercialManager is object\nBoard is object\nAccountingEmployee is object\nSecretariat is object\n\nReceivingInvoice is process\nVisualInspecting is process\nCreatingInvoiceInstance is process\nAssigningCostCenters is process\nReviewingInvoiceContent is process\nClarifyingWithVendor is process\nPerformingCommercialAudit is process\nGivingPaymentInstructions is process\n\nreceived is state of Invoice\naccurate is state of Invoice\nrejected is state of Invoice\napproved is state of Invoice\n\nSecretariat handles ReceivingInvoice\nReceivingInvoice yields Invoice\nReceivingInvoice changes Invoice to received\n\nSecretariat handles VisualInspecting\nVisualInspecting affects Invoice\nVisualInspecting changes Invoice to received\n\nAccountingEmployee handles CreatingInvoiceInstance\nCreatingInvoiceInstance affects Invoice\n\nAccountingEmployee handles AssigningCostCenters\nAssigningCostCenters consumes Invoice\nAssigningCostCenters yields Docket\n\nCostCenterManager handles ReviewingInvoiceContent\nReviewingInvoiceContent affects Invoice\nReviewingInvoiceContent affects Docket\nReviewingInvoiceContent changes Invoice to accurate\nReviewingInvoiceContent changes Docket to accurate\nReviewingInvoiceContent changes Invoice to rejected\nReviewingInvoiceContent changes Docket to rejected\n\nAccountingEmployee handles ClarifyingWithVendor\nClarifyingWithVendor affects Invoice\nClarifyingWithVendor affects Docket\nClarifyingWithVendor affects Supplier\nClarifyingWithVendor changes Invoice to received\n\nCommercialManager handles PerformingCommercialAudit\nPerformingCommercialAudit affects Invoice\nPerformingCommercialAudit affects Docket\nPerformingCommercialAudit changes Invoice to approved\n\nBoard handles PerformingCommercialAudit\nPerformingCommercialAudit affects Invoice\nPerformingCommercialAudit changes Invoice to approved\n\nAccountingEmployee handles GivingPaymentInstructions\nGivingPaymentInstructions affects Invoice\nGivingPaymentInstructions changes Invoice to approved\n</opl>",
+   "report": {
+    "sentences": 55,
+    "unreadable": 6,
+    "E": 21,
+    "W": 0,
+    "I": 12,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-9-036) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 19,
+      "sentence": "received is state of Invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"of Invoice\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 19,
+      "sentence": "accurate is state of Invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"of Invoice\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 19,
+      "sentence": "rejected is state of Invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"of Invoice\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 19,
+      "sentence": "approved is state of Invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"of Invoice\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 25,
+      "column": 1,
+      "sentence": "Secretariat handles ReceivingInvoice",
+      "message": "\"ReceivingInvoice\" is used as an object in \"ReceivingInvoice is process\" (line 11) and as a process in \"Secretariat handles ReceivingInvoice\" (line 25); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 27,
+      "column": 1,
+      "sentence": "ReceivingInvoice changes Invoice to received",
+      "message": "\"Invoice\" is linked to \"ReceivingInvoice\" twice (result in line 26, effect in line 27); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only affects it: \"ReceivingInvoice affects Invoice.\" (with \"changes ... from ... to ...\" only between declared states of the object)."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 29,
+      "column": 1,
+      "sentence": "Secretariat handles VisualInspecting",
+      "message": "\"VisualInspecting\" is used as an object in \"VisualInspecting is process\" (line 12) and as a process in \"Secretariat handles VisualInspecting\" (line 29); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 31,
+      "column": 1,
+      "sentence": "VisualInspecting changes Invoice to received",
+      "message": "\"Invoice\" is linked to \"VisualInspecting\" twice (effect in line 30, effect in line 31); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only affects it: \"VisualInspecting affects Invoice.\" (with \"changes ... from ... to ...\" only between declared states of the object)."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 33,
+      "column": 1,
+      "sentence": "AccountingEmployee handles CreatingInvoiceInstance",
+      "message": "\"CreatingInvoiceInstance\" is used as an object in \"CreatingInvoiceInstance is process\" (line 13) and as a process in \"AccountingEmployee handles CreatingInvoiceInstance\" (line 33); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 36,
+      "column": 1,
+      "sentence": "AccountingEmployee handles AssigningCostCenters",
+      "message": "\"AssigningCostCenters\" is used as an object in \"AssigningCostCenters is process\" (line 14) and as a process in \"AccountingEmployee handles AssigningCostCenters\" (line 36); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 40,
+      "column": 1,
+      "sentence": "CostCenterManager handles ReviewingInvoiceContent",
+      "message": "\"ReviewingInvoiceContent\" is used as an object in \"ReviewingInvoiceContent is process\" (line 15) and as a process in \"CostCenterManager handles ReviewingInvoiceContent\" (line 40); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 42,
+      "column": 1,
+      "sentence": "ReviewingInvoiceContent affects Docket",
+      "message": "Links with AND semantics in separate sentences: \"ReviewingInvoiceContent affects Docket\" and the sentence on line 41 (\"ReviewingInvoiceContent affects Invoice\") both give effect (affects) links of \"ReviewingInvoiceContent\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ReviewingInvoiceContent affects Invoice and Docket.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 43,
+      "column": 1,
+      "sentence": "ReviewingInvoiceContent changes Invoice to accurate",
+      "message": "\"Invoice\" is linked to \"ReviewingInvoiceContent\" twice (effect in line 41, effect in line 43, effect in line 45); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only affects it: \"ReviewingInvoiceContent affects Invoice.\" (with \"changes ... from ... to ...\" only between declared states of the object)."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 44,
+      "column": 1,
+      "sentence": "ReviewingInvoiceContent changes Docket to accurate",
+      "message": "Links with AND semantics in separate sentences: \"ReviewingInvoiceContent changes Docket to accurate\" and the sentence on line 43 (\"ReviewingInvoiceContent changes Invoice to accurate\") both give change (changes) links of \"ReviewingInvoiceContent\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ReviewingInvoiceContent changes Invoice to accurate and Docket to accurate.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 44,
+      "column": 1,
+      "sentence": "ReviewingInvoiceContent changes Docket to accurate",
+      "message": "\"Docket\" is linked to \"ReviewingInvoiceContent\" twice (effect in line 42, effect in line 44, effect in line 46); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only affects it: \"ReviewingInvoiceContent affects Docket.\" (with \"changes ... from ... to ...\" only between declared states of the object)."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 45,
+      "column": 1,
+      "sentence": "ReviewingInvoiceContent changes Invoice to rejected",
+      "message": "Links with AND semantics in separate sentences: \"ReviewingInvoiceContent changes Invoice to rejected\" and the sentence on line 43 (\"ReviewingInvoiceContent changes Invoice to accurate\") both give change (changes) links of \"ReviewingInvoiceContent\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ReviewingInvoiceContent changes Invoice to accurate and Invoice to rejected.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 46,
+      "column": 1,
+      "sentence": "ReviewingInvoiceContent changes Docket to rejected",
+      "message": "Links with AND semantics in separate sentences: \"ReviewingInvoiceContent changes Docket to rejected\" and the sentence on line 43 (\"ReviewingInvoiceContent changes Invoice to accurate\") both give change (changes) links of \"ReviewingInvoiceContent\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ReviewingInvoiceContent changes Invoice to accurate and Docket to rejected.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 48,
+      "column": 1,
+      "sentence": "AccountingEmployee handles ClarifyingWithVendor",
+      "message": "\"ClarifyingWithVendor\" is used as an object in \"ClarifyingWithVendor is process\" (line 16) and as a process in \"AccountingEmployee handles ClarifyingWithVendor\" (line 48); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 50,
+      "column": 1,
+      "sentence": "ClarifyingWithVendor affects Docket",
+      "message": "Links with AND semantics in separate sentences: \"ClarifyingWithVendor affects Docket\" and the sentence on line 49 (\"ClarifyingWithVendor affects Invoice\") both give effect (affects) links of \"ClarifyingWithVendor\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ClarifyingWithVendor affects Invoice and Docket.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 51,
+      "column": 1,
+      "sentence": "ClarifyingWithVendor affects Supplier",
+      "message": "Links with AND semantics in separate sentences: \"ClarifyingWithVendor affects Supplier\" and the sentence on line 49 (\"ClarifyingWithVendor affects Invoice\") both give effect (affects) links of \"ClarifyingWithVendor\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ClarifyingWithVendor affects Invoice and Supplier.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 52,
+      "column": 1,
+      "sentence": "ClarifyingWithVendor changes Invoice to received",
+      "message": "\"Invoice\" is linked to \"ClarifyingWithVendor\" twice (effect in line 49, effect in line 52); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only affects it: \"ClarifyingWithVendor affects Invoice.\" (with \"changes ... from ... to ...\" only between declared states of the object)."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 54,
+      "column": 1,
+      "sentence": "CommercialManager handles PerformingCommercialAudit",
+      "message": "\"PerformingCommercialAudit\" is used as an object in \"PerformingCommercialAudit is process\" (line 17) and as a process in \"CommercialManager handles PerformingCommercialAudit\" (line 54); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 56,
+      "column": 1,
+      "sentence": "PerformingCommercialAudit affects Docket",
+      "message": "Links with AND semantics in separate sentences: \"PerformingCommercialAudit affects Docket\" and the sentence on line 55 (\"PerformingCommercialAudit affects Invoice\") both give effect (affects) links of \"PerformingCommercialAudit\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"PerformingCommercialAudit affects Invoice and Docket.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 57,
+      "column": 1,
+      "sentence": "PerformingCommercialAudit changes Invoice to approved",
+      "message": "\"Invoice\" is linked to \"PerformingCommercialAudit\" twice (effect in line 55, effect in line 57, effect in line 60, effect in line 61); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only affects it: \"PerformingCommercialAudit affects Invoice.\" (with \"changes ... from ... to ...\" only between declared states of the object)."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 59,
+      "column": 1,
+      "sentence": "Board handles PerformingCommercialAudit",
+      "message": "Links with AND semantics in separate sentences: \"Board handles PerformingCommercialAudit\" and the sentence on line 54 (\"CommercialManager handles PerformingCommercialAudit\") both give agent (handles) links of \"PerformingCommercialAudit\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"CommercialManager and Board handle PerformingCommercialAudit.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 60,
+      "column": 1,
+      "sentence": "PerformingCommercialAudit affects Invoice",
+      "message": "Links with AND semantics in separate sentences: \"PerformingCommercialAudit affects Invoice\" and the sentence on line 56 (\"PerformingCommercialAudit affects Docket\") both give effect (affects) links of \"PerformingCommercialAudit\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"PerformingCommercialAudit affects Docket and Invoice.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 63,
+      "column": 1,
+      "sentence": "AccountingEmployee handles GivingPaymentInstructions",
+      "message": "\"GivingPaymentInstructions\" is used as an object in \"GivingPaymentInstructions is process\" (line 18) and as a process in \"AccountingEmployee handles GivingPaymentInstructions\" (line 63); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 65,
+      "column": 1,
+      "sentence": "GivingPaymentInstructions changes Invoice to approved",
+      "message": "\"Invoice\" is linked to \"GivingPaymentInstructions\" twice (effect in line 64, effect in line 65); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only affects it: \"GivingPaymentInstructions affects Invoice.\" (with \"changes ... from ... to ...\" only between declared states of the object)."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 66,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "kind": "repair",
+   "seconds": 28.3,
+   "usage": {
+    "input": 3338,
+    "output": 258,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Invoice is object\nDocket is object\nSupplier is object\nCostCenterManager is object\nCommercialManager is object\nBoard is object\nAccountingEmployee is object\nSecretariat is object\n\nReceivingInvoice is process\nVisualInspecting is process\nCreatingInvoiceInstance is process\nAssigningCostCenters is process\nReviewingInvoiceContent is process\nClarifyingWithVendor is process\nPerformingCommercialAudit is process\nGivingPaymentInstructions is process\n\nreceived state of Invoice\naccurate state of Invoice\nrejected state of Invoice\napproved state of Invoice\n\nSecretariat handles ReceivingInvoice\nReceivingInvoice yields Invoice\n\nSecretariat handles VisualInspecting\nVisualInspecting affects Invoice\n\nAccountingEmployee handles CreatingInvoiceInstance\nCreatingInvoiceInstance affects Invoice\n\nAccountingEmployee handles AssigningCostCenters\nAssigningCostCenters consumes Invoice\nAssigningCostCenters yields Docket\n\nCostCenterManager handles ReviewingInvoiceContent\nReviewingInvoiceContent affects Invoice\nReviewingInvoiceContent affects Docket\n\nAccountingEmployee handles ClarifyingWithVendor\nClarifyingWithVendor affects Invoice\nClarifyingWithVendor affects Docket\nClarifyingWithVendor affects Supplier\n\nCommercialManager handles PerformingCommercialAudit\nPerformingCommercialAudit affects Invoice\nPerformingCommercialAudit affects Docket\n\nBoard handles PerformingCommercialAudit\n\nAccountingEmployee handles GivingPaymentInstructions\nGivingPaymentInstructions affects Invoice",
+   "opl": "Invoice is object\nDocket is object\nSupplier is object\nCostCenterManager is object\nCommercialManager is object\nBoard is object\nAccountingEmployee is object\nSecretariat is object\n\nReceivingInvoice is process\nVisualInspecting is process\nCreatingInvoiceInstance is process\nAssigningCostCenters is process\nReviewingInvoiceContent is process\nClarifyingWithVendor is process\nPerformingCommercialAudit is process\nGivingPaymentInstructions is process\n\nreceived state of Invoice\naccurate state of Invoice\nrejected state of Invoice\napproved state of Invoice\n\nSecretariat handles ReceivingInvoice\nReceivingInvoice yields Invoice\n\nSecretariat handles VisualInspecting\nVisualInspecting affects Invoice\n\nAccountingEmployee handles CreatingInvoiceInstance\nCreatingInvoiceInstance affects Invoice\n\nAccountingEmployee handles AssigningCostCenters\nAssigningCostCenters consumes Invoice\nAssigningCostCenters yields Docket\n\nCostCenterManager handles ReviewingInvoiceContent\nReviewingInvoiceContent affects Invoice\nReviewingInvoiceContent affects Docket\n\nAccountingEmployee handles ClarifyingWithVendor\nClarifyingWithVendor affects Invoice\nClarifyingWithVendor affects Docket\nClarifyingWithVendor affects Supplier\n\nCommercialManager handles PerformingCommercialAudit\nPerformingCommercialAudit affects Invoice\nPerformingCommercialAudit affects Docket\n\nBoard handles PerformingCommercialAudit\n\nAccountingEmployee handles GivingPaymentInstructions\nGivingPaymentInstructions affects Invoice",
+   "report": {
+    "sentences": 42,
+    "unreadable": 4,
+    "E": 12,
+    "W": 0,
+    "I": 7,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 16,
+      "sentence": "received state of Invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"of Invoice\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 16,
+      "sentence": "accurate state of Invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"of Invoice\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 16,
+      "sentence": "rejected state of Invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"of Invoice\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 16,
+      "sentence": "approved state of Invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"of Invoice\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 24,
+      "column": 1,
+      "sentence": "Secretariat handles ReceivingInvoice",
+      "message": "\"ReceivingInvoice\" is used as an object in \"ReceivingInvoice is process\" (line 10) and as a process in \"Secretariat handles ReceivingInvoice\" (line 24); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 27,
+      "column": 1,
+      "sentence": "Secretariat handles VisualInspecting",
+      "message": "\"VisualInspecting\" is used as an object in \"VisualInspecting is process\" (line 11) and as a process in \"Secretariat handles VisualInspecting\" (line 27); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 30,
+      "column": 1,
+      "sentence": "AccountingEmployee handles CreatingInvoiceInstance",
+      "message": "\"CreatingInvoiceInstance\" is used as an object in \"CreatingInvoiceInstance is process\" (line 12) and as a process in \"AccountingEmployee handles CreatingInvoiceInstance\" (line 30); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 33,
+      "column": 1,
+      "sentence": "AccountingEmployee handles AssigningCostCenters",
+      "message": "\"AssigningCostCenters\" is used as an object in \"AssigningCostCenters is process\" (line 13) and as a process in \"AccountingEmployee handles AssigningCostCenters\" (line 33); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 37,
+      "column": 1,
+      "sentence": "CostCenterManager handles ReviewingInvoiceContent",
+      "message": "\"ReviewingInvoiceContent\" is used as an object in \"ReviewingInvoiceContent is process\" (line 14) and as a process in \"CostCenterManager handles ReviewingInvoiceContent\" (line 37); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 39,
+      "column": 1,
+      "sentence": "ReviewingInvoiceContent affects Docket",
+      "message": "Links with AND semantics in separate sentences: \"ReviewingInvoiceContent affects Docket\" and the sentence on line 38 (\"ReviewingInvoiceContent affects Invoice\") both give effect (affects) links of \"ReviewingInvoiceContent\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ReviewingInvoiceContent affects Invoice and Docket.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 41,
+      "column": 1,
+      "sentence": "AccountingEmployee handles ClarifyingWithVendor",
+      "message": "\"ClarifyingWithVendor\" is used as an object in \"ClarifyingWithVendor is process\" (line 15) and as a process in \"AccountingEmployee handles ClarifyingWithVendor\" (line 41); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 43,
+      "column": 1,
+      "sentence": "ClarifyingWithVendor affects Docket",
+      "message": "Links with AND semantics in separate sentences: \"ClarifyingWithVendor affects Docket\" and the sentence on line 42 (\"ClarifyingWithVendor affects Invoice\") both give effect (affects) links of \"ClarifyingWithVendor\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ClarifyingWithVendor affects Invoice and Docket.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 44,
+      "column": 1,
+      "sentence": "ClarifyingWithVendor affects Supplier",
+      "message": "Links with AND semantics in separate sentences: \"ClarifyingWithVendor affects Supplier\" and the sentence on line 42 (\"ClarifyingWithVendor affects Invoice\") both give effect (affects) links of \"ClarifyingWithVendor\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ClarifyingWithVendor affects Invoice and Supplier.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 46,
+      "column": 1,
+      "sentence": "CommercialManager handles PerformingCommercialAudit",
+      "message": "\"PerformingCommercialAudit\" is used as an object in \"PerformingCommercialAudit is process\" (line 16) and as a process in \"CommercialManager handles PerformingCommercialAudit\" (line 46); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 48,
+      "column": 1,
+      "sentence": "PerformingCommercialAudit affects Docket",
+      "message": "Links with AND semantics in separate sentences: \"PerformingCommercialAudit affects Docket\" and the sentence on line 47 (\"PerformingCommercialAudit affects Invoice\") both give effect (affects) links of \"PerformingCommercialAudit\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"PerformingCommercialAudit affects Invoice and Docket.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 50,
+      "column": 1,
+      "sentence": "Board handles PerformingCommercialAudit",
+      "message": "Links with AND semantics in separate sentences: \"Board handles PerformingCommercialAudit\" and the sentence on line 46 (\"CommercialManager handles PerformingCommercialAudit\") both give agent (handles) links of \"PerformingCommercialAudit\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"CommercialManager and Board handle PerformingCommercialAudit.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 52,
+      "column": 1,
+      "sentence": "AccountingEmployee handles GivingPaymentInstructions",
+      "message": "\"GivingPaymentInstructions\" is used as an object in \"GivingPaymentInstructions is process\" (line 17) and as a process in \"AccountingEmployee handles GivingPaymentInstructions\" (line 52); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "kind": "repair",
+   "seconds": 27.2,
+   "usage": {
+    "input": 2052,
+    "output": 266,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nInvoice is object\nDocket is object\nSupplier is object\nCostCenterManager is object\nCommercialManager is object\nBoard is object\nAccountingEmployee is object\nSecretariat is object\n\nReceivingInvoice is process\nVisualInspecting is process\nCreatingInvoiceInstance is process\nAssigningCostCenters is process\nReviewingInvoiceContent is process\nClarifyingWithVendor is process\nPerformingCommercialAudit is process\nGivingPaymentInstructions is process\n\nreceived state of Invoice\naccurate state of Invoice\nrejected state of Invoice\napproved state of Invoice\n\nSecretariat handles ReceivingInvoice\nReceivingInvoice yields Invoice\n\nSecretariat handles VisualInspecting\nVisualInspecting affects Invoice\n\nAccountingEmployee handles CreatingInvoiceInstance\nCreatingInvoiceInstance affects Invoice\n\nAccountingEmployee handles AssigningCostCenters\nAssigningCostCenters consumes Invoice\nAssigningCostCenters yields Docket\n\nCostCenterManager handles ReviewingInvoiceContent\nReviewingInvoiceContent affects Invoice\nReviewingInvoiceContent affects Docket\n\nAccountingEmployee handles ClarifyingWithVendor\nClarifyingWithVendor affects Invoice\nClarifyingWithVendor affects Docket\nClarifyingWithVendor affects Supplier\n\nCommercialManager handles PerformingCommercialAudit\nPerformingCommercialAudit affects Invoice\nPerformingCommercialAudit affects Docket\n\nBoard handles PerformingCommercialAudit\n\nAccountingEmployee handles GivingPaymentInstructions\nGivingPaymentInstructions affects Invoice\n</opl>",
+   "opl": "<opl>\nInvoice is object\nDocket is object\nSupplier is object\nCostCenterManager is object\nCommercialManager is object\nBoard is object\nAccountingEmployee is object\nSecretariat is object\n\nReceivingInvoice is process\nVisualInspecting is process\nCreatingInvoiceInstance is process\nAssigningCostCenters is process\nReviewingInvoiceContent is process\nClarifyingWithVendor is process\nPerformingCommercialAudit is process\nGivingPaymentInstructions is process\n\nreceived state of Invoice\naccurate state of Invoice\nrejected state of Invoice\napproved state of Invoice\n\nSecretariat handles ReceivingInvoice\nReceivingInvoice yields Invoice\n\nSecretariat handles VisualInspecting\nVisualInspecting affects Invoice\n\nAccountingEmployee handles CreatingInvoiceInstance\nCreatingInvoiceInstance affects Invoice\n\nAccountingEmployee handles AssigningCostCenters\nAssigningCostCenters consumes Invoice\nAssigningCostCenters yields Docket\n\nCostCenterManager handles ReviewingInvoiceContent\nReviewingInvoiceContent affects Invoice\nReviewingInvoiceContent affects Docket\n\nAccountingEmployee handles ClarifyingWithVendor\nClarifyingWithVendor affects Invoice\nClarifyingWithVendor affects Docket\nClarifyingWithVendor affects Supplier\n\nCommercialManager handles PerformingCommercialAudit\nPerformingCommercialAudit affects Invoice\nPerformingCommercialAudit affects Docket\n\nBoard handles PerformingCommercialAudit\n\nAccountingEmployee handles GivingPaymentInstructions\nGivingPaymentInstructions affects Invoice\n</opl>",
+   "report": {
+    "sentences": 44,
+    "unreadable": 6,
+    "E": 14,
+    "W": 0,
+    "I": 7,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 16,
+      "sentence": "received state of Invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"of Invoice\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 16,
+      "sentence": "accurate state of Invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"of Invoice\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 16,
+      "sentence": "rejected state of Invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"of Invoice\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 16,
+      "sentence": "approved state of Invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"of Invoice\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 25,
+      "column": 1,
+      "sentence": "Secretariat handles ReceivingInvoice",
+      "message": "\"ReceivingInvoice\" is used as an object in \"ReceivingInvoice is process\" (line 11) and as a process in \"Secretariat handles ReceivingInvoice\" (line 25); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 28,
+      "column": 1,
+      "sentence": "Secretariat handles VisualInspecting",
+      "message": "\"VisualInspecting\" is used as an object in \"VisualInspecting is process\" (line 12) and as a process in \"Secretariat handles VisualInspecting\" (line 28); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 31,
+      "column": 1,
+      "sentence": "AccountingEmployee handles CreatingInvoiceInstance",
+      "message": "\"CreatingInvoiceInstance\" is used as an object in \"CreatingInvoiceInstance is process\" (line 13) and as a process in \"AccountingEmployee handles CreatingInvoiceInstance\" (line 31); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 34,
+      "column": 1,
+      "sentence": "AccountingEmployee handles AssigningCostCenters",
+      "message": "\"AssigningCostCenters\" is used as an object in \"AssigningCostCenters is process\" (line 14) and as a process in \"AccountingEmployee handles AssigningCostCenters\" (line 34); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 38,
+      "column": 1,
+      "sentence": "CostCenterManager handles ReviewingInvoiceContent",
+      "message": "\"ReviewingInvoiceContent\" is used as an object in \"ReviewingInvoiceContent is process\" (line 15) and as a process in \"CostCenterManager handles ReviewingInvoiceContent\" (line 38); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 40,
+      "column": 1,
+      "sentence": "ReviewingInvoiceContent affects Docket",
+      "message": "Links with AND semantics in separate sentences: \"ReviewingInvoiceContent affects Docket\" and the sentence on line 39 (\"ReviewingInvoiceContent affects Invoice\") both give effect (affects) links of \"ReviewingInvoiceContent\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ReviewingInvoiceContent affects Invoice and Docket.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 42,
+      "column": 1,
+      "sentence": "AccountingEmployee handles ClarifyingWithVendor",
+      "message": "\"ClarifyingWithVendor\" is used as an object in \"ClarifyingWithVendor is process\" (line 16) and as a process in \"AccountingEmployee handles ClarifyingWithVendor\" (line 42); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 44,
+      "column": 1,
+      "sentence": "ClarifyingWithVendor affects Docket",
+      "message": "Links with AND semantics in separate sentences: \"ClarifyingWithVendor affects Docket\" and the sentence on line 43 (\"ClarifyingWithVendor affects Invoice\") both give effect (affects) links of \"ClarifyingWithVendor\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ClarifyingWithVendor affects Invoice and Docket.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 45,
+      "column": 1,
+      "sentence": "ClarifyingWithVendor affects Supplier",
+      "message": "Links with AND semantics in separate sentences: \"ClarifyingWithVendor affects Supplier\" and the sentence on line 43 (\"ClarifyingWithVendor affects Invoice\") both give effect (affects) links of \"ClarifyingWithVendor\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ClarifyingWithVendor affects Invoice and Supplier.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 47,
+      "column": 1,
+      "sentence": "CommercialManager handles PerformingCommercialAudit",
+      "message": "\"PerformingCommercialAudit\" is used as an object in \"PerformingCommercialAudit is process\" (line 17) and as a process in \"CommercialManager handles PerformingCommercialAudit\" (line 47); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 49,
+      "column": 1,
+      "sentence": "PerformingCommercialAudit affects Docket",
+      "message": "Links with AND semantics in separate sentences: \"PerformingCommercialAudit affects Docket\" and the sentence on line 48 (\"PerformingCommercialAudit affects Invoice\") both give effect (affects) links of \"PerformingCommercialAudit\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"PerformingCommercialAudit affects Invoice and Docket.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 51,
+      "column": 1,
+      "sentence": "Board handles PerformingCommercialAudit",
+      "message": "Links with AND semantics in separate sentences: \"Board handles PerformingCommercialAudit\" and the sentence on line 47 (\"CommercialManager handles PerformingCommercialAudit\") both give agent (handles) links of \"PerformingCommercialAudit\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"CommercialManager and Board handle PerformingCommercialAudit.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 53,
+      "column": 1,
+      "sentence": "AccountingEmployee handles GivingPaymentInstructions",
+      "message": "\"GivingPaymentInstructions\" is used as an object in \"GivingPaymentInstructions is process\" (line 18) and as a process in \"AccountingEmployee handles GivingPaymentInstructions\" (line 53); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  }
+ ],
+ "model_file": {
+  "publisher": "unsloth",
+  "key": "gemma-4-31b-it",
+  "format": "gguf",
+  "quantization": "Q4_K_M",
+  "size_bytes": 18323733440
+ },
+ "finished": "2026-12-13T20:31:05",
+ "calls_to_pass": null
+}

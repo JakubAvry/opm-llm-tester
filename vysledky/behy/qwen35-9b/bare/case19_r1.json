@@ -1,0 +1,1206 @@
+{
+ "model": "qwen35-9b",
+ "model_id": "qwen3.5-9b",
+ "provider": "local",
+ "settings": {},
+ "quant": "Q4_K_M",
+ "load": {
+  "context_length": 32768,
+  "gpu": "auto",
+  "parallel": 1
+ },
+ "style": "bare",
+ "document": "case19",
+ "repetition": 1,
+ "prompt_sha256": "4801b78653a8fb8f",
+ "validator": "2.0",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "pc1",
+ "started": "2026-12-09T06:26:00",
+ "status": "failed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 10.6,
+   "usage": {
+    "input": 189,
+    "output": 163,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "object Lead {\n  state Open;\n  state Processed;\n}\n\nobject SalesAssistant {\n  role Caller;\n}\n\nobject Manager {\n  role LeadChecker;\n  role TopFiveSelector;\n  role NoteReceiver;\n  role LeadProcessor;\n}\n\nprocess CheckOpenLeads by LeadChecker of Manager;\nprocess SelectTopFive from OpenLeads by TopFiveSelector of Manager;\nprocess CallContactPerson by Caller of SalesAssistant;\nprocess SendNote to LeadChecker of Manager;\nprocess ProcessLead by LeadProcessor of Manager;\n\nCheckOpenLeads -> SelectTopFive;\nSelectTopFive -> CallContactPerson;\nCallContactPerson -> SendNote;\nSendNote -> ProcessLead;\nCallContactPerson -> CheckOpenLeads;",
+   "opl": "object Lead {\n  state Open;\n  state Processed;\n}\n\nobject SalesAssistant {\n  role Caller;\n}\n\nobject Manager {\n  role LeadChecker;\n  role TopFiveSelector;\n  role NoteReceiver;\n  role LeadProcessor;\n}\n\nprocess CheckOpenLeads by LeadChecker of Manager;\nprocess SelectTopFive from OpenLeads by TopFiveSelector of Manager;\nprocess CallContactPerson by Caller of SalesAssistant;\nprocess SendNote to LeadChecker of Manager;\nprocess ProcessLead by LeadProcessor of Manager;\n\nCheckOpenLeads -> SelectTopFive;\nSelectTopFive -> CallContactPerson;\nCallContactPerson -> SendNote;\nSendNote -> ProcessLead;\nCallContactPerson -> CheckOpenLeads;",
+   "report": {
+    "sentences": 23,
+    "unreadable": 23,
+    "E": 23,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 13,
+      "sentence": "object Lead {",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 13,
+      "sentence": "state Open;",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 18,
+      "sentence": "state Processed;",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 23,
+      "sentence": "object SalesAssistant {",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 14,
+      "sentence": "role Caller;",
+      "message": "Not a valid OPL sentence: reading stopped at column 14, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 16,
+      "sentence": "object Manager {",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 19,
+      "sentence": "role LeadChecker;",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 23,
+      "sentence": "role TopFiveSelector;",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 20,
+      "sentence": "role NoteReceiver;",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 21,
+      "sentence": "role LeadProcessor;",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 49,
+      "sentence": "process CheckOpenLeads by LeadChecker of Manager;",
+      "message": "Not a valid OPL sentence: reading stopped at column 49, near \";\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 38,
+      "sentence": "process SelectTopFive from OpenLeads by TopFiveSelector of Manager;",
+      "message": "Not a valid OPL sentence: reading stopped at column 38, near \"by TopFiveSelector of Man\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 54,
+      "sentence": "process CallContactPerson by Caller of SalesAssistant;",
+      "message": "Not a valid OPL sentence: reading stopped at column 54, near \";\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 43,
+      "sentence": "process SendNote to LeadChecker of Manager;",
+      "message": "Not a valid OPL sentence: reading stopped at column 43, near \";\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 48,
+      "sentence": "process ProcessLead by LeadProcessor of Manager;",
+      "message": "Not a valid OPL sentence: reading stopped at column 48, near \";\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 16,
+      "sentence": "CheckOpenLeads -> SelectTopFive;",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"-> SelectTopFive;\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 15,
+      "sentence": "SelectTopFive -> CallContactPerson;",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \"-> CallContactPerson;\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 19,
+      "sentence": "CallContactPerson -> SendNote;",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"-> SendNote;\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 10,
+      "sentence": "SendNote -> ProcessLead;",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"-> ProcessLead;\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 19,
+      "sentence": "CallContactPerson -> CheckOpenLeads;",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"-> CheckOpenLeads;\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 16.3,
+   "usage": {
+    "input": 1813,
+    "output": 171,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nLead has state Open;\nLead has state Processed;\n\nSalesAssistant has role Caller;\n\nManager has role LeadChecker;\nManager has role TopFiveSelector;\nManager has role NoteReceiver;\nManager has role LeadProcessor;\n\nCheckOpenLeads initiates SelectTopFive by LeadChecker of Manager;\nSelectTopFive initiates CallContactPerson by TopFiveSelector of Manager;\nCallContactPerson initiates SendNote by Caller of SalesAssistant to LeadChecker of Manager;\nSendNote initiates ProcessLead by NoteReceiver of Manager;\nProcessLead ends when Lead has state Processed;\n\nCheckOpenLeads handles OpenLeads;\nSelectTopFive handles OpenLeads;\nCallContactPerson handles ContactPersons;\nSendNote handles Notes;\nProcessLead handles Leads;\n</opl>",
+   "opl": "<opl>\nLead has state Open;\nLead has state Processed;\n\nSalesAssistant has role Caller;\n\nManager has role LeadChecker;\nManager has role TopFiveSelector;\nManager has role NoteReceiver;\nManager has role LeadProcessor;\n\nCheckOpenLeads initiates SelectTopFive by LeadChecker of Manager;\nSelectTopFive initiates CallContactPerson by TopFiveSelector of Manager;\nCallContactPerson initiates SendNote by Caller of SalesAssistant to LeadChecker of Manager;\nSendNote initiates ProcessLead by NoteReceiver of Manager;\nProcessLead ends when Lead has state Processed;\n\nCheckOpenLeads handles OpenLeads;\nSelectTopFive handles OpenLeads;\nCallContactPerson handles ContactPersons;\nSendNote handles Notes;\nProcessLead handles Leads;\n</opl>",
+   "report": {
+    "sentences": 19,
+    "unreadable": 19,
+    "E": 19,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 20,
+      "sentence": "Lead has state Open;",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \";\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 25,
+      "sentence": "Lead has state Processed;",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \";\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 31,
+      "sentence": "SalesAssistant has role Caller;",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \";\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 29,
+      "sentence": "Manager has role LeadChecker;",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \";\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 33,
+      "sentence": "Manager has role TopFiveSelector;",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, near \";\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 30,
+      "sentence": "Manager has role NoteReceiver;",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \";\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 31,
+      "sentence": "Manager has role LeadProcessor;",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \";\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 40,
+      "sentence": "CheckOpenLeads initiates SelectTopFive by LeadChecker of Manager;",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, near \"by LeadChecker of Manager\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 43,
+      "sentence": "SelectTopFive initiates CallContactPerson by TopFiveSelector of Manager;",
+      "message": "Not a valid OPL sentence: reading stopped at column 43, near \"by TopFiveSelector of Man\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 38,
+      "sentence": "CallContactPerson initiates SendNote by Caller of SalesAssistant to LeadChecker of Manager;",
+      "message": "Not a valid OPL sentence: reading stopped at column 38, near \"by Caller of SalesAssista\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 32,
+      "sentence": "SendNote initiates ProcessLead by NoteReceiver of Manager;",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"by NoteReceiver of Manage\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 28,
+      "sentence": "ProcessLead ends when Lead has state Processed;",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \"has state Processed;\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-031",
+      "severity": "E",
+      "line": 18,
+      "column": 33,
+      "sentence": "CheckOpenLeads handles OpenLeads;",
+      "message": "Not a valid agent sentence: \"CheckOpenLeads handles OpenLeads;\". Expected \"<Agent> handles <Process>.\" (reading stopped at column 33, near \";\"; expected ,, and, at, if, in, of).",
+      "iso": "9.2.2",
+      "hint": "The agent is the subject; the process it handles follows \"handles\"."
+     },
+     {
+      "code": "OPM-9-031",
+      "severity": "E",
+      "line": 19,
+      "column": 32,
+      "sentence": "SelectTopFive handles OpenLeads;",
+      "message": "Not a valid agent sentence: \"SelectTopFive handles OpenLeads;\". Expected \"<Agent> handles <Process>.\" (reading stopped at column 32, near \";\"; expected ,, and, at, if, in, of).",
+      "iso": "9.2.2",
+      "hint": "The agent is the subject; the process it handles follows \"handles\"."
+     },
+     {
+      "code": "OPM-9-031",
+      "severity": "E",
+      "line": 20,
+      "column": 41,
+      "sentence": "CallContactPerson handles ContactPersons;",
+      "message": "Not a valid agent sentence: \"CallContactPerson handles ContactPersons;\". Expected \"<Agent> handles <Process>.\" (reading stopped at column 41, near \";\"; expected ,, and, at, if, in, of).",
+      "iso": "9.2.2",
+      "hint": "The agent is the subject; the process it handles follows \"handles\"."
+     },
+     {
+      "code": "OPM-9-031",
+      "severity": "E",
+      "line": 21,
+      "column": 23,
+      "sentence": "SendNote handles Notes;",
+      "message": "Not a valid agent sentence: \"SendNote handles Notes;\". Expected \"<Agent> handles <Process>.\" (reading stopped at column 23, near \";\"; expected ,, and, at, if, in, of).",
+      "iso": "9.2.2",
+      "hint": "The agent is the subject; the process it handles follows \"handles\"."
+     },
+     {
+      "code": "OPM-9-031",
+      "severity": "E",
+      "line": 22,
+      "column": 26,
+      "sentence": "ProcessLead handles Leads;",
+      "message": "Not a valid agent sentence: \"ProcessLead handles Leads;\". Expected \"<Agent> handles <Process>.\" (reading stopped at column 26, near \";\"; expected ,, and, at, if, in, of).",
+      "iso": "9.2.2",
+      "hint": "The agent is the subject; the process it handles follows \"handles\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "kind": "repair",
+   "seconds": 15.7,
+   "usage": {
+    "input": 1745,
+    "output": 164,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Lead has state Open;\nLead has state Processed;\n\nSalesAssistant has role Caller;\n\nManager has role LeadChecker;\nManager has role TopFiveSelector;\nManager has role NoteReceiver;\nManager has role LeadProcessor;\n\nCheckOpenLeads initiates SelectTopFive by Manager as LeadChecker;\nSelectTopFive initiates CallContactPerson by Manager as TopFiveSelector;\nCallContactPerson initiates SendNote by SalesAssistant as Caller to Manager as NoteReceiver;\nSendNote initiates ProcessLead by Manager as NoteReceiver;\nProcessLead ends when Lead is in state Processed;\n\nCheckOpenLeads handles OpenLeads;\nSelectTopFive handles OpenLeads;\nCallContactPerson handles ContactPersons;\nSendNote handles Notes;\nProcessLead handles Leads;",
+   "opl": "Lead has state Open;\nLead has state Processed;\n\nSalesAssistant has role Caller;\n\nManager has role LeadChecker;\nManager has role TopFiveSelector;\nManager has role NoteReceiver;\nManager has role LeadProcessor;\n\nCheckOpenLeads initiates SelectTopFive by Manager as LeadChecker;\nSelectTopFive initiates CallContactPerson by Manager as TopFiveSelector;\nCallContactPerson initiates SendNote by SalesAssistant as Caller to Manager as NoteReceiver;\nSendNote initiates ProcessLead by Manager as NoteReceiver;\nProcessLead ends when Lead is in state Processed;\n\nCheckOpenLeads handles OpenLeads;\nSelectTopFive handles OpenLeads;\nCallContactPerson handles ContactPersons;\nSendNote handles Notes;\nProcessLead handles Leads;",
+   "report": {
+    "sentences": 17,
+    "unreadable": 17,
+    "E": 17,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 20,
+      "sentence": "Lead has state Open;",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \";\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 25,
+      "sentence": "Lead has state Processed;",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \";\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 31,
+      "sentence": "SalesAssistant has role Caller;",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \";\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 29,
+      "sentence": "Manager has role LeadChecker;",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \";\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 33,
+      "sentence": "Manager has role TopFiveSelector;",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, near \";\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 30,
+      "sentence": "Manager has role NoteReceiver;",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \";\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 31,
+      "sentence": "Manager has role LeadProcessor;",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \";\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 40,
+      "sentence": "CheckOpenLeads initiates SelectTopFive by Manager as LeadChecker;",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, near \"by Manager as LeadChecker\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 43,
+      "sentence": "SelectTopFive initiates CallContactPerson by Manager as TopFiveSelector;",
+      "message": "Not a valid OPL sentence: reading stopped at column 43, near \"by Manager as TopFiveSele\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 38,
+      "sentence": "CallContactPerson initiates SendNote by SalesAssistant as Caller to Manager as NoteReceiver;",
+      "message": "Not a valid OPL sentence: reading stopped at column 38, near \"by SalesAssistant as Call\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 32,
+      "sentence": "SendNote initiates ProcessLead by Manager as NoteReceiver;",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"by Manager as NoteReceive\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 28,
+      "sentence": "ProcessLead ends when Lead is in state Processed;",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \"is in state Processed;\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-031",
+      "severity": "E",
+      "line": 17,
+      "column": 33,
+      "sentence": "CheckOpenLeads handles OpenLeads;",
+      "message": "Not a valid agent sentence: \"CheckOpenLeads handles OpenLeads;\". Expected \"<Agent> handles <Process>.\" (reading stopped at column 33, near \";\"; expected ,, and, at, if, in, of).",
+      "iso": "9.2.2",
+      "hint": "The agent is the subject; the process it handles follows \"handles\"."
+     },
+     {
+      "code": "OPM-9-031",
+      "severity": "E",
+      "line": 18,
+      "column": 32,
+      "sentence": "SelectTopFive handles OpenLeads;",
+      "message": "Not a valid agent sentence: \"SelectTopFive handles OpenLeads;\". Expected \"<Agent> handles <Process>.\" (reading stopped at column 32, near \";\"; expected ,, and, at, if, in, of).",
+      "iso": "9.2.2",
+      "hint": "The agent is the subject; the process it handles follows \"handles\"."
+     },
+     {
+      "code": "OPM-9-031",
+      "severity": "E",
+      "line": 19,
+      "column": 41,
+      "sentence": "CallContactPerson handles ContactPersons;",
+      "message": "Not a valid agent sentence: \"CallContactPerson handles ContactPersons;\". Expected \"<Agent> handles <Process>.\" (reading stopped at column 41, near \";\"; expected ,, and, at, if, in, of).",
+      "iso": "9.2.2",
+      "hint": "The agent is the subject; the process it handles follows \"handles\"."
+     },
+     {
+      "code": "OPM-9-031",
+      "severity": "E",
+      "line": 20,
+      "column": 23,
+      "sentence": "SendNote handles Notes;",
+      "message": "Not a valid agent sentence: \"SendNote handles Notes;\". Expected \"<Agent> handles <Process>.\" (reading stopped at column 23, near \";\"; expected ,, and, at, if, in, of).",
+      "iso": "9.2.2",
+      "hint": "The agent is the subject; the process it handles follows \"handles\"."
+     },
+     {
+      "code": "OPM-9-031",
+      "severity": "E",
+      "line": 21,
+      "column": 26,
+      "sentence": "ProcessLead handles Leads;",
+      "message": "Not a valid agent sentence: \"ProcessLead handles Leads;\". Expected \"<Agent> handles <Process>.\" (reading stopped at column 26, near \";\"; expected ,, and, at, if, in, of).",
+      "iso": "9.2.2",
+      "hint": "The agent is the subject; the process it handles follows \"handles\"."
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "kind": "repair",
+   "seconds": 17.2,
+   "usage": {
+    "input": 1611,
+    "output": 198,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nLead has state Open;\nLead has state Processed;\n\nSalesAssistant has role Caller;\n\nManager has role LeadChecker;\nManager has role TopFiveSelector;\nManager has role NoteReceiver;\nManager has role LeadProcessor;\n\nCheckOpenLeads initiates SelectTopFive by Manager as LeadChecker;\nSelectTopFive initiates CallContactPerson by Manager as TopFiveSelector;\nCallContactPerson initiates SendNote by SalesAssistant as Caller to Manager as NoteReceiver;\nSendNote initiates ProcessLead by Manager as NoteReceiver;\nProcessLead ends when Lead is in state Processed;\n\nCheckOpenLeads handles OpenLeads at Manager as LeadChecker;\nSelectTopFive handles OpenLeads at Manager as TopFiveSelector;\nCallContactPerson handles ContactPersons at SalesAssistant as Caller;\nSendNote handles Notes at Manager as NoteReceiver;\nProcessLead handles Leads at Manager as LeadProcessor;\n</opl>",
+   "opl": "<opl>\nLead has state Open;\nLead has state Processed;\n\nSalesAssistant has role Caller;\n\nManager has role LeadChecker;\nManager has role TopFiveSelector;\nManager has role NoteReceiver;\nManager has role LeadProcessor;\n\nCheckOpenLeads initiates SelectTopFive by Manager as LeadChecker;\nSelectTopFive initiates CallContactPerson by Manager as TopFiveSelector;\nCallContactPerson initiates SendNote by SalesAssistant as Caller to Manager as NoteReceiver;\nSendNote initiates ProcessLead by Manager as NoteReceiver;\nProcessLead ends when Lead is in state Processed;\n\nCheckOpenLeads handles OpenLeads at Manager as LeadChecker;\nSelectTopFive handles OpenLeads at Manager as TopFiveSelector;\nCallContactPerson handles ContactPersons at SalesAssistant as Caller;\nSendNote handles Notes at Manager as NoteReceiver;\nProcessLead handles Leads at Manager as LeadProcessor;\n</opl>",
+   "report": {
+    "sentences": 19,
+    "unreadable": 19,
+    "E": 19,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 20,
+      "sentence": "Lead has state Open;",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \";\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 25,
+      "sentence": "Lead has state Processed;",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \";\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 31,
+      "sentence": "SalesAssistant has role Caller;",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \";\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 29,
+      "sentence": "Manager has role LeadChecker;",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \";\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 33,
+      "sentence": "Manager has role TopFiveSelector;",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, near \";\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 30,
+      "sentence": "Manager has role NoteReceiver;",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \";\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 31,
+      "sentence": "Manager has role LeadProcessor;",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \";\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 40,
+      "sentence": "CheckOpenLeads initiates SelectTopFive by Manager as LeadChecker;",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, near \"by Manager as LeadChecker\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 43,
+      "sentence": "SelectTopFive initiates CallContactPerson by Manager as TopFiveSelector;",
+      "message": "Not a valid OPL sentence: reading stopped at column 43, near \"by Manager as TopFiveSele\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 38,
+      "sentence": "CallContactPerson initiates SendNote by SalesAssistant as Caller to Manager as NoteReceiver;",
+      "message": "Not a valid OPL sentence: reading stopped at column 38, near \"by SalesAssistant as Call\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 32,
+      "sentence": "SendNote initiates ProcessLead by Manager as NoteReceiver;",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"by Manager as NoteReceive\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 28,
+      "sentence": "ProcessLead ends when Lead is in state Processed;",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \"is in state Processed;\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-031",
+      "severity": "E",
+      "line": 18,
+      "column": 37,
+      "sentence": "CheckOpenLeads handles OpenLeads at Manager as LeadChecker;",
+      "message": "Not a valid agent sentence: \"CheckOpenLeads handles OpenLeads at Manager as LeadChecker;\". Expected \"<Agent> handles <Process>.\" (reading stopped at column 37, near \"Manager as LeadChecker;\"; expected state).",
+      "iso": "9.2.2",
+      "hint": "The agent is the subject; the process it handles follows \"handles\"."
+     },
+     {
+      "code": "OPM-9-031",
+      "severity": "E",
+      "line": 19,
+      "column": 36,
+      "sentence": "SelectTopFive handles OpenLeads at Manager as TopFiveSelector;",
+      "message": "Not a valid agent sentence: \"SelectTopFive handles OpenLeads at Manager as TopFiveSelector;\". Expected \"<Agent> handles <Process>.\" (reading stopped at column 36, near \"Manager as TopFiveSelecto\"; expected state).",
+      "iso": "9.2.2",
+      "hint": "The agent is the subject; the process it handles follows \"handles\"."
+     },
+     {
+      "code": "OPM-9-031",
+      "severity": "E",
+      "line": 20,
+      "column": 45,
+      "sentence": "CallContactPerson handles ContactPersons at SalesAssistant as Caller;",
+      "message": "Not a valid agent sentence: \"CallContactPerson handles ContactPersons at SalesAssistant as Caller;\". Expected \"<Agent> handles <Process>.\" (reading stopped at column 45, near \"SalesAssistant as Caller;\"; expected state).",
+      "iso": "9.2.2",
+      "hint": "The agent is the subject; the process it handles follows \"handles\"."
+     },
+     {
+      "code": "OPM-9-031",
+      "severity": "E",
+      "line": 21,
+      "column": 27,
+      "sentence": "SendNote handles Notes at Manager as NoteReceiver;",
+      "message": "Not a valid agent sentence: \"SendNote handles Notes at Manager as NoteReceiver;\". Expected \"<Agent> handles <Process>.\" (reading stopped at column 27, near \"Manager as NoteReceiver;\"; expected state).",
+      "iso": "9.2.2",
+      "hint": "The agent is the subject; the process it handles follows \"handles\"."
+     },
+     {
+      "code": "OPM-9-031",
+      "severity": "E",
+      "line": 22,
+      "column": 30,
+      "sentence": "ProcessLead handles Leads at Manager as LeadProcessor;",
+      "message": "Not a valid agent sentence: \"ProcessLead handles Leads at Manager as LeadProcessor;\". Expected \"<Agent> handles <Process>.\" (reading stopped at column 30, near \"Manager as LeadProcessor;\"; expected state).",
+      "iso": "9.2.2",
+      "hint": "The agent is the subject; the process it handles follows \"handles\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "kind": "repair",
+   "seconds": 17.6,
+   "usage": {
+    "input": 1806,
+    "output": 190,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Lead has state Open;\nLead has state Processed;\n\nSalesAssistant has role Caller;\n\nManager has role LeadChecker;\nManager has role TopFiveSelector;\nManager has role NoteReceiver;\nManager has role LeadProcessor;\n\nCheckOpenLeads initiates SelectTopFive by Manager as LeadChecker;\nSelectTopFive initiates CallContactPerson by Manager as TopFiveSelector;\nCallContactPerson initiates SendNote by SalesAssistant as Caller to Manager as NoteReceiver;\nSendNote initiates ProcessLead by Manager as NoteReceiver;\nProcessLead ends when Lead is in state Processed;\n\nCheckOpenLeads handles OpenLeads at Manager as LeadChecker;\nSelectTopFive handles OpenLeads at Manager as TopFiveSelector;\nCallContactPerson handles ContactPersons at SalesAssistant as Caller;\nSendNote handles Notes at Manager as NoteReceiver;\nProcessLead handles Leads at Manager as LeadProcessor;",
+   "opl": "Lead has state Open;\nLead has state Processed;\n\nSalesAssistant has role Caller;\n\nManager has role LeadChecker;\nManager has role TopFiveSelector;\nManager has role NoteReceiver;\nManager has role LeadProcessor;\n\nCheckOpenLeads initiates SelectTopFive by Manager as LeadChecker;\nSelectTopFive initiates CallContactPerson by Manager as TopFiveSelector;\nCallContactPerson initiates SendNote by SalesAssistant as Caller to Manager as NoteReceiver;\nSendNote initiates ProcessLead by Manager as NoteReceiver;\nProcessLead ends when Lead is in state Processed;\n\nCheckOpenLeads handles OpenLeads at Manager as LeadChecker;\nSelectTopFive handles OpenLeads at Manager as TopFiveSelector;\nCallContactPerson handles ContactPersons at SalesAssistant as Caller;\nSendNote handles Notes at Manager as NoteReceiver;\nProcessLead handles Leads at Manager as LeadProcessor;",
+   "report": {
+    "sentences": 17,
+    "unreadable": 17,
+    "E": 17,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 20,
+      "sentence": "Lead has state Open;",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \";\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 25,
+      "sentence": "Lead has state Processed;",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \";\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 31,
+      "sentence": "SalesAssistant has role Caller;",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \";\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 29,
+      "sentence": "Manager has role LeadChecker;",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \";\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 33,
+      "sentence": "Manager has role TopFiveSelector;",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, near \";\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 30,
+      "sentence": "Manager has role NoteReceiver;",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \";\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 31,
+      "sentence": "Manager has role LeadProcessor;",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \";\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 40,
+      "sentence": "CheckOpenLeads initiates SelectTopFive by Manager as LeadChecker;",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, near \"by Manager as LeadChecker\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 43,
+      "sentence": "SelectTopFive initiates CallContactPerson by Manager as TopFiveSelector;",
+      "message": "Not a valid OPL sentence: reading stopped at column 43, near \"by Manager as TopFiveSele\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 38,
+      "sentence": "CallContactPerson initiates SendNote by SalesAssistant as Caller to Manager as NoteReceiver;",
+      "message": "Not a valid OPL sentence: reading stopped at column 38, near \"by SalesAssistant as Call\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 32,
+      "sentence": "SendNote initiates ProcessLead by Manager as NoteReceiver;",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"by Manager as NoteReceive\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 28,
+      "sentence": "ProcessLead ends when Lead is in state Processed;",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \"is in state Processed;\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-031",
+      "severity": "E",
+      "line": 17,
+      "column": 37,
+      "sentence": "CheckOpenLeads handles OpenLeads at Manager as LeadChecker;",
+      "message": "Not a valid agent sentence: \"CheckOpenLeads handles OpenLeads at Manager as LeadChecker;\". Expected \"<Agent> handles <Process>.\" (reading stopped at column 37, near \"Manager as LeadChecker;\"; expected state).",
+      "iso": "9.2.2",
+      "hint": "The agent is the subject; the process it handles follows \"handles\"."
+     },
+     {
+      "code": "OPM-9-031",
+      "severity": "E",
+      "line": 18,
+      "column": 36,
+      "sentence": "SelectTopFive handles OpenLeads at Manager as TopFiveSelector;",
+      "message": "Not a valid agent sentence: \"SelectTopFive handles OpenLeads at Manager as TopFiveSelector;\". Expected \"<Agent> handles <Process>.\" (reading stopped at column 36, near \"Manager as TopFiveSelecto\"; expected state).",
+      "iso": "9.2.2",
+      "hint": "The agent is the subject; the process it handles follows \"handles\"."
+     },
+     {
+      "code": "OPM-9-031",
+      "severity": "E",
+      "line": 19,
+      "column": 45,
+      "sentence": "CallContactPerson handles ContactPersons at SalesAssistant as Caller;",
+      "message": "Not a valid agent sentence: \"CallContactPerson handles ContactPersons at SalesAssistant as Caller;\". Expected \"<Agent> handles <Process>.\" (reading stopped at column 45, near \"SalesAssistant as Caller;\"; expected state).",
+      "iso": "9.2.2",
+      "hint": "The agent is the subject; the process it handles follows \"handles\"."
+     },
+     {
+      "code": "OPM-9-031",
+      "severity": "E",
+      "line": 20,
+      "column": 27,
+      "sentence": "SendNote handles Notes at Manager as NoteReceiver;",
+      "message": "Not a valid agent sentence: \"SendNote handles Notes at Manager as NoteReceiver;\". Expected \"<Agent> handles <Process>.\" (reading stopped at column 27, near \"Manager as NoteReceiver;\"; expected state).",
+      "iso": "9.2.2",
+      "hint": "The agent is the subject; the process it handles follows \"handles\"."
+     },
+     {
+      "code": "OPM-9-031",
+      "severity": "E",
+      "line": 21,
+      "column": 30,
+      "sentence": "ProcessLead handles Leads at Manager as LeadProcessor;",
+      "message": "Not a valid agent sentence: \"ProcessLead handles Leads at Manager as LeadProcessor;\". Expected \"<Agent> handles <Process>.\" (reading stopped at column 30, near \"Manager as LeadProcessor;\"; expected state).",
+      "iso": "9.2.2",
+      "hint": "The agent is the subject; the process it handles follows \"handles\"."
+     }
+    ]
+   }
+  }
+ ],
+ "finished": "2026-12-09T06:27:21",
+ "calls_to_pass": null
+}

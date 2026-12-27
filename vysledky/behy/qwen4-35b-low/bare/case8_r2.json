@@ -1,0 +1,201 @@
+{
+ "model": "qwen4-35b-low",
+ "model_id": "qwen4-35b-a3b-iq4xs",
+ "provider": "local",
+ "settings": {
+  "thinking": true,
+  "reasoning_effort": "low",
+  "thinking_budget": 24000
+ },
+ "quant": "UD-IQ4_XS",
+ "load": {
+  "context_length": 65536,
+  "gpu": "max",
+  "parallel": 1,
+  "mtp": 2
+ },
+ "style": "bare",
+ "document": "case8",
+ "repetition": 2,
+ "prompt_sha256": "4de9ace09fa05dcb",
+ "validator": "2.0.2",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "gcp1",
+ "started": "2026-12-16T21:18:26",
+ "status": "passed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 167.2,
+   "usage": {
+    "input": 324,
+    "output": 12756,
+    "cached": 13,
+    "reasoning": 12128
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "**Objects and states**\n\nOrder is object.\nPart List is object.\nBicycle Part is object.\nCustomized Bicycle is object.\nNew is state of Order.\nRejected is state of Order.\nAccepted is state of Order.\nFinished is state of Order.\nReserved is state of Bicycle Part.\nBack-Ordered is state of Bicycle Part.\nAssembled is state of Customized Bicycle.\nShipped is state of Customized Bicycle.\nPart List is part of Order.\nBicycle Part is part of Part List.\n\n**Processes**\n\nReceive Order is process.\nExamine Order is process.\nReject Order is process.\nAccept Order is process.\nInform Storehouse is process.\nInform Engineering is process.\nCheck Part Quantity is process.\nReserve Part is process.\nBack-Order Part is process.\nPrepare Assembly is process.\nAssemble Bicycle is process.\nShip Bicycle is process.\n\n**Order reception and decision**\n\nOrder is input of Receive Order.\nOrder has state New.\nOrder is input of Examine Order.\nExamine Order is postact of Receive Order.\nReject Order is postact of Examine Order.\nOrder is input of Reject Order.\nOrder has state Rejected.\nAccept Order is postact of Examine Order.\nOrder is input of Accept Order.\nOrder has state Accepted.\n\n**Notification of the departments**\n\nInform Storehouse is postact of Accept Order.\nOrder is input of Inform Storehouse.\nPart List is input of Inform Storehouse.\nInform Engineering is postact of Accept Order.\nOrder is input of Inform Engineering.\n\n**Storehouse activity**\n\nCheck Part Quantity is postact of Inform Storehouse.\nPart List is input of Check Part Quantity.\nBicycle Part is input of Check Part Quantity.\nReserve Part is postact of Check Part Quantity.\nBicycle Part is input of Reserve Part.\nBicycle Part is output of Reserve Part.\nBicycle Part has state Reserved.\nBack-Order Part is postact of Check Part Quantity.\nBicycle Part is input of Back-Order Part.\nBicycle Part is output of Back-Order Part.\nBicycle Part has state Back-Ordered.\n\n**Engineering activity**\n\nPrepare Assembly is postact of Inform Engineering.\nOrder is input of Prepare Assembly.\nPart List is input of Prepare Assembly.\nBicycle Part is input of Prepare Assembly.\nAssemble Bicycle is postact of Prepare Assembly.\nAssemble Bicycle is postact of Reserve Part.\nAssemble Bicycle is postact of Back-Order Part.\nBicycle Part is input of Assemble Bicycle.\nCustomized Bicycle is output of Assemble Bicycle.\nCustomized Bicycle has state Assembled.\n\n**Shipment and termination**\n\nShip Bicycle is postact of Assemble Bicycle.\nCustomized Bicycle is input of Ship Bicycle.\nCustomized Bicycle is output of Ship Bicycle.\nCustomized Bicycle has state Shipped.\nOrder has state Finished.",
+   "opl": "**Objects and states**\n\nOrder is object.\nPart List is object.\nBicycle Part is object.\nCustomized Bicycle is object.\nNew is state of Order.\nRejected is state of Order.\nAccepted is state of Order.\nFinished is state of Order.\nReserved is state of Bicycle Part.\nBack-Ordered is state of Bicycle Part.\nAssembled is state of Customized Bicycle.\nShipped is state of Customized Bicycle.\nPart List is part of Order.\nBicycle Part is part of Part List.\n\n**Processes**\n\nReceive Order is process.\nExamine Order is process.\nReject Order is process.\nAccept Order is process.\nInform Storehouse is process.\nInform Engineering is process.\nCheck Part Quantity is process.\nReserve Part is process.\nBack-Order Part is process.\nPrepare Assembly is process.\nAssemble Bicycle is process.\nShip Bicycle is process.\n\n**Order reception and decision**\n\nOrder is input of Receive Order.\nOrder has state New.\nOrder is input of Examine Order.\nExamine Order is postact of Receive Order.\nReject Order is postact of Examine Order.\nOrder is input of Reject Order.\nOrder has state Rejected.\nAccept Order is postact of Examine Order.\nOrder is input of Accept Order.\nOrder has state Accepted.\n\n**Notification of the departments**\n\nInform Storehouse is postact of Accept Order.\nOrder is input of Inform Storehouse.\nPart List is input of Inform Storehouse.\nInform Engineering is postact of Accept Order.\nOrder is input of Inform Engineering.\n\n**Storehouse activity**\n\nCheck Part Quantity is postact of Inform Storehouse.\nPart List is input of Check Part Quantity.\nBicycle Part is input of Check Part Quantity.\nReserve Part is postact of Check Part Quantity.\nBicycle Part is input of Reserve Part.\nBicycle Part is output of Reserve Part.\nBicycle Part has state Reserved.\nBack-Order Part is postact of Check Part Quantity.\nBicycle Part is input of Back-Order Part.\nBicycle Part is output of Back-Order Part.\nBicycle Part has state Back-Ordered.\n\n**Engineering activity**\n\nPrepare Assembly is postact of Inform Engineering.\nOrder is input of Prepare Assembly.\nPart List is input of Prepare Assembly.\nBicycle Part is input of Prepare Assembly.\nAssemble Bicycle is postact of Prepare Assembly.\nAssemble Bicycle is postact of Reserve Part.\nAssemble Bicycle is postact of Back-Order Part.\nBicycle Part is input of Assemble Bicycle.\nCustomized Bicycle is output of Assemble Bicycle.\nCustomized Bicycle has state Assembled.\n\n**Shipment and termination**\n\nShip Bicycle is postact of Assemble Bicycle.\nCustomized Bicycle is input of Ship Bicycle.\nCustomized Bicycle is output of Ship Bicycle.\nCustomized Bicycle has state Shipped.\nOrder has state Finished.",
+   "report": {
+    "sentences": 74,
+    "unreadable": 7,
+    "E": 7,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "**Objects and states**",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"**Objects and states**\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 1,
+      "sentence": "**Processes**",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"**Processes**\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 1,
+      "sentence": "**Order reception and decision**",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"**Order reception and dec\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 1,
+      "sentence": "**Notification of the departments**",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"**Notification of the dep\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 1,
+      "sentence": "**Storehouse activity**",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"**Storehouse activity**\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 68,
+      "column": 1,
+      "sentence": "**Engineering activity**",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"**Engineering activity**\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 81,
+      "column": 1,
+      "sentence": "**Shipment and termination**",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"**Shipment and terminatio\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 8.0,
+   "usage": {
+    "input": 1502,
+    "output": 668,
+    "cached": 13,
+    "reasoning": 82
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Order is object.\nPart List is object.\nBicycle Part is object.\nCustomized Bicycle is object.\nNew is state of Order.\nRejected is state of Order.\nAccepted is state of Order.\nFinished is state of Order.\nReserved is state of Bicycle Part.\nBack-Ordered is state of Bicycle Part.\nAssembled is state of Customized Bicycle.\nShipped is state of Customized Bicycle.\nPart List is part of Order.\nBicycle Part is part of Part List.\nReceive Order is process.\nExamine Order is process.\nReject Order is process.\nAccept Order is process.\nInform Storehouse is process.\nInform Engineering is process.\nCheck Part Quantity is process.\nReserve Part is process.\nBack-Order Part is process.\nPrepare Assembly is process.\nAssemble Bicycle is process.\nShip Bicycle is process.\nOrder is input of Receive Order.\nOrder has state New.\nOrder is input of Examine Order.\nExamine Order is postact of Receive Order.\nReject Order is postact of Examine Order.\nOrder is input of Reject Order.\nOrder has state Rejected.\nAccept Order is postact of Examine Order.\nOrder is input of Accept Order.\nOrder has state Accepted.\nInform Storehouse is postact of Accept Order.\nOrder is input of Inform Storehouse.\nPart List is input of Inform Storehouse.\nInform Engineering is postact of Accept Order.\nOrder is input of Inform Engineering.\nCheck Part Quantity is postact of Inform Storehouse.\nPart List is input of Check Part Quantity.\nBicycle Part is input of Check Part Quantity.\nReserve Part is postact of Check Part Quantity.\nBicycle Part is input of Reserve Part.\nBicycle Part is output of Reserve Part.\nBicycle Part has state Reserved.\nBack-Order Part is postact of Check Part Quantity.\nBicycle Part is input of Back-Order Part.\nBicycle Part is output of Back-Order Part.\nBicycle Part has state Back-Ordered.\nPrepare Assembly is postact of Inform Engineering.\nOrder is input of Prepare Assembly.\nPart List is input of Prepare Assembly.\nBicycle Part is input of Prepare Assembly.\nAssemble Bicycle is postact of Prepare Assembly.\nAssemble Bicycle is postact of Reserve Part.\nAssemble Bicycle is postact of Back-Order Part.\nBicycle Part is input of Assemble Bicycle.\nCustomized Bicycle is output of Assemble Bicycle.\nCustomized Bicycle has state Assembled.\nShip Bicycle is postact of Assemble Bicycle.\nCustomized Bicycle is input of Ship Bicycle.\nCustomized Bicycle is output of Ship Bicycle.\nCustomized Bicycle has state Shipped.\nOrder has state Finished.",
+   "opl": "Order is object.\nPart List is object.\nBicycle Part is object.\nCustomized Bicycle is object.\nNew is state of Order.\nRejected is state of Order.\nAccepted is state of Order.\nFinished is state of Order.\nReserved is state of Bicycle Part.\nBack-Ordered is state of Bicycle Part.\nAssembled is state of Customized Bicycle.\nShipped is state of Customized Bicycle.\nPart List is part of Order.\nBicycle Part is part of Part List.\nReceive Order is process.\nExamine Order is process.\nReject Order is process.\nAccept Order is process.\nInform Storehouse is process.\nInform Engineering is process.\nCheck Part Quantity is process.\nReserve Part is process.\nBack-Order Part is process.\nPrepare Assembly is process.\nAssemble Bicycle is process.\nShip Bicycle is process.\nOrder is input of Receive Order.\nOrder has state New.\nOrder is input of Examine Order.\nExamine Order is postact of Receive Order.\nReject Order is postact of Examine Order.\nOrder is input of Reject Order.\nOrder has state Rejected.\nAccept Order is postact of Examine Order.\nOrder is input of Accept Order.\nOrder has state Accepted.\nInform Storehouse is postact of Accept Order.\nOrder is input of Inform Storehouse.\nPart List is input of Inform Storehouse.\nInform Engineering is postact of Accept Order.\nOrder is input of Inform Engineering.\nCheck Part Quantity is postact of Inform Storehouse.\nPart List is input of Check Part Quantity.\nBicycle Part is input of Check Part Quantity.\nReserve Part is postact of Check Part Quantity.\nBicycle Part is input of Reserve Part.\nBicycle Part is output of Reserve Part.\nBicycle Part has state Reserved.\nBack-Order Part is postact of Check Part Quantity.\nBicycle Part is input of Back-Order Part.\nBicycle Part is output of Back-Order Part.\nBicycle Part has state Back-Ordered.\nPrepare Assembly is postact of Inform Engineering.\nOrder is input of Prepare Assembly.\nPart List is input of Prepare Assembly.\nBicycle Part is input of Prepare Assembly.\nAssemble Bicycle is postact of Prepare Assembly.\nAssemble Bicycle is postact of Reserve Part.\nAssemble Bicycle is postact of Back-Order Part.\nBicycle Part is input of Assemble Bicycle.\nCustomized Bicycle is output of Assemble Bicycle.\nCustomized Bicycle has state Assembled.\nShip Bicycle is postact of Assemble Bicycle.\nCustomized Bicycle is input of Ship Bicycle.\nCustomized Bicycle is output of Ship Bicycle.\nCustomized Bicycle has state Shipped.\nOrder has state Finished.",
+   "report": {
+    "sentences": 67,
+    "unreadable": 0,
+    "E": 0,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     }
+    ]
+   }
+  }
+ ],
+ "model_file": {
+  "publisher": "unsloth",
+  "key": "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+  "format": "gguf",
+  "quantization": "UD-IQ4_XS",
+  "size_bytes": 32036540704,
+  "engine": "llama.cpp b13171-88405c1af"
+ },
+ "finished": "2026-12-16T21:21:26",
+ "calls_to_pass": 2
+}

@@ -1,0 +1,3036 @@
+{
+ "model": "gemma4-e4b",
+ "model_id": "google/gemma-4-e4b",
+ "provider": "local",
+ "settings": {},
+ "quant": "Q4_K_M",
+ "load": {
+  "context_length": 32768,
+  "gpu": "auto",
+  "parallel": 1
+ },
+ "style": "bare",
+ "document": "case19",
+ "repetition": 1,
+ "prompt_sha256": "4801b78653a8fb8f",
+ "validator": "2.0",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "pc1",
+ "started": "2026-12-09T08:01:49",
+ "status": "failed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 13.9,
+   "usage": {
+    "input": 187,
+    "output": 538,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "```opl\nobject Lead {\n    attribute status : String;\n}\n\nprocess CheckLeads {\n    input leads : List<Lead>;\n    output topFiveLeads : List<Lead>;\n    // Logic to select top five leads would be implemented here or in an accompanying algorithm.\n}\n\nprocess SelectTopFive {\n    input allLeads : List<Lead>;\n    output selectedLeads : List<Lead>;\n}\n\nprocess CallContactPerson {\n    input lead : Lead;\n    output result : String; // Could represent 'Interested' or 'Not Interested'\n}\n\nprocess SendNoteToManager {\n    input interestDetails : String;\n}\n\nprocess ProcessLead {\n    input lead : Lead;\n    // Logic to process the lead...\n}\n\nprocess CallNextCustomer {\n    input currentLeadIndex : Integer;\n    output nextLead : Lead; // Or handle flow control appropriately\n}\n\n-- Main workflow sequence --\n\nprocess ManageLeads {\n    // 1. Manager checks open leads.\n    let checkedLeads = CheckLeads(allOpenLeads);\n\n    // 2. Selects the top five ones.\n    let topFive = SelectTopFive(checkedLeads);\n\n    // 3. Tells his Sales Assistant to call the contact person of the leads.\n    for each lead in topFive do {\n        result = CallContactPerson(lead);\n\n        if result == \"Interested\" then {\n            // 4a. If someone is interested, he sends a note to the Manager.\n            SendNoteToManager(interestDetailsFrom(result));\n\n            // 5. The Manager then processes the lead.\n            ProcessLead(lead);\n            break; // Assuming processing one leads to the next stage or end for this specific flow step.\n        } else {\n            // 4b. Otherwise, he calls the next customer.\n            callNext = CallNextCustomer(currentLeadIndex + 1);\n            if (callNext is defined) then {\n                continue loop; // Move to the next lead in the top five list or handle flow control.\n            } else {\n                break; // No more customers left in the batch.\n            }\n        }\n    }\n}\n\n// Note: 'allOpenLeads', 'interestDetailsFrom()', and initial state handling for looping/iteration are assumed to be provided by context variables or preceding steps not detailed in the natural language description but required for a runnable OPL model structure.\n```",
+   "opl": "object Lead {\n    attribute status : String;\n}\n\nprocess CheckLeads {\n    input leads : List<Lead>;\n    output topFiveLeads : List<Lead>;\n    // Logic to select top five leads would be implemented here or in an accompanying algorithm.\n}\n\nprocess SelectTopFive {\n    input allLeads : List<Lead>;\n    output selectedLeads : List<Lead>;\n}\n\nprocess CallContactPerson {\n    input lead : Lead;\n    output result : String; // Could represent 'Interested' or 'Not Interested'\n}\n\nprocess SendNoteToManager {\n    input interestDetails : String;\n}\n\nprocess ProcessLead {\n    input lead : Lead;\n    // Logic to process the lead...\n}\n\nprocess CallNextCustomer {\n    input currentLeadIndex : Integer;\n    output nextLead : Lead; // Or handle flow control appropriately\n}\n\n-- Main workflow sequence --\n\nprocess ManageLeads {\n    // 1. Manager checks open leads.\n    let checkedLeads = CheckLeads(allOpenLeads);\n\n    // 2. Selects the top five ones.\n    let topFive = SelectTopFive(checkedLeads);\n\n    // 3. Tells his Sales Assistant to call the contact person of the leads.\n    for each lead in topFive do {\n        result = CallContactPerson(lead);\n\n        if result == \"Interested\" then {\n            // 4a. If someone is interested, he sends a note to the Manager.\n            SendNoteToManager(interestDetailsFrom(result));\n\n            // 5. The Manager then processes the lead.\n            ProcessLead(lead);\n            break; // Assuming processing one leads to the next stage or end for this specific flow step.\n        } else {\n            // 4b. Otherwise, he calls the next customer.\n            callNext = CallNextCustomer(currentLeadIndex + 1);\n            if (callNext is defined) then {\n                continue loop; // Move to the next lead in the top five list or handle flow control.\n            } else {\n                break; // No more customers left in the batch.\n            }\n        }\n    }\n}\n\n// Note: 'allOpenLeads', 'interestDetailsFrom()', and initial state handling for looping/iteration are assumed to be provided by context variables or preceding steps not detailed in the natural language description but required for a runnable OPL model structure.",
+   "report": {
+    "sentences": 60,
+    "unreadable": 60,
+    "E": 60,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 13,
+      "sentence": "object Lead {",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 22,
+      "sentence": "attribute status : String;",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": String;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 20,
+      "sentence": "process CheckLeads {",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 17,
+      "sentence": "input leads : List<Lead>;",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \": List<Lead>;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 25,
+      "sentence": "output topFiveLeads : List<Lead>;",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": List<Lead>;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 5,
+      "sentence": "// Logic to select top five leads would be implemented here or in an accompanying algorithm",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"// Logic to select top fi\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 23,
+      "sentence": "process SelectTopFive {",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 20,
+      "sentence": "input allLeads : List<Lead>;",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \": List<Lead>;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 26,
+      "sentence": "output selectedLeads : List<Lead>;",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \": List<Lead>;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 27,
+      "sentence": "process CallContactPerson {",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 16,
+      "sentence": "input lead : Lead;",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": Lead;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 19,
+      "sentence": "output result : String; // Could represent 'Interested' or 'Not Interested'",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \": String; // Could repres\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 27,
+      "sentence": "process SendNoteToManager {",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 27,
+      "sentence": "input interestDetails : String;",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \": String;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 21,
+      "sentence": "process ProcessLead {",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 16,
+      "sentence": "input lead : Lead;",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": Lead;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 5,
+      "sentence": "// Logic to process the lead",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"// Logic to process the l\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 26,
+      "sentence": "process CallNextCustomer {",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 28,
+      "sentence": "input currentLeadIndex : Integer;",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \": Integer;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-031",
+      "severity": "E",
+      "line": 32,
+      "column": 21,
+      "sentence": "output nextLead : Lead; // Or handle flow control appropriately",
+      "message": "Not a valid agent sentence: \"output nextLead : Lead; // Or handle flow control appropriately\". Expected \"<Agent> handles <Process>.\" (reading stopped at column 21, near \": Lead; // Or handle flow\"; expected <Name>).",
+      "iso": "9.2.2",
+      "hint": "The agent is the subject; the process it handles follows \"handles\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 1,
+      "sentence": "-- Main workflow sequence --",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"-- Main workflow sequence\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 21,
+      "sentence": "process ManageLeads {",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 5,
+      "sentence": "// 1",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"// 1\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 36,
+      "sentence": "Manager checks open leads",
+      "message": "Not a valid OPL sentence: reading stopped at column 36, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 22,
+      "sentence": "let checkedLeads = CheckLeads(allOpenLeads);",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"= CheckLeads(allOpenLeads\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 5,
+      "sentence": "// 2",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"// 2\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 41,
+      "column": 36,
+      "sentence": "Selects the top five ones",
+      "message": "Name \"top five ones\" in \"Selects the top five ones\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Selects the Top Five Ones\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 17,
+      "sentence": "let topFive = SelectTopFive(checkedLeads);",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \"= SelectTopFive(checkedLe\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 5,
+      "sentence": "// 3",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"// 3\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 37,
+      "sentence": "Tells his Sales Assistant to call the contact person of the leads",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"to call the contact perso\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 33,
+      "sentence": "for each lead in topFive do {",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 16,
+      "sentence": "result = CallContactPerson(lead);",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"= CallContactPerson(lead)\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 19,
+      "sentence": "if result == \"Interested\" then {",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"== \"Interested\" then {\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 13,
+      "sentence": "// 4a",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"// 4a\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-141",
+      "severity": "E",
+      "line": 49,
+      "column": 44,
+      "sentence": "If someone is interested, he sends a note to the Manager",
+      "message": "Not a valid condition instrument sentence: \"If someone is interested, he sends a note to the Manager\". Expected \"<Process> occurs if <Instrument> exists, else <Process> is skipped.\" (reading stopped at column 44, near \", he sends a note to the \"; expected <Name>).",
+      "iso": "9.5.3.2.2",
+      "hint": "Use one of the two forms of 9.5.3.2.2."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 30,
+      "sentence": "SendNoteToManager(interestDetailsFrom(result));",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"(interestDetailsFrom(resu\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 13,
+      "sentence": "// 5",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"// 5\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 23,
+      "sentence": "The Manager then processes the lead",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"Manager then processes th\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 24,
+      "sentence": "ProcessLead(lead);",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(lead);\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 18,
+      "sentence": "break; // Assuming processing one leads to the next stage or end for this specific flow step",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \"; // Assuming processing \"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 9,
+      "sentence": "} else {",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"} else {\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 13,
+      "sentence": "// 4b",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"// 4b\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 57,
+      "sentence": "Otherwise, he calls the next customer",
+      "message": "Not a valid OPL sentence: reading stopped at column 57, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 22,
+      "sentence": "callNext = CallNextCustomer(currentLeadIndex + 1);",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"= CallNextCustomer(curren\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 16,
+      "sentence": "if (callNext is defined) then {",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"(callNext is defined) the\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-031",
+      "severity": "E",
+      "line": 59,
+      "column": 30,
+      "sentence": "continue loop; // Move to the next lead in the top five list or handle flow control",
+      "message": "Not a valid agent sentence: \"continue loop; // Move to the next lead in the top five list or handle flow control\". Expected \"<Agent> handles <Process>.\" (reading stopped at column 30, near \"; // Move to the next lea\"; expected <Name>).",
+      "iso": "9.2.2",
+      "hint": "The agent is the subject; the process it handles follows \"handles\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 13,
+      "sentence": "} else {",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"} else {\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 22,
+      "sentence": "break; // No more customers left in the batch",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"; // No more customers le\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 13,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 9,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 64,
+      "column": 5,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 65,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 67,
+      "column": 1,
+      "sentence": "// Note: 'allOpenLeads', 'interestDetailsFrom()', and initial state handling for looping/iteration are assumed to be provided by context variables or preceding steps not detailed in the natural language description but required for a runnable OPL model structure",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"// Note: 'allOpenLeads', \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 21.0,
+   "usage": {
+    "input": 4699,
+    "output": 406,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nobject Lead {\n    attribute status : String;\n}\n\nprocess CheckLeads {\n    input leads : List<Lead>;\n    output topFiveLeads : List<Lead>;\n}\n\nprocess SelectTopFive {\n    input allLeads : List<Lead>;\n    output selectedLeads : List<Lead>;\n}\n\nprocess CallContactPerson {\n    input lead : Lead;\n    output result : String; // Represents 'Interested' or 'Not Interested'\n}\n\nprocess SendNoteToManager {\n    input interestDetails : String;\n}\n\nprocess ProcessLead {\n    input lead : Lead;\n}\n\nprocess CallNextCustomer {\n    input currentLeadIndex : Integer;\n    output nextLead : Lead;\n}\n\nprocess ManageLeads {\n    // 1. Manager checks open leads.\n    let checkedLeads = CheckLeads(allOpenLeads);\n\n    // 2. Selects the top five ones.\n    let topFive = SelectTopFive(checkedLeads);\n\n    // 3. Tells his Sales Assistant to call the contact person of the leads.\n    for each lead in topFive do {\n        result = CallContactPerson(lead);\n\n        if result == \"Interested\" then {\n            // 4a. If someone is interested, he sends a note to the Manager.\n            SendNoteToManager(interestDetailsFrom(result));\n\n            // 5. The Manager then processes the lead.\n            ProcessLead(lead);\n            break;\n        } else {\n            // 4b. Otherwise, he calls the next customer.\n            callNext = CallNextCustomer(currentLeadIndex + 1);\n            if (callNext is defined) then {\n                continue loop;\n            } else {\n                break;\n            }\n        }\n    }\n}\n</opl>",
+   "opl": "<opl>\nobject Lead {\n    attribute status : String;\n}\n\nprocess CheckLeads {\n    input leads : List<Lead>;\n    output topFiveLeads : List<Lead>;\n}\n\nprocess SelectTopFive {\n    input allLeads : List<Lead>;\n    output selectedLeads : List<Lead>;\n}\n\nprocess CallContactPerson {\n    input lead : Lead;\n    output result : String; // Represents 'Interested' or 'Not Interested'\n}\n\nprocess SendNoteToManager {\n    input interestDetails : String;\n}\n\nprocess ProcessLead {\n    input lead : Lead;\n}\n\nprocess CallNextCustomer {\n    input currentLeadIndex : Integer;\n    output nextLead : Lead;\n}\n\nprocess ManageLeads {\n    // 1. Manager checks open leads.\n    let checkedLeads = CheckLeads(allOpenLeads);\n\n    // 2. Selects the top five ones.\n    let topFive = SelectTopFive(checkedLeads);\n\n    // 3. Tells his Sales Assistant to call the contact person of the leads.\n    for each lead in topFive do {\n        result = CallContactPerson(lead);\n\n        if result == \"Interested\" then {\n            // 4a. If someone is interested, he sends a note to the Manager.\n            SendNoteToManager(interestDetailsFrom(result));\n\n            // 5. The Manager then processes the lead.\n            ProcessLead(lead);\n            break;\n        } else {\n            // 4b. Otherwise, he calls the next customer.\n            callNext = CallNextCustomer(currentLeadIndex + 1);\n            if (callNext is defined) then {\n                continue loop;\n            } else {\n                break;\n            }\n        }\n    }\n}\n</opl>",
+   "report": {
+    "sentences": 58,
+    "unreadable": 58,
+    "E": 58,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 13,
+      "sentence": "object Lead {",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 22,
+      "sentence": "attribute status : String;",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": String;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 20,
+      "sentence": "process CheckLeads {",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 17,
+      "sentence": "input leads : List<Lead>;",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \": List<Lead>;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 25,
+      "sentence": "output topFiveLeads : List<Lead>;",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": List<Lead>;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 23,
+      "sentence": "process SelectTopFive {",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 20,
+      "sentence": "input allLeads : List<Lead>;",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \": List<Lead>;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 26,
+      "sentence": "output selectedLeads : List<Lead>;",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \": List<Lead>;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 27,
+      "sentence": "process CallContactPerson {",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 16,
+      "sentence": "input lead : Lead;",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": Lead;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 19,
+      "sentence": "output result : String; // Represents 'Interested' or 'Not Interested'",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \": String; // Represents '\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 27,
+      "sentence": "process SendNoteToManager {",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 27,
+      "sentence": "input interestDetails : String;",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \": String;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 21,
+      "sentence": "process ProcessLead {",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 16,
+      "sentence": "input lead : Lead;",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": Lead;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 26,
+      "sentence": "process CallNextCustomer {",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 28,
+      "sentence": "input currentLeadIndex : Integer;",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \": Integer;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 21,
+      "sentence": "output nextLead : Lead;",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \": Lead;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 21,
+      "sentence": "process ManageLeads {",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 5,
+      "sentence": "// 1",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"// 1\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 36,
+      "sentence": "Manager checks open leads",
+      "message": "Not a valid OPL sentence: reading stopped at column 36, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 22,
+      "sentence": "let checkedLeads = CheckLeads(allOpenLeads);",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"= CheckLeads(allOpenLeads\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 5,
+      "sentence": "// 2",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"// 2\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 38,
+      "column": 36,
+      "sentence": "Selects the top five ones",
+      "message": "Name \"top five ones\" in \"Selects the top five ones\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Selects the Top Five Ones\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 17,
+      "sentence": "let topFive = SelectTopFive(checkedLeads);",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \"= SelectTopFive(checkedLe\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 5,
+      "sentence": "// 3",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"// 3\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 37,
+      "sentence": "Tells his Sales Assistant to call the contact person of the leads",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"to call the contact perso\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 33,
+      "sentence": "for each lead in topFive do {",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 16,
+      "sentence": "result = CallContactPerson(lead);",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"= CallContactPerson(lead)\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 19,
+      "sentence": "if result == \"Interested\" then {",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"== \"Interested\" then {\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 13,
+      "sentence": "// 4a",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"// 4a\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-141",
+      "severity": "E",
+      "line": 46,
+      "column": 44,
+      "sentence": "If someone is interested, he sends a note to the Manager",
+      "message": "Not a valid condition instrument sentence: \"If someone is interested, he sends a note to the Manager\". Expected \"<Process> occurs if <Instrument> exists, else <Process> is skipped.\" (reading stopped at column 44, near \", he sends a note to the \"; expected <Name>).",
+      "iso": "9.5.3.2.2",
+      "hint": "Use one of the two forms of 9.5.3.2.2."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 30,
+      "sentence": "SendNoteToManager(interestDetailsFrom(result));",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"(interestDetailsFrom(resu\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 13,
+      "sentence": "// 5",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"// 5\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 23,
+      "sentence": "The Manager then processes the lead",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"Manager then processes th\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 24,
+      "sentence": "ProcessLead(lead);",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(lead);\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 18,
+      "sentence": "break;",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 9,
+      "sentence": "} else {",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"} else {\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 13,
+      "sentence": "// 4b",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"// 4b\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 57,
+      "sentence": "Otherwise, he calls the next customer",
+      "message": "Not a valid OPL sentence: reading stopped at column 57, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 22,
+      "sentence": "callNext = CallNextCustomer(currentLeadIndex + 1);",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"= CallNextCustomer(curren\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 16,
+      "sentence": "if (callNext is defined) then {",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"(callNext is defined) the\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 30,
+      "sentence": "continue loop;",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 13,
+      "sentence": "} else {",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"} else {\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 22,
+      "sentence": "break;",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 13,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 9,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 5,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "kind": "repair",
+   "seconds": 19.5,
+   "usage": {
+    "input": 4183,
+    "output": 406,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nobject Lead {\n    attribute status : String;\n}\n\nprocess CheckLeads {\n    input leads : List<Lead>;\n    output topFiveLeads : List<Lead>;\n}\n\nprocess SelectTopFive {\n    input allLeads : List<Lead>;\n    output selectedLeads : List<Lead>;\n}\n\nprocess CallContactPerson {\n    input lead : Lead;\n    output result : String; // Represents 'Interested' or 'Not Interested'\n}\n\nprocess SendNoteToManager {\n    input interestDetails : String;\n}\n\nprocess ProcessLead {\n    input lead : Lead;\n}\n\nprocess CallNextCustomer {\n    input currentLeadIndex : Integer;\n    output nextLead : Lead;\n}\n\nprocess ManageLeads {\n    // 1. Manager checks open leads.\n    let checkedLeads = CheckLeads(allOpenLeads);\n\n    // 2. Selects the top five ones.\n    let topFive = SelectTopFive(checkedLeads);\n\n    // 3. Tells his Sales Assistant to call the contact person of the leads.\n    for each lead in topFive do {\n        result = CallContactPerson(lead);\n\n        if result == \"Interested\" then {\n            // 4a. If someone is interested, he sends a note to the Manager.\n            SendNoteToManager(interestDetailsFrom(result));\n\n            // 5. The Manager then processes the lead.\n            ProcessLead(lead);\n            break;\n        } else {\n            // 4b. Otherwise, he calls the next customer.\n            callNext = CallNextCustomer(currentLeadIndex + 1);\n            if (callNext is defined) then {\n                continue loop;\n            } else {\n                break;\n            }\n        }\n    }\n}\n</opl>",
+   "opl": "<opl>\nobject Lead {\n    attribute status : String;\n}\n\nprocess CheckLeads {\n    input leads : List<Lead>;\n    output topFiveLeads : List<Lead>;\n}\n\nprocess SelectTopFive {\n    input allLeads : List<Lead>;\n    output selectedLeads : List<Lead>;\n}\n\nprocess CallContactPerson {\n    input lead : Lead;\n    output result : String; // Represents 'Interested' or 'Not Interested'\n}\n\nprocess SendNoteToManager {\n    input interestDetails : String;\n}\n\nprocess ProcessLead {\n    input lead : Lead;\n}\n\nprocess CallNextCustomer {\n    input currentLeadIndex : Integer;\n    output nextLead : Lead;\n}\n\nprocess ManageLeads {\n    // 1. Manager checks open leads.\n    let checkedLeads = CheckLeads(allOpenLeads);\n\n    // 2. Selects the top five ones.\n    let topFive = SelectTopFive(checkedLeads);\n\n    // 3. Tells his Sales Assistant to call the contact person of the leads.\n    for each lead in topFive do {\n        result = CallContactPerson(lead);\n\n        if result == \"Interested\" then {\n            // 4a. If someone is interested, he sends a note to the Manager.\n            SendNoteToManager(interestDetailsFrom(result));\n\n            // 5. The Manager then processes the lead.\n            ProcessLead(lead);\n            break;\n        } else {\n            // 4b. Otherwise, he calls the next customer.\n            callNext = CallNextCustomer(currentLeadIndex + 1);\n            if (callNext is defined) then {\n                continue loop;\n            } else {\n                break;\n            }\n        }\n    }\n}\n</opl>",
+   "report": {
+    "sentences": 58,
+    "unreadable": 58,
+    "E": 58,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 13,
+      "sentence": "object Lead {",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 22,
+      "sentence": "attribute status : String;",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": String;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 20,
+      "sentence": "process CheckLeads {",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 17,
+      "sentence": "input leads : List<Lead>;",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \": List<Lead>;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 25,
+      "sentence": "output topFiveLeads : List<Lead>;",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": List<Lead>;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 23,
+      "sentence": "process SelectTopFive {",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 20,
+      "sentence": "input allLeads : List<Lead>;",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \": List<Lead>;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 26,
+      "sentence": "output selectedLeads : List<Lead>;",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \": List<Lead>;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 27,
+      "sentence": "process CallContactPerson {",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 16,
+      "sentence": "input lead : Lead;",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": Lead;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 19,
+      "sentence": "output result : String; // Represents 'Interested' or 'Not Interested'",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \": String; // Represents '\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 27,
+      "sentence": "process SendNoteToManager {",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 27,
+      "sentence": "input interestDetails : String;",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \": String;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 21,
+      "sentence": "process ProcessLead {",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 16,
+      "sentence": "input lead : Lead;",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": Lead;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 26,
+      "sentence": "process CallNextCustomer {",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 28,
+      "sentence": "input currentLeadIndex : Integer;",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \": Integer;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 21,
+      "sentence": "output nextLead : Lead;",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \": Lead;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 21,
+      "sentence": "process ManageLeads {",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 5,
+      "sentence": "// 1",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"// 1\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 36,
+      "sentence": "Manager checks open leads",
+      "message": "Not a valid OPL sentence: reading stopped at column 36, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 22,
+      "sentence": "let checkedLeads = CheckLeads(allOpenLeads);",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"= CheckLeads(allOpenLeads\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 5,
+      "sentence": "// 2",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"// 2\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 38,
+      "column": 36,
+      "sentence": "Selects the top five ones",
+      "message": "Name \"top five ones\" in \"Selects the top five ones\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Selects the Top Five Ones\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 17,
+      "sentence": "let topFive = SelectTopFive(checkedLeads);",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \"= SelectTopFive(checkedLe\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 5,
+      "sentence": "// 3",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"// 3\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 37,
+      "sentence": "Tells his Sales Assistant to call the contact person of the leads",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"to call the contact perso\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 33,
+      "sentence": "for each lead in topFive do {",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 16,
+      "sentence": "result = CallContactPerson(lead);",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"= CallContactPerson(lead)\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 19,
+      "sentence": "if result == \"Interested\" then {",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"== \"Interested\" then {\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 13,
+      "sentence": "// 4a",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"// 4a\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-141",
+      "severity": "E",
+      "line": 46,
+      "column": 44,
+      "sentence": "If someone is interested, he sends a note to the Manager",
+      "message": "Not a valid condition instrument sentence: \"If someone is interested, he sends a note to the Manager\". Expected \"<Process> occurs if <Instrument> exists, else <Process> is skipped.\" (reading stopped at column 44, near \", he sends a note to the \"; expected <Name>).",
+      "iso": "9.5.3.2.2",
+      "hint": "Use one of the two forms of 9.5.3.2.2."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 30,
+      "sentence": "SendNoteToManager(interestDetailsFrom(result));",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"(interestDetailsFrom(resu\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 13,
+      "sentence": "// 5",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"// 5\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 23,
+      "sentence": "The Manager then processes the lead",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"Manager then processes th\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 24,
+      "sentence": "ProcessLead(lead);",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(lead);\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 18,
+      "sentence": "break;",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 9,
+      "sentence": "} else {",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"} else {\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 13,
+      "sentence": "// 4b",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"// 4b\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 57,
+      "sentence": "Otherwise, he calls the next customer",
+      "message": "Not a valid OPL sentence: reading stopped at column 57, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 22,
+      "sentence": "callNext = CallNextCustomer(currentLeadIndex + 1);",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"= CallNextCustomer(curren\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 16,
+      "sentence": "if (callNext is defined) then {",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"(callNext is defined) the\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 30,
+      "sentence": "continue loop;",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 13,
+      "sentence": "} else {",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"} else {\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 22,
+      "sentence": "break;",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 13,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 9,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 5,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "kind": "repair",
+   "seconds": 10.6,
+   "usage": {
+    "input": 4183,
+    "output": 403,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "```opl\nobject Lead {\n    attribute status : String;\n}\n\nprocess CheckLeads {\n    input leads : List<Lead>;\n    output topFiveLeads : List<Lead>;\n}\n\nprocess SelectTopFive {\n    input allLeads : List<Lead>;\n    output selectedLeads : List<Lead>;\n}\n\nprocess CallContactPerson {\n    input lead : Lead;\n    output result : String; // Represents 'Interested' or 'Not Interested'\n}\n\nprocess SendNoteToManager {\n    input interestDetails : String;\n}\n\nprocess ProcessLead {\n    input lead : Lead;\n}\n\nprocess CallNextCustomer {\n    input currentLeadIndex : Integer;\n    output nextLead : Lead;\n}\n\nprocess ManageLeads {\n    // 1. Manager checks open leads.\n    let checkedLeads = CheckLeads(allOpenLeads);\n\n    // 2. Selects the top five ones.\n    let topFive = SelectTopFive(checkedLeads);\n\n    // 3. Tells his Sales Assistant to call the contact person of the leads.\n    for each lead in topFive do {\n        result = CallContactPerson(lead);\n\n        if result == \"Interested\" then {\n            // 4a. If someone is interested, he sends a note to the Manager.\n            SendNoteToManager(interestDetailsFrom(result));\n\n            // 5. The Manager then processes the lead.\n            ProcessLead(lead);\n            break;\n        } else {\n            // 4b. Otherwise, he calls the next customer.\n            callNext = CallNextCustomer(currentLeadIndex + 1);\n            if (callNext is defined) then {\n                continue loop;\n            } else {\n                break;\n            }\n        }\n    }\n}\n```",
+   "opl": "object Lead {\n    attribute status : String;\n}\n\nprocess CheckLeads {\n    input leads : List<Lead>;\n    output topFiveLeads : List<Lead>;\n}\n\nprocess SelectTopFive {\n    input allLeads : List<Lead>;\n    output selectedLeads : List<Lead>;\n}\n\nprocess CallContactPerson {\n    input lead : Lead;\n    output result : String; // Represents 'Interested' or 'Not Interested'\n}\n\nprocess SendNoteToManager {\n    input interestDetails : String;\n}\n\nprocess ProcessLead {\n    input lead : Lead;\n}\n\nprocess CallNextCustomer {\n    input currentLeadIndex : Integer;\n    output nextLead : Lead;\n}\n\nprocess ManageLeads {\n    // 1. Manager checks open leads.\n    let checkedLeads = CheckLeads(allOpenLeads);\n\n    // 2. Selects the top five ones.\n    let topFive = SelectTopFive(checkedLeads);\n\n    // 3. Tells his Sales Assistant to call the contact person of the leads.\n    for each lead in topFive do {\n        result = CallContactPerson(lead);\n\n        if result == \"Interested\" then {\n            // 4a. If someone is interested, he sends a note to the Manager.\n            SendNoteToManager(interestDetailsFrom(result));\n\n            // 5. The Manager then processes the lead.\n            ProcessLead(lead);\n            break;\n        } else {\n            // 4b. Otherwise, he calls the next customer.\n            callNext = CallNextCustomer(currentLeadIndex + 1);\n            if (callNext is defined) then {\n                continue loop;\n            } else {\n                break;\n            }\n        }\n    }\n}",
+   "report": {
+    "sentences": 56,
+    "unreadable": 56,
+    "E": 56,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 13,
+      "sentence": "object Lead {",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 22,
+      "sentence": "attribute status : String;",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": String;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 20,
+      "sentence": "process CheckLeads {",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 17,
+      "sentence": "input leads : List<Lead>;",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \": List<Lead>;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 25,
+      "sentence": "output topFiveLeads : List<Lead>;",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": List<Lead>;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 23,
+      "sentence": "process SelectTopFive {",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 20,
+      "sentence": "input allLeads : List<Lead>;",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \": List<Lead>;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 26,
+      "sentence": "output selectedLeads : List<Lead>;",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \": List<Lead>;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 27,
+      "sentence": "process CallContactPerson {",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 16,
+      "sentence": "input lead : Lead;",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": Lead;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 19,
+      "sentence": "output result : String; // Represents 'Interested' or 'Not Interested'",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \": String; // Represents '\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 27,
+      "sentence": "process SendNoteToManager {",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 27,
+      "sentence": "input interestDetails : String;",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \": String;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 21,
+      "sentence": "process ProcessLead {",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 16,
+      "sentence": "input lead : Lead;",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": Lead;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 26,
+      "sentence": "process CallNextCustomer {",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 28,
+      "sentence": "input currentLeadIndex : Integer;",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \": Integer;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 21,
+      "sentence": "output nextLead : Lead;",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \": Lead;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 21,
+      "sentence": "process ManageLeads {",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 5,
+      "sentence": "// 1",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"// 1\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 36,
+      "sentence": "Manager checks open leads",
+      "message": "Not a valid OPL sentence: reading stopped at column 36, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 22,
+      "sentence": "let checkedLeads = CheckLeads(allOpenLeads);",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"= CheckLeads(allOpenLeads\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 5,
+      "sentence": "// 2",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"// 2\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 37,
+      "column": 36,
+      "sentence": "Selects the top five ones",
+      "message": "Name \"top five ones\" in \"Selects the top five ones\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Selects the Top Five Ones\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 17,
+      "sentence": "let topFive = SelectTopFive(checkedLeads);",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \"= SelectTopFive(checkedLe\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 5,
+      "sentence": "// 3",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"// 3\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 37,
+      "sentence": "Tells his Sales Assistant to call the contact person of the leads",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"to call the contact perso\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 33,
+      "sentence": "for each lead in topFive do {",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 16,
+      "sentence": "result = CallContactPerson(lead);",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"= CallContactPerson(lead)\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 19,
+      "sentence": "if result == \"Interested\" then {",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"== \"Interested\" then {\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 13,
+      "sentence": "// 4a",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"// 4a\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-141",
+      "severity": "E",
+      "line": 45,
+      "column": 44,
+      "sentence": "If someone is interested, he sends a note to the Manager",
+      "message": "Not a valid condition instrument sentence: \"If someone is interested, he sends a note to the Manager\". Expected \"<Process> occurs if <Instrument> exists, else <Process> is skipped.\" (reading stopped at column 44, near \", he sends a note to the \"; expected <Name>).",
+      "iso": "9.5.3.2.2",
+      "hint": "Use one of the two forms of 9.5.3.2.2."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 30,
+      "sentence": "SendNoteToManager(interestDetailsFrom(result));",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"(interestDetailsFrom(resu\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 13,
+      "sentence": "// 5",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"// 5\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 23,
+      "sentence": "The Manager then processes the lead",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"Manager then processes th\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 24,
+      "sentence": "ProcessLead(lead);",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(lead);\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 18,
+      "sentence": "break;",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 9,
+      "sentence": "} else {",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"} else {\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 13,
+      "sentence": "// 4b",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"// 4b\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 57,
+      "sentence": "Otherwise, he calls the next customer",
+      "message": "Not a valid OPL sentence: reading stopped at column 57, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 22,
+      "sentence": "callNext = CallNextCustomer(currentLeadIndex + 1);",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"= CallNextCustomer(curren\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 16,
+      "sentence": "if (callNext is defined) then {",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"(callNext is defined) the\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 30,
+      "sentence": "continue loop;",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 13,
+      "sentence": "} else {",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"} else {\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 22,
+      "sentence": "break;",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 13,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 9,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 5,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "kind": "repair",
+   "seconds": 16.7,
+   "usage": {
+    "input": 4048,
+    "output": 315,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nobject Lead {\n    attribute status : String;\n}\n\nprocess CheckLeads {\n    input leads : List<Lead>;\n    output topFiveLeads : List<Lead>;\n}\n\nprocess SelectTopFive {\n    input allLeads : List<Lead>;\n    output selectedLeads : List<Lead>;\n}\n\nprocess CallContactPerson {\n    input lead : Lead;\n    output result : String; // Represents 'Interested' or 'Not Interested'\n}\n\nprocess SendNoteToManager {\n    input interestDetails : String;\n}\n\nprocess ProcessLead {\n    input lead : Lead;\n}\n\nprocess CallNextCustomer {\n    input currentLeadIndex : Integer;\n    output nextLead : Lead;\n}\n\nprocess ManageLeads {\n    let checkedLeads = CheckLeads(allOpenLeads);\n    let topFive = SelectTopFive(checkedLeads);\n\n    for each lead in topFive do {\n        result = CallContactPerson(lead);\n\n        if result == \"Interested\" then {\n            SendNoteToManager(interestDetailsFrom(result));\n            ProcessLead(lead);\n            break;\n        } else {\n            callNext = CallNextCustomer(currentLeadIndex + 1);\n            if (callNext is defined) then {\n                continue loop;\n            } else {\n                break;\n            }\n        }\n    }\n}\n</opl>",
+   "opl": "<opl>\nobject Lead {\n    attribute status : String;\n}\n\nprocess CheckLeads {\n    input leads : List<Lead>;\n    output topFiveLeads : List<Lead>;\n}\n\nprocess SelectTopFive {\n    input allLeads : List<Lead>;\n    output selectedLeads : List<Lead>;\n}\n\nprocess CallContactPerson {\n    input lead : Lead;\n    output result : String; // Represents 'Interested' or 'Not Interested'\n}\n\nprocess SendNoteToManager {\n    input interestDetails : String;\n}\n\nprocess ProcessLead {\n    input lead : Lead;\n}\n\nprocess CallNextCustomer {\n    input currentLeadIndex : Integer;\n    output nextLead : Lead;\n}\n\nprocess ManageLeads {\n    let checkedLeads = CheckLeads(allOpenLeads);\n    let topFive = SelectTopFive(checkedLeads);\n\n    for each lead in topFive do {\n        result = CallContactPerson(lead);\n\n        if result == \"Interested\" then {\n            SendNoteToManager(interestDetailsFrom(result));\n            ProcessLead(lead);\n            break;\n        } else {\n            callNext = CallNextCustomer(currentLeadIndex + 1);\n            if (callNext is defined) then {\n                continue loop;\n            } else {\n                break;\n            }\n        }\n    }\n}\n</opl>",
+   "report": {
+    "sentences": 46,
+    "unreadable": 46,
+    "E": 46,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 13,
+      "sentence": "object Lead {",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 22,
+      "sentence": "attribute status : String;",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": String;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 20,
+      "sentence": "process CheckLeads {",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 17,
+      "sentence": "input leads : List<Lead>;",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \": List<Lead>;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 25,
+      "sentence": "output topFiveLeads : List<Lead>;",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": List<Lead>;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 23,
+      "sentence": "process SelectTopFive {",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 20,
+      "sentence": "input allLeads : List<Lead>;",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \": List<Lead>;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 26,
+      "sentence": "output selectedLeads : List<Lead>;",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \": List<Lead>;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 27,
+      "sentence": "process CallContactPerson {",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 16,
+      "sentence": "input lead : Lead;",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": Lead;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 19,
+      "sentence": "output result : String; // Represents 'Interested' or 'Not Interested'",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \": String; // Represents '\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 27,
+      "sentence": "process SendNoteToManager {",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 27,
+      "sentence": "input interestDetails : String;",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \": String;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 21,
+      "sentence": "process ProcessLead {",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 16,
+      "sentence": "input lead : Lead;",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": Lead;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 26,
+      "sentence": "process CallNextCustomer {",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 28,
+      "sentence": "input currentLeadIndex : Integer;",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \": Integer;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 21,
+      "sentence": "output nextLead : Lead;",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \": Lead;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 21,
+      "sentence": "process ManageLeads {",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 22,
+      "sentence": "let checkedLeads = CheckLeads(allOpenLeads);",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"= CheckLeads(allOpenLeads\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 17,
+      "sentence": "let topFive = SelectTopFive(checkedLeads);",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \"= SelectTopFive(checkedLe\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 33,
+      "sentence": "for each lead in topFive do {",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, near \"{\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 16,
+      "sentence": "result = CallContactPerson(lead);",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"= CallContactPerson(lead)\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 19,
+      "sentence": "if result == \"Interested\" then {",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"== \"Interested\" then {\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 30,
+      "sentence": "SendNoteToManager(interestDetailsFrom(result));",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"(interestDetailsFrom(resu\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 24,
+      "sentence": "ProcessLead(lead);",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(lead);\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 18,
+      "sentence": "break;",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 9,
+      "sentence": "} else {",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"} else {\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 22,
+      "sentence": "callNext = CallNextCustomer(currentLeadIndex + 1);",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"= CallNextCustomer(curren\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 16,
+      "sentence": "if (callNext is defined) then {",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"(callNext is defined) the\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 30,
+      "sentence": "continue loop;",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 13,
+      "sentence": "} else {",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"} else {\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 22,
+      "sentence": "break;",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 13,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 9,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 5,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  }
+ ],
+ "finished": "2026-12-09T08:03:14",
+ "calls_to_pass": null
+}

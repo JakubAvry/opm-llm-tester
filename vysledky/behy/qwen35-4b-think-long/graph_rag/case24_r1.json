@@ -1,0 +1,2028 @@
+{
+ "model": "qwen35-4b-think-long",
+ "model_id": "qwen3.5-4b",
+ "provider": "local",
+ "settings": {
+  "thinking": true
+ },
+ "quant": "Q4_K_M",
+ "load": {
+  "context_length": 65536,
+  "gpu": "auto",
+  "parallel": 1
+ },
+ "style": "graph_rag",
+ "document": "case24",
+ "repetition": 1,
+ "prompt_sha256": "77318a026bcf31bc",
+ "validator": "2.0",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "pc1",
+ "started": "2026-12-08T23:00:51",
+ "status": "passed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 141.3,
+   "usage": {
+    "input": 5101,
+    "output": 9330,
+    "cached": 0,
+    "reasoning": 8585
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "SD\nSecretary is a physical and systemic object.\nWarehouseman is a physical and systemic object.\nLogistics Department Head is a physical and systemic object.\nLogistic Company is a physical and environmental object.\nGoods is a physical and systemic object.\nShipping Assignment is an informatical and systemic object.\nPackage Label is an informatical and systemic object.\nParcel Insurance is an informatical and systemic object.\nDispatching Goods is a physical and systemic process.\nClarifying Shipping Agent is an informatical and systemic process.\nDetermining Shipping Type is an informatical and systemic process.\nPackaging Goods is a physical and systemic process.\nWriting Package Label is an informatical and systemic process.\nTaking Parcel Insurance is an informatical and systemic process.\nPicking Up Goods is a physical and systemic process.\n\nGoods can be unpackaged, packaged or ready.\nState unpackaged is initial.\nShipping Assignment can be large or small.\nPackage Label can be written.\nParcel Insurance can be taken.\n\nDispatching Goods from SD zooms in SD1 into Clarifying Shipping Agent, Determining Shipping Type, Packaging Goods, Writing Package Label, Taking Parcel Insurance, and Picking Up Goods, which occur in that time sequence.\n\nSecretary handles Clarifying Shipping Agent.\nClarifying Shipping Agent yields Shipping Assignment.\nDetermining Shipping Type occurs if Shipping Assignment is at state large, otherwise Determining Shipping Type is skipped.\nDetermining Shipping Type changes Shipping Assignment from large to small.\nWarehouseman handles Packaging Goods.\nPackaging Goods changes Goods from unpackaged to packaged.\nSecretary and Logistics Department Head handle Writing Package Label.\nWriting Package Label yields Package Label.\nLogistics Department Head handles Taking Parcel Insurance.\nTaking Parcel Insurance yields Parcel Insurance.\nPicking Up Goods requires Logistic Company at state ready.\nPicking Up Goods consumes Goods.\n\nSD1\nDispatching Goods from SD zooms in SD1 into Clarifying Shipping Agent, Determining Shipping Type, Packaging Goods, Writing Package Label, and Taking Parcel Insurance, and Picking Up Goods, which occur in that time sequence.",
+   "opl": "SD\nSecretary is a physical and systemic object.\nWarehouseman is a physical and systemic object.\nLogistics Department Head is a physical and systemic object.\nLogistic Company is a physical and environmental object.\nGoods is a physical and systemic object.\nShipping Assignment is an informatical and systemic object.\nPackage Label is an informatical and systemic object.\nParcel Insurance is an informatical and systemic object.\nDispatching Goods is a physical and systemic process.\nClarifying Shipping Agent is an informatical and systemic process.\nDetermining Shipping Type is an informatical and systemic process.\nPackaging Goods is a physical and systemic process.\nWriting Package Label is an informatical and systemic process.\nTaking Parcel Insurance is an informatical and systemic process.\nPicking Up Goods is a physical and systemic process.\n\nGoods can be unpackaged, packaged or ready.\nState unpackaged is initial.\nShipping Assignment can be large or small.\nPackage Label can be written.\nParcel Insurance can be taken.\n\nDispatching Goods from SD zooms in SD1 into Clarifying Shipping Agent, Determining Shipping Type, Packaging Goods, Writing Package Label, Taking Parcel Insurance, and Picking Up Goods, which occur in that time sequence.\n\nSecretary handles Clarifying Shipping Agent.\nClarifying Shipping Agent yields Shipping Assignment.\nDetermining Shipping Type occurs if Shipping Assignment is at state large, otherwise Determining Shipping Type is skipped.\nDetermining Shipping Type changes Shipping Assignment from large to small.\nWarehouseman handles Packaging Goods.\nPackaging Goods changes Goods from unpackaged to packaged.\nSecretary and Logistics Department Head handle Writing Package Label.\nWriting Package Label yields Package Label.\nLogistics Department Head handles Taking Parcel Insurance.\nTaking Parcel Insurance yields Parcel Insurance.\nPicking Up Goods requires Logistic Company at state ready.\nPicking Up Goods consumes Goods.\n\nSD1\nDispatching Goods from SD zooms in SD1 into Clarifying Shipping Agent, Determining Shipping Type, Packaging Goods, Writing Package Label, and Taking Parcel Insurance, and Picking Up Goods, which occur in that time sequence.",
+   "report": {
+    "sentences": 34,
+    "unreadable": 1,
+    "E": 4,
+    "W": 28,
+    "I": 5,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-14-068",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "SD contains 7 systemic processes (Clarifying Shipping Agent, Determining Shipping Type, Dispatching Goods, Packaging Goods, Picking Up Goods, Taking Parcel Insurance, Writing Package Label); it must contain exactly one, the system function.",
+      "iso": "14.2.2.6.1.3",
+      "hint": "Keep the main function in SD and move the others into its refinement, or declare them environmental (\"<Process> is environmental.\")."
+     },
+     {
+      "code": "OPM-14-078",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "The OPL specification has no title (\"OPL specification of <System>\").",
+      "iso": "14.2.2.6.2",
+      "hint": "Start with \"OPL specification of <System>\" and end with \"End of OPL specification of <System>\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Secretary is a physical and systemic object",
+      "message": "\"Secretary is a physical and systemic object\" states the default affiliation of \"Secretary\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Secretary is a physical and systemic object",
+      "message": "\"Secretary is a physical and systemic object\" states the default essence of \"Secretary\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Warehouseman is a physical and systemic object",
+      "message": "\"Warehouseman is a physical and systemic object\" states the default affiliation of \"Warehouseman\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Warehouseman is a physical and systemic object",
+      "message": "\"Warehouseman is a physical and systemic object\" states the default essence of \"Warehouseman\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Logistics Department Head is a physical and systemic object",
+      "message": "\"Logistics Department Head is a physical and systemic object\" states the default affiliation of \"Logistics Department Head\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Logistics Department Head is a physical and systemic object",
+      "message": "\"Logistics Department Head is a physical and systemic object\" states the default essence of \"Logistics Department Head\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 5,
+      "column": 1,
+      "sentence": "Logistic Company is a physical and environmental object",
+      "message": "\"Logistic Company is a physical and environmental object\" states the default essence of \"Logistic Company\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Goods is a physical and systemic object",
+      "message": "\"Goods is a physical and systemic object\" states the default affiliation of \"Goods\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Goods is a physical and systemic object",
+      "message": "\"Goods is a physical and systemic object\" states the default essence of \"Goods\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Shipping Assignment is an informatical and systemic object",
+      "message": "\"Shipping Assignment is an informatical and systemic object\" states the default affiliation of \"Shipping Assignment\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Package Label is an informatical and systemic object",
+      "message": "\"Package Label is an informatical and systemic object\" states the default affiliation of \"Package Label\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Parcel Insurance is an informatical and systemic object",
+      "message": "\"Parcel Insurance is an informatical and systemic object\" states the default affiliation of \"Parcel Insurance\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Clarifying Shipping Agent is an informatical and systemic process",
+      "message": "\"Clarifying Shipping Agent is an informatical and systemic process\" states the default affiliation of \"Clarifying Shipping Agent\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 12,
+      "column": 1,
+      "sentence": "Determining Shipping Type is an informatical and systemic process",
+      "message": "\"Determining Shipping Type is an informatical and systemic process\" states the default affiliation of \"Determining Shipping Type\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 13,
+      "column": 1,
+      "sentence": "Packaging Goods is a physical and systemic process",
+      "message": "\"Packaging Goods is a physical and systemic process\" states the default affiliation of \"Packaging Goods\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 13,
+      "column": 1,
+      "sentence": "Packaging Goods is a physical and systemic process",
+      "message": "\"Packaging Goods is a physical and systemic process\" states the default essence of \"Packaging Goods\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 14,
+      "column": 1,
+      "sentence": "Writing Package Label is an informatical and systemic process",
+      "message": "\"Writing Package Label is an informatical and systemic process\" states the default affiliation of \"Writing Package Label\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 15,
+      "column": 1,
+      "sentence": "Taking Parcel Insurance is an informatical and systemic process",
+      "message": "\"Taking Parcel Insurance is an informatical and systemic process\" states the default affiliation of \"Taking Parcel Insurance\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 16,
+      "column": 1,
+      "sentence": "Picking Up Goods is a physical and systemic process",
+      "message": "\"Picking Up Goods is a physical and systemic process\" states the default affiliation of \"Picking Up Goods\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 16,
+      "column": 1,
+      "sentence": "Picking Up Goods is a physical and systemic process",
+      "message": "\"Picking Up Goods is a physical and systemic process\" states the default essence of \"Picking Up Goods\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 19,
+      "column": 1,
+      "sentence": "State unpackaged is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 24,
+      "column": 1,
+      "sentence": "Dispatching Goods from SD zooms in SD1 into Clarifying Shipping Agent, Determining Shipping Type, Packaging Goods, Writing Package Label, Taking Parcel Insurance, and Picking Up Goods, which occur in that time sequence",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 24,
+      "column": 1,
+      "sentence": "Dispatching Goods from SD zooms in SD1 into Clarifying Shipping Agent, Determining Shipping Type, Packaging Goods, Writing Package Label, Taking Parcel Insurance, and Picking Up Goods, which occur in that time sequence",
+      "message": "Process name \"Dispatching Goods\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 26,
+      "column": 1,
+      "sentence": "Secretary handles Clarifying Shipping Agent",
+      "message": "Process name \"Clarifying Shipping Agent\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 28,
+      "column": 1,
+      "sentence": "Determining Shipping Type occurs if Shipping Assignment is at state large, otherwise Determining Shipping Type is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 28,
+      "column": 1,
+      "sentence": "Determining Shipping Type occurs if Shipping Assignment is at state large, otherwise Determining Shipping Type is skipped",
+      "message": "Process name \"Determining Shipping Type\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 29,
+      "column": 1,
+      "sentence": "Determining Shipping Type changes Shipping Assignment from large to small",
+      "message": "\"Shipping Assignment\" is linked to \"Determining Shipping Type\" twice (instrument in line 28, effect in line 29); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only \"changes\" it."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 30,
+      "column": 1,
+      "sentence": "Warehouseman handles Packaging Goods",
+      "message": "Process name \"Packaging Goods\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 32,
+      "column": 1,
+      "sentence": "Secretary and Logistics Department Head handle Writing Package Label",
+      "message": "Process name \"Writing Package Label\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 34,
+      "column": 1,
+      "sentence": "Logistics Department Head handles Taking Parcel Insurance",
+      "message": "Process name \"Taking Parcel Insurance\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 36,
+      "column": 1,
+      "sentence": "Picking Up Goods requires Logistic Company at state ready",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 36,
+      "column": 1,
+      "sentence": "Picking Up Goods requires Logistic Company at state ready",
+      "message": "State not possible: \"Picking Up Goods requires Logistic Company at state ready\" uses the state \"ready\", which is not a declared state of \"Logistic Company\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"Logistic Company can be ... or ready.\") or use one of the declared states of \"Logistic Company\": none declared."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 36,
+      "column": 1,
+      "sentence": "Picking Up Goods requires Logistic Company at state ready",
+      "message": "Process name \"Picking Up Goods\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-14-035",
+      "severity": "E",
+      "line": 40,
+      "column": 168,
+      "sentence": "Dispatching Goods from SD zooms in SD1 into Clarifying Shipping Agent, Determining Shipping Type, Packaging Goods, Writing Package Label, and Taking Parcel Insurance, and Picking Up Goods, which occur in that time sequence",
+      "message": "Not a valid in-zoom sentence: \"Dispatching Goods from SD zooms in SD1 into Clarifying Shipping Agent, Determining Shipping Type, Packaging Goods, Writing Package Label, and Taking Parcel Insurance, and Picking Up Goods, which occur in that time sequence\" (reading stopped at column 168, near \"and Picking Up Goods, whi\"; expected in, which).",
+      "iso": "14.2.1.3",
+      "hint": "List the subprocesses in their order and end with \", in that sequence\"."
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 150.1,
+   "usage": {
+    "input": 6121,
+    "output": 10313,
+    "cached": 0,
+    "reasoning": 9634
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "SD\nSecretary is a physical and systemic object.\nWarehouseman is a physical and systemic object.\nLogistics Department Head is a physical and systemic object.\nLogistic Company is a physical and environmental object.\nGoods is a physical and systemic object.\nShipping Assignment is an informatical and systemic object.\nPackage Label is an informatical and systemic object.\nParcel Insurance is an informatical and systemic object.\nDispatching Goods is a physical and systemic process.\nClarifying Shipping Agent is an informatical and systemic process.\nSelecting Logistic Company is an informatical and systemic process.\nPackaging Goods is a physical and systemic process.\nWriting Package Label is an informatical and systemic process.\nTaking Parcel Insurance is an informatical and systemic process.\nPicking Up Goods is a physical and systemic process.\n\nGoods can be unpackaged, packaged or ready.\nState unpackaged is initial.\nShipping Assignment can be unassigned, clarified or selected.\nPackage Label can be written.\nParcel Insurance can be taken.\n\nDispatching Goods from SD zooms in SD1 into Clarifying Shipping Agent, Selecting Logistic Company, and Packaging Goods, which occur in that sequence.\n\nSecretary handles Clarifying Shipping Agent.\nClarifying Shipping Agent changes Shipping Assignment from unassigned to clarified.\nSelecting Logistic Company changes Shipping Assignment from clarified to selected.\nWarehouseman handles Packaging Goods.\nPackaging Goods changes Goods from unpackaged to packaged.\nSecretary and Logistics Department Head handle Writing Package Label.\nWriting Package Label yields Package Label.\nLogistics Department Head handles Taking Parcel Insurance.\nTaking Parcel Insurance occurs if Shipping Assignment is at state selected, in which case Taking Parcel Insurance changes Parcel Insurance from not taken to taken, otherwise Taking Parcel Insurance is skipped.\nPicking Up Goods requires Logistic Company.\nPicking Up Goods consumes Goods.\n\nSD1\nDispatching Goods from SD zooms in SD1 into Clarifying Shipping Agent, Selecting Logistic Company, and Packaging Goods, which occur in that sequence.",
+   "opl": "SD\nSecretary is a physical and systemic object.\nWarehouseman is a physical and systemic object.\nLogistics Department Head is a physical and systemic object.\nLogistic Company is a physical and environmental object.\nGoods is a physical and systemic object.\nShipping Assignment is an informatical and systemic object.\nPackage Label is an informatical and systemic object.\nParcel Insurance is an informatical and systemic object.\nDispatching Goods is a physical and systemic process.\nClarifying Shipping Agent is an informatical and systemic process.\nSelecting Logistic Company is an informatical and systemic process.\nPackaging Goods is a physical and systemic process.\nWriting Package Label is an informatical and systemic process.\nTaking Parcel Insurance is an informatical and systemic process.\nPicking Up Goods is a physical and systemic process.\n\nGoods can be unpackaged, packaged or ready.\nState unpackaged is initial.\nShipping Assignment can be unassigned, clarified or selected.\nPackage Label can be written.\nParcel Insurance can be taken.\n\nDispatching Goods from SD zooms in SD1 into Clarifying Shipping Agent, Selecting Logistic Company, and Packaging Goods, which occur in that sequence.\n\nSecretary handles Clarifying Shipping Agent.\nClarifying Shipping Agent changes Shipping Assignment from unassigned to clarified.\nSelecting Logistic Company changes Shipping Assignment from clarified to selected.\nWarehouseman handles Packaging Goods.\nPackaging Goods changes Goods from unpackaged to packaged.\nSecretary and Logistics Department Head handle Writing Package Label.\nWriting Package Label yields Package Label.\nLogistics Department Head handles Taking Parcel Insurance.\nTaking Parcel Insurance occurs if Shipping Assignment is at state selected, in which case Taking Parcel Insurance changes Parcel Insurance from not taken to taken, otherwise Taking Parcel Insurance is skipped.\nPicking Up Goods requires Logistic Company.\nPicking Up Goods consumes Goods.\n\nSD1\nDispatching Goods from SD zooms in SD1 into Clarifying Shipping Agent, Selecting Logistic Company, and Packaging Goods, which occur in that sequence.",
+   "report": {
+    "sentences": 33,
+    "unreadable": 2,
+    "E": 5,
+    "W": 27,
+    "I": 4,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-14-062) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-14-068",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "SD contains 6 systemic processes (Clarifying Shipping Agent, Packaging Goods, Picking Up Goods, Selecting Logistic Company, Taking Parcel Insurance, Writing Package Label); it must contain exactly one, the system function.",
+      "iso": "14.2.2.6.1.3",
+      "hint": "Keep the main function in SD and move the others into its refinement, or declare them environmental (\"<Process> is environmental.\")."
+     },
+     {
+      "code": "OPM-14-078",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "The OPL specification has no title (\"OPL specification of <System>\").",
+      "iso": "14.2.2.6.2",
+      "hint": "Start with \"OPL specification of <System>\" and end with \"End of OPL specification of <System>\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Secretary is a physical and systemic object",
+      "message": "\"Secretary is a physical and systemic object\" states the default affiliation of \"Secretary\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Secretary is a physical and systemic object",
+      "message": "\"Secretary is a physical and systemic object\" states the default essence of \"Secretary\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Warehouseman is a physical and systemic object",
+      "message": "\"Warehouseman is a physical and systemic object\" states the default affiliation of \"Warehouseman\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Warehouseman is a physical and systemic object",
+      "message": "\"Warehouseman is a physical and systemic object\" states the default essence of \"Warehouseman\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Logistics Department Head is a physical and systemic object",
+      "message": "\"Logistics Department Head is a physical and systemic object\" states the default affiliation of \"Logistics Department Head\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Logistics Department Head is a physical and systemic object",
+      "message": "\"Logistics Department Head is a physical and systemic object\" states the default essence of \"Logistics Department Head\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 5,
+      "column": 1,
+      "sentence": "Logistic Company is a physical and environmental object",
+      "message": "\"Logistic Company is a physical and environmental object\" states the default essence of \"Logistic Company\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Goods is a physical and systemic object",
+      "message": "\"Goods is a physical and systemic object\" states the default affiliation of \"Goods\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Goods is a physical and systemic object",
+      "message": "\"Goods is a physical and systemic object\" states the default essence of \"Goods\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Shipping Assignment is an informatical and systemic object",
+      "message": "\"Shipping Assignment is an informatical and systemic object\" states the default affiliation of \"Shipping Assignment\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Package Label is an informatical and systemic object",
+      "message": "\"Package Label is an informatical and systemic object\" states the default affiliation of \"Package Label\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Parcel Insurance is an informatical and systemic object",
+      "message": "\"Parcel Insurance is an informatical and systemic object\" states the default affiliation of \"Parcel Insurance\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Clarifying Shipping Agent is an informatical and systemic process",
+      "message": "\"Clarifying Shipping Agent is an informatical and systemic process\" states the default affiliation of \"Clarifying Shipping Agent\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 12,
+      "column": 1,
+      "sentence": "Selecting Logistic Company is an informatical and systemic process",
+      "message": "\"Selecting Logistic Company is an informatical and systemic process\" states the default affiliation of \"Selecting Logistic Company\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 13,
+      "column": 1,
+      "sentence": "Packaging Goods is a physical and systemic process",
+      "message": "\"Packaging Goods is a physical and systemic process\" states the default affiliation of \"Packaging Goods\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 13,
+      "column": 1,
+      "sentence": "Packaging Goods is a physical and systemic process",
+      "message": "\"Packaging Goods is a physical and systemic process\" states the default essence of \"Packaging Goods\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 14,
+      "column": 1,
+      "sentence": "Writing Package Label is an informatical and systemic process",
+      "message": "\"Writing Package Label is an informatical and systemic process\" states the default affiliation of \"Writing Package Label\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 15,
+      "column": 1,
+      "sentence": "Taking Parcel Insurance is an informatical and systemic process",
+      "message": "\"Taking Parcel Insurance is an informatical and systemic process\" states the default affiliation of \"Taking Parcel Insurance\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 16,
+      "column": 1,
+      "sentence": "Picking Up Goods is a physical and systemic process",
+      "message": "\"Picking Up Goods is a physical and systemic process\" states the default affiliation of \"Picking Up Goods\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 16,
+      "column": 1,
+      "sentence": "Picking Up Goods is a physical and systemic process",
+      "message": "\"Picking Up Goods is a physical and systemic process\" states the default essence of \"Picking Up Goods\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 19,
+      "column": 1,
+      "sentence": "State unpackaged is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-14-035",
+      "severity": "E",
+      "line": 24,
+      "column": 141,
+      "sentence": "Dispatching Goods from SD zooms in SD1 into Clarifying Shipping Agent, Selecting Logistic Company, and Packaging Goods, which occur in that sequence",
+      "message": "Not a valid in-zoom sentence: \"Dispatching Goods from SD zooms in SD1 into Clarifying Shipping Agent, Selecting Logistic Company, and Packaging Goods, which occur in that sequence\" (reading stopped at column 141, near \"sequence\"; expected time).",
+      "iso": "14.2.1.3",
+      "hint": "List the subprocesses in their order and end with \", in that sequence\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 26,
+      "column": 1,
+      "sentence": "Secretary handles Clarifying Shipping Agent",
+      "message": "Process name \"Clarifying Shipping Agent\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 28,
+      "column": 1,
+      "sentence": "Selecting Logistic Company changes Shipping Assignment from clarified to selected",
+      "message": "Process name \"Selecting Logistic Company\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 29,
+      "column": 1,
+      "sentence": "Warehouseman handles Packaging Goods",
+      "message": "Process name \"Packaging Goods\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 31,
+      "column": 1,
+      "sentence": "Secretary and Logistics Department Head handle Writing Package Label",
+      "message": "Process name \"Writing Package Label\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 33,
+      "column": 1,
+      "sentence": "Logistics Department Head handles Taking Parcel Insurance",
+      "message": "Process name \"Taking Parcel Insurance\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 34,
+      "column": 1,
+      "sentence": "Taking Parcel Insurance occurs if Shipping Assignment is at state selected, in which case Taking Parcel Insurance changes Parcel Insurance from not taken to taken, otherwise Taking Parcel Insurance is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 34,
+      "column": 1,
+      "sentence": "Taking Parcel Insurance occurs if Shipping Assignment is at state selected, in which case Taking Parcel Insurance changes Parcel Insurance from not taken to taken, otherwise Taking Parcel Insurance is skipped",
+      "message": "State not possible: \"Taking Parcel Insurance occurs if Shipping Assignment is at state selected, in which case Taking Parcel Insurance changes Parcel Insurance from not taken to taken, otherwise Taking Parcel Insurance is skipped\" uses the state \"not taken\", which is not a declared state of \"Parcel Insurance\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"Parcel Insurance can be ... or not taken.\") or use one of the declared states of \"Parcel Insurance\": taken."
+     },
+     {
+      "code": "OPM-9-147",
+      "severity": "E",
+      "line": 34,
+      "column": 1,
+      "sentence": "Taking Parcel Insurance occurs if Shipping Assignment is at state selected, in which case Taking Parcel Insurance changes Parcel Insurance from not taken to taken, otherwise Taking Parcel Insurance is skipped",
+      "message": "Not a valid condition change sentence: \"Taking Parcel Insurance occurs if Shipping Assignment is at state selected, in which case Taking Parcel Insurance changes Parcel Insurance from not taken to taken, otherwise Taking Parcel Insurance is skipped\". Expected \"<Process> occurs if <Object> is <state>, in which case <Process> changes <Object> from <state> to <state>, otherwise <Process> is skipped.\" (the condition is on \"Shipping Assignment\", but \"Parcel Insurance\" is the object after \"changes\").",
+      "iso": "9.5.3.3.2",
+      "hint": "Use one of the two forms of 9.5.3.3.2; the condition state is the \"from\" state."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 35,
+      "column": 1,
+      "sentence": "Picking Up Goods requires Logistic Company",
+      "message": "Process name \"Picking Up Goods\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-14-035",
+      "severity": "E",
+      "line": 39,
+      "column": 141,
+      "sentence": "Dispatching Goods from SD zooms in SD1 into Clarifying Shipping Agent, Selecting Logistic Company, and Packaging Goods, which occur in that sequence",
+      "message": "Not a valid in-zoom sentence: \"Dispatching Goods from SD zooms in SD1 into Clarifying Shipping Agent, Selecting Logistic Company, and Packaging Goods, which occur in that sequence\" (reading stopped at column 141, near \"sequence\"; expected time).",
+      "iso": "14.2.1.3",
+      "hint": "List the subprocesses in their order and end with \", in that sequence\"."
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "kind": "repair",
+   "seconds": 184.6,
+   "usage": {
+    "input": 6312,
+    "output": 12543,
+    "cached": 0,
+    "reasoning": 11771
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "SD\nSecretary is a physical and systemic object.\nWarehouseman is a physical and systemic object.\nLogistics Department Head is a physical and systemic object.\nLogistic Company is a physical and environmental object.\nGoods is a physical and systemic object.\nShipping Assignment is an informatical and systemic object.\nPackage Label is an informatical and systemic object.\nParcel Insurance is an informatical and systemic object.\nDispatching Goods is a physical and systemic process.\n\nSecretary handles Dispatching Goods.\nWarehouseman handles Dispatching Goods.\nLogistics Department Head handles Dispatching Goods.\n\nClarifying Shipping Agent is an informatical and systemic process.\nSelecting Logistic Company is an informatical and systemic process.\nPackaging Goods is a physical and systemic process.\nWriting Package Label is an informatical and systemic process.\nTaking Parcel Insurance is an informatical and systemic process.\nPicking Up Goods is a physical and systemic process.\n\nGoods can be packaged, unpackaged or unpackaged.\nShipping Assignment can be clarified, selected or unassigned.\nParcel Insurance can be not taken and taken.\n\nState unpackaged is initial.\nState unassigned is initial.\nState not taken is initial.\n\nDispatching Goods from SD zooms in SD1 into Clarifying Shipping Agent, Selecting Logistic Company, Packaging Goods, Writing Package Label, Taking Parcel Insurance, and Picking Up Goods, which occur in that time sequence.\n\nClarifying Shipping Agent changes Shipping Assignment from unassigned to clarified.\nSelecting Logistic Company changes Shipping Assignment from clarified to selected.\nPackaging Goods changes Goods from unpackaged to packaged.\nWriting Package Label yields Package Label.\nTaking Parcel Insurance occurs if Parcel Insurance is not at state taken, in which case Taking Parcel Insurance changes Parcel Insurance from not taken to taken, otherwise Taking Parcel Insurance is skipped.\nPicking Up Goods consumes Goods.\n\nSD1\nDispatching Goods from SD zooms in SD1 into Clarifying Shipping Agent, Selecting Logistic Company, Packaging Goods, Writing Package Label, Taking Parcel Insurance, and Picking Up Goods, which occur in that time sequence.",
+   "opl": "SD\nSecretary is a physical and systemic object.\nWarehouseman is a physical and systemic object.\nLogistics Department Head is a physical and systemic object.\nLogistic Company is a physical and environmental object.\nGoods is a physical and systemic object.\nShipping Assignment is an informatical and systemic object.\nPackage Label is an informatical and systemic object.\nParcel Insurance is an informatical and systemic object.\nDispatching Goods is a physical and systemic process.\n\nSecretary handles Dispatching Goods.\nWarehouseman handles Dispatching Goods.\nLogistics Department Head handles Dispatching Goods.\n\nClarifying Shipping Agent is an informatical and systemic process.\nSelecting Logistic Company is an informatical and systemic process.\nPackaging Goods is a physical and systemic process.\nWriting Package Label is an informatical and systemic process.\nTaking Parcel Insurance is an informatical and systemic process.\nPicking Up Goods is a physical and systemic process.\n\nGoods can be packaged, unpackaged or unpackaged.\nShipping Assignment can be clarified, selected or unassigned.\nParcel Insurance can be not taken and taken.\n\nState unpackaged is initial.\nState unassigned is initial.\nState not taken is initial.\n\nDispatching Goods from SD zooms in SD1 into Clarifying Shipping Agent, Selecting Logistic Company, Packaging Goods, Writing Package Label, Taking Parcel Insurance, and Picking Up Goods, which occur in that time sequence.\n\nClarifying Shipping Agent changes Shipping Assignment from unassigned to clarified.\nSelecting Logistic Company changes Shipping Assignment from clarified to selected.\nPackaging Goods changes Goods from unpackaged to packaged.\nWriting Package Label yields Package Label.\nTaking Parcel Insurance occurs if Parcel Insurance is not at state taken, in which case Taking Parcel Insurance changes Parcel Insurance from not taken to taken, otherwise Taking Parcel Insurance is skipped.\nPicking Up Goods consumes Goods.\n\nSD1\nDispatching Goods from SD zooms in SD1 into Clarifying Shipping Agent, Selecting Logistic Company, Packaging Goods, Writing Package Label, Taking Parcel Insurance, and Picking Up Goods, which occur in that time sequence.",
+   "report": {
+    "sentences": 32,
+    "unreadable": 0,
+    "E": 4,
+    "W": 33,
+    "I": 9,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-14-068",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "SD contains 7 systemic processes (Clarifying Shipping Agent, Dispatching Goods, Packaging Goods, Picking Up Goods, Selecting Logistic Company, Taking Parcel Insurance, Writing Package Label); it must contain exactly one, the system function.",
+      "iso": "14.2.2.6.1.3",
+      "hint": "Keep the main function in SD and move the others into its refinement, or declare them environmental (\"<Process> is environmental.\")."
+     },
+     {
+      "code": "OPM-14-078",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "The OPL specification has no title (\"OPL specification of <System>\").",
+      "iso": "14.2.2.6.2",
+      "hint": "Start with \"OPL specification of <System>\" and end with \"End of OPL specification of <System>\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Secretary is a physical and systemic object",
+      "message": "\"Secretary is a physical and systemic object\" states the default affiliation of \"Secretary\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Secretary is a physical and systemic object",
+      "message": "\"Secretary is a physical and systemic object\" states the default essence of \"Secretary\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Warehouseman is a physical and systemic object",
+      "message": "\"Warehouseman is a physical and systemic object\" states the default affiliation of \"Warehouseman\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Warehouseman is a physical and systemic object",
+      "message": "\"Warehouseman is a physical and systemic object\" states the default essence of \"Warehouseman\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Logistics Department Head is a physical and systemic object",
+      "message": "\"Logistics Department Head is a physical and systemic object\" states the default affiliation of \"Logistics Department Head\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Logistics Department Head is a physical and systemic object",
+      "message": "\"Logistics Department Head is a physical and systemic object\" states the default essence of \"Logistics Department Head\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Goods is a physical and systemic object",
+      "message": "\"Goods is a physical and systemic object\" states the default affiliation of \"Goods\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Goods is a physical and systemic object",
+      "message": "\"Goods is a physical and systemic object\" states the default essence of \"Goods\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Shipping Assignment is an informatical and systemic object",
+      "message": "\"Shipping Assignment is an informatical and systemic object\" states the default affiliation of \"Shipping Assignment\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Package Label is an informatical and systemic object",
+      "message": "\"Package Label is an informatical and systemic object\" states the default affiliation of \"Package Label\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Parcel Insurance is an informatical and systemic object",
+      "message": "\"Parcel Insurance is an informatical and systemic object\" states the default affiliation of \"Parcel Insurance\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Dispatching Goods is a physical and systemic process",
+      "message": "\"Dispatching Goods is a physical and systemic process\" states the default affiliation of \"Dispatching Goods\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Dispatching Goods is a physical and systemic process",
+      "message": "\"Dispatching Goods is a physical and systemic process\" states the default essence of \"Dispatching Goods\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-14-050",
+      "severity": "W",
+      "line": 12,
+      "column": 1,
+      "sentence": "Secretary handles Dispatching Goods",
+      "message": "In SD \"Secretary\" is linked to \"Dispatching Goods\" (\"Secretary handles Dispatching Goods\"), but in SD1, where \"Dispatching Goods\" is in-zoomed, \"Secretary\" is linked neither to its contour nor to a subprocess.",
+      "iso": "14.2.2.4.1",
+      "hint": "In SD1 attach \"Secretary\" to the subprocess that uses it (or to \"Dispatching Goods\" itself, for an enabler or an effect)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 12,
+      "column": 1,
+      "sentence": "Secretary handles Dispatching Goods",
+      "message": "Process name \"Dispatching Goods\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 13,
+      "column": 1,
+      "sentence": "Warehouseman handles Dispatching Goods",
+      "message": "Links with AND semantics in separate sentences: \"Warehouseman handles Dispatching Goods\" and the sentence on line 12 (\"Secretary handles Dispatching Goods\") both give agent (handles) links of \"Dispatching Goods\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Secretary and Warehouseman handle Dispatching Goods.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-14-050",
+      "severity": "W",
+      "line": 13,
+      "column": 1,
+      "sentence": "Warehouseman handles Dispatching Goods",
+      "message": "In SD \"Warehouseman\" is linked to \"Dispatching Goods\" (\"Warehouseman handles Dispatching Goods\"), but in SD1, where \"Dispatching Goods\" is in-zoomed, \"Warehouseman\" is linked neither to its contour nor to a subprocess.",
+      "iso": "14.2.2.4.1",
+      "hint": "In SD1 attach \"Warehouseman\" to the subprocess that uses it (or to \"Dispatching Goods\" itself, for an enabler or an effect)."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 14,
+      "column": 1,
+      "sentence": "Logistics Department Head handles Dispatching Goods",
+      "message": "Links with AND semantics in separate sentences: \"Logistics Department Head handles Dispatching Goods\" and the sentence on line 13 (\"Warehouseman handles Dispatching Goods\") both give agent (handles) links of \"Dispatching Goods\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Warehouseman and Logistics Department Head handle Dispatching Goods.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-14-050",
+      "severity": "W",
+      "line": 14,
+      "column": 1,
+      "sentence": "Logistics Department Head handles Dispatching Goods",
+      "message": "In SD \"Logistics Department Head\" is linked to \"Dispatching Goods\" (\"Logistics Department Head handles Dispatching Goods\"), but in SD1, where \"Dispatching Goods\" is in-zoomed, \"Logistics Department Head\" is linked neither to its contour nor to a subprocess.",
+      "iso": "14.2.2.4.1",
+      "hint": "In SD1 attach \"Logistics Department Head\" to the subprocess that uses it (or to \"Dispatching Goods\" itself, for an enabler or an effect)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 16,
+      "column": 1,
+      "sentence": "Clarifying Shipping Agent is an informatical and systemic process",
+      "message": "\"Clarifying Shipping Agent is an informatical and systemic process\" states the default affiliation of \"Clarifying Shipping Agent\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 17,
+      "column": 1,
+      "sentence": "Selecting Logistic Company is an informatical and systemic process",
+      "message": "\"Selecting Logistic Company is an informatical and systemic process\" states the default affiliation of \"Selecting Logistic Company\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 18,
+      "column": 1,
+      "sentence": "Packaging Goods is a physical and systemic process",
+      "message": "\"Packaging Goods is a physical and systemic process\" states the default affiliation of \"Packaging Goods\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 18,
+      "column": 1,
+      "sentence": "Packaging Goods is a physical and systemic process",
+      "message": "\"Packaging Goods is a physical and systemic process\" states the default essence of \"Packaging Goods\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 19,
+      "column": 1,
+      "sentence": "Writing Package Label is an informatical and systemic process",
+      "message": "\"Writing Package Label is an informatical and systemic process\" states the default affiliation of \"Writing Package Label\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 20,
+      "column": 1,
+      "sentence": "Taking Parcel Insurance is an informatical and systemic process",
+      "message": "\"Taking Parcel Insurance is an informatical and systemic process\" states the default affiliation of \"Taking Parcel Insurance\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 21,
+      "column": 1,
+      "sentence": "Picking Up Goods is a physical and systemic process",
+      "message": "\"Picking Up Goods is a physical and systemic process\" states the default affiliation of \"Picking Up Goods\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 21,
+      "column": 1,
+      "sentence": "Picking Up Goods is a physical and systemic process",
+      "message": "\"Picking Up Goods is a physical and systemic process\" states the default essence of \"Picking Up Goods\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 27,
+      "column": 1,
+      "sentence": "State unpackaged is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 27,
+      "column": 1,
+      "sentence": "State unpackaged is initial",
+      "message": "State not possible: \"State unpackaged is initial\" uses the state \"unpackaged\", which is not a declared state of \"Parcel Insurance\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"Parcel Insurance can be ... or unpackaged.\") or use one of the declared states of \"Parcel Insurance\": not taken, taken."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 28,
+      "column": 1,
+      "sentence": "State unassigned is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 28,
+      "column": 1,
+      "sentence": "State unassigned is initial",
+      "message": "State not possible: \"State unassigned is initial\" uses the state \"unassigned\", which is not a declared state of \"Parcel Insurance\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"Parcel Insurance can be ... or unassigned.\") or use one of the declared states of \"Parcel Insurance\": not taken, taken."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 29,
+      "column": 1,
+      "sentence": "State not taken is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 31,
+      "column": 1,
+      "sentence": "Dispatching Goods from SD zooms in SD1 into Clarifying Shipping Agent, Selecting Logistic Company, Packaging Goods, Writing Package Label, Taking Parcel Insurance, and Picking Up Goods, which occur in that time sequence",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 33,
+      "column": 1,
+      "sentence": "Clarifying Shipping Agent changes Shipping Assignment from unassigned to clarified",
+      "message": "Process name \"Clarifying Shipping Agent\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 34,
+      "column": 1,
+      "sentence": "Selecting Logistic Company changes Shipping Assignment from clarified to selected",
+      "message": "Process name \"Selecting Logistic Company\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 35,
+      "column": 1,
+      "sentence": "Packaging Goods changes Goods from unpackaged to packaged",
+      "message": "Process name \"Packaging Goods\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 36,
+      "column": 1,
+      "sentence": "Writing Package Label yields Package Label",
+      "message": "Process name \"Writing Package Label\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 37,
+      "column": 1,
+      "sentence": "Taking Parcel Insurance occurs if Parcel Insurance is not at state taken, in which case Taking Parcel Insurance changes Parcel Insurance from not taken to taken, otherwise Taking Parcel Insurance is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-147",
+      "severity": "E",
+      "line": 37,
+      "column": 1,
+      "sentence": "Taking Parcel Insurance occurs if Parcel Insurance is not at state taken, in which case Taking Parcel Insurance changes Parcel Insurance from not taken to taken, otherwise Taking Parcel Insurance is skipped",
+      "message": "Not a valid condition change sentence: \"Taking Parcel Insurance occurs if Parcel Insurance is not at state taken, in which case Taking Parcel Insurance changes Parcel Insurance from not taken to taken, otherwise Taking Parcel Insurance is skipped\". Expected \"<Process> occurs if <Object> is <state>, in which case <Process> changes <Object> from <state> to <state>, otherwise <Process> is skipped.\" (the condition state \"taken\" is not the input state \"not taken\").",
+      "iso": "9.5.3.3.2",
+      "hint": "Use one of the two forms of 9.5.3.3.2; the condition state is the \"from\" state."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 37,
+      "column": 1,
+      "sentence": "Taking Parcel Insurance occurs if Parcel Insurance is not at state taken, in which case Taking Parcel Insurance changes Parcel Insurance from not taken to taken, otherwise Taking Parcel Insurance is skipped",
+      "message": "Process name \"Taking Parcel Insurance\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 38,
+      "column": 1,
+      "sentence": "Picking Up Goods consumes Goods",
+      "message": "Process name \"Picking Up Goods\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 41,
+      "column": 1,
+      "sentence": "Dispatching Goods from SD zooms in SD1 into Clarifying Shipping Agent, Selecting Logistic Company, Packaging Goods, Writing Package Label, Taking Parcel Insurance, and Picking Up Goods, which occur in that time sequence",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-14-093",
+      "severity": "W",
+      "line": 41,
+      "column": 1,
+      "sentence": "Dispatching Goods from SD zooms in SD1 into Clarifying Shipping Agent, Selecting Logistic Company, Packaging Goods, Writing Package Label, Taking Parcel Insurance, and Picking Up Goods, which occur in that time sequence",
+      "message": "\"Dispatching Goods\" is in-zoomed twice (line 31 and line 41); a process has one refinement.",
+      "iso": "14.2.2.6.1.4",
+      "hint": "Merge the two in-zoom sentences, or refine one of the subprocesses instead."
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "kind": "repair",
+   "seconds": 184.9,
+   "usage": {
+    "input": 6095,
+    "output": 12652,
+    "cached": 0,
+    "reasoning": 11926
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "SD\nSecretary is a physical and systemic object.\nWarehouseman is a physical and systemic object.\nLogistics Department Head is a physical and systemic object.\nLogistic Company is a physical and environmental object.\nGoods is a physical and systemic object.\nShipping Assignment is an informatical and systemic object.\nPackage Label is an informatical and systemic object.\nParcel Insurance is an informatical and systemic object.\nGoods Dispatching is a physical and systemic process.\n\nState unpackaged is initial.\nState unassigned is initial.\nState not_taken is initial.\n\nSecretary, Warehouseman and Logistics Department Head handle Goods Dispatching.\nGoods Dispatching yields Shipping Assignment.\nGoods Dispatching requires Logistic Company.\n\nSD1\nShipping Clarifying is an informatical and systemic process.\nLogistic Company Selecting is an informatical and systemic process.\nPackage Label Writing is an informatical and systemic process.\nParcel Insurance Taking is an informatical and systemic process.\nGoods Packaging is a physical and systemic process.\nGoods Picking Up is a physical and systemic process.\n\nSecretary handles Shipping Clarifying.\nSecretary handles Logistic Company Selecting.\nSecretary handles Package Label Writing.\nWarehouseman handles Goods Packaging.\nLogistics Department Head handles Parcel Insurance Taking.\nLogistic Company handles Goods Picking Up.\n\nShipping Clarifying yields Shipping Assignment.\nPackage Label Writing yields Package Label.\nParcel Insurance Taking yields Parcel Insurance.\nGoods Packaging changes Goods from unpackaged to packaged.\nParcel Insurance Taking occurs if Parcel Insurance is not_taken, in which case Parcel Insurance Taking changes Parcel Insurance from not_taken to taken, otherwise Parcel Insurance Taking is skipped.\nGoods Picking Up consumes Goods.\n\nGoods Dispatching from SD zooms in SD1 into Shipping Clarifying, Logistic Company Selecting, Package Label Writing, Parcel Insurance Taking, Goods Packaging, and Goods Picking Up, which occur in that time sequence.",
+   "opl": "SD\nSecretary is a physical and systemic object.\nWarehouseman is a physical and systemic object.\nLogistics Department Head is a physical and systemic object.\nLogistic Company is a physical and environmental object.\nGoods is a physical and systemic object.\nShipping Assignment is an informatical and systemic object.\nPackage Label is an informatical and systemic object.\nParcel Insurance is an informatical and systemic object.\nGoods Dispatching is a physical and systemic process.\n\nState unpackaged is initial.\nState unassigned is initial.\nState not_taken is initial.\n\nSecretary, Warehouseman and Logistics Department Head handle Goods Dispatching.\nGoods Dispatching yields Shipping Assignment.\nGoods Dispatching requires Logistic Company.\n\nSD1\nShipping Clarifying is an informatical and systemic process.\nLogistic Company Selecting is an informatical and systemic process.\nPackage Label Writing is an informatical and systemic process.\nParcel Insurance Taking is an informatical and systemic process.\nGoods Packaging is a physical and systemic process.\nGoods Picking Up is a physical and systemic process.\n\nSecretary handles Shipping Clarifying.\nSecretary handles Logistic Company Selecting.\nSecretary handles Package Label Writing.\nWarehouseman handles Goods Packaging.\nLogistics Department Head handles Parcel Insurance Taking.\nLogistic Company handles Goods Picking Up.\n\nShipping Clarifying yields Shipping Assignment.\nPackage Label Writing yields Package Label.\nParcel Insurance Taking yields Parcel Insurance.\nGoods Packaging changes Goods from unpackaged to packaged.\nParcel Insurance Taking occurs if Parcel Insurance is not_taken, in which case Parcel Insurance Taking changes Parcel Insurance from not_taken to taken, otherwise Parcel Insurance Taking is skipped.\nGoods Picking Up consumes Goods.\n\nGoods Dispatching from SD zooms in SD1 into Shipping Clarifying, Logistic Company Selecting, Package Label Writing, Parcel Insurance Taking, Goods Packaging, and Goods Picking Up, which occur in that time sequence.",
+   "report": {
+    "sentences": 34,
+    "unreadable": 0,
+    "E": 7,
+    "W": 27,
+    "I": 5,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-14-078",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "The OPL specification has no title (\"OPL specification of <System>\").",
+      "iso": "14.2.2.6.2",
+      "hint": "Start with \"OPL specification of <System>\" and end with \"End of OPL specification of <System>\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Secretary is a physical and systemic object",
+      "message": "\"Secretary is a physical and systemic object\" states the default affiliation of \"Secretary\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Secretary is a physical and systemic object",
+      "message": "\"Secretary is a physical and systemic object\" states the default essence of \"Secretary\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Warehouseman is a physical and systemic object",
+      "message": "\"Warehouseman is a physical and systemic object\" states the default affiliation of \"Warehouseman\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Warehouseman is a physical and systemic object",
+      "message": "\"Warehouseman is a physical and systemic object\" states the default essence of \"Warehouseman\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Logistics Department Head is a physical and systemic object",
+      "message": "\"Logistics Department Head is a physical and systemic object\" states the default affiliation of \"Logistics Department Head\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Logistics Department Head is a physical and systemic object",
+      "message": "\"Logistics Department Head is a physical and systemic object\" states the default essence of \"Logistics Department Head\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 5,
+      "column": 1,
+      "sentence": "Logistic Company is a physical and environmental object",
+      "message": "\"Logistic Company is a physical and environmental object\" states the default essence of \"Logistic Company\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Goods is a physical and systemic object",
+      "message": "\"Goods is a physical and systemic object\" states the default affiliation of \"Goods\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Goods is a physical and systemic object",
+      "message": "\"Goods is a physical and systemic object\" states the default essence of \"Goods\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Shipping Assignment is an informatical and systemic object",
+      "message": "\"Shipping Assignment is an informatical and systemic object\" states the default affiliation of \"Shipping Assignment\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Package Label is an informatical and systemic object",
+      "message": "\"Package Label is an informatical and systemic object\" states the default affiliation of \"Package Label\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Parcel Insurance is an informatical and systemic object",
+      "message": "\"Parcel Insurance is an informatical and systemic object\" states the default affiliation of \"Parcel Insurance\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Goods Dispatching is a physical and systemic process",
+      "message": "\"Goods Dispatching is a physical and systemic process\" states the default affiliation of \"Goods Dispatching\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Goods Dispatching is a physical and systemic process",
+      "message": "\"Goods Dispatching is a physical and systemic process\" states the default essence of \"Goods Dispatching\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 12,
+      "column": 1,
+      "sentence": "State unpackaged is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPC-003",
+      "severity": "W",
+      "line": 12,
+      "column": 1,
+      "sentence": "State unpackaged is initial",
+      "message": "\"State unpackaged is initial\": no state sentence of an object stands before it, so the state has no object; the state mark is ignored.",
+      "iso": "-",
+      "hint": "Put the sentence after the state sentence of its object (\"<Object> can be ...\"), or write the form of the norm: \"State <s> of <Object> is initial.\""
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 13,
+      "column": 1,
+      "sentence": "State unassigned is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPC-003",
+      "severity": "W",
+      "line": 13,
+      "column": 1,
+      "sentence": "State unassigned is initial",
+      "message": "\"State unassigned is initial\": no state sentence of an object stands before it, so the state has no object; the state mark is ignored.",
+      "iso": "-",
+      "hint": "Put the sentence after the state sentence of its object (\"<Object> can be ...\"), or write the form of the norm: \"State <s> of <Object> is initial.\""
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 14,
+      "column": 1,
+      "sentence": "State not_taken is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPC-003",
+      "severity": "W",
+      "line": 14,
+      "column": 1,
+      "sentence": "State not_taken is initial",
+      "message": "\"State not_taken is initial\": no state sentence of an object stands before it, so the state has no object; the state mark is ignored.",
+      "iso": "-",
+      "hint": "Put the sentence after the state sentence of its object (\"<Object> can be ...\"), or write the form of the norm: \"State <s> of <Object> is initial.\""
+     },
+     {
+      "code": "OPM-14-086",
+      "severity": "E",
+      "line": 18,
+      "column": 1,
+      "sentence": "Goods Dispatching requires Logistic Company",
+      "message": "In SD \"Logistic Company\" and \"Goods Dispatching\" are linked by an instrument link, but its strongest link to the subprocesses in SD1 is an agent link.",
+      "iso": "14.2.4.1",
+      "hint": "Use \"Logistic Company handles Goods Dispatching.\" in SD."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 21,
+      "column": 1,
+      "sentence": "Shipping Clarifying is an informatical and systemic process",
+      "message": "\"Shipping Clarifying is an informatical and systemic process\" states the default affiliation of \"Shipping Clarifying\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 22,
+      "column": 1,
+      "sentence": "Logistic Company Selecting is an informatical and systemic process",
+      "message": "\"Logistic Company Selecting is an informatical and systemic process\" states the default affiliation of \"Logistic Company Selecting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 23,
+      "column": 1,
+      "sentence": "Package Label Writing is an informatical and systemic process",
+      "message": "\"Package Label Writing is an informatical and systemic process\" states the default affiliation of \"Package Label Writing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 24,
+      "column": 1,
+      "sentence": "Parcel Insurance Taking is an informatical and systemic process",
+      "message": "\"Parcel Insurance Taking is an informatical and systemic process\" states the default affiliation of \"Parcel Insurance Taking\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 25,
+      "column": 1,
+      "sentence": "Goods Packaging is a physical and systemic process",
+      "message": "\"Goods Packaging is a physical and systemic process\" states the default affiliation of \"Goods Packaging\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 25,
+      "column": 1,
+      "sentence": "Goods Packaging is a physical and systemic process",
+      "message": "\"Goods Packaging is a physical and systemic process\" states the default essence of \"Goods Packaging\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 26,
+      "column": 1,
+      "sentence": "Goods Picking Up is a physical and systemic process",
+      "message": "\"Goods Picking Up is a physical and systemic process\" states the default affiliation of \"Goods Picking Up\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 26,
+      "column": 1,
+      "sentence": "Goods Picking Up is a physical and systemic process",
+      "message": "\"Goods Picking Up is a physical and systemic process\" states the default essence of \"Goods Picking Up\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 29,
+      "column": 1,
+      "sentence": "Secretary handles Logistic Company Selecting",
+      "message": "\"Logistic Company Selecting\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Logistic Company Selecting\" creates, uses up or changes, e.g. \"Logistic Company Selecting yields <Object>.\""
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 33,
+      "column": 1,
+      "sentence": "Logistic Company handles Goods Picking Up",
+      "message": "Process name \"Goods Picking Up\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 38,
+      "column": 1,
+      "sentence": "Goods Packaging changes Goods from unpackaged to packaged",
+      "message": "State not possible: \"Goods Packaging changes Goods from unpackaged to packaged\" uses the state \"packaged\", which is not a declared state of \"Goods\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"Goods can be ... or packaged.\") or use one of the declared states of \"Goods\": none declared."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 38,
+      "column": 1,
+      "sentence": "Goods Packaging changes Goods from unpackaged to packaged",
+      "message": "State not possible: \"Goods Packaging changes Goods from unpackaged to packaged\" uses the state \"unpackaged\", which is not a declared state of \"Goods\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"Goods can be ... or unpackaged.\") or use one of the declared states of \"Goods\": none declared."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 39,
+      "column": 1,
+      "sentence": "Parcel Insurance Taking occurs if Parcel Insurance is not_taken, in which case Parcel Insurance Taking changes Parcel Insurance from not_taken to taken, otherwise Parcel Insurance Taking is skipped",
+      "message": "\"Parcel Insurance\" is linked to \"Parcel Insurance Taking\" twice (result in line 37, effect in line 39); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only \"changes\" it."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 39,
+      "column": 1,
+      "sentence": "Parcel Insurance Taking occurs if Parcel Insurance is not_taken, in which case Parcel Insurance Taking changes Parcel Insurance from not_taken to taken, otherwise Parcel Insurance Taking is skipped",
+      "message": "State not possible: \"Parcel Insurance Taking occurs if Parcel Insurance is not_taken, in which case Parcel Insurance Taking changes Parcel Insurance from not_taken to taken, otherwise Parcel Insurance Taking is skipped\" uses the state \"not_taken\", which is not a declared state of \"Parcel Insurance\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"Parcel Insurance can be ... or not_taken.\") or use one of the declared states of \"Parcel Insurance\": none declared."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 39,
+      "column": 1,
+      "sentence": "Parcel Insurance Taking occurs if Parcel Insurance is not_taken, in which case Parcel Insurance Taking changes Parcel Insurance from not_taken to taken, otherwise Parcel Insurance Taking is skipped",
+      "message": "State not possible: \"Parcel Insurance Taking occurs if Parcel Insurance is not_taken, in which case Parcel Insurance Taking changes Parcel Insurance from not_taken to taken, otherwise Parcel Insurance Taking is skipped\" uses the state \"taken\", which is not a declared state of \"Parcel Insurance\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"Parcel Insurance can be ... or taken.\") or use one of the declared states of \"Parcel Insurance\": none declared."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 42,
+      "column": 1,
+      "sentence": "Goods Dispatching from SD zooms in SD1 into Shipping Clarifying, Logistic Company Selecting, Package Label Writing, Parcel Insurance Taking, Goods Packaging, and Goods Picking Up, which occur in that time sequence",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "kind": "repair",
+   "seconds": 162.2,
+   "usage": {
+    "input": 6374,
+    "output": 10991,
+    "cached": 0,
+    "reasoning": 10371
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "SD\nSecretary is a physical and systemic object.\nWarehouseman is a physical and systemic object.\nLogistics Department Head is a physical and systemic object.\nLogistic Company is a physical and environmental object.\nGoods is a physical and systemic object.\nShipping Assignment is an informatical and systemic object.\nPackage Label is an informatical and systemic object.\nParcel Insurance is an informatical and systemic object.\nGoods Dispatching is a physical and systemic process.\n\nState unpackaged is initial.\nGoods can be unpackaged or packaged.\n\nSD1\nLogistic Company handles Goods Dispatching.\nGoods Dispatching from SD zooms in SD1 into Shipping Clarifying, Logistic Company Selecting, Package Label Writing, Parcel Insurance Taking, Goods Packaging, and Goods Picking Up, which occur in that time sequence.\n\nShipping Clarifying is an informatical and systemic process.\nSecretary handles Shipping Clarifying.\nShipping Clarifying yields Shipping Assignment.\n\nLogistic Company Selecting is an informatical and systemic process.\nSecretary handles Logistic Company Selecting.\nLogistic Company Selecting yields Shipping Assignment.\n\nPackage Label Writing is an informatical and systemic process.\nSecretary handles Package Label Writing.\nPackage Label Writing yields Package Label.\n\nParcel Insurance Taking is an informatical and systemic process.\nLogistics Department Head handles Parcel Insurance Taking.\nParcel Insurance Taking yields Parcel Insurance.\n\nGoods Packaging is a physical and systemic process.\nWarehouseman handles Goods Packaging.\nGoods Packaging changes Goods from unpackaged to packaged.\n\nGoods Picking Up is a physical and systemic process.\nLogistic Company handles Goods Picking Up.\nGoods Picking Up consumes Goods.",
+   "opl": "SD\nSecretary is a physical and systemic object.\nWarehouseman is a physical and systemic object.\nLogistics Department Head is a physical and systemic object.\nLogistic Company is a physical and environmental object.\nGoods is a physical and systemic object.\nShipping Assignment is an informatical and systemic object.\nPackage Label is an informatical and systemic object.\nParcel Insurance is an informatical and systemic object.\nGoods Dispatching is a physical and systemic process.\n\nState unpackaged is initial.\nGoods can be unpackaged or packaged.\n\nSD1\nLogistic Company handles Goods Dispatching.\nGoods Dispatching from SD zooms in SD1 into Shipping Clarifying, Logistic Company Selecting, Package Label Writing, Parcel Insurance Taking, Goods Packaging, and Goods Picking Up, which occur in that time sequence.\n\nShipping Clarifying is an informatical and systemic process.\nSecretary handles Shipping Clarifying.\nShipping Clarifying yields Shipping Assignment.\n\nLogistic Company Selecting is an informatical and systemic process.\nSecretary handles Logistic Company Selecting.\nLogistic Company Selecting yields Shipping Assignment.\n\nPackage Label Writing is an informatical and systemic process.\nSecretary handles Package Label Writing.\nPackage Label Writing yields Package Label.\n\nParcel Insurance Taking is an informatical and systemic process.\nLogistics Department Head handles Parcel Insurance Taking.\nParcel Insurance Taking yields Parcel Insurance.\n\nGoods Packaging is a physical and systemic process.\nWarehouseman handles Goods Packaging.\nGoods Packaging changes Goods from unpackaged to packaged.\n\nGoods Picking Up is a physical and systemic process.\nLogistic Company handles Goods Picking Up.\nGoods Picking Up consumes Goods.",
+   "report": {
+    "sentences": 31,
+    "unreadable": 0,
+    "E": 0,
+    "W": 26,
+    "I": 3,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-14-078",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "The OPL specification has no title (\"OPL specification of <System>\").",
+      "iso": "14.2.2.6.2",
+      "hint": "Start with \"OPL specification of <System>\" and end with \"End of OPL specification of <System>\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Secretary is a physical and systemic object",
+      "message": "\"Secretary is a physical and systemic object\" states the default affiliation of \"Secretary\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Secretary is a physical and systemic object",
+      "message": "\"Secretary is a physical and systemic object\" states the default essence of \"Secretary\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Warehouseman is a physical and systemic object",
+      "message": "\"Warehouseman is a physical and systemic object\" states the default affiliation of \"Warehouseman\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Warehouseman is a physical and systemic object",
+      "message": "\"Warehouseman is a physical and systemic object\" states the default essence of \"Warehouseman\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Logistics Department Head is a physical and systemic object",
+      "message": "\"Logistics Department Head is a physical and systemic object\" states the default affiliation of \"Logistics Department Head\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Logistics Department Head is a physical and systemic object",
+      "message": "\"Logistics Department Head is a physical and systemic object\" states the default essence of \"Logistics Department Head\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 5,
+      "column": 1,
+      "sentence": "Logistic Company is a physical and environmental object",
+      "message": "\"Logistic Company is a physical and environmental object\" states the default essence of \"Logistic Company\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Goods is a physical and systemic object",
+      "message": "\"Goods is a physical and systemic object\" states the default affiliation of \"Goods\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Goods is a physical and systemic object",
+      "message": "\"Goods is a physical and systemic object\" states the default essence of \"Goods\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Shipping Assignment is an informatical and systemic object",
+      "message": "\"Shipping Assignment is an informatical and systemic object\" states the default affiliation of \"Shipping Assignment\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Package Label is an informatical and systemic object",
+      "message": "\"Package Label is an informatical and systemic object\" states the default affiliation of \"Package Label\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Parcel Insurance is an informatical and systemic object",
+      "message": "\"Parcel Insurance is an informatical and systemic object\" states the default affiliation of \"Parcel Insurance\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Goods Dispatching is a physical and systemic process",
+      "message": "\"Goods Dispatching is a physical and systemic process\" states the default affiliation of \"Goods Dispatching\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Goods Dispatching is a physical and systemic process",
+      "message": "\"Goods Dispatching is a physical and systemic process\" states the default essence of \"Goods Dispatching\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 12,
+      "column": 1,
+      "sentence": "State unpackaged is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPC-003",
+      "severity": "W",
+      "line": 12,
+      "column": 1,
+      "sentence": "State unpackaged is initial",
+      "message": "\"State unpackaged is initial\": no state sentence of an object stands before it, so the state has no object; the state mark is ignored.",
+      "iso": "-",
+      "hint": "Put the sentence after the state sentence of its object (\"<Object> can be ...\"), or write the form of the norm: \"State <s> of <Object> is initial.\""
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 17,
+      "column": 1,
+      "sentence": "Goods Dispatching from SD zooms in SD1 into Shipping Clarifying, Logistic Company Selecting, Package Label Writing, Parcel Insurance Taking, Goods Packaging, and Goods Picking Up, which occur in that time sequence",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 19,
+      "column": 1,
+      "sentence": "Shipping Clarifying is an informatical and systemic process",
+      "message": "\"Shipping Clarifying is an informatical and systemic process\" states the default affiliation of \"Shipping Clarifying\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 23,
+      "column": 1,
+      "sentence": "Logistic Company Selecting is an informatical and systemic process",
+      "message": "\"Logistic Company Selecting is an informatical and systemic process\" states the default affiliation of \"Logistic Company Selecting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-14-088",
+      "severity": "W",
+      "line": 25,
+      "column": 1,
+      "sentence": "Logistic Company Selecting yields Shipping Assignment",
+      "message": "Not possible in this order for one instance: \"Shipping Clarifying yields Shipping Assignment\" then \"Logistic Company Selecting yields Shipping Assignment\" - the object exists already and cannot be created again.",
+      "iso": "14.2.4.1.1",
+      "hint": "If these are different instances, show it (multiplicity or separate objects); otherwise change the order of the subprocesses or the links."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 27,
+      "column": 1,
+      "sentence": "Package Label Writing is an informatical and systemic process",
+      "message": "\"Package Label Writing is an informatical and systemic process\" states the default affiliation of \"Package Label Writing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 31,
+      "column": 1,
+      "sentence": "Parcel Insurance Taking is an informatical and systemic process",
+      "message": "\"Parcel Insurance Taking is an informatical and systemic process\" states the default affiliation of \"Parcel Insurance Taking\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 35,
+      "column": 1,
+      "sentence": "Goods Packaging is a physical and systemic process",
+      "message": "\"Goods Packaging is a physical and systemic process\" states the default affiliation of \"Goods Packaging\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 35,
+      "column": 1,
+      "sentence": "Goods Packaging is a physical and systemic process",
+      "message": "\"Goods Packaging is a physical and systemic process\" states the default essence of \"Goods Packaging\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 39,
+      "column": 1,
+      "sentence": "Goods Picking Up is a physical and systemic process",
+      "message": "\"Goods Picking Up is a physical and systemic process\" states the default affiliation of \"Goods Picking Up\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 39,
+      "column": 1,
+      "sentence": "Goods Picking Up is a physical and systemic process",
+      "message": "\"Goods Picking Up is a physical and systemic process\" states the default essence of \"Goods Picking Up\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 40,
+      "column": 1,
+      "sentence": "Logistic Company handles Goods Picking Up",
+      "message": "Process name \"Goods Picking Up\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     }
+    ]
+   }
+  }
+ ],
+ "finished": "2026-12-08T23:14:44",
+ "calls_to_pass": 5
+}

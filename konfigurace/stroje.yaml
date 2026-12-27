@@ -1,0 +1,22 @@
+description: |
+  Stroje na kterých běžely local modely
+
+  - vybírá je proměnná prostředí OPM_MACHINE (default = pc1)
+  - local_load: přepíše local_load z modely.yaml
+  - models: načtení jednotlivých modelů
+
+machines:
+
+  # moje PC (Win, Ryzen 7 5700X, 16 GB RAM, Radeon RX 5700 XT 8 GB)
+  pc1:
+    models:
+      gemma4-12b: {gpu: 0.6}     # víc se do vram GPU nevejde
+
+  # cloud (Linux, NVIDIA L4 24 GB)
+  gcp1:
+    local_load: {gpu: max}       # model se do vram GPU vejde celý
+    models:
+      qwen4-35b: {gpu: 0.95}
+      qwen4-35b-think: {gpu: 0.9}
+      qwen4-35b-low: {mtp: 2}
+      qwen4-35b-high: {mtp: 2}

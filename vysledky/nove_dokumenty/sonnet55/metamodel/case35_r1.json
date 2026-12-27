@@ -1,0 +1,350 @@
+{
+ "model": "sonnet55",
+ "model_id": "claude-sonnet-5-5",
+ "provider": "anthropic",
+ "settings": {
+  "effort": "medium"
+ },
+ "quant": null,
+ "load": null,
+ "style": "metamodel",
+ "document": "case35",
+ "repetition": 1,
+ "prompt_sha256": "553b0be3bd87ab57",
+ "validator": "2.0.2",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "pc1",
+ "started": "2026-12-20T14:59:14",
+ "status": "passed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 9.9,
+   "usage": {
+    "input": 12819,
+    "output": 1346,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.039098,
+   "finish": "end_turn",
+   "error": null,
+   "attempts": 1,
+   "raw": "Fault Handling is the main process; the document is short, so I model it flat, with no zoom diagram.\n\nScope decisions:\n- The fault detector is a device, so it is an instrument. It is informatical (it reports and receives results) and systemic.\n- The MPO, GO and MSP are humans, so they are physical agents. I treat the MPO as systemic and the GO and MSP as environmental.\n- The document names no process, so I call the process Fault Handling and use its steps as subprocesses.\n- Failure Report is an informatical object. It is created by Failure Reporting and changed by Failure Examining from pending to exactly one of confirmed or rejected.\n- Failure Examining changes Failure Report, so the MPO handles Failure Examining.\n- Failure Reporting yields Failure Report, and its instrument is Fault Detector.\n- GO Informing and MSP Informing are conditional on Failure Report being confirmed. Because they only need the report in that state, they use the \"occurs if O is at state s\" template. They also need their own result. I make Failure Notification the object they yield, and I avoid a separate object per recipient.\n- Fault Fixing changes Measuring Device from faulty to fixed, and Measuring Device is physical.\n- Fault Fixing runs after confirmation. Since the document does not make it conditional, I leave it unconditioned.\n- Result Sharing yields Repair Result and shares it with Fault Detector. The sentence \"shares the results with the fault detector\" reads as an instrument, so Result Sharing requires Fault Detector.\n- Resolution Informing for the GO and for the MSP each yield a Resolution Notification, and I give each its own object to avoid a duplicate result.\n\nBecause the system-level diagram has no zoom, I leave out the SD/SD1 zoom sentence and write one flat list.\n\nMachine-checked consistency points:\n- The MPO has one `handles` sentence per process.\n- Failure Reporting is informatical, so no physical subprocess sits inside it. Fault Fixing is physical, so it stands alone.\n\nMachine consistent output follows.\n\nMeasuring Device can be faulty or fixed, and I give it faulty as the initial state.\n\nMPO Informing of the GO and MSP are written with separate names.\n\n```\nMPO is a physical and systemic object.\nGO is a physical and environmental object.\nMSP is a physical and environmental object.\nFault Detector is an informatical and systemic object.\nFailure Report is an informatical and systemic object.\nFailure Report can be confirmed, pending or rejected.\nState pending is initial.\nMeasuring Device is a physical and systemic object.\nMeasuring Device can be faulty or fixed.\nState faulty is initial.\nRepair Result is an informatical and systemic object.\nFailure Notification is an informatical and systemic object.\nResolution Notification is an informatical and systemic object.\nFailure Reporting is an informatical and systemic process.\nFailure Reporting requires Fault Detector.\nFailure Reporting yields Failure Report.\nFailure Examining is an informatical and systemic process.\nMPO handles Failure Examining.\nFailure Examining changes Failure Report from pending to exactly one of confirmed or rejected.\nFailure Informing is an informatical and systemic process.\nMPO handles Failure Informing.\nGO and MSP handle Failure Informing.\nFailure Informing occurs if Failure Report is at state confirmed, otherwise Failure Informing is skipped.\nFailure Informing yields Failure Notification.\nFault Fixing is a physical and systemic process.\nMPO handles Fault Fixing.\nFault Fixing changes Measuring Device from faulty to fixed.\nResult Sharing is an informatical and systemic process.\nMPO handles Result Sharing.\nResult Sharing requires Fault Detector.\nResult Sharing yields Repair Result.\nResolution Informing is an informatical and systemic process.\nMPO handles Resolution Informing.\nGO and MSP handle Resolution Informing.\nResolution Informing yields Resolution Notification.\n```",
+   "opl": "MPO is a physical and systemic object.\nGO is a physical and environmental object.\nMSP is a physical and environmental object.\nFault Detector is an informatical and systemic object.\nFailure Report is an informatical and systemic object.\nFailure Report can be confirmed, pending or rejected.\nState pending is initial.\nMeasuring Device is a physical and systemic object.\nMeasuring Device can be faulty or fixed.\nState faulty is initial.\nRepair Result is an informatical and systemic object.\nFailure Notification is an informatical and systemic object.\nResolution Notification is an informatical and systemic object.\nFailure Reporting is an informatical and systemic process.\nFailure Reporting requires Fault Detector.\nFailure Reporting yields Failure Report.\nFailure Examining is an informatical and systemic process.\nMPO handles Failure Examining.\nFailure Examining changes Failure Report from pending to exactly one of confirmed or rejected.\nFailure Informing is an informatical and systemic process.\nMPO handles Failure Informing.\nGO and MSP handle Failure Informing.\nFailure Informing occurs if Failure Report is at state confirmed, otherwise Failure Informing is skipped.\nFailure Informing yields Failure Notification.\nFault Fixing is a physical and systemic process.\nMPO handles Fault Fixing.\nFault Fixing changes Measuring Device from faulty to fixed.\nResult Sharing is an informatical and systemic process.\nMPO handles Result Sharing.\nResult Sharing requires Fault Detector.\nResult Sharing yields Repair Result.\nResolution Informing is an informatical and systemic process.\nMPO handles Resolution Informing.\nGO and MSP handle Resolution Informing.\nResolution Informing yields Resolution Notification.",
+   "report": {
+    "sentences": 35,
+    "unreadable": 0,
+    "E": 0,
+    "W": 23,
+    "I": 7,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "MPO is a physical and systemic object",
+      "message": "\"MPO is a physical and systemic object\" states the default affiliation of \"MPO\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Fault Detector is an informatical and systemic object",
+      "message": "\"Fault Detector is an informatical and systemic object\" states the default essence of \"Fault Detector\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Fault Detector is an informatical and systemic object",
+      "message": "\"Fault Detector is an informatical and systemic object\" states the default affiliation of \"Fault Detector\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 5,
+      "column": 1,
+      "sentence": "Failure Report is an informatical and systemic object",
+      "message": "\"Failure Report is an informatical and systemic object\" states the default essence of \"Failure Report\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 5,
+      "column": 1,
+      "sentence": "Failure Report is an informatical and systemic object",
+      "message": "\"Failure Report is an informatical and systemic object\" states the default affiliation of \"Failure Report\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 7,
+      "column": 1,
+      "sentence": "State pending is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Measuring Device is a physical and systemic object",
+      "message": "\"Measuring Device is a physical and systemic object\" states the default affiliation of \"Measuring Device\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 10,
+      "column": 1,
+      "sentence": "State faulty is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Repair Result is an informatical and systemic object",
+      "message": "\"Repair Result is an informatical and systemic object\" states the default essence of \"Repair Result\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Repair Result is an informatical and systemic object",
+      "message": "\"Repair Result is an informatical and systemic object\" states the default affiliation of \"Repair Result\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 12,
+      "column": 1,
+      "sentence": "Failure Notification is an informatical and systemic object",
+      "message": "\"Failure Notification is an informatical and systemic object\" states the default essence of \"Failure Notification\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 12,
+      "column": 1,
+      "sentence": "Failure Notification is an informatical and systemic object",
+      "message": "\"Failure Notification is an informatical and systemic object\" states the default affiliation of \"Failure Notification\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 13,
+      "column": 1,
+      "sentence": "Resolution Notification is an informatical and systemic object",
+      "message": "\"Resolution Notification is an informatical and systemic object\" states the default essence of \"Resolution Notification\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 13,
+      "column": 1,
+      "sentence": "Resolution Notification is an informatical and systemic object",
+      "message": "\"Resolution Notification is an informatical and systemic object\" states the default affiliation of \"Resolution Notification\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 14,
+      "column": 1,
+      "sentence": "Failure Reporting is an informatical and systemic process",
+      "message": "\"Failure Reporting is an informatical and systemic process\" states the default essence of \"Failure Reporting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 14,
+      "column": 1,
+      "sentence": "Failure Reporting is an informatical and systemic process",
+      "message": "\"Failure Reporting is an informatical and systemic process\" states the default affiliation of \"Failure Reporting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 17,
+      "column": 1,
+      "sentence": "Failure Examining is an informatical and systemic process",
+      "message": "\"Failure Examining is an informatical and systemic process\" states the default essence of \"Failure Examining\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 17,
+      "column": 1,
+      "sentence": "Failure Examining is an informatical and systemic process",
+      "message": "\"Failure Examining is an informatical and systemic process\" states the default affiliation of \"Failure Examining\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 20,
+      "column": 1,
+      "sentence": "Failure Informing is an informatical and systemic process",
+      "message": "\"Failure Informing is an informatical and systemic process\" states the default essence of \"Failure Informing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 20,
+      "column": 1,
+      "sentence": "Failure Informing is an informatical and systemic process",
+      "message": "\"Failure Informing is an informatical and systemic process\" states the default affiliation of \"Failure Informing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 22,
+      "column": 1,
+      "sentence": "GO and MSP handle Failure Informing",
+      "message": "Links with AND semantics in separate sentences: \"GO and MSP handle Failure Informing\" and the sentence on line 21 (\"MPO handles Failure Informing\") both give agent (handles) links of \"Failure Informing\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"MPO and GO handle Failure Informing.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 23,
+      "column": 1,
+      "sentence": "Failure Informing occurs if Failure Report is at state confirmed, otherwise Failure Informing is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 25,
+      "column": 1,
+      "sentence": "Fault Fixing is a physical and systemic process",
+      "message": "\"Fault Fixing is a physical and systemic process\" states the default affiliation of \"Fault Fixing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 28,
+      "column": 1,
+      "sentence": "Result Sharing is an informatical and systemic process",
+      "message": "\"Result Sharing is an informatical and systemic process\" states the default essence of \"Result Sharing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 28,
+      "column": 1,
+      "sentence": "Result Sharing is an informatical and systemic process",
+      "message": "\"Result Sharing is an informatical and systemic process\" states the default affiliation of \"Result Sharing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 32,
+      "column": 1,
+      "sentence": "Resolution Informing is an informatical and systemic process",
+      "message": "\"Resolution Informing is an informatical and systemic process\" states the default essence of \"Resolution Informing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 32,
+      "column": 1,
+      "sentence": "Resolution Informing is an informatical and systemic process",
+      "message": "\"Resolution Informing is an informatical and systemic process\" states the default affiliation of \"Resolution Informing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 34,
+      "column": 1,
+      "sentence": "GO and MSP handle Resolution Informing",
+      "message": "Links with AND semantics in separate sentences: \"GO and MSP handle Resolution Informing\" and the sentence on line 33 (\"MPO handles Resolution Informing\") both give agent (handles) links of \"Resolution Informing\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"MPO and GO handle Resolution Informing.\" (more things: \"A, B, and C\")."
+     }
+    ]
+   }
+  }
+ ],
+ "finished": "2026-12-20T14:59:26",
+ "calls_to_pass": 1
+}

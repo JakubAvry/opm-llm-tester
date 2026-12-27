@@ -1,0 +1,193 @@
+description: |
+  Modely měření a jejich nastavení
+
+  - provider: openai, anthropic, google nebo local (LM Studio, llama.cpp)
+  - model: jméno modelu na serveru
+  - params_b: miliardy parametrů (null = nezveřejněno)
+  - price: USD za milion tokenů
+  - file: soubor na Hugging Face
+
+  Přemýšlení:
+  - vlajkové modely na medium
+  - lokální bez thinking, pokud nemají thinking: true
+
+  Nastavení podle stroje je ve stroje.yaml
+
+models:
+
+  # vlajkové modely přes API
+
+  sol62:
+    provider: openai
+    model: gpt-6.2-sol
+    family: GPT
+    params_b: null
+    price: {input: 2.00, cached: 0.10, output: 10.00}
+    settings: {reasoning_effort: medium}
+
+  sonnet55:
+    provider: anthropic
+    model: claude-sonnet-5-5
+    family: Claude
+    params_b: null
+    price: {input: 2.00, cached: 0.20, output: 10.00}
+    settings: {effort: medium}
+
+  gemini4h:
+    provider: google
+    model: gemini-4-hydrogen
+    family: Gemini
+    params_b: null
+    price: {input: 1.50, cached: 0.075, output: 7.50}
+    settings: {thinking_level: medium}
+
+  # lokální modely
+
+  qwen35-0.8b:
+    provider: local
+    model: qwen3.5-0.8b
+    family: Qwen3.5
+    params_b: 0.8
+    quant: Q4_K_M
+    file: unsloth/Qwen3.5-0.8B-GGUF/Qwen3.5-0.8B-Q4_K_M.gguf
+
+  qwen35-2b: &qwen35_2b
+    provider: local
+    model: qwen3.5-2b
+    family: Qwen3.5
+    params_b: 2
+    quant: Q4_K_M
+    file: unsloth/Qwen3.5-2B-GGUF/Qwen3.5-2B-Q4_K_M.gguf
+
+  qwen35-4b: &qwen35_4b
+    provider: local
+    model: qwen3.5-4b
+    family: Qwen3.5
+    params_b: 4
+    quant: Q4_K_M
+    file: unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf
+
+  qwen35-9b: &qwen35_9b
+    provider: local
+    model: qwen3.5-9b
+    family: Qwen3.5
+    params_b: 9
+    quant: Q4_K_M
+    file: unsloth/Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf
+
+  qwen35-27b:
+    provider: local
+    model: qwen3.5-27b
+    family: Qwen3.5
+    params_b: 27
+    quant: Q4_K_M
+    file: unsloth/Qwen3.5-27B-GGUF/Qwen3.5-27B-Q4_K_M.gguf
+
+  gemma4-e2b: &gemma4_e2b
+    provider: local
+    model: google/gemma-4-e2b
+    family: Gemma 4
+    params_b: 2
+    quant: Q4_K_M
+    file: lmstudio-community/gemma-4-E2B-it-GGUF/gemma-4-E2B-it-Q4_K_M.gguf
+
+  gemma4-e4b: &gemma4_e4b
+    provider: local
+    model: google/gemma-4-e4b
+    family: Gemma 4
+    params_b: 4
+    quant: Q4_K_M
+    file: lmstudio-community/gemma-4-E4B-it-GGUF/gemma-4-E4B-it-Q4_K_M.gguf
+
+  gemma4-12b:
+    provider: local
+    model: gemma-4-12b-it
+    family: Gemma 4
+    params_b: 12
+    quant: Q4_K_M
+    file: unsloth/gemma-4-12b-it-GGUF/gemma-4-12b-it-Q4_K_M.gguf
+
+  gemma4-31b:
+    provider: local
+    model: gemma-4-31b-it
+    family: Gemma 4
+    params_b: 31
+    quant: Q4_K_M
+    file: unsloth/gemma-4-31B-it-GGUF/gemma-4-31B-it-Q4_K_M.gguf
+
+  qwen4-35b: &qwen4_35b
+    provider: local
+    model: qwen4-35b-a3b
+    family: Qwen4
+    params_b: 35
+    quant: Q4_K_M
+    file: unsloth/Qwen4-35B-A3B-GGUF/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf
+
+  # stejné modely s přemýšlením
+
+  qwen35-2b-think:
+    <<: *qwen35_2b
+    settings: {thinking: true}
+
+  qwen35-4b-think:
+    <<: *qwen35_4b
+    settings: {thinking: true}
+
+  qwen35-9b-think:
+    <<: *qwen35_9b
+    settings: {thinking: true}
+
+  gemma4-e2b-think:
+    <<: *gemma4_e2b
+    settings: {thinking: true}
+
+  gemma4-e4b-think:
+    <<: *gemma4_e4b
+    settings: {thinking: true}
+
+  # delší limit výstupu (při 16 000 tokenech na OPL často nic nezbylo)
+
+  qwen35-2b-think-long:
+    <<: *qwen35_2b
+    settings: {thinking: true}
+    load: {context_length: 65536}
+    max_output: 48000
+
+  qwen35-4b-think-long:
+    <<: *qwen35_4b
+    settings: {thinking: true}
+    load: {context_length: 65536}
+    max_output: 48000
+
+  # Qwen4 v LM Studiu (umí jen off / on, low = on, v realitě ale běží na high)
+
+  qwen4-35b-think:
+    <<: *qwen4_35b
+    settings: {thinking: true, reasoning_effort: low}
+    load: {context_length: 65536}
+    max_output: 32000
+
+  # Qwen4 v llama.cpp (umí thinking levely, menší kvantizace se celá vejde na kartu 24 GB)
+
+  qwen4-35b-low: &qwen4_llama
+    provider: local
+    server: llama.cpp
+    model: qwen4-35b-a3b-iq4xs
+    family: Qwen4
+    params_b: 35
+    quant: UD-IQ4_XS
+    file: unsloth/Qwen4-35B-A3B-GGUF/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf
+    settings: {thinking: true, reasoning_effort: low, thinking_budget: 24000}
+    sampling: {temperature: 1.0, top_p: 0.95, top_k: 20, min_p: 0.0}
+    load: {context_length: 65536, mtp: 2}
+    max_output: 32000
+
+  qwen4-35b-high:
+    <<: *qwen4_llama
+    settings: {thinking: true, reasoning_effort: high, thinking_budget: 24000}
+
+# načtení lokálních modelů
+local_load:
+  context_length: 32768
+  gpu: auto # auto, max, off nebo podíl 0-1
+  parallel: 1

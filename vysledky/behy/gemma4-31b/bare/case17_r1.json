@@ -1,0 +1,2213 @@
+{
+ "model": "gemma4-31b",
+ "model_id": "gemma-4-31b-it",
+ "provider": "local",
+ "settings": {},
+ "quant": "Q4_K_M",
+ "load": {
+  "context_length": 32768,
+  "gpu": "max",
+  "parallel": 1
+ },
+ "style": "bare",
+ "document": "case17",
+ "repetition": 1,
+ "prompt_sha256": "c79c979732b825ac",
+ "validator": "2.0.2",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "gcp1",
+ "started": "2026-12-13T20:31:05",
+ "status": "failed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 70.1,
+   "usage": {
+    "input": 882,
+    "output": 797,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Object: Customer\nObject: SwitchOverRequest\nObject: CustomerService\nObject: CustomerDataObject\nObject: CRMSystem\nObject: InternalCustomerDatabase\nObject: ErrorList\nObject: CustomerObject\nObject: ContractDocuments\nObject: CIS\nObject: ConfirmationDocument\nObject: GridOperator\nObject: ResponseComment\nObject: OldSupplier\nObject: CISContract\nObject: ConsumptionReport\nObject: FinalBilling\n\nProcess: InitiateSwitchOver\nProcess: EnterCustomerData\nProcess: CompareAndCheckData\nProcess: CorrectErrors\nProcess: CreateCustomerObject\nProcess: PrepareContractDocuments\nProcess: CheckContractDocuments\nProcess: ResolveIssues\nProcess: SendConfirmationDocument\nProcess: RequestSupplierConcurrence\nProcess: CheckSupplierConcurrence\nProcess: ResolveConflict\nProcess: TerminateSalesAgreement\nProcess: CreateCISContract\nProcess: ReviewContract\nProcess: ImportMeterData\nProcess: ComputeFinalBilling\nProcess: SendFinalBilling\n\nState: Correct\nState: Incomplete\nState: Validated\nState: Generated\nState: Accepted\nState: Rejected\n\nInitiateSwitchOver consumes SwitchOverRequest.\nInitiateSwitchOver requires CustomerService.\nEnterCustomerData requires CustomerService.\nEnterCustomerData consumes SwitchOverRequest.\nEnterCustomerData creates CustomerDataObject.\nEnterCustomerData requires CRMSystem.\nCompareAndCheckData requires InternalCustomerDatabase.\nCompareAndCheckData consumes CustomerDataObject.\nCompareAndCheckData creates CustomerDataObject [Validated].\nCorrectErrors requires ErrorList.\nCorrectErrors consumes CustomerDataObject [Incomplete].\nCorrectErrors creates CustomerDataObject [Correct].\nCreateCustomerObject consumes CustomerDataObject [Validated].\nCreateCustomerObject creates CustomerObject.\nPrepareContractDocuments requires CustomerObject.\nPrepareContractDocuments creates ContractDocuments.\nCheckContractDocuments requires CIS.\nCheckContractDocuments consumes ContractDocuments.\nCheckContractDocuments creates ContractDocuments [Generated].\nResolveIssues consumes ContractDocuments [Rejected].\nResolveIssues creates ContractDocuments [Correct].\nSendConfirmationDocument consumes ContractDocuments [Generated].\nSendConfirmationDocument creates ConfirmationDocument.\nRequestSupplierConcurrence requires CIS.\nRequestSupplierConcurrence creates SwitchOverRequest.\nCheckSupplierConcurrence requires GridOperator.\nCheckSupplierConcurrence consumes SwitchOverRequest.\nCheckSupplierConcurrence creates ResponseComment.\nResolveConflict requires GridOperator.\nResolveConflict requires OldSupplier.\nTerminateSalesAgreement requires GridOperator.\nTerminateSalesAgreement requires OldSupplier.\nCreateCISContract requires CustomerService.\nCreateCISContract creates CISContract.\nReviewContract requires Customer.\nReviewContract consumes CISContract.\nReviewContract creates CISContract [Accepted].\nReviewContract creates CISContract [Rejected].\nImportMeterData requires CustomerService.\nImportMeterData consumes ConsumptionReport.\nComputeFinalBilling requires GridOperator.\nComputeFinalBilling consumes ConsumptionReport.\nComputeFinalBilling creates FinalBilling.\nSendFinalBilling requires OldSupplier.\nSendFinalBilling consumes FinalBilling.\nSendFinalBilling creates FinalBilling [Sent].\n\nInitiateSwitchOver -> EnterCustomerData.\nEnterCustomerData -> CompareAndCheckData.\nCompareAndCheckData -> CorrectErrors.\nCorrectErrors -> CompareAndCheckData.\nCompareAndCheckData -> CreateCustomerObject.\nCreateCustomerObject -> PrepareContractDocuments.\nPrepareContractDocuments -> CheckContractDocuments.\nCheckContractDocuments -> ResolveIssues.\nResolveIssues -> PrepareContractDocuments.\nCheckContractDocuments -> SendConfirmationDocument.\nSendConfirmationDocument -> RequestSupplierConcurrence.\nRequestSupplierConcurrence -> CheckSupplierConcurrence.\nCheckSupplierConcurrence -> ResolveConflict.\nResolveConflict -> TerminateSalesAgreement.\nCheckSupplierConcurrence -> CreateCISContract.\nCreateCISContract -> ReviewContract.\nReviewContract -> ImportMeterData.\nImportMeterData -> ComputeFinalBilling.\nComputeFinalBilling -> SendFinalBilling.",
+   "opl": "Object: Customer\nObject: SwitchOverRequest\nObject: CustomerService\nObject: CustomerDataObject\nObject: CRMSystem\nObject: InternalCustomerDatabase\nObject: ErrorList\nObject: CustomerObject\nObject: ContractDocuments\nObject: CIS\nObject: ConfirmationDocument\nObject: GridOperator\nObject: ResponseComment\nObject: OldSupplier\nObject: CISContract\nObject: ConsumptionReport\nObject: FinalBilling\n\nProcess: InitiateSwitchOver\nProcess: EnterCustomerData\nProcess: CompareAndCheckData\nProcess: CorrectErrors\nProcess: CreateCustomerObject\nProcess: PrepareContractDocuments\nProcess: CheckContractDocuments\nProcess: ResolveIssues\nProcess: SendConfirmationDocument\nProcess: RequestSupplierConcurrence\nProcess: CheckSupplierConcurrence\nProcess: ResolveConflict\nProcess: TerminateSalesAgreement\nProcess: CreateCISContract\nProcess: ReviewContract\nProcess: ImportMeterData\nProcess: ComputeFinalBilling\nProcess: SendFinalBilling\n\nState: Correct\nState: Incomplete\nState: Validated\nState: Generated\nState: Accepted\nState: Rejected\n\nInitiateSwitchOver consumes SwitchOverRequest.\nInitiateSwitchOver requires CustomerService.\nEnterCustomerData requires CustomerService.\nEnterCustomerData consumes SwitchOverRequest.\nEnterCustomerData creates CustomerDataObject.\nEnterCustomerData requires CRMSystem.\nCompareAndCheckData requires InternalCustomerDatabase.\nCompareAndCheckData consumes CustomerDataObject.\nCompareAndCheckData creates CustomerDataObject [Validated].\nCorrectErrors requires ErrorList.\nCorrectErrors consumes CustomerDataObject [Incomplete].\nCorrectErrors creates CustomerDataObject [Correct].\nCreateCustomerObject consumes CustomerDataObject [Validated].\nCreateCustomerObject creates CustomerObject.\nPrepareContractDocuments requires CustomerObject.\nPrepareContractDocuments creates ContractDocuments.\nCheckContractDocuments requires CIS.\nCheckContractDocuments consumes ContractDocuments.\nCheckContractDocuments creates ContractDocuments [Generated].\nResolveIssues consumes ContractDocuments [Rejected].\nResolveIssues creates ContractDocuments [Correct].\nSendConfirmationDocument consumes ContractDocuments [Generated].\nSendConfirmationDocument creates ConfirmationDocument.\nRequestSupplierConcurrence requires CIS.\nRequestSupplierConcurrence creates SwitchOverRequest.\nCheckSupplierConcurrence requires GridOperator.\nCheckSupplierConcurrence consumes SwitchOverRequest.\nCheckSupplierConcurrence creates ResponseComment.\nResolveConflict requires GridOperator.\nResolveConflict requires OldSupplier.\nTerminateSalesAgreement requires GridOperator.\nTerminateSalesAgreement requires OldSupplier.\nCreateCISContract requires CustomerService.\nCreateCISContract creates CISContract.\nReviewContract requires Customer.\nReviewContract consumes CISContract.\nReviewContract creates CISContract [Accepted].\nReviewContract creates CISContract [Rejected].\nImportMeterData requires CustomerService.\nImportMeterData consumes ConsumptionReport.\nComputeFinalBilling requires GridOperator.\nComputeFinalBilling consumes ConsumptionReport.\nComputeFinalBilling creates FinalBilling.\nSendFinalBilling requires OldSupplier.\nSendFinalBilling consumes FinalBilling.\nSendFinalBilling creates FinalBilling [Sent].\n\nInitiateSwitchOver -> EnterCustomerData.\nEnterCustomerData -> CompareAndCheckData.\nCompareAndCheckData -> CorrectErrors.\nCorrectErrors -> CompareAndCheckData.\nCompareAndCheckData -> CreateCustomerObject.\nCreateCustomerObject -> PrepareContractDocuments.\nPrepareContractDocuments -> CheckContractDocuments.\nCheckContractDocuments -> ResolveIssues.\nResolveIssues -> PrepareContractDocuments.\nCheckContractDocuments -> SendConfirmationDocument.\nSendConfirmationDocument -> RequestSupplierConcurrence.\nRequestSupplierConcurrence -> CheckSupplierConcurrence.\nCheckSupplierConcurrence -> ResolveConflict.\nResolveConflict -> TerminateSalesAgreement.\nCheckSupplierConcurrence -> CreateCISContract.\nCreateCISContract -> ReviewContract.\nReviewContract -> ImportMeterData.\nImportMeterData -> ComputeFinalBilling.\nComputeFinalBilling -> SendFinalBilling.",
+   "report": {
+    "sentences": 106,
+    "unreadable": 71,
+    "E": 76,
+    "W": 13,
+    "I": 6,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-8-002) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 7,
+      "sentence": "Object: Customer",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Customer\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 7,
+      "sentence": "Object: SwitchOverRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": SwitchOverRequest\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 7,
+      "sentence": "Object: CustomerService",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": CustomerService\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 7,
+      "sentence": "Object: CustomerDataObject",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": CustomerDataObject\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 7,
+      "sentence": "Object: CRMSystem",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": CRMSystem\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 7,
+      "sentence": "Object: InternalCustomerDatabase",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": InternalCustomerDatabas\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 7,
+      "sentence": "Object: ErrorList",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": ErrorList\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 7,
+      "sentence": "Object: CustomerObject",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": CustomerObject\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 7,
+      "sentence": "Object: ContractDocuments",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": ContractDocuments\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 7,
+      "sentence": "Object: CIS",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": CIS\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 7,
+      "sentence": "Object: ConfirmationDocument",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": ConfirmationDocument\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 7,
+      "sentence": "Object: GridOperator",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": GridOperator\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 7,
+      "sentence": "Object: ResponseComment",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": ResponseComment\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 7,
+      "sentence": "Object: OldSupplier",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": OldSupplier\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 7,
+      "sentence": "Object: CISContract",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": CISContract\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 7,
+      "sentence": "Object: ConsumptionReport",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": ConsumptionReport\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 7,
+      "sentence": "Object: FinalBilling",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": FinalBilling\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 8,
+      "sentence": "Process: InitiateSwitchOver",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": InitiateSwitchOver\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 8,
+      "sentence": "Process: EnterCustomerData",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": EnterCustomerData\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 8,
+      "sentence": "Process: CompareAndCheckData",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": CompareAndCheckData\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 8,
+      "sentence": "Process: CorrectErrors",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": CorrectErrors\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 8,
+      "sentence": "Process: CreateCustomerObject",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": CreateCustomerObject\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 8,
+      "sentence": "Process: PrepareContractDocuments",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": PrepareContractDocument\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 8,
+      "sentence": "Process: CheckContractDocuments",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": CheckContractDocuments\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 8,
+      "sentence": "Process: ResolveIssues",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": ResolveIssues\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 8,
+      "sentence": "Process: SendConfirmationDocument",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": SendConfirmationDocumen\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 8,
+      "sentence": "Process: RequestSupplierConcurrence",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": RequestSupplierConcurre\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 8,
+      "sentence": "Process: CheckSupplierConcurrence",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": CheckSupplierConcurrenc\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 8,
+      "sentence": "Process: ResolveConflict",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": ResolveConflict\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 8,
+      "sentence": "Process: TerminateSalesAgreement",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": TerminateSalesAgreement\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 8,
+      "sentence": "Process: CreateCISContract",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": CreateCISContract\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 8,
+      "sentence": "Process: ReviewContract",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": ReviewContract\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 8,
+      "sentence": "Process: ImportMeterData",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": ImportMeterData\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 8,
+      "sentence": "Process: ComputeFinalBilling",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": ComputeFinalBilling\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 8,
+      "sentence": "Process: SendFinalBilling",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": SendFinalBilling\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 6,
+      "sentence": "State: Correct",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \": Correct\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 6,
+      "sentence": "State: Incomplete",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \": Incomplete\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 6,
+      "sentence": "State: Validated",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \": Validated\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 6,
+      "sentence": "State: Generated",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \": Generated\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 6,
+      "sentence": "State: Accepted",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \": Accepted\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 6,
+      "sentence": "State: Rejected",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \": Rejected\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 45,
+      "column": 1,
+      "sentence": "InitiateSwitchOver consumes SwitchOverRequest",
+      "message": "Process name \"InitiateSwitchOver\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 47,
+      "column": 1,
+      "sentence": "EnterCustomerData requires CustomerService",
+      "message": "Process name \"EnterCustomerData\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 49,
+      "column": 1,
+      "sentence": "EnterCustomerData creates CustomerDataObject",
+      "message": "Link not possible: \"EnterCustomerData creates CustomerDataObject\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "A process that creates an object is a result link, not a structural one: \"EnterCustomerData yields CustomerDataObject.\""
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 50,
+      "column": 1,
+      "sentence": "EnterCustomerData requires CRMSystem",
+      "message": "Links with AND semantics in separate sentences: \"EnterCustomerData requires CRMSystem\" and the sentence on line 47 (\"EnterCustomerData requires CustomerService\") both give instrument (requires) links of \"EnterCustomerData\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"EnterCustomerData requires CustomerService and CRMSystem.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 51,
+      "column": 1,
+      "sentence": "CompareAndCheckData requires InternalCustomerDatabase",
+      "message": "Process name \"CompareAndCheckData\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 48,
+      "sentence": "CompareAndCheckData creates CustomerDataObject [Validated]",
+      "message": "Not a valid OPL sentence: reading stopped at column 48, near \"[Validated]\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 54,
+      "column": 1,
+      "sentence": "CorrectErrors requires ErrorList",
+      "message": "Process name \"CorrectErrors\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-9-006",
+      "severity": "E",
+      "line": 55,
+      "column": 43,
+      "sentence": "CorrectErrors consumes CustomerDataObject [Incomplete]",
+      "message": "Not a valid consumption sentence: \"CorrectErrors consumes CustomerDataObject [Incomplete]\". Expected \"<Process> consumes <Object>.\" (reading stopped at column 43, near \"[Incomplete]\"; expected ,, and, at, in, of).",
+      "iso": "9.1.2",
+      "hint": "The consuming process is the subject; the consumed object follows \"consumes\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 42,
+      "sentence": "CorrectErrors creates CustomerDataObject [Correct]",
+      "message": "Not a valid OPL sentence: reading stopped at column 42, near \"[Correct]\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-006",
+      "severity": "E",
+      "line": 57,
+      "column": 50,
+      "sentence": "CreateCustomerObject consumes CustomerDataObject [Validated]",
+      "message": "Not a valid consumption sentence: \"CreateCustomerObject consumes CustomerDataObject [Validated]\". Expected \"<Process> consumes <Object>.\" (reading stopped at column 50, near \"[Validated]\"; expected ,, and, at, in, of).",
+      "iso": "9.1.2",
+      "hint": "The consuming process is the subject; the consumed object follows \"consumes\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 59,
+      "column": 1,
+      "sentence": "PrepareContractDocuments requires CustomerObject",
+      "message": "Process name \"PrepareContractDocuments\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 60,
+      "column": 1,
+      "sentence": "PrepareContractDocuments creates ContractDocuments",
+      "message": "Link not possible: \"PrepareContractDocuments creates ContractDocuments\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "A process that creates an object is a result link, not a structural one: \"PrepareContractDocuments yields ContractDocuments.\""
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 61,
+      "column": 1,
+      "sentence": "CheckContractDocuments requires CIS",
+      "message": "Process name \"CheckContractDocuments\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 50,
+      "sentence": "CheckContractDocuments creates ContractDocuments [Generated]",
+      "message": "Not a valid OPL sentence: reading stopped at column 50, near \"[Generated]\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-006",
+      "severity": "E",
+      "line": 64,
+      "column": 42,
+      "sentence": "ResolveIssues consumes ContractDocuments [Rejected]",
+      "message": "Not a valid consumption sentence: \"ResolveIssues consumes ContractDocuments [Rejected]\". Expected \"<Process> consumes <Object>.\" (reading stopped at column 42, near \"[Rejected]\"; expected ,, and, at, in, of).",
+      "iso": "9.1.2",
+      "hint": "The consuming process is the subject; the consumed object follows \"consumes\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 65,
+      "column": 41,
+      "sentence": "ResolveIssues creates ContractDocuments [Correct]",
+      "message": "Not a valid OPL sentence: reading stopped at column 41, near \"[Correct]\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-006",
+      "severity": "E",
+      "line": 66,
+      "column": 53,
+      "sentence": "SendConfirmationDocument consumes ContractDocuments [Generated]",
+      "message": "Not a valid consumption sentence: \"SendConfirmationDocument consumes ContractDocuments [Generated]\". Expected \"<Process> consumes <Object>.\" (reading stopped at column 53, near \"[Generated]\"; expected ,, and, at, in, of).",
+      "iso": "9.1.2",
+      "hint": "The consuming process is the subject; the consumed object follows \"consumes\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 68,
+      "column": 1,
+      "sentence": "RequestSupplierConcurrence requires CIS",
+      "message": "Process name \"RequestSupplierConcurrence\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 69,
+      "column": 1,
+      "sentence": "RequestSupplierConcurrence creates SwitchOverRequest",
+      "message": "Link not possible: \"RequestSupplierConcurrence creates SwitchOverRequest\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "A process that creates an object is a result link, not a structural one: \"RequestSupplierConcurrence yields SwitchOverRequest.\""
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 70,
+      "column": 1,
+      "sentence": "CheckSupplierConcurrence requires GridOperator",
+      "message": "Process name \"CheckSupplierConcurrence\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 73,
+      "column": 1,
+      "sentence": "ResolveConflict requires GridOperator",
+      "message": "Process name \"ResolveConflict\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 74,
+      "column": 1,
+      "sentence": "ResolveConflict requires OldSupplier",
+      "message": "Links with AND semantics in separate sentences: \"ResolveConflict requires OldSupplier\" and the sentence on line 73 (\"ResolveConflict requires GridOperator\") both give instrument (requires) links of \"ResolveConflict\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ResolveConflict requires GridOperator and OldSupplier.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 75,
+      "column": 1,
+      "sentence": "TerminateSalesAgreement requires GridOperator",
+      "message": "Process name \"TerminateSalesAgreement\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 76,
+      "column": 1,
+      "sentence": "TerminateSalesAgreement requires OldSupplier",
+      "message": "Links with AND semantics in separate sentences: \"TerminateSalesAgreement requires OldSupplier\" and the sentence on line 75 (\"TerminateSalesAgreement requires GridOperator\") both give instrument (requires) links of \"TerminateSalesAgreement\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"TerminateSalesAgreement requires GridOperator and OldSupplier.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 77,
+      "column": 1,
+      "sentence": "CreateCISContract requires CustomerService",
+      "message": "Process name \"CreateCISContract\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 78,
+      "column": 1,
+      "sentence": "CreateCISContract creates CISContract",
+      "message": "Link not possible: \"CreateCISContract creates CISContract\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "A process that creates an object is a result link, not a structural one: \"CreateCISContract yields CISContract.\""
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 79,
+      "column": 1,
+      "sentence": "ReviewContract requires Customer",
+      "message": "Process name \"ReviewContract\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 81,
+      "column": 36,
+      "sentence": "ReviewContract creates CISContract [Accepted]",
+      "message": "Not a valid OPL sentence: reading stopped at column 36, near \"[Accepted]\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 82,
+      "column": 36,
+      "sentence": "ReviewContract creates CISContract [Rejected]",
+      "message": "Not a valid OPL sentence: reading stopped at column 36, near \"[Rejected]\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 83,
+      "column": 1,
+      "sentence": "ImportMeterData requires CustomerService",
+      "message": "Process name \"ImportMeterData\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 87,
+      "column": 1,
+      "sentence": "ComputeFinalBilling creates FinalBilling",
+      "message": "Link not possible: \"ComputeFinalBilling creates FinalBilling\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "A process that creates an object is a result link, not a structural one: \"ComputeFinalBilling yields FinalBilling.\""
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 90,
+      "column": 39,
+      "sentence": "SendFinalBilling creates FinalBilling [Sent]",
+      "message": "Not a valid OPL sentence: reading stopped at column 39, near \"[Sent]\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 92,
+      "column": 20,
+      "sentence": "InitiateSwitchOver -> EnterCustomerData",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"-> EnterCustomerData\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 93,
+      "column": 19,
+      "sentence": "EnterCustomerData -> CompareAndCheckData",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"-> CompareAndCheckData\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 94,
+      "column": 21,
+      "sentence": "CompareAndCheckData -> CorrectErrors",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"-> CorrectErrors\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 95,
+      "column": 15,
+      "sentence": "CorrectErrors -> CompareAndCheckData",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \"-> CompareAndCheckData\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 96,
+      "column": 21,
+      "sentence": "CompareAndCheckData -> CreateCustomerObject",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"-> CreateCustomerObject\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 97,
+      "column": 22,
+      "sentence": "CreateCustomerObject -> PrepareContractDocuments",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"-> PrepareContractDocumen\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 98,
+      "column": 26,
+      "sentence": "PrepareContractDocuments -> CheckContractDocuments",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"-> CheckContractDocuments\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 99,
+      "column": 24,
+      "sentence": "CheckContractDocuments -> ResolveIssues",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"-> ResolveIssues\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 100,
+      "column": 15,
+      "sentence": "ResolveIssues -> PrepareContractDocuments",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \"-> PrepareContractDocumen\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 101,
+      "column": 24,
+      "sentence": "CheckContractDocuments -> SendConfirmationDocument",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"-> SendConfirmationDocume\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 102,
+      "column": 26,
+      "sentence": "SendConfirmationDocument -> RequestSupplierConcurrence",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"-> RequestSupplierConcurr\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 103,
+      "column": 28,
+      "sentence": "RequestSupplierConcurrence -> CheckSupplierConcurrence",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \"-> CheckSupplierConcurren\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 104,
+      "column": 26,
+      "sentence": "CheckSupplierConcurrence -> ResolveConflict",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"-> ResolveConflict\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 105,
+      "column": 17,
+      "sentence": "ResolveConflict -> TerminateSalesAgreement",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \"-> TerminateSalesAgreemen\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 106,
+      "column": 26,
+      "sentence": "CheckSupplierConcurrence -> CreateCISContract",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"-> CreateCISContract\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 107,
+      "column": 19,
+      "sentence": "CreateCISContract -> ReviewContract",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"-> ReviewContract\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 108,
+      "column": 16,
+      "sentence": "ReviewContract -> ImportMeterData",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"-> ImportMeterData\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 109,
+      "column": 17,
+      "sentence": "ImportMeterData -> ComputeFinalBilling",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \"-> ComputeFinalBilling\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 110,
+      "column": 21,
+      "sentence": "ComputeFinalBilling -> SendFinalBilling",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"-> SendFinalBilling\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 75.4,
+   "usage": {
+    "input": 6720,
+    "output": 750,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Customer is object\nSwitchOverRequest is object\nCustomerService is object\nCustomerDataObject is object\nCRMSystem is object\nInternalCustomerDatabase is object\nErrorList is object\nCustomerObject is object\nContractDocuments is object\nCIS is object\nConfirmationDocument is object\nGridOperator is object\nResponseComment is object\nOldSupplier is object\nCISContract is object\nConsumptionReport is object\nFinalBilling is object\n\nInitiateSwitchOver is process\nEnterCustomerData is process\nCompareAndCheckData is process\nCorrectErrors is process\nCreateCustomerObject is process\nPrepareContractDocuments is process\nCheckContractDocuments is process\nResolveIssues is process\nSendConfirmationDocument is process\nRequestSupplierConcurrence is process\nCheckSupplierConcurrence is process\nResolveConflict is process\nTerminateSalesAgreement is process\nCreateCISContract is process\nReviewContract is process\nImportMeterData is process\nComputeFinalBilling is process\nSendFinalBilling is process\n\nCorrect is state of CustomerDataObject\nIncomplete is state of CustomerDataObject\nValidated is state of CustomerDataObject\nGenerated is state of ContractDocuments\nAccepted is state of CISContract\nRejected is state of CISContract\n\nInitiateSwitchOver consumes SwitchOverRequest\nInitiateSwitchOver requires CustomerService\nEnterCustomerData requires CustomerService\nEnterCustomerData consumes SwitchOverRequest\nEnterCustomerData yields CustomerDataObject\nEnterCustomerData requires CRMSystem\nCompareAndCheckData requires InternalCustomerDatabase\nCompareAndCheckData consumes CustomerDataObject\nCompareAndCheckData yields CustomerDataObject [Validated]\nCorrectErrors requires ErrorList\nCorrectErrors consumes CustomerDataObject [Incomplete]\nCorrectErrors yields CustomerDataObject [Correct]\nCreateCustomerObject consumes CustomerDataObject [Validated]\nCreateCustomerObject yields CustomerObject\nPrepareContractDocuments requires CustomerObject\nPrepareContractDocuments yields ContractDocuments\nCheckContractDocuments requires CIS\nCheckContractDocuments consumes ContractDocuments\nCheckContractDocuments yields ContractDocuments [Generated]\nResolveIssues consumes ContractDocuments [Rejected]\nResolveIssues yields ContractDocuments [Correct]\nSendConfirmationDocument consumes ContractDocuments [Generated]\nSendConfirmationDocument yields ConfirmationDocument\nRequestSupplierConcurrence requires CIS\nRequestSupplierConcurrence yields SwitchOverRequest\nCheckSupplierConcurrence requires GridOperator\nCheckSupplierConcurrence consumes SwitchOverRequest\nCheckSupplierConcurrence yields ResponseComment\nResolveConflict requires GridOperator\nResolveConflict requires OldSupplier\nTerminateSalesAgreement requires GridOperator\nTerminateSalesAgreement requires OldSupplier\nCreateCISContract requires CustomerService\nCreateCISContract yields CISContract\nReviewContract requires Customer\nReviewContract consumes CISContract\nReviewContract yields CISContract [Accepted]\nReviewContract yields CISContract [Rejected]\nImportMeterData requires CustomerService\nImportMeterData consumes ConsumptionReport\nComputeFinalBilling requires GridOperator\nComputeFinalBilling consumes ConsumptionReport\nComputeFinalBilling yields FinalBilling\nSendFinalBilling requires OldSupplier\nSendFinalBilling consumes FinalBilling\n\nInitiateSwitchOver triggers EnterCustomerData\nEnterCustomerData triggers CompareAndCheckData\nCompareAndCheckData triggers CorrectErrors\nCorrectErrors triggers CompareAndCheckData\nCompareAndCheckData triggers CreateCustomerObject\nCreateCustomerObject triggers PrepareContractDocuments\nPrepareContractDocuments triggers CheckContractDocuments\nCheckContractDocuments triggers ResolveIssues\nResolveIssues triggers PrepareContractDocuments\nCheckContractDocuments triggers SendConfirmationDocument\nSendConfirmationDocument triggers RequestSupplierConcurrence\nRequestSupplierConcurrence triggers CheckSupplierConcurrence\nCheckSupplierConcurrence triggers ResolveConflict\nResolveConflict triggers TerminateSalesAgreement\nCheckSupplierConcurrence triggers CreateCISContract\nCreateCISContract triggers ReviewContract\nReviewContract triggers ImportMeterData\nImportMeterData triggers ComputeFinalBilling\nComputeFinalBilling triggers SendFinalBilling",
+   "opl": "Customer is object\nSwitchOverRequest is object\nCustomerService is object\nCustomerDataObject is object\nCRMSystem is object\nInternalCustomerDatabase is object\nErrorList is object\nCustomerObject is object\nContractDocuments is object\nCIS is object\nConfirmationDocument is object\nGridOperator is object\nResponseComment is object\nOldSupplier is object\nCISContract is object\nConsumptionReport is object\nFinalBilling is object\n\nInitiateSwitchOver is process\nEnterCustomerData is process\nCompareAndCheckData is process\nCorrectErrors is process\nCreateCustomerObject is process\nPrepareContractDocuments is process\nCheckContractDocuments is process\nResolveIssues is process\nSendConfirmationDocument is process\nRequestSupplierConcurrence is process\nCheckSupplierConcurrence is process\nResolveConflict is process\nTerminateSalesAgreement is process\nCreateCISContract is process\nReviewContract is process\nImportMeterData is process\nComputeFinalBilling is process\nSendFinalBilling is process\n\nCorrect is state of CustomerDataObject\nIncomplete is state of CustomerDataObject\nValidated is state of CustomerDataObject\nGenerated is state of ContractDocuments\nAccepted is state of CISContract\nRejected is state of CISContract\n\nInitiateSwitchOver consumes SwitchOverRequest\nInitiateSwitchOver requires CustomerService\nEnterCustomerData requires CustomerService\nEnterCustomerData consumes SwitchOverRequest\nEnterCustomerData yields CustomerDataObject\nEnterCustomerData requires CRMSystem\nCompareAndCheckData requires InternalCustomerDatabase\nCompareAndCheckData consumes CustomerDataObject\nCompareAndCheckData yields CustomerDataObject [Validated]\nCorrectErrors requires ErrorList\nCorrectErrors consumes CustomerDataObject [Incomplete]\nCorrectErrors yields CustomerDataObject [Correct]\nCreateCustomerObject consumes CustomerDataObject [Validated]\nCreateCustomerObject yields CustomerObject\nPrepareContractDocuments requires CustomerObject\nPrepareContractDocuments yields ContractDocuments\nCheckContractDocuments requires CIS\nCheckContractDocuments consumes ContractDocuments\nCheckContractDocuments yields ContractDocuments [Generated]\nResolveIssues consumes ContractDocuments [Rejected]\nResolveIssues yields ContractDocuments [Correct]\nSendConfirmationDocument consumes ContractDocuments [Generated]\nSendConfirmationDocument yields ConfirmationDocument\nRequestSupplierConcurrence requires CIS\nRequestSupplierConcurrence yields SwitchOverRequest\nCheckSupplierConcurrence requires GridOperator\nCheckSupplierConcurrence consumes SwitchOverRequest\nCheckSupplierConcurrence yields ResponseComment\nResolveConflict requires GridOperator\nResolveConflict requires OldSupplier\nTerminateSalesAgreement requires GridOperator\nTerminateSalesAgreement requires OldSupplier\nCreateCISContract requires CustomerService\nCreateCISContract yields CISContract\nReviewContract requires Customer\nReviewContract consumes CISContract\nReviewContract yields CISContract [Accepted]\nReviewContract yields CISContract [Rejected]\nImportMeterData requires CustomerService\nImportMeterData consumes ConsumptionReport\nComputeFinalBilling requires GridOperator\nComputeFinalBilling consumes ConsumptionReport\nComputeFinalBilling yields FinalBilling\nSendFinalBilling requires OldSupplier\nSendFinalBilling consumes FinalBilling\n\nInitiateSwitchOver triggers EnterCustomerData\nEnterCustomerData triggers CompareAndCheckData\nCompareAndCheckData triggers CorrectErrors\nCorrectErrors triggers CompareAndCheckData\nCompareAndCheckData triggers CreateCustomerObject\nCreateCustomerObject triggers PrepareContractDocuments\nPrepareContractDocuments triggers CheckContractDocuments\nCheckContractDocuments triggers ResolveIssues\nResolveIssues triggers PrepareContractDocuments\nCheckContractDocuments triggers SendConfirmationDocument\nSendConfirmationDocument triggers RequestSupplierConcurrence\nRequestSupplierConcurrence triggers CheckSupplierConcurrence\nCheckSupplierConcurrence triggers ResolveConflict\nResolveConflict triggers TerminateSalesAgreement\nCheckSupplierConcurrence triggers CreateCISContract\nCreateCISContract triggers ReviewContract\nReviewContract triggers ImportMeterData\nImportMeterData triggers ComputeFinalBilling\nComputeFinalBilling triggers SendFinalBilling",
+   "report": {
+    "sentences": 105,
+    "unreadable": 10,
+    "E": 27,
+    "W": 0,
+    "I": 5,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 45,
+      "column": 1,
+      "sentence": "InitiateSwitchOver consumes SwitchOverRequest",
+      "message": "\"InitiateSwitchOver\" is used as an object in \"InitiateSwitchOver is process\" (line 19) and as a process in \"InitiateSwitchOver consumes SwitchOverRequest\" (line 45); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 47,
+      "column": 1,
+      "sentence": "EnterCustomerData requires CustomerService",
+      "message": "\"EnterCustomerData\" is used as an object in \"EnterCustomerData is process\" (line 20) and as a process in \"EnterCustomerData requires CustomerService\" (line 47); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 50,
+      "column": 1,
+      "sentence": "EnterCustomerData requires CRMSystem",
+      "message": "Links with AND semantics in separate sentences: \"EnterCustomerData requires CRMSystem\" and the sentence on line 47 (\"EnterCustomerData requires CustomerService\") both give instrument (requires) links of \"EnterCustomerData\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"EnterCustomerData requires CustomerService and CRMSystem.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 51,
+      "column": 1,
+      "sentence": "CompareAndCheckData requires InternalCustomerDatabase",
+      "message": "\"CompareAndCheckData\" is used as an object in \"CompareAndCheckData is process\" (line 21) and as a process in \"CompareAndCheckData requires InternalCustomerDatabase\" (line 51); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-9-014",
+      "severity": "E",
+      "line": 53,
+      "column": 47,
+      "sentence": "CompareAndCheckData yields CustomerDataObject [Validated]",
+      "message": "Not a valid result sentence: \"CompareAndCheckData yields CustomerDataObject [Validated]\". Expected \"<Process> yields <Object>.\" (reading stopped at column 47, near \"[Validated]\"; expected ,, and, at, in, of, or, with).",
+      "iso": "9.1.3",
+      "hint": "The creating process is the subject; the created object follows \"yields\"."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 54,
+      "column": 1,
+      "sentence": "CorrectErrors requires ErrorList",
+      "message": "\"CorrectErrors\" is used as an object in \"CorrectErrors is process\" (line 22) and as a process in \"CorrectErrors requires ErrorList\" (line 54); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-9-006",
+      "severity": "E",
+      "line": 55,
+      "column": 43,
+      "sentence": "CorrectErrors consumes CustomerDataObject [Incomplete]",
+      "message": "Not a valid consumption sentence: \"CorrectErrors consumes CustomerDataObject [Incomplete]\". Expected \"<Process> consumes <Object>.\" (reading stopped at column 43, near \"[Incomplete]\"; expected ,, and, at, in, of).",
+      "iso": "9.1.2",
+      "hint": "The consuming process is the subject; the consumed object follows \"consumes\"."
+     },
+     {
+      "code": "OPM-9-014",
+      "severity": "E",
+      "line": 56,
+      "column": 41,
+      "sentence": "CorrectErrors yields CustomerDataObject [Correct]",
+      "message": "Not a valid result sentence: \"CorrectErrors yields CustomerDataObject [Correct]\". Expected \"<Process> yields <Object>.\" (reading stopped at column 41, near \"[Correct]\"; expected ,, and, at, in, of, or, with).",
+      "iso": "9.1.3",
+      "hint": "The creating process is the subject; the created object follows \"yields\"."
+     },
+     {
+      "code": "OPM-9-006",
+      "severity": "E",
+      "line": 57,
+      "column": 50,
+      "sentence": "CreateCustomerObject consumes CustomerDataObject [Validated]",
+      "message": "Not a valid consumption sentence: \"CreateCustomerObject consumes CustomerDataObject [Validated]\". Expected \"<Process> consumes <Object>.\" (reading stopped at column 50, near \"[Validated]\"; expected ,, and, at, in, of).",
+      "iso": "9.1.2",
+      "hint": "The consuming process is the subject; the consumed object follows \"consumes\"."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 58,
+      "column": 1,
+      "sentence": "CreateCustomerObject yields CustomerObject",
+      "message": "\"CreateCustomerObject\" is used as an object in \"CreateCustomerObject is process\" (line 23) and as a process in \"CreateCustomerObject yields CustomerObject\" (line 58); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 59,
+      "column": 1,
+      "sentence": "PrepareContractDocuments requires CustomerObject",
+      "message": "\"PrepareContractDocuments\" is used as an object in \"PrepareContractDocuments is process\" (line 24) and as a process in \"PrepareContractDocuments requires CustomerObject\" (line 59); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 61,
+      "column": 1,
+      "sentence": "CheckContractDocuments requires CIS",
+      "message": "\"CheckContractDocuments\" is used as an object in \"CheckContractDocuments is process\" (line 25) and as a process in \"CheckContractDocuments requires CIS\" (line 61); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-9-014",
+      "severity": "E",
+      "line": 63,
+      "column": 49,
+      "sentence": "CheckContractDocuments yields ContractDocuments [Generated]",
+      "message": "Not a valid result sentence: \"CheckContractDocuments yields ContractDocuments [Generated]\". Expected \"<Process> yields <Object>.\" (reading stopped at column 49, near \"[Generated]\"; expected ,, and, at, in, of, or, with).",
+      "iso": "9.1.3",
+      "hint": "The creating process is the subject; the created object follows \"yields\"."
+     },
+     {
+      "code": "OPM-9-006",
+      "severity": "E",
+      "line": 64,
+      "column": 42,
+      "sentence": "ResolveIssues consumes ContractDocuments [Rejected]",
+      "message": "Not a valid consumption sentence: \"ResolveIssues consumes ContractDocuments [Rejected]\". Expected \"<Process> consumes <Object>.\" (reading stopped at column 42, near \"[Rejected]\"; expected ,, and, at, in, of).",
+      "iso": "9.1.2",
+      "hint": "The consuming process is the subject; the consumed object follows \"consumes\"."
+     },
+     {
+      "code": "OPM-9-014",
+      "severity": "E",
+      "line": 65,
+      "column": 40,
+      "sentence": "ResolveIssues yields ContractDocuments [Correct]",
+      "message": "Not a valid result sentence: \"ResolveIssues yields ContractDocuments [Correct]\". Expected \"<Process> yields <Object>.\" (reading stopped at column 40, near \"[Correct]\"; expected ,, and, at, in, of, or, with).",
+      "iso": "9.1.3",
+      "hint": "The creating process is the subject; the created object follows \"yields\"."
+     },
+     {
+      "code": "OPM-9-006",
+      "severity": "E",
+      "line": 66,
+      "column": 53,
+      "sentence": "SendConfirmationDocument consumes ContractDocuments [Generated]",
+      "message": "Not a valid consumption sentence: \"SendConfirmationDocument consumes ContractDocuments [Generated]\". Expected \"<Process> consumes <Object>.\" (reading stopped at column 53, near \"[Generated]\"; expected ,, and, at, in, of).",
+      "iso": "9.1.2",
+      "hint": "The consuming process is the subject; the consumed object follows \"consumes\"."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 67,
+      "column": 1,
+      "sentence": "SendConfirmationDocument yields ConfirmationDocument",
+      "message": "\"SendConfirmationDocument\" is used as an object in \"SendConfirmationDocument is process\" (line 27) and as a process in \"SendConfirmationDocument yields ConfirmationDocument\" (line 67); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 68,
+      "column": 1,
+      "sentence": "RequestSupplierConcurrence requires CIS",
+      "message": "\"RequestSupplierConcurrence\" is used as an object in \"RequestSupplierConcurrence is process\" (line 28) and as a process in \"RequestSupplierConcurrence requires CIS\" (line 68); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 70,
+      "column": 1,
+      "sentence": "CheckSupplierConcurrence requires GridOperator",
+      "message": "\"CheckSupplierConcurrence\" is used as an object in \"CheckSupplierConcurrence is process\" (line 29) and as a process in \"CheckSupplierConcurrence requires GridOperator\" (line 70); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 73,
+      "column": 1,
+      "sentence": "ResolveConflict requires GridOperator",
+      "message": "\"ResolveConflict\" is used as an object in \"ResolveConflict is process\" (line 30) and as a process in \"ResolveConflict requires GridOperator\" (line 73); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 74,
+      "column": 1,
+      "sentence": "ResolveConflict requires OldSupplier",
+      "message": "Links with AND semantics in separate sentences: \"ResolveConflict requires OldSupplier\" and the sentence on line 73 (\"ResolveConflict requires GridOperator\") both give instrument (requires) links of \"ResolveConflict\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ResolveConflict requires GridOperator and OldSupplier.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 75,
+      "column": 1,
+      "sentence": "TerminateSalesAgreement requires GridOperator",
+      "message": "\"TerminateSalesAgreement\" is used as an object in \"TerminateSalesAgreement is process\" (line 31) and as a process in \"TerminateSalesAgreement requires GridOperator\" (line 75); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 76,
+      "column": 1,
+      "sentence": "TerminateSalesAgreement requires OldSupplier",
+      "message": "Links with AND semantics in separate sentences: \"TerminateSalesAgreement requires OldSupplier\" and the sentence on line 75 (\"TerminateSalesAgreement requires GridOperator\") both give instrument (requires) links of \"TerminateSalesAgreement\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"TerminateSalesAgreement requires GridOperator and OldSupplier.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 77,
+      "column": 1,
+      "sentence": "CreateCISContract requires CustomerService",
+      "message": "\"CreateCISContract\" is used as an object in \"CreateCISContract is process\" (line 32) and as a process in \"CreateCISContract requires CustomerService\" (line 77); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 79,
+      "column": 1,
+      "sentence": "ReviewContract requires Customer",
+      "message": "\"ReviewContract\" is used as an object in \"ReviewContract is process\" (line 33) and as a process in \"ReviewContract requires Customer\" (line 79); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-9-014",
+      "severity": "E",
+      "line": 81,
+      "column": 35,
+      "sentence": "ReviewContract yields CISContract [Accepted]",
+      "message": "Not a valid result sentence: \"ReviewContract yields CISContract [Accepted]\". Expected \"<Process> yields <Object>.\" (reading stopped at column 35, near \"[Accepted]\"; expected ,, and, at, in, of, or, with).",
+      "iso": "9.1.3",
+      "hint": "The creating process is the subject; the created object follows \"yields\"."
+     },
+     {
+      "code": "OPM-9-014",
+      "severity": "E",
+      "line": 82,
+      "column": 35,
+      "sentence": "ReviewContract yields CISContract [Rejected]",
+      "message": "Not a valid result sentence: \"ReviewContract yields CISContract [Rejected]\". Expected \"<Process> yields <Object>.\" (reading stopped at column 35, near \"[Rejected]\"; expected ,, and, at, in, of, or, with).",
+      "iso": "9.1.3",
+      "hint": "The creating process is the subject; the created object follows \"yields\"."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 83,
+      "column": 1,
+      "sentence": "ImportMeterData requires CustomerService",
+      "message": "\"ImportMeterData\" is used as an object in \"ImportMeterData is process\" (line 34) and as a process in \"ImportMeterData requires CustomerService\" (line 83); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 85,
+      "column": 1,
+      "sentence": "ComputeFinalBilling requires GridOperator",
+      "message": "\"ComputeFinalBilling\" is used as an object in \"ComputeFinalBilling is process\" (line 35) and as a process in \"ComputeFinalBilling requires GridOperator\" (line 85); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 88,
+      "column": 1,
+      "sentence": "SendFinalBilling requires OldSupplier",
+      "message": "\"SendFinalBilling\" is used as an object in \"SendFinalBilling is process\" (line 36) and as a process in \"SendFinalBilling requires OldSupplier\" (line 88); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "kind": "repair",
+   "seconds": 73.0,
+   "usage": {
+    "input": 4682,
+    "output": 755,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nCustomer is object\nSwitchOverRequest is object\nCustomerService is object\nCustomerDataObject is object\nCRMSystem is object\nInternalCustomerDatabase is object\nErrorList is object\nCustomerObject is object\nContractDocuments is object\nCIS is object\nConfirmationDocument is object\nGridOperator is object\nResponseComment is object\nOldSupplier is object\nCISContract is object\nConsumptionReport is object\nFinalBilling is object\n\nInitiatingSwitchOver is process\nEnteringCustomerData is process\nComparingAndCheckingData is process\nCorrectingErrors is process\nCreatingCustomerObject is process\nPreparingContractDocuments is process\nCheckingContractDocuments is process\nResolvingIssues is process\nSendingConfirmationDocument is process\nRequestingSupplierConcurrence is process\nCheckingSupplierConcurrence is process\nResolvingConflict is process\nTerminatingSalesAgreement is process\nCreatingCISContract is process\nReviewingContract is process\nImportingMeterData is process\nComputingFinalBilling is process\nSendingFinalBilling is process\n\nCorrect is state of CustomerDataObject\nIncomplete is state of CustomerDataObject\nValidated is state of CustomerDataObject\nGenerated is state of ContractDocuments\nAccepted is state of CISContract\nRejected is state of CISContract\n\nInitiatingSwitchOver consumes SwitchOverRequest\nInitiatingSwitchOver requires CustomerService\nEnteringCustomerData requires CustomerService\nEnteringCustomerData consumes SwitchOverRequest\nEnteringCustomerData yields CustomerDataObject\nEnteringCustomerData requires CRMSystem\nComparingAndCheckingData requires InternalCustomerDatabase\nComparingAndCheckingData consumes CustomerDataObject\nComparingAndCheckingData yields CustomerDataObject\nCorrectingErrors requires ErrorList\nCorrectingErrors consumes CustomerDataObject\nCorrectingErrors yields CustomerDataObject\nCreatingCustomerObject consumes CustomerDataObject\nCreatingCustomerObject yields CustomerObject\nPreparingContractDocuments requires CustomerObject\nPreparingContractDocuments yields ContractDocuments\nCheckingContractDocuments requires CIS\nCheckingContractDocuments consumes ContractDocuments\nCheckingContractDocuments yields ContractDocuments\nResolvingIssues consumes ContractDocuments\nResolvingIssues yields ContractDocuments\nSendingConfirmationDocument consumes ContractDocuments\nSendingConfirmationDocument yields ConfirmationDocument\nRequestingSupplierConcurrence requires CIS\nRequestingSupplierConcurrence yields SwitchOverRequest\nCheckingSupplierConcurrence requires GridOperator\nCheckingSupplierConcurrence consumes SwitchOverRequest\nCheckingSupplierConcurrence yields ResponseComment\nResolvingConflict requires GridOperator\nResolvingConflict requires OldSupplier\nTerminatingSalesAgreement requires GridOperator\nTerminatingSalesAgreement requires OldSupplier\nCreatingCISContract requires CustomerService\nCreatingCISContract yields CISContract\nReviewingContract requires Customer\nReviewingContract consumes CISContract\nReviewingContract yields CISContract\nImportingMeterData requires CustomerService\nImportingMeterData consumes ConsumptionReport\nComputingFinalBilling requires GridOperator\nComputingFinalBilling consumes ConsumptionReport\nComputingFinalBilling yields FinalBilling\nSendingFinalBilling requires OldSupplier\nSendingFinalBilling consumes FinalBilling\n\nInitiatingSwitchOver triggers EnteringCustomerData\nEnteringCustomerData triggers ComparingAndCheckingData\nComparingAndCheckingData triggers CorrectingErrors\nCorrectingErrors triggers ComparingAndCheckingData\nComparingAndCheckingData triggers CreatingCustomerObject\nCreatingCustomerObject triggers PreparingContractDocuments\nPreparingContractDocuments triggers CheckingContractDocuments\nCheckingContractDocuments triggers ResolvingIssues\nResolvingIssues triggers PreparingContractDocuments\nCheckingContractDocuments triggers SendingConfirmationDocument\nSendingConfirmationDocument triggers RequestingSupplierConcurrence\nRequestingSupplierConcurrence triggers CheckingSupplierConcurrence\nCheckingSupplierConcurrence triggers ResolvingConflict\nResolvingConflict triggers TerminatingSalesAgreement\nCheckingSupplierConcurrence triggers CreatingCISContract\nCreatingCISContract triggers ReviewingContract\nReviewingContract triggers ImportingMeterData\nImportingMeterData triggers ComputingFinalBilling\nComputingFinalBilling triggers SendingFinalBilling\n</opl>",
+   "opl": "<opl>\nCustomer is object\nSwitchOverRequest is object\nCustomerService is object\nCustomerDataObject is object\nCRMSystem is object\nInternalCustomerDatabase is object\nErrorList is object\nCustomerObject is object\nContractDocuments is object\nCIS is object\nConfirmationDocument is object\nGridOperator is object\nResponseComment is object\nOldSupplier is object\nCISContract is object\nConsumptionReport is object\nFinalBilling is object\n\nInitiatingSwitchOver is process\nEnteringCustomerData is process\nComparingAndCheckingData is process\nCorrectingErrors is process\nCreatingCustomerObject is process\nPreparingContractDocuments is process\nCheckingContractDocuments is process\nResolvingIssues is process\nSendingConfirmationDocument is process\nRequestingSupplierConcurrence is process\nCheckingSupplierConcurrence is process\nResolvingConflict is process\nTerminatingSalesAgreement is process\nCreatingCISContract is process\nReviewingContract is process\nImportingMeterData is process\nComputingFinalBilling is process\nSendingFinalBilling is process\n\nCorrect is state of CustomerDataObject\nIncomplete is state of CustomerDataObject\nValidated is state of CustomerDataObject\nGenerated is state of ContractDocuments\nAccepted is state of CISContract\nRejected is state of CISContract\n\nInitiatingSwitchOver consumes SwitchOverRequest\nInitiatingSwitchOver requires CustomerService\nEnteringCustomerData requires CustomerService\nEnteringCustomerData consumes SwitchOverRequest\nEnteringCustomerData yields CustomerDataObject\nEnteringCustomerData requires CRMSystem\nComparingAndCheckingData requires InternalCustomerDatabase\nComparingAndCheckingData consumes CustomerDataObject\nComparingAndCheckingData yields CustomerDataObject\nCorrectingErrors requires ErrorList\nCorrectingErrors consumes CustomerDataObject\nCorrectingErrors yields CustomerDataObject\nCreatingCustomerObject consumes CustomerDataObject\nCreatingCustomerObject yields CustomerObject\nPreparingContractDocuments requires CustomerObject\nPreparingContractDocuments yields ContractDocuments\nCheckingContractDocuments requires CIS\nCheckingContractDocuments consumes ContractDocuments\nCheckingContractDocuments yields ContractDocuments\nResolvingIssues consumes ContractDocuments\nResolvingIssues yields ContractDocuments\nSendingConfirmationDocument consumes ContractDocuments\nSendingConfirmationDocument yields ConfirmationDocument\nRequestingSupplierConcurrence requires CIS\nRequestingSupplierConcurrence yields SwitchOverRequest\nCheckingSupplierConcurrence requires GridOperator\nCheckingSupplierConcurrence consumes SwitchOverRequest\nCheckingSupplierConcurrence yields ResponseComment\nResolvingConflict requires GridOperator\nResolvingConflict requires OldSupplier\nTerminatingSalesAgreement requires GridOperator\nTerminatingSalesAgreement requires OldSupplier\nCreatingCISContract requires CustomerService\nCreatingCISContract yields CISContract\nReviewingContract requires Customer\nReviewingContract consumes CISContract\nReviewingContract yields CISContract\nImportingMeterData requires CustomerService\nImportingMeterData consumes ConsumptionReport\nComputingFinalBilling requires GridOperator\nComputingFinalBilling consumes ConsumptionReport\nComputingFinalBilling yields FinalBilling\nSendingFinalBilling requires OldSupplier\nSendingFinalBilling consumes FinalBilling\n\nInitiatingSwitchOver triggers EnteringCustomerData\nEnteringCustomerData triggers ComparingAndCheckingData\nComparingAndCheckingData triggers CorrectingErrors\nCorrectingErrors triggers ComparingAndCheckingData\nComparingAndCheckingData triggers CreatingCustomerObject\nCreatingCustomerObject triggers PreparingContractDocuments\nPreparingContractDocuments triggers CheckingContractDocuments\nCheckingContractDocuments triggers ResolvingIssues\nResolvingIssues triggers PreparingContractDocuments\nCheckingContractDocuments triggers SendingConfirmationDocument\nSendingConfirmationDocument triggers RequestingSupplierConcurrence\nRequestingSupplierConcurrence triggers CheckingSupplierConcurrence\nCheckingSupplierConcurrence triggers ResolvingConflict\nResolvingConflict triggers TerminatingSalesAgreement\nCheckingSupplierConcurrence triggers CreatingCISContract\nCreatingCISContract triggers ReviewingContract\nReviewingContract triggers ImportingMeterData\nImportingMeterData triggers ComputingFinalBilling\nComputingFinalBilling triggers SendingFinalBilling\n</opl>",
+   "report": {
+    "sentences": 106,
+    "unreadable": 2,
+    "E": 25,
+    "W": 0,
+    "I": 5,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 46,
+      "column": 1,
+      "sentence": "InitiatingSwitchOver consumes SwitchOverRequest",
+      "message": "\"InitiatingSwitchOver\" is used as an object in \"InitiatingSwitchOver is process\" (line 20) and as a process in \"InitiatingSwitchOver consumes SwitchOverRequest\" (line 46); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 48,
+      "column": 1,
+      "sentence": "EnteringCustomerData requires CustomerService",
+      "message": "\"EnteringCustomerData\" is used as an object in \"EnteringCustomerData is process\" (line 21) and as a process in \"EnteringCustomerData requires CustomerService\" (line 48); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 51,
+      "column": 1,
+      "sentence": "EnteringCustomerData requires CRMSystem",
+      "message": "Links with AND semantics in separate sentences: \"EnteringCustomerData requires CRMSystem\" and the sentence on line 48 (\"EnteringCustomerData requires CustomerService\") both give instrument (requires) links of \"EnteringCustomerData\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"EnteringCustomerData requires CustomerService and CRMSystem.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 52,
+      "column": 1,
+      "sentence": "ComparingAndCheckingData requires InternalCustomerDatabase",
+      "message": "\"ComparingAndCheckingData\" is used as an object in \"ComparingAndCheckingData is process\" (line 22) and as a process in \"ComparingAndCheckingData requires InternalCustomerDatabase\" (line 52); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-14-081",
+      "severity": "E",
+      "line": 54,
+      "column": 1,
+      "sentence": "ComparingAndCheckingData yields CustomerDataObject",
+      "message": "Contradicting facts: \"ComparingAndCheckingData consumes CustomerDataObject\" (line 53) and \"ComparingAndCheckingData yields CustomerDataObject\" (line 54).",
+      "iso": "14.2.3",
+      "hint": "Keep the one that holds; if the object is consumed and created again, the process affects it."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 55,
+      "column": 1,
+      "sentence": "CorrectingErrors requires ErrorList",
+      "message": "\"CorrectingErrors\" is used as an object in \"CorrectingErrors is process\" (line 23) and as a process in \"CorrectingErrors requires ErrorList\" (line 55); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-14-081",
+      "severity": "E",
+      "line": 57,
+      "column": 1,
+      "sentence": "CorrectingErrors yields CustomerDataObject",
+      "message": "Contradicting facts: \"CorrectingErrors consumes CustomerDataObject\" (line 56) and \"CorrectingErrors yields CustomerDataObject\" (line 57).",
+      "iso": "14.2.3",
+      "hint": "Keep the one that holds; if the object is consumed and created again, the process affects it."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 58,
+      "column": 1,
+      "sentence": "CreatingCustomerObject consumes CustomerDataObject",
+      "message": "\"CreatingCustomerObject\" is used as an object in \"CreatingCustomerObject is process\" (line 24) and as a process in \"CreatingCustomerObject consumes CustomerDataObject\" (line 58); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 60,
+      "column": 1,
+      "sentence": "PreparingContractDocuments requires CustomerObject",
+      "message": "\"PreparingContractDocuments\" is used as an object in \"PreparingContractDocuments is process\" (line 25) and as a process in \"PreparingContractDocuments requires CustomerObject\" (line 60); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 62,
+      "column": 1,
+      "sentence": "CheckingContractDocuments requires CIS",
+      "message": "\"CheckingContractDocuments\" is used as an object in \"CheckingContractDocuments is process\" (line 26) and as a process in \"CheckingContractDocuments requires CIS\" (line 62); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-14-081",
+      "severity": "E",
+      "line": 64,
+      "column": 1,
+      "sentence": "CheckingContractDocuments yields ContractDocuments",
+      "message": "Contradicting facts: \"CheckingContractDocuments consumes ContractDocuments\" (line 63) and \"CheckingContractDocuments yields ContractDocuments\" (line 64).",
+      "iso": "14.2.3",
+      "hint": "Keep the one that holds; if the object is consumed and created again, the process affects it."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 65,
+      "column": 1,
+      "sentence": "ResolvingIssues consumes ContractDocuments",
+      "message": "\"ResolvingIssues\" is used as an object in \"ResolvingIssues is process\" (line 27) and as a process in \"ResolvingIssues consumes ContractDocuments\" (line 65); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-14-081",
+      "severity": "E",
+      "line": 66,
+      "column": 1,
+      "sentence": "ResolvingIssues yields ContractDocuments",
+      "message": "Contradicting facts: \"ResolvingIssues consumes ContractDocuments\" (line 65) and \"ResolvingIssues yields ContractDocuments\" (line 66).",
+      "iso": "14.2.3",
+      "hint": "Keep the one that holds; if the object is consumed and created again, the process affects it."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 67,
+      "column": 1,
+      "sentence": "SendingConfirmationDocument consumes ContractDocuments",
+      "message": "\"SendingConfirmationDocument\" is used as an object in \"SendingConfirmationDocument is process\" (line 28) and as a process in \"SendingConfirmationDocument consumes ContractDocuments\" (line 67); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 69,
+      "column": 1,
+      "sentence": "RequestingSupplierConcurrence requires CIS",
+      "message": "\"RequestingSupplierConcurrence\" is used as an object in \"RequestingSupplierConcurrence is process\" (line 29) and as a process in \"RequestingSupplierConcurrence requires CIS\" (line 69); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 71,
+      "column": 1,
+      "sentence": "CheckingSupplierConcurrence requires GridOperator",
+      "message": "\"CheckingSupplierConcurrence\" is used as an object in \"CheckingSupplierConcurrence is process\" (line 30) and as a process in \"CheckingSupplierConcurrence requires GridOperator\" (line 71); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 74,
+      "column": 1,
+      "sentence": "ResolvingConflict requires GridOperator",
+      "message": "\"ResolvingConflict\" is used as an object in \"ResolvingConflict is process\" (line 31) and as a process in \"ResolvingConflict requires GridOperator\" (line 74); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 75,
+      "column": 1,
+      "sentence": "ResolvingConflict requires OldSupplier",
+      "message": "Links with AND semantics in separate sentences: \"ResolvingConflict requires OldSupplier\" and the sentence on line 74 (\"ResolvingConflict requires GridOperator\") both give instrument (requires) links of \"ResolvingConflict\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ResolvingConflict requires GridOperator and OldSupplier.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 76,
+      "column": 1,
+      "sentence": "TerminatingSalesAgreement requires GridOperator",
+      "message": "\"TerminatingSalesAgreement\" is used as an object in \"TerminatingSalesAgreement is process\" (line 32) and as a process in \"TerminatingSalesAgreement requires GridOperator\" (line 76); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 77,
+      "column": 1,
+      "sentence": "TerminatingSalesAgreement requires OldSupplier",
+      "message": "Links with AND semantics in separate sentences: \"TerminatingSalesAgreement requires OldSupplier\" and the sentence on line 76 (\"TerminatingSalesAgreement requires GridOperator\") both give instrument (requires) links of \"TerminatingSalesAgreement\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"TerminatingSalesAgreement requires GridOperator and OldSupplier.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 78,
+      "column": 1,
+      "sentence": "CreatingCISContract requires CustomerService",
+      "message": "\"CreatingCISContract\" is used as an object in \"CreatingCISContract is process\" (line 33) and as a process in \"CreatingCISContract requires CustomerService\" (line 78); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 80,
+      "column": 1,
+      "sentence": "ReviewingContract requires Customer",
+      "message": "\"ReviewingContract\" is used as an object in \"ReviewingContract is process\" (line 34) and as a process in \"ReviewingContract requires Customer\" (line 80); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-14-081",
+      "severity": "E",
+      "line": 82,
+      "column": 1,
+      "sentence": "ReviewingContract yields CISContract",
+      "message": "Contradicting facts: \"ReviewingContract consumes CISContract\" (line 81) and \"ReviewingContract yields CISContract\" (line 82).",
+      "iso": "14.2.3",
+      "hint": "Keep the one that holds; if the object is consumed and created again, the process affects it."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 83,
+      "column": 1,
+      "sentence": "ImportingMeterData requires CustomerService",
+      "message": "\"ImportingMeterData\" is used as an object in \"ImportingMeterData is process\" (line 35) and as a process in \"ImportingMeterData requires CustomerService\" (line 83); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 85,
+      "column": 1,
+      "sentence": "ComputingFinalBilling requires GridOperator",
+      "message": "\"ComputingFinalBilling\" is used as an object in \"ComputingFinalBilling is process\" (line 36) and as a process in \"ComputingFinalBilling requires GridOperator\" (line 85); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 88,
+      "column": 1,
+      "sentence": "SendingFinalBilling requires OldSupplier",
+      "message": "\"SendingFinalBilling\" is used as an object in \"SendingFinalBilling is process\" (line 37) and as a process in \"SendingFinalBilling requires OldSupplier\" (line 88); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 110,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "kind": "repair",
+   "seconds": 68.7,
+   "usage": {
+    "input": 4373,
+    "output": 711,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Customer is object\nSwitchOverRequest is object\nCustomerService is object\nCustomerDataObject is object\nCRMSystem is object\nInternalCustomerDatabase is object\nErrorList is object\nCustomerObject is object\nContractDocuments is object\nCIS is object\nConfirmationDocument is object\nGridOperator is object\nResponseComment is object\nOldSupplier is object\nCISContract is object\nConsumptionReport is object\nFinalBilling is object\n\nInitiatingSwitchOver is process\nEnteringCustomerData is process\nComparingAndCheckingData is process\nCorrectingErrors is process\nCreatingCustomerObject is process\nPreparingContractDocuments is process\nCheckingContractDocuments is process\nResolvingIssues is process\nSendingConfirmationDocument is process\nRequestingSupplierConcurrence is process\nCheckingSupplierConcurrence is process\nResolvingConflict is process\nTerminatingSalesAgreement is process\nCreatingCISContract is process\nReviewingContract is process\nImportingMeterData is process\nComputingFinalBilling is process\nSendingFinalBilling is process\n\nCorrect is state of CustomerDataObject\nIncomplete is state of CustomerDataObject\nValidated is state of CustomerDataObject\nGenerated is state of ContractDocuments\nAccepted is state of CISContract\nRejected is state of CISContract\n\nInitiatingSwitchOver consumes SwitchOverRequest\nInitiatingSwitchOver requires CustomerService\nEnteringCustomerData requires CustomerService\nEnteringCustomerData consumes SwitchOverRequest\nEnteringCustomerData yields CustomerDataObject\nEnteringCustomerData requires CRMSystem\nComparingAndCheckingData requires InternalCustomerDatabase\nComparingAndCheckingData affects CustomerDataObject\nCorrectingErrors requires ErrorList\nCorrectingErrors affects CustomerDataObject\nCreatingCustomerObject consumes CustomerDataObject\nCreatingCustomerObject yields CustomerObject\nPreparingContractDocuments requires CustomerObject\nPreparingContractDocuments yields ContractDocuments\nCheckingContractDocuments requires CIS\nCheckingContractDocuments affects ContractDocuments\nResolvingIssues affects ContractDocuments\nSendingConfirmationDocument consumes ContractDocuments\nSendingConfirmationDocument yields ConfirmationDocument\nRequestingSupplierConcurrence requires CIS\nRequestingSupplierConcurrence yields SwitchOverRequest\nCheckingSupplierConcurrence requires GridOperator\nCheckingSupplierConcurrence consumes SwitchOverRequest\nCheckingSupplierConcurrence yields ResponseComment\nResolvingConflict requires GridOperator\nResolvingConflict requires OldSupplier\nTerminatingSalesAgreement requires GridOperator\nTerminatingSalesAgreement requires OldSupplier\nCreatingCISContract requires CustomerService\nCreatingCISContract yields CISContract\nReviewingContract requires Customer\nReviewingContract affects CISContract\nImportingMeterData requires CustomerService\nImportingMeterData consumes ConsumptionReport\nComputingFinalBilling requires GridOperator\nComputingFinalBilling consumes ConsumptionReport\nComputingFinalBilling yields FinalBilling\nSendingFinalBilling requires OldSupplier\nSendingFinalBilling consumes FinalBilling\n\nInitiatingSwitchOver triggers EnteringCustomerData\nEnteringCustomerData triggers ComparingAndCheckingData\nComparingAndCheckingData triggers CorrectingErrors\nCorrectingErrors triggers ComparingAndCheckingData\nComparingAndCheckingData triggers CreatingCustomerObject\nCreatingCustomerObject triggers PreparingContractDocuments\nPreparingContractDocuments triggers CheckingContractDocuments\nCheckingContractDocuments triggers ResolvingIssues\nResolvingIssues triggers PreparingContractDocuments\nCheckingContractDocuments triggers SendingConfirmationDocument\nSendingConfirmationDocument triggers RequestingSupplierConcurrence\nRequestingSupplierConcurrence triggers CheckingSupplierConcurrence\nCheckingSupplierConcurrence triggers ResolvingConflict\nResolvingConflict triggers TerminatingSalesAgreement\nCheckingSupplierConcurrence triggers CreatingCISContract\nCreatingCISContract triggers ReviewingContract\nReviewingContract triggers ImportingMeterData\nImportingMeterData triggers ComputingFinalBilling\nComputingFinalBilling triggers SendingFinalBilling",
+   "opl": "Customer is object\nSwitchOverRequest is object\nCustomerService is object\nCustomerDataObject is object\nCRMSystem is object\nInternalCustomerDatabase is object\nErrorList is object\nCustomerObject is object\nContractDocuments is object\nCIS is object\nConfirmationDocument is object\nGridOperator is object\nResponseComment is object\nOldSupplier is object\nCISContract is object\nConsumptionReport is object\nFinalBilling is object\n\nInitiatingSwitchOver is process\nEnteringCustomerData is process\nComparingAndCheckingData is process\nCorrectingErrors is process\nCreatingCustomerObject is process\nPreparingContractDocuments is process\nCheckingContractDocuments is process\nResolvingIssues is process\nSendingConfirmationDocument is process\nRequestingSupplierConcurrence is process\nCheckingSupplierConcurrence is process\nResolvingConflict is process\nTerminatingSalesAgreement is process\nCreatingCISContract is process\nReviewingContract is process\nImportingMeterData is process\nComputingFinalBilling is process\nSendingFinalBilling is process\n\nCorrect is state of CustomerDataObject\nIncomplete is state of CustomerDataObject\nValidated is state of CustomerDataObject\nGenerated is state of ContractDocuments\nAccepted is state of CISContract\nRejected is state of CISContract\n\nInitiatingSwitchOver consumes SwitchOverRequest\nInitiatingSwitchOver requires CustomerService\nEnteringCustomerData requires CustomerService\nEnteringCustomerData consumes SwitchOverRequest\nEnteringCustomerData yields CustomerDataObject\nEnteringCustomerData requires CRMSystem\nComparingAndCheckingData requires InternalCustomerDatabase\nComparingAndCheckingData affects CustomerDataObject\nCorrectingErrors requires ErrorList\nCorrectingErrors affects CustomerDataObject\nCreatingCustomerObject consumes CustomerDataObject\nCreatingCustomerObject yields CustomerObject\nPreparingContractDocuments requires CustomerObject\nPreparingContractDocuments yields ContractDocuments\nCheckingContractDocuments requires CIS\nCheckingContractDocuments affects ContractDocuments\nResolvingIssues affects ContractDocuments\nSendingConfirmationDocument consumes ContractDocuments\nSendingConfirmationDocument yields ConfirmationDocument\nRequestingSupplierConcurrence requires CIS\nRequestingSupplierConcurrence yields SwitchOverRequest\nCheckingSupplierConcurrence requires GridOperator\nCheckingSupplierConcurrence consumes SwitchOverRequest\nCheckingSupplierConcurrence yields ResponseComment\nResolvingConflict requires GridOperator\nResolvingConflict requires OldSupplier\nTerminatingSalesAgreement requires GridOperator\nTerminatingSalesAgreement requires OldSupplier\nCreatingCISContract requires CustomerService\nCreatingCISContract yields CISContract\nReviewingContract requires Customer\nReviewingContract affects CISContract\nImportingMeterData requires CustomerService\nImportingMeterData consumes ConsumptionReport\nComputingFinalBilling requires GridOperator\nComputingFinalBilling consumes ConsumptionReport\nComputingFinalBilling yields FinalBilling\nSendingFinalBilling requires OldSupplier\nSendingFinalBilling consumes FinalBilling\n\nInitiatingSwitchOver triggers EnteringCustomerData\nEnteringCustomerData triggers ComparingAndCheckingData\nComparingAndCheckingData triggers CorrectingErrors\nCorrectingErrors triggers ComparingAndCheckingData\nComparingAndCheckingData triggers CreatingCustomerObject\nCreatingCustomerObject triggers PreparingContractDocuments\nPreparingContractDocuments triggers CheckingContractDocuments\nCheckingContractDocuments triggers ResolvingIssues\nResolvingIssues triggers PreparingContractDocuments\nCheckingContractDocuments triggers SendingConfirmationDocument\nSendingConfirmationDocument triggers RequestingSupplierConcurrence\nRequestingSupplierConcurrence triggers CheckingSupplierConcurrence\nCheckingSupplierConcurrence triggers ResolvingConflict\nResolvingConflict triggers TerminatingSalesAgreement\nCheckingSupplierConcurrence triggers CreatingCISContract\nCreatingCISContract triggers ReviewingContract\nReviewingContract triggers ImportingMeterData\nImportingMeterData triggers ComputingFinalBilling\nComputingFinalBilling triggers SendingFinalBilling",
+   "report": {
+    "sentences": 99,
+    "unreadable": 0,
+    "E": 18,
+    "W": 0,
+    "I": 5,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 45,
+      "column": 1,
+      "sentence": "InitiatingSwitchOver consumes SwitchOverRequest",
+      "message": "\"InitiatingSwitchOver\" is used as an object in \"InitiatingSwitchOver is process\" (line 19) and as a process in \"InitiatingSwitchOver consumes SwitchOverRequest\" (line 45); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 47,
+      "column": 1,
+      "sentence": "EnteringCustomerData requires CustomerService",
+      "message": "\"EnteringCustomerData\" is used as an object in \"EnteringCustomerData is process\" (line 20) and as a process in \"EnteringCustomerData requires CustomerService\" (line 47); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 50,
+      "column": 1,
+      "sentence": "EnteringCustomerData requires CRMSystem",
+      "message": "Links with AND semantics in separate sentences: \"EnteringCustomerData requires CRMSystem\" and the sentence on line 47 (\"EnteringCustomerData requires CustomerService\") both give instrument (requires) links of \"EnteringCustomerData\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"EnteringCustomerData requires CustomerService and CRMSystem.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 51,
+      "column": 1,
+      "sentence": "ComparingAndCheckingData requires InternalCustomerDatabase",
+      "message": "\"ComparingAndCheckingData\" is used as an object in \"ComparingAndCheckingData is process\" (line 21) and as a process in \"ComparingAndCheckingData requires InternalCustomerDatabase\" (line 51); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 53,
+      "column": 1,
+      "sentence": "CorrectingErrors requires ErrorList",
+      "message": "\"CorrectingErrors\" is used as an object in \"CorrectingErrors is process\" (line 22) and as a process in \"CorrectingErrors requires ErrorList\" (line 53); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 55,
+      "column": 1,
+      "sentence": "CreatingCustomerObject consumes CustomerDataObject",
+      "message": "\"CreatingCustomerObject\" is used as an object in \"CreatingCustomerObject is process\" (line 23) and as a process in \"CreatingCustomerObject consumes CustomerDataObject\" (line 55); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 57,
+      "column": 1,
+      "sentence": "PreparingContractDocuments requires CustomerObject",
+      "message": "\"PreparingContractDocuments\" is used as an object in \"PreparingContractDocuments is process\" (line 24) and as a process in \"PreparingContractDocuments requires CustomerObject\" (line 57); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 59,
+      "column": 1,
+      "sentence": "CheckingContractDocuments requires CIS",
+      "message": "\"CheckingContractDocuments\" is used as an object in \"CheckingContractDocuments is process\" (line 25) and as a process in \"CheckingContractDocuments requires CIS\" (line 59); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 61,
+      "column": 1,
+      "sentence": "ResolvingIssues affects ContractDocuments",
+      "message": "\"ResolvingIssues\" is used as an object in \"ResolvingIssues is process\" (line 26) and as a process in \"ResolvingIssues affects ContractDocuments\" (line 61); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 62,
+      "column": 1,
+      "sentence": "SendingConfirmationDocument consumes ContractDocuments",
+      "message": "\"SendingConfirmationDocument\" is used as an object in \"SendingConfirmationDocument is process\" (line 27) and as a process in \"SendingConfirmationDocument consumes ContractDocuments\" (line 62); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 64,
+      "column": 1,
+      "sentence": "RequestingSupplierConcurrence requires CIS",
+      "message": "\"RequestingSupplierConcurrence\" is used as an object in \"RequestingSupplierConcurrence is process\" (line 28) and as a process in \"RequestingSupplierConcurrence requires CIS\" (line 64); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 66,
+      "column": 1,
+      "sentence": "CheckingSupplierConcurrence requires GridOperator",
+      "message": "\"CheckingSupplierConcurrence\" is used as an object in \"CheckingSupplierConcurrence is process\" (line 29) and as a process in \"CheckingSupplierConcurrence requires GridOperator\" (line 66); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 69,
+      "column": 1,
+      "sentence": "ResolvingConflict requires GridOperator",
+      "message": "\"ResolvingConflict\" is used as an object in \"ResolvingConflict is process\" (line 30) and as a process in \"ResolvingConflict requires GridOperator\" (line 69); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 70,
+      "column": 1,
+      "sentence": "ResolvingConflict requires OldSupplier",
+      "message": "Links with AND semantics in separate sentences: \"ResolvingConflict requires OldSupplier\" and the sentence on line 69 (\"ResolvingConflict requires GridOperator\") both give instrument (requires) links of \"ResolvingConflict\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ResolvingConflict requires GridOperator and OldSupplier.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 71,
+      "column": 1,
+      "sentence": "TerminatingSalesAgreement requires GridOperator",
+      "message": "\"TerminatingSalesAgreement\" is used as an object in \"TerminatingSalesAgreement is process\" (line 31) and as a process in \"TerminatingSalesAgreement requires GridOperator\" (line 71); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 72,
+      "column": 1,
+      "sentence": "TerminatingSalesAgreement requires OldSupplier",
+      "message": "Links with AND semantics in separate sentences: \"TerminatingSalesAgreement requires OldSupplier\" and the sentence on line 71 (\"TerminatingSalesAgreement requires GridOperator\") both give instrument (requires) links of \"TerminatingSalesAgreement\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"TerminatingSalesAgreement requires GridOperator and OldSupplier.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 73,
+      "column": 1,
+      "sentence": "CreatingCISContract requires CustomerService",
+      "message": "\"CreatingCISContract\" is used as an object in \"CreatingCISContract is process\" (line 32) and as a process in \"CreatingCISContract requires CustomerService\" (line 73); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 75,
+      "column": 1,
+      "sentence": "ReviewingContract requires Customer",
+      "message": "\"ReviewingContract\" is used as an object in \"ReviewingContract is process\" (line 33) and as a process in \"ReviewingContract requires Customer\" (line 75); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 77,
+      "column": 1,
+      "sentence": "ImportingMeterData requires CustomerService",
+      "message": "\"ImportingMeterData\" is used as an object in \"ImportingMeterData is process\" (line 34) and as a process in \"ImportingMeterData requires CustomerService\" (line 77); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 79,
+      "column": 1,
+      "sentence": "ComputingFinalBilling requires GridOperator",
+      "message": "\"ComputingFinalBilling\" is used as an object in \"ComputingFinalBilling is process\" (line 35) and as a process in \"ComputingFinalBilling requires GridOperator\" (line 79); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 82,
+      "column": 1,
+      "sentence": "SendingFinalBilling requires OldSupplier",
+      "message": "\"SendingFinalBilling\" is used as an object in \"SendingFinalBilling is process\" (line 36) and as a process in \"SendingFinalBilling requires OldSupplier\" (line 82); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "kind": "repair",
+   "seconds": 68.3,
+   "usage": {
+    "input": 3723,
+    "output": 719,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nCustomer is object\nSwitchOverRequest is object\nCustomerService is object\nCustomerDataObject is object\nCRMSystem is object\nInternalCustomerDatabase is object\nErrorList is object\nCustomerObject is object\nContractDocuments is object\nCIS is object\nConfirmationDocument is object\nGridOperator is object\nResponseComment is object\nOldSupplier is object\nCISContract is object\nConsumptionReport is object\nFinalBilling is object\n\nInitiatingSwitchOver is process\nEnteringCustomerData is process\nComparingAndCheckingData is process\nCorrectingErrors is process\nCreatingCustomerObject is process\nPreparingContractDocuments is process\nCheckingContractDocuments is process\nResolvingIssues is process\nSendingConfirmationDocument is process\nRequestingSupplierConcurrence is process\nCheckingSupplierConcurrence is process\nResolvingConflict is process\nTerminatingSalesAgreement is process\nCreatingCISContract is process\nReviewingContract is process\nImportingMeterData is process\nComputingFinalBilling is process\nSendingFinalBilling is process\n\nCorrect is state of CustomerDataObject\nIncomplete is state of CustomerDataObject\nValidated is state of CustomerDataObject\nGenerated is state of ContractDocuments\nAccepted is state of CISContract\nRejected is state of CISContract\n\nInitiatingSwitchOver consumes SwitchOverRequest\nInitiatingSwitchOver requires CustomerService\nEnteringCustomerData requires CustomerService\nEnteringCustomerData consumes SwitchOverRequest\nEnteringCustomerData yields CustomerDataObject\nEnteringCustomerData requires CRMSystem\nComparingAndCheckingData requires InternalCustomerDatabase\nComparingAndCheckingData affects CustomerDataObject\nCorrectingErrors requires ErrorList\nCorrectingErrors affects CustomerDataObject\nCreatingCustomerObject consumes CustomerDataObject\nCreatingCustomerObject yields CustomerObject\nPreparingContractDocuments requires CustomerObject\nPreparingContractDocuments yields ContractDocuments\nCheckingContractDocuments requires CIS\nCheckingContractDocuments affects ContractDocuments\nResolvingIssues affects ContractDocuments\nSendingConfirmationDocument consumes ContractDocuments\nSendingConfirmationDocument yields ConfirmationDocument\nRequestingSupplierConcurrence requires CIS\nRequestingSupplierConcurrence yields SwitchOverRequest\nCheckingSupplierConcurrence requires GridOperator\nCheckingSupplierConcurrence consumes SwitchOverRequest\nCheckingSupplierConcurrence yields ResponseComment\nResolvingConflict requires GridOperator\nResolvingConflict requires OldSupplier\nTerminatingSalesAgreement requires GridOperator\nTerminatingSalesAgreement requires OldSupplier\nCreatingCISContract requires CustomerService\nCreatingCISContract yields CISContract\nReviewingContract requires Customer\nReviewingContract affects CISContract\nImportingMeterData requires CustomerService\nImportingMeterData consumes ConsumptionReport\nComputingFinalBilling requires GridOperator\nComputingFinalBilling consumes ConsumptionReport\nComputingFinalBilling yields FinalBilling\nSendingFinalBilling requires OldSupplier\nSendingFinalBilling consumes FinalBilling\n\nInitiatingSwitchOver triggers EnteringCustomerData\nEnteringCustomerData triggers ComparingAndCheckingData\nComparingAndCheckingData triggers CorrectingErrors\nCorrectingErrors triggers ComparingAndCheckingData\nComparingAndCheckingData triggers CreatingCustomerObject\nCreatingCustomerObject triggers PreparingContractDocuments\nPreparingContractDocuments triggers CheckingContractDocuments\nCheckingContractDocuments triggers ResolvingIssues\nResolvingIssues triggers PreparingContractDocuments\nCheckingContractDocuments triggers SendingConfirmationDocument\nSendingConfirmationDocument triggers RequestingSupplierConcurrence\nRequestingSupplierConcurrence triggers CheckingSupplierConcurrence\nCheckingSupplierConcurrence triggers ResolvingConflict\nResolvingConflict triggers TerminatingSalesAgreement\nCheckingSupplierConcurrence triggers CreatingCISContract\nCreatingCISContract triggers ReviewingContract\nReviewingContract triggers ImportingMeterData\nImportingMeterData triggers ComputingFinalBilling\nComputingFinalBilling triggers SendingFinalBilling\n</opl>",
+   "opl": "<opl>\nCustomer is object\nSwitchOverRequest is object\nCustomerService is object\nCustomerDataObject is object\nCRMSystem is object\nInternalCustomerDatabase is object\nErrorList is object\nCustomerObject is object\nContractDocuments is object\nCIS is object\nConfirmationDocument is object\nGridOperator is object\nResponseComment is object\nOldSupplier is object\nCISContract is object\nConsumptionReport is object\nFinalBilling is object\n\nInitiatingSwitchOver is process\nEnteringCustomerData is process\nComparingAndCheckingData is process\nCorrectingErrors is process\nCreatingCustomerObject is process\nPreparingContractDocuments is process\nCheckingContractDocuments is process\nResolvingIssues is process\nSendingConfirmationDocument is process\nRequestingSupplierConcurrence is process\nCheckingSupplierConcurrence is process\nResolvingConflict is process\nTerminatingSalesAgreement is process\nCreatingCISContract is process\nReviewingContract is process\nImportingMeterData is process\nComputingFinalBilling is process\nSendingFinalBilling is process\n\nCorrect is state of CustomerDataObject\nIncomplete is state of CustomerDataObject\nValidated is state of CustomerDataObject\nGenerated is state of ContractDocuments\nAccepted is state of CISContract\nRejected is state of CISContract\n\nInitiatingSwitchOver consumes SwitchOverRequest\nInitiatingSwitchOver requires CustomerService\nEnteringCustomerData requires CustomerService\nEnteringCustomerData consumes SwitchOverRequest\nEnteringCustomerData yields CustomerDataObject\nEnteringCustomerData requires CRMSystem\nComparingAndCheckingData requires InternalCustomerDatabase\nComparingAndCheckingData affects CustomerDataObject\nCorrectingErrors requires ErrorList\nCorrectingErrors affects CustomerDataObject\nCreatingCustomerObject consumes CustomerDataObject\nCreatingCustomerObject yields CustomerObject\nPreparingContractDocuments requires CustomerObject\nPreparingContractDocuments yields ContractDocuments\nCheckingContractDocuments requires CIS\nCheckingContractDocuments affects ContractDocuments\nResolvingIssues affects ContractDocuments\nSendingConfirmationDocument consumes ContractDocuments\nSendingConfirmationDocument yields ConfirmationDocument\nRequestingSupplierConcurrence requires CIS\nRequestingSupplierConcurrence yields SwitchOverRequest\nCheckingSupplierConcurrence requires GridOperator\nCheckingSupplierConcurrence consumes SwitchOverRequest\nCheckingSupplierConcurrence yields ResponseComment\nResolvingConflict requires GridOperator\nResolvingConflict requires OldSupplier\nTerminatingSalesAgreement requires GridOperator\nTerminatingSalesAgreement requires OldSupplier\nCreatingCISContract requires CustomerService\nCreatingCISContract yields CISContract\nReviewingContract requires Customer\nReviewingContract affects CISContract\nImportingMeterData requires CustomerService\nImportingMeterData consumes ConsumptionReport\nComputingFinalBilling requires GridOperator\nComputingFinalBilling consumes ConsumptionReport\nComputingFinalBilling yields FinalBilling\nSendingFinalBilling requires OldSupplier\nSendingFinalBilling consumes FinalBilling\n\nInitiatingSwitchOver triggers EnteringCustomerData\nEnteringCustomerData triggers ComparingAndCheckingData\nComparingAndCheckingData triggers CorrectingErrors\nCorrectingErrors triggers ComparingAndCheckingData\nComparingAndCheckingData triggers CreatingCustomerObject\nCreatingCustomerObject triggers PreparingContractDocuments\nPreparingContractDocuments triggers CheckingContractDocuments\nCheckingContractDocuments triggers ResolvingIssues\nResolvingIssues triggers PreparingContractDocuments\nCheckingContractDocuments triggers SendingConfirmationDocument\nSendingConfirmationDocument triggers RequestingSupplierConcurrence\nRequestingSupplierConcurrence triggers CheckingSupplierConcurrence\nCheckingSupplierConcurrence triggers ResolvingConflict\nResolvingConflict triggers TerminatingSalesAgreement\nCheckingSupplierConcurrence triggers CreatingCISContract\nCreatingCISContract triggers ReviewingContract\nReviewingContract triggers ImportingMeterData\nImportingMeterData triggers ComputingFinalBilling\nComputingFinalBilling triggers SendingFinalBilling\n</opl>",
+   "report": {
+    "sentences": 101,
+    "unreadable": 2,
+    "E": 20,
+    "W": 0,
+    "I": 5,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 46,
+      "column": 1,
+      "sentence": "InitiatingSwitchOver consumes SwitchOverRequest",
+      "message": "\"InitiatingSwitchOver\" is used as an object in \"InitiatingSwitchOver is process\" (line 20) and as a process in \"InitiatingSwitchOver consumes SwitchOverRequest\" (line 46); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 48,
+      "column": 1,
+      "sentence": "EnteringCustomerData requires CustomerService",
+      "message": "\"EnteringCustomerData\" is used as an object in \"EnteringCustomerData is process\" (line 21) and as a process in \"EnteringCustomerData requires CustomerService\" (line 48); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 51,
+      "column": 1,
+      "sentence": "EnteringCustomerData requires CRMSystem",
+      "message": "Links with AND semantics in separate sentences: \"EnteringCustomerData requires CRMSystem\" and the sentence on line 48 (\"EnteringCustomerData requires CustomerService\") both give instrument (requires) links of \"EnteringCustomerData\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"EnteringCustomerData requires CustomerService and CRMSystem.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 52,
+      "column": 1,
+      "sentence": "ComparingAndCheckingData requires InternalCustomerDatabase",
+      "message": "\"ComparingAndCheckingData\" is used as an object in \"ComparingAndCheckingData is process\" (line 22) and as a process in \"ComparingAndCheckingData requires InternalCustomerDatabase\" (line 52); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 54,
+      "column": 1,
+      "sentence": "CorrectingErrors requires ErrorList",
+      "message": "\"CorrectingErrors\" is used as an object in \"CorrectingErrors is process\" (line 23) and as a process in \"CorrectingErrors requires ErrorList\" (line 54); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 56,
+      "column": 1,
+      "sentence": "CreatingCustomerObject consumes CustomerDataObject",
+      "message": "\"CreatingCustomerObject\" is used as an object in \"CreatingCustomerObject is process\" (line 24) and as a process in \"CreatingCustomerObject consumes CustomerDataObject\" (line 56); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 58,
+      "column": 1,
+      "sentence": "PreparingContractDocuments requires CustomerObject",
+      "message": "\"PreparingContractDocuments\" is used as an object in \"PreparingContractDocuments is process\" (line 25) and as a process in \"PreparingContractDocuments requires CustomerObject\" (line 58); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 60,
+      "column": 1,
+      "sentence": "CheckingContractDocuments requires CIS",
+      "message": "\"CheckingContractDocuments\" is used as an object in \"CheckingContractDocuments is process\" (line 26) and as a process in \"CheckingContractDocuments requires CIS\" (line 60); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 62,
+      "column": 1,
+      "sentence": "ResolvingIssues affects ContractDocuments",
+      "message": "\"ResolvingIssues\" is used as an object in \"ResolvingIssues is process\" (line 27) and as a process in \"ResolvingIssues affects ContractDocuments\" (line 62); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 63,
+      "column": 1,
+      "sentence": "SendingConfirmationDocument consumes ContractDocuments",
+      "message": "\"SendingConfirmationDocument\" is used as an object in \"SendingConfirmationDocument is process\" (line 28) and as a process in \"SendingConfirmationDocument consumes ContractDocuments\" (line 63); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 65,
+      "column": 1,
+      "sentence": "RequestingSupplierConcurrence requires CIS",
+      "message": "\"RequestingSupplierConcurrence\" is used as an object in \"RequestingSupplierConcurrence is process\" (line 29) and as a process in \"RequestingSupplierConcurrence requires CIS\" (line 65); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 67,
+      "column": 1,
+      "sentence": "CheckingSupplierConcurrence requires GridOperator",
+      "message": "\"CheckingSupplierConcurrence\" is used as an object in \"CheckingSupplierConcurrence is process\" (line 30) and as a process in \"CheckingSupplierConcurrence requires GridOperator\" (line 67); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 70,
+      "column": 1,
+      "sentence": "ResolvingConflict requires GridOperator",
+      "message": "\"ResolvingConflict\" is used as an object in \"ResolvingConflict is process\" (line 31) and as a process in \"ResolvingConflict requires GridOperator\" (line 70); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 71,
+      "column": 1,
+      "sentence": "ResolvingConflict requires OldSupplier",
+      "message": "Links with AND semantics in separate sentences: \"ResolvingConflict requires OldSupplier\" and the sentence on line 70 (\"ResolvingConflict requires GridOperator\") both give instrument (requires) links of \"ResolvingConflict\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ResolvingConflict requires GridOperator and OldSupplier.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 72,
+      "column": 1,
+      "sentence": "TerminatingSalesAgreement requires GridOperator",
+      "message": "\"TerminatingSalesAgreement\" is used as an object in \"TerminatingSalesAgreement is process\" (line 32) and as a process in \"TerminatingSalesAgreement requires GridOperator\" (line 72); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 73,
+      "column": 1,
+      "sentence": "TerminatingSalesAgreement requires OldSupplier",
+      "message": "Links with AND semantics in separate sentences: \"TerminatingSalesAgreement requires OldSupplier\" and the sentence on line 72 (\"TerminatingSalesAgreement requires GridOperator\") both give instrument (requires) links of \"TerminatingSalesAgreement\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"TerminatingSalesAgreement requires GridOperator and OldSupplier.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 74,
+      "column": 1,
+      "sentence": "CreatingCISContract requires CustomerService",
+      "message": "\"CreatingCISContract\" is used as an object in \"CreatingCISContract is process\" (line 33) and as a process in \"CreatingCISContract requires CustomerService\" (line 74); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 76,
+      "column": 1,
+      "sentence": "ReviewingContract requires Customer",
+      "message": "\"ReviewingContract\" is used as an object in \"ReviewingContract is process\" (line 34) and as a process in \"ReviewingContract requires Customer\" (line 76); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 78,
+      "column": 1,
+      "sentence": "ImportingMeterData requires CustomerService",
+      "message": "\"ImportingMeterData\" is used as an object in \"ImportingMeterData is process\" (line 35) and as a process in \"ImportingMeterData requires CustomerService\" (line 78); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 80,
+      "column": 1,
+      "sentence": "ComputingFinalBilling requires GridOperator",
+      "message": "\"ComputingFinalBilling\" is used as an object in \"ComputingFinalBilling is process\" (line 36) and as a process in \"ComputingFinalBilling requires GridOperator\" (line 80); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 83,
+      "column": 1,
+      "sentence": "SendingFinalBilling requires OldSupplier",
+      "message": "\"SendingFinalBilling\" is used as an object in \"SendingFinalBilling is process\" (line 37) and as a process in \"SendingFinalBilling requires OldSupplier\" (line 83); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 105,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  }
+ ],
+ "model_file": {
+  "publisher": "unsloth",
+  "key": "gemma-4-31b-it",
+  "format": "gguf",
+  "quantization": "Q4_K_M",
+  "size_bytes": 18323733440
+ },
+ "finished": "2026-12-13T20:37:45",
+ "calls_to_pass": null
+}

@@ -1,0 +1,2816 @@
+{
+ "model": "qwen35-9b",
+ "model_id": "qwen3.5-9b",
+ "provider": "local",
+ "settings": {},
+ "quant": "Q4_K_M",
+ "load": {
+  "context_length": 32768,
+  "gpu": "auto",
+  "parallel": 1
+ },
+ "style": "bare",
+ "document": "case16",
+ "repetition": 1,
+ "prompt_sha256": "48c47d4079719418",
+ "validator": "2.0",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "pc1",
+ "started": "2026-12-09T06:42:09",
+ "status": "failed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 51.5,
+   "usage": {
+    "input": 623,
+    "output": 806,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "object Invoice {\n  state \"received\"\n  state \"in_accounting\"\n  state \"with_manager_1\"\n  state \"with_manager_n\"\n  state \"rejected_by_manager\"\n  state \"back_to_accounting\"\n  state \"commercial_audit_pending\"\n  state \"board_review_pending\"\n  state \"approved\"\n  state \"closed\"\n}\n\nobject Docket {\n  state \"created\"\n  state \"with_manager_1\"\n  state \"with_manager_n\"\n  state \"marked_accurate\"\n  state \"rejected_with_note\"\n  state \"returned_to_accounting\"\n  state \"final_approval\"\n}\n\nprocess Receive_Invoice {\n  input Invoice from External_System\n  output Invoice to Secretariat_Inbox\n  action \"receive_paper_or_fax\"\n}\n\nprocess Forward_To_Accounting {\n  input Invoice from Secretariat_Inbox\n  output Invoice to Accounting_Employee\n  condition \"visual_inspection_complete\"\n}\n\nprocess Identify_Suppliers {\n  input Invoice from Accounting_Employee\n  output Invoice (new_instance) in ACME_Financial_Accounting\n  action \"identify_charging_suppliers\"\n}\n\nprocess Create_Docket {\n  input Invoice from Accounting_Employee\n  output Docket created\n  action \"check_invoice_items_and_note_cost_center\"\n}\n\nprocess Send_To_First_Manager {\n  input Invoice, Docket to First_Cost_Center_Manager\n  condition \"docket_and_copy_sent_via_internal_mail\"\n}\n\nprocess Review_Accuracy {\n  input Invoice from First_Cost_Center_Manager\n  output Decision (Accurate or Inconsistent)\n  action \"review_content_for_accuracy\"\n}\n\nprocess Mark_Accurate_Position {\n  input Docket, Invoice from First_Cost_Center_Manager\n  output Docket with \"AP\" mark\n  condition \"everything_in_order\"\n}\n\nprocess Forward_To_Next_Manager {\n  input Invoice, Docket to Next_Cost_Center_Manager\n  condition \"based_on_docket_list\"\n}\n\nprocess Reject_Position {\n  input Docket, Invoice from Cost_Center_Manager\n  output Docket with note and explanation\n  action \"reject_AP_with_note\"\n}\n\nprocess Send_Back_To_Accounting {\n  input Invoice, Docket to Accounting_Employee\n  condition \"inconsistencies_found\"\n}\n\nprocess Clarify_With_Vendor {\n  input Decision from Accounting_Employee\n  output Resolution\n  action \"proceed_with_clarification_or_consult_managers\"\n}\n\nprocess Re_Send_For_Rereview {\n  input Invoice, Docket to Cost_Center_Managers\n  condition \"inconsistencies_resolved\"\n}\n\nprocess Forward_To_Commercial_Manager {\n  input Invoice from Accounting_Employee\n  output Invoice to Commercial_Manager\n  condition \"all_items_marked_AP\"\n}\n\nprocess Perform_Commercial_Audit {\n  input Invoice from Commercial_Manager\n  output Approval or Complaint\n  action \"make_commercial_audit\"\n}\n\nprocess Check_Board_Review {\n  input Invoice, Docket to Accounting_Employee\n  condition \"bill_amount_exceeds_20_eur\"\n  action \"four_eyes_principle_check\"\n}\n\nprocess Resolve_Complaint {\n  input Complaint from Commercial_Manager\n  output Resolution by Accounting_Employee\n  action \"resolve_with_supplier\"\n}\n\nprocess Give_Payment_Instructions {\n  input Invoice, Docket from Accounting_Employee\n  output Payment_Order\n  condition \"commercial_audit_successful\"\n}\n\nprocess Close_Instance {\n  input Invoice, Docket from Accounting_Employee\n  output Invoice in \"closed\" state\n  action \"close_instance_in_ACME_financial_accounting\"\n}",
+   "opl": "object Invoice {\n  state \"received\"\n  state \"in_accounting\"\n  state \"with_manager_1\"\n  state \"with_manager_n\"\n  state \"rejected_by_manager\"\n  state \"back_to_accounting\"\n  state \"commercial_audit_pending\"\n  state \"board_review_pending\"\n  state \"approved\"\n  state \"closed\"\n}\n\nobject Docket {\n  state \"created\"\n  state \"with_manager_1\"\n  state \"with_manager_n\"\n  state \"marked_accurate\"\n  state \"rejected_with_note\"\n  state \"returned_to_accounting\"\n  state \"final_approval\"\n}\n\nprocess Receive_Invoice {\n  input Invoice from External_System\n  output Invoice to Secretariat_Inbox\n  action \"receive_paper_or_fax\"\n}\n\nprocess Forward_To_Accounting {\n  input Invoice from Secretariat_Inbox\n  output Invoice to Accounting_Employee\n  condition \"visual_inspection_complete\"\n}\n\nprocess Identify_Suppliers {\n  input Invoice from Accounting_Employee\n  output Invoice (new_instance) in ACME_Financial_Accounting\n  action \"identify_charging_suppliers\"\n}\n\nprocess Create_Docket {\n  input Invoice from Accounting_Employee\n  output Docket created\n  action \"check_invoice_items_and_note_cost_center\"\n}\n\nprocess Send_To_First_Manager {\n  input Invoice, Docket to First_Cost_Center_Manager\n  condition \"docket_and_copy_sent_via_internal_mail\"\n}\n\nprocess Review_Accuracy {\n  input Invoice from First_Cost_Center_Manager\n  output Decision (Accurate or Inconsistent)\n  action \"review_content_for_accuracy\"\n}\n\nprocess Mark_Accurate_Position {\n  input Docket, Invoice from First_Cost_Center_Manager\n  output Docket with \"AP\" mark\n  condition \"everything_in_order\"\n}\n\nprocess Forward_To_Next_Manager {\n  input Invoice, Docket to Next_Cost_Center_Manager\n  condition \"based_on_docket_list\"\n}\n\nprocess Reject_Position {\n  input Docket, Invoice from Cost_Center_Manager\n  output Docket with note and explanation\n  action \"reject_AP_with_note\"\n}\n\nprocess Send_Back_To_Accounting {\n  input Invoice, Docket to Accounting_Employee\n  condition \"inconsistencies_found\"\n}\n\nprocess Clarify_With_Vendor {\n  input Decision from Accounting_Employee\n  output Resolution\n  action \"proceed_with_clarification_or_consult_managers\"\n}\n\nprocess Re_Send_For_Rereview {\n  input Invoice, Docket to Cost_Center_Managers\n  condition \"inconsistencies_resolved\"\n}\n\nprocess Forward_To_Commercial_Manager {\n  input Invoice from Accounting_Employee\n  output Invoice to Commercial_Manager\n  condition \"all_items_marked_AP\"\n}\n\nprocess Perform_Commercial_Audit {\n  input Invoice from Commercial_Manager\n  output Approval or Complaint\n  action \"make_commercial_audit\"\n}\n\nprocess Check_Board_Review {\n  input Invoice, Docket to Accounting_Employee\n  condition \"bill_amount_exceeds_20_eur\"\n  action \"four_eyes_principle_check\"\n}\n\nprocess Resolve_Complaint {\n  input Complaint from Commercial_Manager\n  output Resolution by Accounting_Employee\n  action \"resolve_with_supplier\"\n}\n\nprocess Give_Payment_Instructions {\n  input Invoice, Docket from Accounting_Employee\n  output Payment_Order\n  condition \"commercial_audit_successful\"\n}\n\nprocess Close_Instance {\n  input Invoice, Docket from Accounting_Employee\n  output Invoice in \"closed\" state\n  action \"close_instance_in_ACME_financial_accounting\"\n}",
+   "report": {
+    "sentences": 107,
+    "unreadable": 93,
+    "E": 93,
+    "W": 0,
+    "I": 3,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-9-036) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 16,
+      "sentence": "object Invoice {",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 9,
+      "sentence": "state \"received\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"received\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 9,
+      "sentence": "state \"in_accounting\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"in_accounting\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 9,
+      "sentence": "state \"with_manager_1\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"with_manager_1\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 9,
+      "sentence": "state \"with_manager_n\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"with_manager_n\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 9,
+      "sentence": "state \"rejected_by_manager\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"rejected_by_manager\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 9,
+      "sentence": "state \"back_to_accounting\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"back_to_accounting\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 9,
+      "sentence": "state \"commercial_audit_pending\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"commercial_audit_pending\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 9,
+      "sentence": "state \"board_review_pending\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"board_review_pending\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 9,
+      "sentence": "state \"approved\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"approved\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 9,
+      "sentence": "state \"closed\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"closed\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 15,
+      "sentence": "object Docket {",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 9,
+      "sentence": "state \"created\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"created\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 9,
+      "sentence": "state \"with_manager_1\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"with_manager_1\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 9,
+      "sentence": "state \"with_manager_n\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"with_manager_n\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 9,
+      "sentence": "state \"marked_accurate\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"marked_accurate\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 9,
+      "sentence": "state \"rejected_with_note\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"rejected_with_note\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 9,
+      "sentence": "state \"returned_to_accounting\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"returned_to_accounting\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 9,
+      "sentence": "state \"final_approval\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"final_approval\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 25,
+      "sentence": "process Receive_Invoice {",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 10,
+      "sentence": "action \"receive_paper_or_fax\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"\"receive_paper_or_fax\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 31,
+      "sentence": "process Forward_To_Accounting {",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 13,
+      "sentence": "condition \"visual_inspection_complete\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"\"visual_inspection_comple\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 28,
+      "sentence": "process Identify_Suppliers {",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 18,
+      "sentence": "output Invoice (new_instance) in ACME_Financial_Accounting",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \"(new_instance) in ACME_Fi\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 10,
+      "sentence": "action \"identify_charging_suppliers\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"\"identify_charging_suppli\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 23,
+      "sentence": "process Create_Docket {",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 24,
+      "sentence": "output Docket created",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 10,
+      "sentence": "action \"check_invoice_items_and_note_cost_center\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"\"check_invoice_items_and_\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 31,
+      "sentence": "process Send_To_First_Manager {",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 25,
+      "sentence": "input Invoice, Docket to First_Cost_Center_Manager",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"to First_Cost_Center_Mana\"; expected ,, and, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 13,
+      "sentence": "condition \"docket_and_copy_sent_via_internal_mail\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"\"docket_and_copy_sent_via\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 25,
+      "sentence": "process Review_Accuracy {",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 19,
+      "sentence": "output Decision (Accurate or Inconsistent)",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"(Accurate or Inconsistent\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 10,
+      "sentence": "action \"review_content_for_accuracy\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"\"review_content_for_accur\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 32,
+      "sentence": "process Mark_Accurate_Position {",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 25,
+      "sentence": "input Docket, Invoice from First_Cost_Center_Manager",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"from First_Cost_Center_Ma\"; expected ,, and, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 22,
+      "sentence": "output Docket with \"AP\" mark",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"\"AP\" mark\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 13,
+      "sentence": "condition \"everything_in_order\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"\"everything_in_order\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 65,
+      "column": 33,
+      "sentence": "process Forward_To_Next_Manager {",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 66,
+      "column": 25,
+      "sentence": "input Invoice, Docket to Next_Cost_Center_Manager",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"to Next_Cost_Center_Manag\"; expected ,, and, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 67,
+      "column": 13,
+      "sentence": "condition \"based_on_docket_list\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"\"based_on_docket_list\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 68,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 70,
+      "column": 25,
+      "sentence": "process Reject_Position {",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 71,
+      "column": 25,
+      "sentence": "input Docket, Invoice from Cost_Center_Manager",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"from Cost_Center_Manager\"; expected ,, and, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 72,
+      "column": 42,
+      "sentence": "output Docket with note and explanation",
+      "message": "Name \"explanation\" in \"output Docket with note and explanation\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"output Docket with note and Explanation\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 73,
+      "column": 10,
+      "sentence": "action \"reject_AP_with_note\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"\"reject_AP_with_note\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 74,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 76,
+      "column": 33,
+      "sentence": "process Send_Back_To_Accounting {",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 77,
+      "column": 25,
+      "sentence": "input Invoice, Docket to Accounting_Employee",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"to Accounting_Employee\"; expected ,, and, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 78,
+      "column": 13,
+      "sentence": "condition \"inconsistencies_found\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"\"inconsistencies_found\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 79,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 81,
+      "column": 29,
+      "sentence": "process Clarify_With_Vendor {",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 83,
+      "column": 20,
+      "sentence": "output Resolution",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 84,
+      "column": 10,
+      "sentence": "action \"proceed_with_clarification_or_consult_managers\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"\"proceed_with_clarificati\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 85,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 87,
+      "column": 30,
+      "sentence": "process Re_Send_For_Rereview {",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 88,
+      "column": 25,
+      "sentence": "input Invoice, Docket to Cost_Center_Managers",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"to Cost_Center_Managers\"; expected ,, and, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 89,
+      "column": 13,
+      "sentence": "condition \"inconsistencies_resolved\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"\"inconsistencies_resolved\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 90,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 92,
+      "column": 39,
+      "sentence": "process Forward_To_Commercial_Manager {",
+      "message": "Not a valid OPL sentence: reading stopped at column 39, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 95,
+      "column": 13,
+      "sentence": "condition \"all_items_marked_AP\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"\"all_items_marked_AP\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 96,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 98,
+      "column": 34,
+      "sentence": "process Perform_Commercial_Audit {",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 101,
+      "column": 10,
+      "sentence": "action \"make_commercial_audit\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"\"make_commercial_audit\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 102,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 104,
+      "column": 28,
+      "sentence": "process Check_Board_Review {",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 105,
+      "column": 25,
+      "sentence": "input Invoice, Docket to Accounting_Employee",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"to Accounting_Employee\"; expected ,, and, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 106,
+      "column": 13,
+      "sentence": "condition \"bill_amount_exceeds_20_eur\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"\"bill_amount_exceeds_20_e\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 107,
+      "column": 10,
+      "sentence": "action \"four_eyes_principle_check\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"\"four_eyes_principle_chec\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 108,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 110,
+      "column": 27,
+      "sentence": "process Resolve_Complaint {",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 113,
+      "column": 10,
+      "sentence": "action \"resolve_with_supplier\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"\"resolve_with_supplier\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 114,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 116,
+      "column": 35,
+      "sentence": "process Give_Payment_Instructions {",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 117,
+      "column": 25,
+      "sentence": "input Invoice, Docket from Accounting_Employee",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"from Accounting_Employee\"; expected ,, and, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 118,
+      "column": 23,
+      "sentence": "output Payment_Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 119,
+      "column": 13,
+      "sentence": "condition \"commercial_audit_successful\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"\"commercial_audit_success\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 120,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 122,
+      "column": 24,
+      "sentence": "process Close_Instance {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 123,
+      "column": 25,
+      "sentence": "input Invoice, Docket from Accounting_Employee",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"from Accounting_Employee\"; expected ,, and, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 124,
+      "column": 21,
+      "sentence": "output Invoice in \"closed\" state",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"\"closed\" state\"; expected <Name>, <expression>, <number>, <parameter>, <state>, <unit>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 125,
+      "column": 10,
+      "sentence": "action \"close_instance_in_ACME_financial_accounting\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"\"close_instance_in_ACME_f\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 126,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 84.0,
+   "usage": {
+    "input": 7031,
+    "output": 668,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nobject Invoice {\n  state \"received\"\n  state \"in_accounting\"\n  state \"with_manager_1\"\n  state \"with_manager_n\"\n  state \"rejected_by_manager\"\n  state \"back_to_accounting\"\n  state \"commercial_audit_pending\"\n  state \"board_review_pending\"\n  state \"approved\"\n  state \"closed\"\n}\n\nobject Docket {\n  state \"created\"\n  state \"with_manager_1\"\n  state \"with_manager_n\"\n  state \"marked_accurate\"\n  state \"rejected_with_note\"\n  state \"returned_to_accounting\"\n  state \"final_approval\"\n}\n\nprocess Receive_Invoice initiates Invoice from External_System to Secretariat_Inbox with action \"receive_paper_or_fax\"\n\nprocess Forward_To_Accounting initiates Invoice from Secretariat_Inbox to Accounting_Employee with condition \"visual_inspection_complete\"\n\nprocess Identify_Suppliers initiates Invoice from Accounting_Employee to ACME_Financial_Accounting with action \"identify_charging_suppliers\"\n\nprocess Create_Docket initiates Docket from Accounting_Employee with action \"check_invoice_items_and_note_cost_center\"\n\nprocess Send_To_First_Manager initiates Invoice and Docket from Accounting_Employee to First_Cost_Center_Manager with condition \"docket_and_copy_sent_via_internal_mail\"\n\nprocess Review_Accuracy initiates Decision from First_Cost_Center_Manager with action \"review_content_for_accuracy\"\n\nprocess Mark_Accurate_Position initiates Docket from First_Cost_Center_Manager with condition \"everything_in_order\" and action \"mark_as_accurate_position\"\n\nprocess Forward_To_Next_Manager initiates Invoice and Docket from First_Cost_Center_Manager to Next_Cost_Center_Manager with condition \"based_on_docket_list\"\n\nprocess Reject_Position initiates Docket from Cost_Center_Manager with action \"reject_ap_with_note_and_explanation\"\n\nprocess Send_Back_To_Accounting initiates Invoice and Docket from Cost_Center_Manager to Accounting_Employee with condition \"inconsistencies_found\"\n\nprocess Clarify_With_Vendor initiates Resolution from Accounting_Employee with action \"proceed_with_clarification_or_consult_managers\"\n\nprocess Re_Send_For_Rereview initiates Invoice and Docket from Accounting_Employee to Cost_Center_Managers with condition \"inconsistencies_resolved\"\n\nprocess Forward_To_Commercial_Manager initiates Invoice from Accounting_Employee to Commercial_Manager with condition \"all_items_marked_AP\"\n\nprocess Perform_Commercial_Audit initiates Approval or Complaint from Commercial_Manager with action \"make_commercial_audit\"\n\nprocess Check_Board_Review initiates Invoice and Docket from Commercial_Manager to Accounting_Employee with condition \"bill_amount_exceeds_20_eur\" and action \"four_eyes_principle_check\"\n\nprocess Resolve_Complaint initiates Resolution from Accounting_Employee with action \"resolve_with_supplier\"\n\nprocess Give_Payment_Instructions initiates Payment_Order from Accounting_Employee with condition \"commercial_audit_successful\"\n\nprocess Close_Instance initiates Invoice from Accounting_Employee to Closed_State with action \"close_instance_in_ACME_financial_accounting\"\n</opl>",
+   "opl": "<opl>\nobject Invoice {\n  state \"received\"\n  state \"in_accounting\"\n  state \"with_manager_1\"\n  state \"with_manager_n\"\n  state \"rejected_by_manager\"\n  state \"back_to_accounting\"\n  state \"commercial_audit_pending\"\n  state \"board_review_pending\"\n  state \"approved\"\n  state \"closed\"\n}\n\nobject Docket {\n  state \"created\"\n  state \"with_manager_1\"\n  state \"with_manager_n\"\n  state \"marked_accurate\"\n  state \"rejected_with_note\"\n  state \"returned_to_accounting\"\n  state \"final_approval\"\n}\n\nprocess Receive_Invoice initiates Invoice from External_System to Secretariat_Inbox with action \"receive_paper_or_fax\"\n\nprocess Forward_To_Accounting initiates Invoice from Secretariat_Inbox to Accounting_Employee with condition \"visual_inspection_complete\"\n\nprocess Identify_Suppliers initiates Invoice from Accounting_Employee to ACME_Financial_Accounting with action \"identify_charging_suppliers\"\n\nprocess Create_Docket initiates Docket from Accounting_Employee with action \"check_invoice_items_and_note_cost_center\"\n\nprocess Send_To_First_Manager initiates Invoice and Docket from Accounting_Employee to First_Cost_Center_Manager with condition \"docket_and_copy_sent_via_internal_mail\"\n\nprocess Review_Accuracy initiates Decision from First_Cost_Center_Manager with action \"review_content_for_accuracy\"\n\nprocess Mark_Accurate_Position initiates Docket from First_Cost_Center_Manager with condition \"everything_in_order\" and action \"mark_as_accurate_position\"\n\nprocess Forward_To_Next_Manager initiates Invoice and Docket from First_Cost_Center_Manager to Next_Cost_Center_Manager with condition \"based_on_docket_list\"\n\nprocess Reject_Position initiates Docket from Cost_Center_Manager with action \"reject_ap_with_note_and_explanation\"\n\nprocess Send_Back_To_Accounting initiates Invoice and Docket from Cost_Center_Manager to Accounting_Employee with condition \"inconsistencies_found\"\n\nprocess Clarify_With_Vendor initiates Resolution from Accounting_Employee with action \"proceed_with_clarification_or_consult_managers\"\n\nprocess Re_Send_For_Rereview initiates Invoice and Docket from Accounting_Employee to Cost_Center_Managers with condition \"inconsistencies_resolved\"\n\nprocess Forward_To_Commercial_Manager initiates Invoice from Accounting_Employee to Commercial_Manager with condition \"all_items_marked_AP\"\n\nprocess Perform_Commercial_Audit initiates Approval or Complaint from Commercial_Manager with action \"make_commercial_audit\"\n\nprocess Check_Board_Review initiates Invoice and Docket from Commercial_Manager to Accounting_Employee with condition \"bill_amount_exceeds_20_eur\" and action \"four_eyes_principle_check\"\n\nprocess Resolve_Complaint initiates Resolution from Accounting_Employee with action \"resolve_with_supplier\"\n\nprocess Give_Payment_Instructions initiates Payment_Order from Accounting_Employee with condition \"commercial_audit_successful\"\n\nprocess Close_Instance initiates Invoice from Accounting_Employee to Closed_State with action \"close_instance_in_ACME_financial_accounting\"\n</opl>",
+   "report": {
+    "sentences": 41,
+    "unreadable": 41,
+    "E": 41,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 16,
+      "sentence": "object Invoice {",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 9,
+      "sentence": "state \"received\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"received\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 9,
+      "sentence": "state \"in_accounting\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"in_accounting\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 9,
+      "sentence": "state \"with_manager_1\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"with_manager_1\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 9,
+      "sentence": "state \"with_manager_n\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"with_manager_n\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 9,
+      "sentence": "state \"rejected_by_manager\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"rejected_by_manager\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 9,
+      "sentence": "state \"back_to_accounting\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"back_to_accounting\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 9,
+      "sentence": "state \"commercial_audit_pending\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"commercial_audit_pending\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 9,
+      "sentence": "state \"board_review_pending\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"board_review_pending\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 9,
+      "sentence": "state \"approved\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"approved\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 9,
+      "sentence": "state \"closed\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"closed\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 15,
+      "sentence": "object Docket {",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 9,
+      "sentence": "state \"created\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"created\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 9,
+      "sentence": "state \"with_manager_1\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"with_manager_1\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 9,
+      "sentence": "state \"with_manager_n\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"with_manager_n\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 9,
+      "sentence": "state \"marked_accurate\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"marked_accurate\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 9,
+      "sentence": "state \"rejected_with_note\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"rejected_with_note\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 9,
+      "sentence": "state \"returned_to_accounting\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"returned_to_accounting\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 9,
+      "sentence": "state \"final_approval\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"final_approval\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 43,
+      "sentence": "process Receive_Invoice initiates Invoice from External_System to Secretariat_Inbox with action \"receive_paper_or_fax\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 43, near \"from External_System to S\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 49,
+      "sentence": "process Forward_To_Accounting initiates Invoice from Secretariat_Inbox to Accounting_Employee with condition \"visual_inspection_complete\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 49, near \"from Secretariat_Inbox to\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 46,
+      "sentence": "process Identify_Suppliers initiates Invoice from Accounting_Employee to ACME_Financial_Accounting with action \"identify_charging_suppliers\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 46, near \"from Accounting_Employee \"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 40,
+      "sentence": "process Create_Docket initiates Docket from Accounting_Employee with action \"check_invoice_items_and_note_cost_center\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, near \"from Accounting_Employee \"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 49,
+      "sentence": "process Send_To_First_Manager initiates Invoice and Docket from Accounting_Employee to First_Cost_Center_Manager with condition \"docket_and_copy_sent_via_internal_mail\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 49, near \"and Docket from Accountin\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 44,
+      "sentence": "process Review_Accuracy initiates Decision from First_Cost_Center_Manager with action \"review_content_for_accuracy\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 44, near \"from First_Cost_Center_Ma\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 49,
+      "sentence": "process Mark_Accurate_Position initiates Docket from First_Cost_Center_Manager with condition \"everything_in_order\" and action \"mark_as_accurate_position\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 49, near \"from First_Cost_Center_Ma\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 51,
+      "sentence": "process Forward_To_Next_Manager initiates Invoice and Docket from First_Cost_Center_Manager to Next_Cost_Center_Manager with condition \"based_on_docket_list\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 51, near \"and Docket from First_Cos\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 42,
+      "sentence": "process Reject_Position initiates Docket from Cost_Center_Manager with action \"reject_ap_with_note_and_explanation\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 42, near \"from Cost_Center_Manager \"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 51,
+      "sentence": "process Send_Back_To_Accounting initiates Invoice and Docket from Cost_Center_Manager to Accounting_Employee with condition \"inconsistencies_found\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 51, near \"and Docket from Cost_Cent\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 50,
+      "sentence": "process Clarify_With_Vendor initiates Resolution from Accounting_Employee with action \"proceed_with_clarification_or_consult_managers\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 50, near \"from Accounting_Employee \"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 48,
+      "sentence": "process Re_Send_For_Rereview initiates Invoice and Docket from Accounting_Employee to Cost_Center_Managers with condition \"inconsistencies_resolved\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 48, near \"and Docket from Accountin\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 57,
+      "sentence": "process Forward_To_Commercial_Manager initiates Invoice from Accounting_Employee to Commercial_Manager with condition \"all_items_marked_AP\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 57, near \"from Accounting_Employee \"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 53,
+      "sentence": "process Perform_Commercial_Audit initiates Approval or Complaint from Commercial_Manager with action \"make_commercial_audit\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 53, near \"or Complaint from Commerc\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 46,
+      "sentence": "process Check_Board_Review initiates Invoice and Docket from Commercial_Manager to Accounting_Employee with condition \"bill_amount_exceeds_20_eur\" and action \"four_eyes_principle_check\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 46, near \"and Docket from Commercia\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 48,
+      "sentence": "process Resolve_Complaint initiates Resolution from Accounting_Employee with action \"resolve_with_supplier\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 48, near \"from Accounting_Employee \"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 59,
+      "sentence": "process Give_Payment_Instructions initiates Payment_Order from Accounting_Employee with condition \"commercial_audit_successful\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 59, near \"from Accounting_Employee \"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 42,
+      "sentence": "process Close_Instance initiates Invoice from Accounting_Employee to Closed_State with action \"close_instance_in_ACME_financial_accounting\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 42, near \"from Accounting_Employee \"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "kind": "repair",
+   "seconds": 60.5,
+   "usage": {
+    "input": 4014,
+    "output": 670,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opm>\nobject Invoice {\n  state \"received\"\n  state \"in_accounting\"\n  state \"with_manager_1\"\n  state \"with_manager_n\"\n  state \"rejected_by_manager\"\n  state \"back_to_accounting\"\n  state \"commercial_audit_pending\"\n  state \"board_review_pending\"\n  state \"approved\"\n  state \"closed\"\n}\n\nobject Docket {\n  state \"created\"\n  state \"with_manager_1\"\n  state \"with_manager_n\"\n  state \"marked_accurate\"\n  state \"rejected_with_note\"\n  state \"returned_to_accounting\"\n  state \"final_approval\"\n}\n\nprocess Receive_Invoice initiates Invoice from External_System to Secretariat_Inbox with action \"receive_paper_or_fax\"\n\nprocess Forward_To_Accounting initiates Invoice from Secretariat_Inbox to Accounting_Employee with condition \"visual_inspection_complete\"\n\nprocess Identify_Suppliers initiates Invoice from Accounting_Employee to ACME_Financial_Accounting with action \"identify_charging_suppliers\"\n\nprocess Create_Docket initiates Docket from Accounting_Employee with action \"check_invoice_items_and_note_cost_center\"\n\nprocess Send_To_First_Manager initiates Invoice and Docket from Accounting_Employee to First_Cost_Center_Manager with condition \"docket_and_copy_sent_via_internal_mail\"\n\nprocess Review_Accuracy initiates Decision from First_Cost_Center_Manager with action \"review_content_for_accuracy\"\n\nprocess Mark_Accurate_Position initiates Docket from First_Cost_Center_Manager with condition \"everything_in_order\" and action \"mark_as_accurate_position\"\n\nprocess Forward_To_Next_Manager initiates Invoice and Docket from First_Cost_Center_Manager to Next_Cost_Center_Manager with condition \"based_on_docket_list\"\n\nprocess Reject_Position initiates Docket from Cost_Center_Manager with action \"reject_ap_with_note_and_explanation\"\n\nprocess Send_Back_To_Accounting initiates Invoice and Docket from Cost_Center_Manager to Accounting_Employee with condition \"inconsistencies_found\"\n\nprocess Clarify_With_Vendor initiates Resolution from Accounting_Employee with action \"proceed_with_clarification_or_consult_managers\"\n\nprocess Re_Send_For_Rereview initiates Invoice and Docket from Accounting_Employee to Cost_Center_Managers with condition \"inconsistencies_resolved\"\n\nprocess Forward_To_Commercial_Manager initiates Invoice from Accounting_Employee to Commercial_Manager with condition \"all_items_marked_AP\"\n\nprocess Perform_Commercial_Audit initiates Approval or Complaint from Commercial_Manager with action \"make_commercial_audit\"\n\nprocess Check_Board_Review initiates Invoice and Docket from Commercial_Manager to Accounting_Employee with condition \"bill_amount_exceeds_20_eur\" and action \"four_eyes_principle_check\"\n\nprocess Resolve_Complaint initiates Resolution from Accounting_Employee with action \"resolve_with_supplier\"\n\nprocess Give_Payment_Instructions initiates Payment_Order from Accounting_Employee with condition \"commercial_audit_successful\"\n\nprocess Close_Instance initiates Invoice from Accounting_Employee to Closed_State with action \"close_instance_in_ACME_financial_accounting\"\n</opm>",
+   "opl": "<opm>\nobject Invoice {\n  state \"received\"\n  state \"in_accounting\"\n  state \"with_manager_1\"\n  state \"with_manager_n\"\n  state \"rejected_by_manager\"\n  state \"back_to_accounting\"\n  state \"commercial_audit_pending\"\n  state \"board_review_pending\"\n  state \"approved\"\n  state \"closed\"\n}\n\nobject Docket {\n  state \"created\"\n  state \"with_manager_1\"\n  state \"with_manager_n\"\n  state \"marked_accurate\"\n  state \"rejected_with_note\"\n  state \"returned_to_accounting\"\n  state \"final_approval\"\n}\n\nprocess Receive_Invoice initiates Invoice from External_System to Secretariat_Inbox with action \"receive_paper_or_fax\"\n\nprocess Forward_To_Accounting initiates Invoice from Secretariat_Inbox to Accounting_Employee with condition \"visual_inspection_complete\"\n\nprocess Identify_Suppliers initiates Invoice from Accounting_Employee to ACME_Financial_Accounting with action \"identify_charging_suppliers\"\n\nprocess Create_Docket initiates Docket from Accounting_Employee with action \"check_invoice_items_and_note_cost_center\"\n\nprocess Send_To_First_Manager initiates Invoice and Docket from Accounting_Employee to First_Cost_Center_Manager with condition \"docket_and_copy_sent_via_internal_mail\"\n\nprocess Review_Accuracy initiates Decision from First_Cost_Center_Manager with action \"review_content_for_accuracy\"\n\nprocess Mark_Accurate_Position initiates Docket from First_Cost_Center_Manager with condition \"everything_in_order\" and action \"mark_as_accurate_position\"\n\nprocess Forward_To_Next_Manager initiates Invoice and Docket from First_Cost_Center_Manager to Next_Cost_Center_Manager with condition \"based_on_docket_list\"\n\nprocess Reject_Position initiates Docket from Cost_Center_Manager with action \"reject_ap_with_note_and_explanation\"\n\nprocess Send_Back_To_Accounting initiates Invoice and Docket from Cost_Center_Manager to Accounting_Employee with condition \"inconsistencies_found\"\n\nprocess Clarify_With_Vendor initiates Resolution from Accounting_Employee with action \"proceed_with_clarification_or_consult_managers\"\n\nprocess Re_Send_For_Rereview initiates Invoice and Docket from Accounting_Employee to Cost_Center_Managers with condition \"inconsistencies_resolved\"\n\nprocess Forward_To_Commercial_Manager initiates Invoice from Accounting_Employee to Commercial_Manager with condition \"all_items_marked_AP\"\n\nprocess Perform_Commercial_Audit initiates Approval or Complaint from Commercial_Manager with action \"make_commercial_audit\"\n\nprocess Check_Board_Review initiates Invoice and Docket from Commercial_Manager to Accounting_Employee with condition \"bill_amount_exceeds_20_eur\" and action \"four_eyes_principle_check\"\n\nprocess Resolve_Complaint initiates Resolution from Accounting_Employee with action \"resolve_with_supplier\"\n\nprocess Give_Payment_Instructions initiates Payment_Order from Accounting_Employee with condition \"commercial_audit_successful\"\n\nprocess Close_Instance initiates Invoice from Accounting_Employee to Closed_State with action \"close_instance_in_ACME_financial_accounting\"\n</opm>",
+   "report": {
+    "sentences": 41,
+    "unreadable": 41,
+    "E": 41,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opm>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opm>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 16,
+      "sentence": "object Invoice {",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 9,
+      "sentence": "state \"received\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"received\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 9,
+      "sentence": "state \"in_accounting\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"in_accounting\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 9,
+      "sentence": "state \"with_manager_1\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"with_manager_1\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 9,
+      "sentence": "state \"with_manager_n\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"with_manager_n\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 9,
+      "sentence": "state \"rejected_by_manager\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"rejected_by_manager\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 9,
+      "sentence": "state \"back_to_accounting\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"back_to_accounting\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 9,
+      "sentence": "state \"commercial_audit_pending\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"commercial_audit_pending\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 9,
+      "sentence": "state \"board_review_pending\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"board_review_pending\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 9,
+      "sentence": "state \"approved\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"approved\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 9,
+      "sentence": "state \"closed\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"closed\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 15,
+      "sentence": "object Docket {",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 9,
+      "sentence": "state \"created\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"created\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 9,
+      "sentence": "state \"with_manager_1\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"with_manager_1\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 9,
+      "sentence": "state \"with_manager_n\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"with_manager_n\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 9,
+      "sentence": "state \"marked_accurate\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"marked_accurate\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 9,
+      "sentence": "state \"rejected_with_note\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"rejected_with_note\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 9,
+      "sentence": "state \"returned_to_accounting\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"returned_to_accounting\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 9,
+      "sentence": "state \"final_approval\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"final_approval\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 43,
+      "sentence": "process Receive_Invoice initiates Invoice from External_System to Secretariat_Inbox with action \"receive_paper_or_fax\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 43, near \"from External_System to S\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 49,
+      "sentence": "process Forward_To_Accounting initiates Invoice from Secretariat_Inbox to Accounting_Employee with condition \"visual_inspection_complete\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 49, near \"from Secretariat_Inbox to\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 46,
+      "sentence": "process Identify_Suppliers initiates Invoice from Accounting_Employee to ACME_Financial_Accounting with action \"identify_charging_suppliers\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 46, near \"from Accounting_Employee \"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 40,
+      "sentence": "process Create_Docket initiates Docket from Accounting_Employee with action \"check_invoice_items_and_note_cost_center\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, near \"from Accounting_Employee \"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 49,
+      "sentence": "process Send_To_First_Manager initiates Invoice and Docket from Accounting_Employee to First_Cost_Center_Manager with condition \"docket_and_copy_sent_via_internal_mail\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 49, near \"and Docket from Accountin\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 44,
+      "sentence": "process Review_Accuracy initiates Decision from First_Cost_Center_Manager with action \"review_content_for_accuracy\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 44, near \"from First_Cost_Center_Ma\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 49,
+      "sentence": "process Mark_Accurate_Position initiates Docket from First_Cost_Center_Manager with condition \"everything_in_order\" and action \"mark_as_accurate_position\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 49, near \"from First_Cost_Center_Ma\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 51,
+      "sentence": "process Forward_To_Next_Manager initiates Invoice and Docket from First_Cost_Center_Manager to Next_Cost_Center_Manager with condition \"based_on_docket_list\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 51, near \"and Docket from First_Cos\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 42,
+      "sentence": "process Reject_Position initiates Docket from Cost_Center_Manager with action \"reject_ap_with_note_and_explanation\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 42, near \"from Cost_Center_Manager \"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 51,
+      "sentence": "process Send_Back_To_Accounting initiates Invoice and Docket from Cost_Center_Manager to Accounting_Employee with condition \"inconsistencies_found\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 51, near \"and Docket from Cost_Cent\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 50,
+      "sentence": "process Clarify_With_Vendor initiates Resolution from Accounting_Employee with action \"proceed_with_clarification_or_consult_managers\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 50, near \"from Accounting_Employee \"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 48,
+      "sentence": "process Re_Send_For_Rereview initiates Invoice and Docket from Accounting_Employee to Cost_Center_Managers with condition \"inconsistencies_resolved\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 48, near \"and Docket from Accountin\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 57,
+      "sentence": "process Forward_To_Commercial_Manager initiates Invoice from Accounting_Employee to Commercial_Manager with condition \"all_items_marked_AP\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 57, near \"from Accounting_Employee \"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 53,
+      "sentence": "process Perform_Commercial_Audit initiates Approval or Complaint from Commercial_Manager with action \"make_commercial_audit\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 53, near \"or Complaint from Commerc\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 46,
+      "sentence": "process Check_Board_Review initiates Invoice and Docket from Commercial_Manager to Accounting_Employee with condition \"bill_amount_exceeds_20_eur\" and action \"four_eyes_principle_check\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 46, near \"and Docket from Commercia\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 48,
+      "sentence": "process Resolve_Complaint initiates Resolution from Accounting_Employee with action \"resolve_with_supplier\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 48, near \"from Accounting_Employee \"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 59,
+      "sentence": "process Give_Payment_Instructions initiates Payment_Order from Accounting_Employee with condition \"commercial_audit_successful\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 59, near \"from Accounting_Employee \"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 42,
+      "sentence": "process Close_Instance initiates Invoice from Accounting_Employee to Closed_State with action \"close_instance_in_ACME_financial_accounting\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 42, near \"from Accounting_Employee \"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 1,
+      "sentence": "</opm>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opm>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "kind": "repair",
+   "seconds": 58.8,
+   "usage": {
+    "input": 4020,
+    "output": 649,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nInvoice {\n  state \"received\"\n  state \"in_accounting\"\n  state \"with_manager_1\"\n  state \"with_manager_n\"\n  state \"rejected_by_manager\"\n  state \"back_to_accounting\"\n  state \"commercial_audit_pending\"\n  state \"board_review_pending\"\n  state \"approved\"\n  state \"closed\"\n}\n\nDocket {\n  state \"created\"\n  state \"with_manager_1\"\n  state \"with_manager_n\"\n  state \"marked_accurate\"\n  state \"rejected_with_note\"\n  state \"returned_to_accounting\"\n  state \"final_approval\"\n}\n\nReceive_Invoice initiates Invoice from External_System to Secretariat_Inbox with action \"receive_paper_or_fax\"\n\nForward_To_Accounting initiates Invoice from Secretariat_Inbox to Accounting_Employee with condition \"visual_inspection_complete\"\n\nIdentify_Suppliers initiates Invoice from Accounting_Employee to ACME_Financial_Accounting with action \"identify_charging_suppliers\"\n\nCreate_Docket initiates Docket from Accounting_Employee with action \"check_invoice_items_and_note_cost_center\"\n\nSend_To_First_Manager initiates Invoice and Docket from Accounting_Employee to First_Cost_Center_Manager with condition \"docket_and_copy_sent_via_internal_mail\"\n\nReview_Accuracy initiates Decision from First_Cost_Center_Manager with action \"review_content_for_accuracy\"\n\nMark_Accurate_Position initiates Docket from First_Cost_Center_Manager with condition \"everything_in_order\" and action \"mark_as_accurate_position\"\n\nForward_To_Next_Manager initiates Invoice and Docket from First_Cost_Center_Manager to Next_Cost_Center_Manager with condition \"based_on_docket_list\"\n\nReject_Position initiates Docket from Cost_Center_Manager with action \"reject_ap_with_note_and_explanation\"\n\nSend_Back_To_Accounting initiates Invoice and Docket from Cost_Center_Manager to Accounting_Employee with condition \"inconsistencies_found\"\n\nClarify_With_Vendor initiates Resolution from Accounting_Employee with action \"proceed_with_clarification_or_consult_managers\"\n\nRe_Send_For_Rereview initiates Invoice and Docket from Accounting_Employee to Cost_Center_Managers with condition \"inconsistencies_resolved\"\n\nForward_To_Commercial_Manager initiates Invoice from Accounting_Employee to Commercial_Manager with condition \"all_items_marked_AP\"\n\nPerform_Commercial_Audit initiates Approval or Complaint from Commercial_Manager with action \"make_commercial_audit\"\n\nCheck_Board_Review initiates Invoice and Docket from Commercial_Manager to Accounting_Employee with condition \"bill_amount_exceeds_20_eur\" and action \"four_eyes_principle_check\"\n\nResolve_Complaint initiates Resolution from Accounting_Employee with action \"resolve_with_supplier\"\n\nGive_Payment_Instructions initiates Payment_Order from Accounting_Employee with condition \"commercial_audit_successful\"\n\nClose_Instance initiates Invoice from Accounting_Employee to Closed_State with action \"close_instance_in_ACME_financial_accounting\"\n</opl>",
+   "opl": "<opl>\nInvoice {\n  state \"received\"\n  state \"in_accounting\"\n  state \"with_manager_1\"\n  state \"with_manager_n\"\n  state \"rejected_by_manager\"\n  state \"back_to_accounting\"\n  state \"commercial_audit_pending\"\n  state \"board_review_pending\"\n  state \"approved\"\n  state \"closed\"\n}\n\nDocket {\n  state \"created\"\n  state \"with_manager_1\"\n  state \"with_manager_n\"\n  state \"marked_accurate\"\n  state \"rejected_with_note\"\n  state \"returned_to_accounting\"\n  state \"final_approval\"\n}\n\nReceive_Invoice initiates Invoice from External_System to Secretariat_Inbox with action \"receive_paper_or_fax\"\n\nForward_To_Accounting initiates Invoice from Secretariat_Inbox to Accounting_Employee with condition \"visual_inspection_complete\"\n\nIdentify_Suppliers initiates Invoice from Accounting_Employee to ACME_Financial_Accounting with action \"identify_charging_suppliers\"\n\nCreate_Docket initiates Docket from Accounting_Employee with action \"check_invoice_items_and_note_cost_center\"\n\nSend_To_First_Manager initiates Invoice and Docket from Accounting_Employee to First_Cost_Center_Manager with condition \"docket_and_copy_sent_via_internal_mail\"\n\nReview_Accuracy initiates Decision from First_Cost_Center_Manager with action \"review_content_for_accuracy\"\n\nMark_Accurate_Position initiates Docket from First_Cost_Center_Manager with condition \"everything_in_order\" and action \"mark_as_accurate_position\"\n\nForward_To_Next_Manager initiates Invoice and Docket from First_Cost_Center_Manager to Next_Cost_Center_Manager with condition \"based_on_docket_list\"\n\nReject_Position initiates Docket from Cost_Center_Manager with action \"reject_ap_with_note_and_explanation\"\n\nSend_Back_To_Accounting initiates Invoice and Docket from Cost_Center_Manager to Accounting_Employee with condition \"inconsistencies_found\"\n\nClarify_With_Vendor initiates Resolution from Accounting_Employee with action \"proceed_with_clarification_or_consult_managers\"\n\nRe_Send_For_Rereview initiates Invoice and Docket from Accounting_Employee to Cost_Center_Managers with condition \"inconsistencies_resolved\"\n\nForward_To_Commercial_Manager initiates Invoice from Accounting_Employee to Commercial_Manager with condition \"all_items_marked_AP\"\n\nPerform_Commercial_Audit initiates Approval or Complaint from Commercial_Manager with action \"make_commercial_audit\"\n\nCheck_Board_Review initiates Invoice and Docket from Commercial_Manager to Accounting_Employee with condition \"bill_amount_exceeds_20_eur\" and action \"four_eyes_principle_check\"\n\nResolve_Complaint initiates Resolution from Accounting_Employee with action \"resolve_with_supplier\"\n\nGive_Payment_Instructions initiates Payment_Order from Accounting_Employee with condition \"commercial_audit_successful\"\n\nClose_Instance initiates Invoice from Accounting_Employee to Closed_State with action \"close_instance_in_ACME_financial_accounting\"\n</opl>",
+   "report": {
+    "sentences": 41,
+    "unreadable": 41,
+    "E": 41,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 9,
+      "sentence": "Invoice {",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 9,
+      "sentence": "state \"received\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"received\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 9,
+      "sentence": "state \"in_accounting\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"in_accounting\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 9,
+      "sentence": "state \"with_manager_1\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"with_manager_1\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 9,
+      "sentence": "state \"with_manager_n\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"with_manager_n\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 9,
+      "sentence": "state \"rejected_by_manager\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"rejected_by_manager\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 9,
+      "sentence": "state \"back_to_accounting\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"back_to_accounting\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 9,
+      "sentence": "state \"commercial_audit_pending\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"commercial_audit_pending\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 9,
+      "sentence": "state \"board_review_pending\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"board_review_pending\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 9,
+      "sentence": "state \"approved\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"approved\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 9,
+      "sentence": "state \"closed\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"closed\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 8,
+      "sentence": "Docket {",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 9,
+      "sentence": "state \"created\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"created\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 9,
+      "sentence": "state \"with_manager_1\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"with_manager_1\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 9,
+      "sentence": "state \"with_manager_n\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"with_manager_n\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 9,
+      "sentence": "state \"marked_accurate\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"marked_accurate\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 9,
+      "sentence": "state \"rejected_with_note\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"rejected_with_note\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 9,
+      "sentence": "state \"returned_to_accounting\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"returned_to_accounting\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 9,
+      "sentence": "state \"final_approval\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"final_approval\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 35,
+      "sentence": "Receive_Invoice initiates Invoice from External_System to Secretariat_Inbox with action \"receive_paper_or_fax\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"from External_System to S\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 41,
+      "sentence": "Forward_To_Accounting initiates Invoice from Secretariat_Inbox to Accounting_Employee with condition \"visual_inspection_complete\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 41, near \"from Secretariat_Inbox to\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 38,
+      "sentence": "Identify_Suppliers initiates Invoice from Accounting_Employee to ACME_Financial_Accounting with action \"identify_charging_suppliers\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 38, near \"from Accounting_Employee \"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 32,
+      "sentence": "Create_Docket initiates Docket from Accounting_Employee with action \"check_invoice_items_and_note_cost_center\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"from Accounting_Employee \"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 41,
+      "sentence": "Send_To_First_Manager initiates Invoice and Docket from Accounting_Employee to First_Cost_Center_Manager with condition \"docket_and_copy_sent_via_internal_mail\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 41, near \"and Docket from Accountin\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 36,
+      "sentence": "Review_Accuracy initiates Decision from First_Cost_Center_Manager with action \"review_content_for_accuracy\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 36, near \"from First_Cost_Center_Ma\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 41,
+      "sentence": "Mark_Accurate_Position initiates Docket from First_Cost_Center_Manager with condition \"everything_in_order\" and action \"mark_as_accurate_position\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 41, near \"from First_Cost_Center_Ma\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 43,
+      "sentence": "Forward_To_Next_Manager initiates Invoice and Docket from First_Cost_Center_Manager to Next_Cost_Center_Manager with condition \"based_on_docket_list\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 43, near \"and Docket from First_Cos\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 34,
+      "sentence": "Reject_Position initiates Docket from Cost_Center_Manager with action \"reject_ap_with_note_and_explanation\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \"from Cost_Center_Manager \"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 43,
+      "sentence": "Send_Back_To_Accounting initiates Invoice and Docket from Cost_Center_Manager to Accounting_Employee with condition \"inconsistencies_found\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 43, near \"and Docket from Cost_Cent\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 42,
+      "sentence": "Clarify_With_Vendor initiates Resolution from Accounting_Employee with action \"proceed_with_clarification_or_consult_managers\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 42, near \"from Accounting_Employee \"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 40,
+      "sentence": "Re_Send_For_Rereview initiates Invoice and Docket from Accounting_Employee to Cost_Center_Managers with condition \"inconsistencies_resolved\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, near \"and Docket from Accountin\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 49,
+      "sentence": "Forward_To_Commercial_Manager initiates Invoice from Accounting_Employee to Commercial_Manager with condition \"all_items_marked_AP\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 49, near \"from Accounting_Employee \"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 45,
+      "sentence": "Perform_Commercial_Audit initiates Approval or Complaint from Commercial_Manager with action \"make_commercial_audit\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 45, near \"or Complaint from Commerc\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 38,
+      "sentence": "Check_Board_Review initiates Invoice and Docket from Commercial_Manager to Accounting_Employee with condition \"bill_amount_exceeds_20_eur\" and action \"four_eyes_principle_check\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 38, near \"and Docket from Commercia\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 40,
+      "sentence": "Resolve_Complaint initiates Resolution from Accounting_Employee with action \"resolve_with_supplier\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, near \"from Accounting_Employee \"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 51,
+      "sentence": "Give_Payment_Instructions initiates Payment_Order from Accounting_Employee with condition \"commercial_audit_successful\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 51, near \"from Accounting_Employee \"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 34,
+      "sentence": "Close_Instance initiates Invoice from Accounting_Employee to Closed_State with action \"close_instance_in_ACME_financial_accounting\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \"from Accounting_Employee \"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "kind": "repair",
+   "seconds": 58.5,
+   "usage": {
+    "input": 3970,
+    "output": 641,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Invoice {\n  state \"received\"\n  state \"in_accounting\"\n  state \"with_manager_1\"\n  state \"with_manager_n\"\n  state \"rejected_by_manager\"\n  state \"back_to_accounting\"\n  state \"commercial_audit_pending\"\n  state \"board_review_pending\"\n  state \"approved\"\n  state \"closed\"\n}\n\nDocket {\n  state \"created\"\n  state \"with_manager_1\"\n  state \"with_manager_n\"\n  state \"marked_accurate\"\n  state \"rejected_with_note\"\n  state \"returned_to_accounting\"\n  state \"final_approval\"\n}\n\nReceive_Invoice initiates Invoice from External_System to Secretariat_Inbox with action \"receive_paper_or_fax\"\n\nForward_To_Accounting initiates Invoice from Secretariat_Inbox to Accounting_Employee with condition \"visual_inspection_complete\"\n\nIdentify_Suppliers initiates Invoice from Accounting_Employee to ACME_Financial_Accounting with action \"identify_charging_suppliers\"\n\nCreate_Docket initiates Docket from Accounting_Employee with action \"check_invoice_items_and_note_cost_center\"\n\nSend_To_First_Manager initiates Invoice and Docket from Accounting_Employee to First_Cost_Center_Manager with condition \"docket_and_copy_sent_via_internal_mail\"\n\nReview_Accuracy initiates Decision from First_Cost_Center_Manager with action \"review_content_for_accuracy\"\n\nMark_Accurate_Position initiates Docket from First_Cost_Center_Manager with condition \"everything_in_order\" and action \"mark_as_accurate_position\"\n\nForward_To_Next_Manager initiates Invoice and Docket from First_Cost_Center_Manager to Next_Cost_Center_Manager with condition \"based_on_docket_list\"\n\nReject_Position initiates Docket from Cost_Center_Manager with action \"reject_ap_with_note_and_explanation\"\n\nSend_Back_To_Accounting initiates Invoice and Docket from Cost_Center_Manager to Accounting_Employee with condition \"inconsistencies_found\"\n\nClarify_With_Vendor initiates Resolution from Accounting_Employee with action \"proceed_with_clarification_or_consult_managers\"\n\nRe_Send_For_Rereview initiates Invoice and Docket from Accounting_Employee to Cost_Center_Managers with condition \"inconsistencies_resolved\"\n\nForward_To_Commercial_Manager initiates Invoice from Accounting_Employee to Commercial_Manager with condition \"all_items_marked_AP\"\n\nPerform_Commercial_Audit initiates Approval or Complaint from Commercial_Manager with action \"make_commercial_audit\"\n\nCheck_Board_Review initiates Invoice and Docket from Commercial_Manager to Accounting_Employee with condition \"bill_amount_exceeds_20_eur\" and action \"four_eyes_principle_check\"\n\nResolve_Complaint initiates Resolution from Accounting_Employee with action \"resolve_with_supplier\"\n\nGive_Payment_Instructions initiates Payment_Order from Accounting_Employee with condition \"commercial_audit_successful\"\n\nClose_Instance initiates Invoice from Accounting_Employee to Closed_State with action \"close_instance_in_ACME_financial_accounting\"",
+   "opl": "Invoice {\n  state \"received\"\n  state \"in_accounting\"\n  state \"with_manager_1\"\n  state \"with_manager_n\"\n  state \"rejected_by_manager\"\n  state \"back_to_accounting\"\n  state \"commercial_audit_pending\"\n  state \"board_review_pending\"\n  state \"approved\"\n  state \"closed\"\n}\n\nDocket {\n  state \"created\"\n  state \"with_manager_1\"\n  state \"with_manager_n\"\n  state \"marked_accurate\"\n  state \"rejected_with_note\"\n  state \"returned_to_accounting\"\n  state \"final_approval\"\n}\n\nReceive_Invoice initiates Invoice from External_System to Secretariat_Inbox with action \"receive_paper_or_fax\"\n\nForward_To_Accounting initiates Invoice from Secretariat_Inbox to Accounting_Employee with condition \"visual_inspection_complete\"\n\nIdentify_Suppliers initiates Invoice from Accounting_Employee to ACME_Financial_Accounting with action \"identify_charging_suppliers\"\n\nCreate_Docket initiates Docket from Accounting_Employee with action \"check_invoice_items_and_note_cost_center\"\n\nSend_To_First_Manager initiates Invoice and Docket from Accounting_Employee to First_Cost_Center_Manager with condition \"docket_and_copy_sent_via_internal_mail\"\n\nReview_Accuracy initiates Decision from First_Cost_Center_Manager with action \"review_content_for_accuracy\"\n\nMark_Accurate_Position initiates Docket from First_Cost_Center_Manager with condition \"everything_in_order\" and action \"mark_as_accurate_position\"\n\nForward_To_Next_Manager initiates Invoice and Docket from First_Cost_Center_Manager to Next_Cost_Center_Manager with condition \"based_on_docket_list\"\n\nReject_Position initiates Docket from Cost_Center_Manager with action \"reject_ap_with_note_and_explanation\"\n\nSend_Back_To_Accounting initiates Invoice and Docket from Cost_Center_Manager to Accounting_Employee with condition \"inconsistencies_found\"\n\nClarify_With_Vendor initiates Resolution from Accounting_Employee with action \"proceed_with_clarification_or_consult_managers\"\n\nRe_Send_For_Rereview initiates Invoice and Docket from Accounting_Employee to Cost_Center_Managers with condition \"inconsistencies_resolved\"\n\nForward_To_Commercial_Manager initiates Invoice from Accounting_Employee to Commercial_Manager with condition \"all_items_marked_AP\"\n\nPerform_Commercial_Audit initiates Approval or Complaint from Commercial_Manager with action \"make_commercial_audit\"\n\nCheck_Board_Review initiates Invoice and Docket from Commercial_Manager to Accounting_Employee with condition \"bill_amount_exceeds_20_eur\" and action \"four_eyes_principle_check\"\n\nResolve_Complaint initiates Resolution from Accounting_Employee with action \"resolve_with_supplier\"\n\nGive_Payment_Instructions initiates Payment_Order from Accounting_Employee with condition \"commercial_audit_successful\"\n\nClose_Instance initiates Invoice from Accounting_Employee to Closed_State with action \"close_instance_in_ACME_financial_accounting\"",
+   "report": {
+    "sentences": 39,
+    "unreadable": 39,
+    "E": 39,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 9,
+      "sentence": "Invoice {",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 9,
+      "sentence": "state \"received\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"received\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 9,
+      "sentence": "state \"in_accounting\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"in_accounting\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 9,
+      "sentence": "state \"with_manager_1\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"with_manager_1\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 9,
+      "sentence": "state \"with_manager_n\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"with_manager_n\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 9,
+      "sentence": "state \"rejected_by_manager\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"rejected_by_manager\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 9,
+      "sentence": "state \"back_to_accounting\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"back_to_accounting\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 9,
+      "sentence": "state \"commercial_audit_pending\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"commercial_audit_pending\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 9,
+      "sentence": "state \"board_review_pending\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"board_review_pending\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 9,
+      "sentence": "state \"approved\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"approved\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 9,
+      "sentence": "state \"closed\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"closed\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 8,
+      "sentence": "Docket {",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 9,
+      "sentence": "state \"created\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"created\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 9,
+      "sentence": "state \"with_manager_1\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"with_manager_1\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 9,
+      "sentence": "state \"with_manager_n\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"with_manager_n\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 9,
+      "sentence": "state \"marked_accurate\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"marked_accurate\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 9,
+      "sentence": "state \"rejected_with_note\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"rejected_with_note\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 9,
+      "sentence": "state \"returned_to_accounting\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"returned_to_accounting\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 9,
+      "sentence": "state \"final_approval\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"\"final_approval\"\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 35,
+      "sentence": "Receive_Invoice initiates Invoice from External_System to Secretariat_Inbox with action \"receive_paper_or_fax\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"from External_System to S\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 41,
+      "sentence": "Forward_To_Accounting initiates Invoice from Secretariat_Inbox to Accounting_Employee with condition \"visual_inspection_complete\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 41, near \"from Secretariat_Inbox to\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 38,
+      "sentence": "Identify_Suppliers initiates Invoice from Accounting_Employee to ACME_Financial_Accounting with action \"identify_charging_suppliers\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 38, near \"from Accounting_Employee \"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 32,
+      "sentence": "Create_Docket initiates Docket from Accounting_Employee with action \"check_invoice_items_and_note_cost_center\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"from Accounting_Employee \"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 41,
+      "sentence": "Send_To_First_Manager initiates Invoice and Docket from Accounting_Employee to First_Cost_Center_Manager with condition \"docket_and_copy_sent_via_internal_mail\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 41, near \"and Docket from Accountin\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 36,
+      "sentence": "Review_Accuracy initiates Decision from First_Cost_Center_Manager with action \"review_content_for_accuracy\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 36, near \"from First_Cost_Center_Ma\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 41,
+      "sentence": "Mark_Accurate_Position initiates Docket from First_Cost_Center_Manager with condition \"everything_in_order\" and action \"mark_as_accurate_position\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 41, near \"from First_Cost_Center_Ma\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 43,
+      "sentence": "Forward_To_Next_Manager initiates Invoice and Docket from First_Cost_Center_Manager to Next_Cost_Center_Manager with condition \"based_on_docket_list\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 43, near \"and Docket from First_Cos\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 34,
+      "sentence": "Reject_Position initiates Docket from Cost_Center_Manager with action \"reject_ap_with_note_and_explanation\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \"from Cost_Center_Manager \"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 43,
+      "sentence": "Send_Back_To_Accounting initiates Invoice and Docket from Cost_Center_Manager to Accounting_Employee with condition \"inconsistencies_found\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 43, near \"and Docket from Cost_Cent\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 42,
+      "sentence": "Clarify_With_Vendor initiates Resolution from Accounting_Employee with action \"proceed_with_clarification_or_consult_managers\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 42, near \"from Accounting_Employee \"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 40,
+      "sentence": "Re_Send_For_Rereview initiates Invoice and Docket from Accounting_Employee to Cost_Center_Managers with condition \"inconsistencies_resolved\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, near \"and Docket from Accountin\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 49,
+      "sentence": "Forward_To_Commercial_Manager initiates Invoice from Accounting_Employee to Commercial_Manager with condition \"all_items_marked_AP\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 49, near \"from Accounting_Employee \"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 45,
+      "sentence": "Perform_Commercial_Audit initiates Approval or Complaint from Commercial_Manager with action \"make_commercial_audit\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 45, near \"or Complaint from Commerc\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 38,
+      "sentence": "Check_Board_Review initiates Invoice and Docket from Commercial_Manager to Accounting_Employee with condition \"bill_amount_exceeds_20_eur\" and action \"four_eyes_principle_check\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 38, near \"and Docket from Commercia\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 40,
+      "sentence": "Resolve_Complaint initiates Resolution from Accounting_Employee with action \"resolve_with_supplier\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, near \"from Accounting_Employee \"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 51,
+      "sentence": "Give_Payment_Instructions initiates Payment_Order from Accounting_Employee with condition \"commercial_audit_successful\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 51, near \"from Accounting_Employee \"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 34,
+      "sentence": "Close_Instance initiates Invoice from Accounting_Employee to Closed_State with action \"close_instance_in_ACME_financial_accounting\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \"from Accounting_Employee \"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  }
+ ],
+ "finished": "2026-12-09T06:47:31",
+ "calls_to_pass": null
+}

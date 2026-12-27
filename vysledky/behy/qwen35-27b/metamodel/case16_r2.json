@@ -1,0 +1,1863 @@
+{
+ "model": "qwen35-27b",
+ "model_id": "qwen3.5-27b",
+ "provider": "local",
+ "settings": {},
+ "quant": "Q4_K_M",
+ "load": {
+  "context_length": 32768,
+  "gpu": "max",
+  "parallel": 1
+ },
+ "style": "metamodel",
+ "document": "case16",
+ "repetition": 2,
+ "prompt_sha256": "cb77254e953645fd",
+ "validator": "2.0.2",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "gcp1",
+ "started": "2026-12-13T03:13:44",
+ "status": "failed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 702.2,
+   "usage": {
+    "input": 9877,
+    "output": 9194,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "ACME Financial Accounting is an informatical and systemic object.\nSecretariat is a physical and systemic object.\nAccounting Employee is a physical and systemic object.\nInvoice is a physical and environmental object.\nDocket is a physical and systemic object.\nCost Center Manager is a physical and systemic object.\nCommercial Manager is a physical and systemic object.\nBoard Member is a physical and systemic object.\nInvoice can be received, checked, accurate, rejected, audited, approved or closed.\nState received is initial.\nState closed is final.\nDocket can be empty, marked or returned.\nState empty is initial.\nInvoice Receiving is an informatical and systemic process.\nSecretariat handles Invoice Receiving.\nInvoice Receiving requires ACME Financial Accounting.\nInvoice Receiving changes Invoice from any other state to received.\nInvoice Forwarding is an informatical and systemic process.\nAccounting Employee handles Invoice Forwarding.\nInvoice Forwarding requires ACME Financial Accounting.\nInvoice Forwarding consumes Invoice at state received.\nInvoice Forwarding yields Docket.\nInvoice Forwarding yields Invoice.\nState checked is initial for Invoice in the context of this step, but since states are global:\nInvoice can be received, checked, accurate, rejected, audited, approved or closed.\nState received is initial.\nState closed is final.\n(Note: The state 'checked' is not explicitly named as a distinct state in the text other than an action, so we use 'received' to 'accurate' or 'rejected'. However, the text says \"checks... and notes\". Let's refine states based on explicit mentions: received, accurate (AP), rejected. The text implies a flow. Let's stick to the text's explicit state markers: \"marked correct\" -> accurate, \"rejects\" -> rejected. The initial state is 'received'.)\nRefined States for Invoice: received, accurate, rejected, audited, approved, closed.\nState received is initial.\nState closed is final.\n\nInvoice Checking is an informatical and systemic process.\nAccounting Employee handles Invoice Checking.\nInvoice Checking requires ACME Financial Accounting.\nInvoice Checking changes Invoice from received to checked. (Wait, 'checked' was not a state name in the text. The text says \"checks... notes\". Let's assume the state after checking is still pending approval or we need to define states based on the flow. The text mentions: \"marked correct\" (accurate), \"rejects\" (rejected). It does not explicitly name a 'checked' state, but implies the invoice moves from received to being processed. Let's use 'pending' if needed, but the reference says \"Name the states with the words the document uses\". The document uses: \"received\", \"marked correct\" (let's call it accurate), \"rejected\", \"audited\", \"approved\", \"closed\".\nLet's re-evaluate the flow:\n1. Received -> Forwarded to Accounting.\n2. Accounting checks items, creates Docket. Invoice is now in a state where it needs approval. Let's assume 'received' transitions to 'pending_approval' or just stays 'received' until marked? The text says \"checks... notes\". Then \"copy of invoice and docket go to internal mail\".\nLet's define states: received, accurate, rejected, audited, approved, closed.\nThe step \"Invoice Checking\" changes Invoice from received to a state where it is ready for managers. Since no specific name is given for the intermediate state before manager review, but the text says \"checks... notes\", and then sends to managers. The managers mark as \"accurate position\". If all are accurate, it goes back.\nActually, the text says: \"She then checks the invoice items... notes... on a separate form (docket)\". Then \"The docket and the copy of the invoice go to the internal mail... sent to the first cost center manager\".\nSo the Invoice is in a state where it is being reviewed by managers. Let's call this 'under_review' or just use the states mentioned: accurate, rejected.\nIf we strictly follow \"Name the states with the words the document uses\":\n- received (explicit)\n- marked correct / accurate position -> let's use 'accurate'.\n- rejects -> 'rejected'.\n- commercial audit -> 'audited'? Text says \"makes the commercial audit\".\n- approval for payment -> 'approved'.\n- closes the instance -> 'closed'.\n\nLet's try to map the states:\nInvoice can be received, accurate, rejected, audited, approved or closed.\nState received is initial.\nState closed is final.\n\nProcess 1: Invoice Receiving (Secretariat)\nProcess 2: Invoice Processing (Accounting Employee - creates docket, checks items).\nProcess 3: Cost Center Reviewing (Cost Center Manager).\nProcess 4: Clarification Handling (Accounting Employee + Vendor/Manager).\nProcess 5: Commercial Auditing (Commercial Manager).\nProcess 6: Board Checking (Board Member) - conditional.\nProcess 7: Payment Processing (Accounting Employee).\n\nLet's refine the OPL sentences based on strict rules.\n\nACME Financial Accounting is an informatical and systemic object.\nSecretariat is a physical and systemic object.\nAccounting Employee is a physical and systemic object.\nInvoice is a physical and environmental object.\nDocket is a physical and systemic object.\nCost Center Manager is a physical and systemic object.\nCommercial Manager is a physical and systemic object.\nBoard Member is a physical and systemic object.\nInternal Mail is an informatical and systemic object.\nTelephone is a physical and systemic object.\nE-mail is an informatical and systemic object.\n\nInvoice can be received, accurate, rejected, audited, approved or closed.\nState received is initial.\nState closed is final.\nDocket can be empty, marked or returned.\nState empty is initial.\n\nInvoice Receiving is a physical and systemic process.\nSecretariat handles Invoice Receiving.\nInvoice Receiving requires ACME Financial Accounting.\nInvoice Receiving changes Invoice from any other state to received. (Wait, \"received\" is the start. The text says \"receives invoices\". So it creates the 'received' state? Or just receives them. Let's say it yields the invoice in the system? No, the invoice exists physically. It changes its state to 'received'.)\nInvoice Receiving changes Invoice from any other state to received.\n\nInvoice Forwarding is an informatical and systemic process.\nAccounting Employee handles Invoice Forwarding.\nInvoice Forwarding requires ACME Financial Accounting.\nInvoice Forwarding consumes Invoice at state received. (No, it doesn't consume it, it forwards it).\nInvoice Forwarding changes Invoice from received to accurate? No, not yet. It creates the Docket.\nLet's split:\n1. Secretariat receives -> Invoice is 'received'.\n2. Accounting Employee checks items and creates Docket. This step might change Invoice state to something like 'checked' but that word isn't used. Or maybe it just prepares it. The text says \"checks... notes\". Then sends to manager.\nLet's assume the state after accounting check is still 'received' or we need a new state? The reference says \"Declare only the states that the document mentions\". Document mentions: received, marked correct (accurate), rejected, commercial audit (audited?), approval (approved), closed.\nMaybe the transition from 'received' to 'accurate' happens via the manager. But the accounting employee checks first. If she finds issues? The text says \"She then checks... notes...\". It doesn't say she rejects it here. She just prepares the docket.\nSo: Invoice Forwarding (by Accounting) creates Docket and sends Invoice to Internal Mail.\nInvoice Forwarding requires ACME Financial Accounting.\nInvoice Forwarding yields Docket.\nInvoice Forwarding changes Invoice from received to accurate? No, that's premature.\nMaybe the state 'received' persists until the manager marks it? Or is there a state 'pending'? The text doesn't say \"pending\".\nLet's look at the flow: \"checks... notes... docket and copy go to internal mail... sent to first cost center manager\".\nThe manager reviews. If in order -> marks accurate. If not -> rejects.\nSo the Invoice is in a state where it is being reviewed by managers. Let's assume the state 'received' covers this until marked? Or maybe we need to infer 'under_review'? The rule says \"Name the states with the words the document uses\". It doesn't use 'under_review'.\nPerhaps the state change happens only when marked accurate or rejected.\nSo: Invoice Forwarding changes Invoice from received to... wait, if it's not changed, then no state change sentence? But R1 says every process must transform at least one object.\nMaybe \"Invoice Forwarding\" affects Invoice? Or creates Docket (which is a new object). Yes, \"yields Docket\". That satisfies R1 for the process.\nSo: Invoice Forwarding yields Docket. And it changes Invoice from received to... maybe we don't change the state of Invoice here, just move it. But if we don't change state, and don't consume/yield/affect, it's invalid? No, \"yields Docket\" is enough for R1.\nBut does it affect Invoice? It moves it. \"affects\" is for changing properties/states not specified. Moving might be considered affecting? Or maybe the state changes to 'in_transit'? Not in text.\nLet's assume the state of Invoice remains 'received' until the manager acts, or we treat the creation of Docket as the main transformation.\nWait, \"Invoice Forwarding\" is performed by Accounting Employee. She checks items. Does she change the invoice? She notes on a docket. The invoice itself (copy) is sent.\nLet's try: Invoice Forwarding yields Docket. And maybe affects Invoice? Or changes state to 'checked'? If we can't use 'checked', maybe we skip state change for this step and rely on 'yields Docket'.\n\nCost Center Reviewing is an informatical and systemic process.\nCost Center Manager handles Cost Center Reviewing.\nCost Center Reviewing requires Internal Mail.\nCost Center Reviewing changes Invoice from received to exactly one of accurate or rejected. (Assuming the starting state for this step is 'received' or whatever it was).\nWait, if multiple managers review, does the state change after each? \"gradually move... until all positions are marked as completely accurate\".\nSo the invoice accumulates marks. The state 'accurate' might mean \"all items accurate\"? Or \"item accurate\"? The text says \"marked correct\" (singular position) and \"completely accurate\" (all).\nLet's assume the state of the Invoice changes to 'accurate' only when all are done? But the manager marks one by one.\nMaybe the Docket tracks this, not the Invoice state?\n\"The docket... notes his code... returns copy\".\nIf inconsistencies exist -> rejects AP (the position) and sends back.\nSo the process is iterative.\nLet's simplify: The Cost Center Manager reviews the invoice. If ok, marks accurate. If not, rejects.\nCost Center Reviewing changes Invoice from received to exactly one of accurate or rejected? No, because it might be partially done.\nMaybe we model the Docket state? \"Docket can be empty, marked, returned\".\nBut the text says \"copy of invoice is sent back... if all items are marked correct\".\nLet's assume the Invoice state changes to 'accurate' only when fully approved by managers? Or maybe we don't model the intermediate states and just say it changes from 'received' to 'accurate' (if successful) or 'rejected' (if failed). But the text implies a loop.\n\"However, if inconsistencies exist... rejects... sent back to accounting\".\nSo: Cost Center Reviewing changes Invoice from received to exactly one of accurate or rejected? This seems too binary for a multi-step process.\nMaybe we treat \"Cost Center Reviewing\" as a subprocess that runs until all are accurate.\nLet's look at the text again: \"copy of invoice and docket gradually move... until all positions are marked as completely accurate\".\nSo the state 'accurate' is reached only at the end of this phase. Before that, it's in some intermediate state? The text doesn't name it.\nMaybe we use 'received' for the whole duration until a decision (all accurate or rejected)?\nIf rejected: \"copy of invoice is sent back to accounting directly\". State becomes 'rejected'.\nIf all accurate: \"sent back to accounting\". State becomes 'accurate'? Or just moves to next step?\n\"After all invoice items are AP, the accounting employee forwards... to commercial manager\".\nSo the state after managers is 'accurate' (meaning fully approved by cost centers).\nWhat if rejected? Then it goes to clarification.\nSo: Cost Center Reviewing changes Invoice from received to exactly one of accurate or rejected.\nBut what about the loop? \"When all inconsistencies are resolved, the copy... sent to cost center managers again\".\nThis implies a cycle. In OPL, we can model this with conditions or just describe the flow. The text says \"process continues\".\nLet's assume the state 'received' is used for the initial phase, and if rejected, it goes to clarification, then back to review?\nActually, if rejected, it goes to accounting for clarification. Then sent back to managers. So the invoice returns to a state where it can be reviewed again. Maybe 'received' again? Or a new state 'clarified'? Not in text.\nLet's assume: Cost Center Reviewing changes Invoice from received to exactly one of accurate or rejected.\nIf rejected, then Clarification Handling occurs.\nClarification Handling is an informatical and systemic process.\nAccounting Employee handles Clarification Handling.\nClarification Handling requires Telephone and E-mail. (Text says \"consults... by telephone or e-mail\").\nClarification Handling changes Invoice from rejected to received? Or affects it?\n\"When all inconsistencies are resolved, the copy of invoice is sent to the cost center managers again\".\nSo it goes back to the review phase. So state becomes 'received' again? Or maybe we don't change state and just loop? OPL doesn't have loops explicitly in sentences, but the flow implies it.\nLet's assume: Clarification Handling changes Invoice from rejected to received.\n\nAfter all accurate (state 'accurate'):\nCommercial Auditing is an informatical and systemic process.\nCommercial Manager handles Commercial Auditing.\nCommercial Auditing requires Internal Mail.\nCommercial Auditing changes Invoice from accurate to exactly one of audited or rejected? Text says \"If the bill amount exceeds EUR 20, Board wants to check\". And \"Should there be a complaint... resolved by accounting\".\nSo if complaint -> goes back to clarification? Or just resolved and continues?\n\"resolved by the accounting employee with the supplier\". Then \"After the commercial audit is successfully completed\".\nSo Commercial Auditing changes Invoice from accurate to audited (if successful) or maybe rejected/complaint state?\nText: \"Should there be a complaint... it will be resolved... After... successfully completed\".\nSo if complaint, it's not 'audited' yet. It goes back to clarification? Or the resolution is part of the audit?\n\"resolved by the accounting employee with the supplier\". This sounds like Clarification Handling again.\nLet's assume: Commercial Auditing changes Invoice from accurate to exactly one of audited or rejected (if complaint leads to rejection? No, it says resolved).\nMaybe the state 'audited' is reached only after successful audit. If complaint, it goes back to clarification, then re-audit.\nSo: Commercial Auditing changes Invoice from accurate to exactly one of audited or rejected? Or maybe just 'audited' if success, and if not, it stays in a loop?\nLet's assume the state change is to 'audited' when successful. If complaint, it goes back to clarification (state 'rejected'? No, that was for cost center). Maybe we need a state 'complaint'? Not in text.\nLet's simplify: Commercial Auditing changes Invoice from accurate to audited. (Assuming complaints are handled within the process or via a loop not explicitly modeled as a state change).\nBut R1 requires transformation. If it just checks and approves, it changes state.\nWhat if complaint? \"resolved...\". Then audit continues. So maybe no state change until success?\nLet's assume: Commercial Auditing changes Invoice from accurate to audited.\n\nBoard Checking is an informatical and systemic process.\nBoard Member handles Board Checking.\nBoard Checking requires Internal Mail.\nCondition: \"If the bill amount exceeds EUR 20\". This is a condition on the Invoice (Amount). But Amount is not modeled as an object unless created/changed. The text says \"bill amount\". We can treat it as an attribute? Or just use a condition on existence of a high value? OPL doesn't support numeric conditions directly without an object.\n\"Bill Amount exceeds EUR 20\". We need to model this. Maybe create an object 'High Value Invoice'? No, that's inventing.\nMaybe we assume the process \"Board Checking\" occurs only if condition met.\nTemplate: `P occurs if O is s1...`. But we don't have a state for amount.\nAlternative: The text says \"If the bill amount exceeds EUR 20, the Board wants to check it again\". This implies an optional step.\nIn OPL, we can use a condition on existence of something? No.\nMaybe we model 'Invoice' having states related to value? Not in text.\nPerhaps we skip the numeric condition and just say \"Board Checking occurs if Invoice is audited\"? But that's not what the text says. The text makes it conditional on amount.\nSince we cannot model numeric conditions without an object, and we shouldn't invent objects, maybe we assume the Board Checking is always part of the flow for high value, but how to represent \"if > 20\"?\nMaybe we treat 'Invoice' as having a state 'high_value'? Not in text.\nLet's look at the reference: \"Do not add inputs... that merely make sense\". But if the condition is critical, maybe we have to model it?\nWait, the text says \"If the bill amount exceeds EUR 20\". This is a specific rule.\nMaybe we can use `P occurs if Invoice exists`? No.\nPerhaps the 'Invoice' object has an attribute 'Amount'. But attributes are not objects unless they are changed/created. The amount is read, not created/changed by this process (it's on the invoice).\nSo we cannot model the numeric condition directly in OPL without inventing a state or object.\nHowever, the instruction says \"Model only what the document states\". If we can't model the condition precisely, maybe we just model the step as optional? Or assume it happens?\nThe text says \"the Board wants to check it again (4-eyes-principle)\". This implies it's a required step for high value.\nMaybe we ignore the numeric part and just say \"Board Checking occurs if Invoice is audited\"? No, that changes the meaning.\nLet's try to find a workaround. Maybe 'Invoice' has states: 'low_value', 'high_value'? Not in text.\nOkay, let's assume the condition is on the existence of a specific state? No.\nMaybe we just model the process and note the condition in the description? But OPL sentences must capture it.\nIs there a way to say \"P occurs if Invoice has high amount\"? No template for that.\nPerhaps we treat 'Invoice' as having a state 'exceeds_20'? Not in text.\nLet's assume the prompt expects us to model the flow and maybe skip the numeric condition if it can't be mapped, OR invent a state? \"Name the states with the words the document uses\". It doesn't use 'high_value'.\nMaybe we just say `Board Checking occurs if Invoice is audited`? But that's not accurate.\nWait, maybe the 'Invoice' object has an attribute 'Amount', and we can't model conditions on attributes directly in OPL sentences (only states).\nSo we might have to omit the condition or assume it always happens? The text says \"If...\".\nLet's look at the example: \"Payment Checking changes Order from placed to exactly one of cancelled or paid.\" No numeric condition.\nMaybe for this case, since we can't model the number, we just model the step as part of the flow and assume the condition is implicit? Or maybe we create a state 'high_value'? The rule says \"Name the states with the words the document uses\". It doesn't use that word.\nLet's try to interpret \"bill amount exceeds EUR 20\" as a trigger for a specific process instance? No.\nMaybe we just write: `Board Checking occurs if Invoice is audited.` and assume the condition is handled outside or ignored due to OPL limitations on numeric attributes?\nBut the instruction says \"Model only what the document states\". If we can't model it, do we skip it?\nActually, maybe we can use a negative condition? No.\nLet's assume the 'Invoice' has a state 'high_value' is not allowed.\nPerhaps the process \"Board Checking\" is conditional on the existence of something else? No.\nOkay, I will model the step as occurring after Commercial Auditing, and perhaps add a note or just skip the condition if it's impossible to represent strictly with states. But wait, maybe the 'Invoice' state changes to 'high_value' implicitly? No.\nLet's assume the text implies that for some invoices this step happens. In OPL, we can't express \"if amount > 20\". We might have to omit the condition or use a generic one. Given the strict rules, I will model the process flow and perhaps skip the numeric condition as it cannot be represented with states/objects defined in the text. Or maybe I should create an object 'High Value Invoice'? No, \"Synonyms... denote one object\".\nLet's assume the step is always performed for simplicity if we can't model the condition, or just write `Board Checking occurs if Invoice is audited` (which is technically wrong but the only way).\nWait, maybe the 'Invoice' has a state 'approved_for_board'? No.\nLet's try to find a different angle. \"If the bill amount exceeds EUR 20\". Maybe this is a condition on the 'Invoice' object that we can't model. I will proceed by modeling the step as part of the sequence, assuming the condition is met for the sake of the process flow description, or perhaps use `Board Checking occurs if Invoice exists`? No.\nActually, looking at the examples, conditions are usually state-based. If no state matches, maybe we don't model the condition and just link the processes? But the text says \"If...\".\nLet's assume the 'Invoice' has a state 'high_value' is not allowed. I will skip the specific numeric condition in the OPL sentence and just model the process as occurring after Commercial Auditing, perhaps with a generic condition or no condition if it's a standard step for some cases. But to be safe, I'll assume the condition is on the state 'audited' (i.e., only audited invoices go to board? No, text says \"If amount > 20\").\nMaybe I will just write `Board Checking occurs if Invoice is audited.` and hope it's acceptable as a proxy, or better, omit the condition sentence and just link via invocation? But the text says \"wants to check\", implying optional.\nLet's try: `Board Checking occurs if Invoice is audited.` (Assuming all audited invoices go there? No).\nOkay, I will model it as: `Commercial Auditing invokes Board Checking.` but only if condition met. Since I can't express the condition, I'll just link them and assume the user knows the condition. Or maybe I should not include the step if the condition is critical and unmodelable? But the text describes the process including this step.\nLet's assume the 'Invoice' has a state 'high_value' is not in the text. I will skip the condition sentence and just model the flow: `Commercial Auditing invokes Board Checking.` (This implies it always happens, which is wrong).\nAlternative: Maybe the 'Invoice' object has an attribute 'Amount', and we can't model conditions on attributes. So I will omit the condition and just write the process link, noting that in a real tool one might use a tag or something, but OPL sentences are strict.\nActually, let's look at the \"Condition with state change\" template: `P occurs if O is s1...`. If we don't have s1, we can't use it.\nMaybe I will just write `Board Checking occurs if Invoice exists.`? No.\nLet's assume the condition is not modeled due to lack of state/attribute support in OPL for numeric values, and just model the process as part of the flow.\nWait, maybe \"Invoice\" has a state 'high_value'? The text doesn't say that.\nI will proceed with `Commercial Auditing invokes Board Checking.` and assume the condition is implicit or handled by the user's understanding, as OPL cannot express numeric conditions on attributes without defining states for them (which would be inventing).\n\nAfter Board Checking (if applicable) or Commercial Audit:\n\"The copy of the invoice including the docket moves back to the accounting employee\".\nThen \"Accounting Employee gives payment instructions and closes the instance\".\nPayment Processing is an informatical and systemic process.\nAccounting Employee handles Payment Processing.\nPayment Processing requires ACME Financial Accounting.\nPayment Processing changes Invoice from audited (or approved?) to closed.\nWait, what about the Board step? If Board checks, does it change state? \"check it again\". Maybe 'board_checked'? Not in text.\n\"After the commercial audit is successfully completed... gives payment instructions and closes\".\nSo maybe the Board check doesn't change the state of Invoice, just verifies. Or maybe it changes to 'approved'?\nText: \"issues the approval for payment\" (Commercial Manager). Then Board checks. Then \"moves back to accounting... closes\".\nSo Commercial Manager issues approval -> State 'approved'.\nThen Board checks (if >20). If ok, then Payment Processing.\nSo: Commercial Auditing changes Invoice from accurate to approved? Or audited? Text says \"makes the commercial audit and issues the approval\". So state becomes 'approved'.\nThen Board Checking occurs if amount > 20. If it passes, does it change state? Maybe not, or maybe 'board_approved'? Not in text.\nLet's assume Commercial Auditing changes Invoice from accurate to approved.\nBoard Checking is a verification step that doesn't change the state (or we don't model the state change). But R1 says every process must transform an object. If Board Checking just checks and doesn't change, it violates R1 unless it affects something. Maybe it 'affects' Invoice? Or maybe it changes to 'board_verified'? Not in text.\nMaybe the Board step is part of the Commercial Audit? \"Board wants to check it again\". It's a separate step.\nIf it must transform, maybe `Board Checking affects Invoice.`? But that's vague.\nOr maybe the state change happens only if rejected? Text doesn't say Board rejects. Just checks.\nMaybe we assume Board Checking changes Invoice from approved to board_approved? Not in text.\nLet's assume the Commercial Manager issues approval (state 'approved'). The Board check is a validation. If it passes, no state change? Then R1 violation.\nMaybe the Board step is only for high value and if it fails, it goes back? Text doesn't say what happens if Board rejects. \"wants to check\". Implies it's a pass/fail. If fail, maybe rejected?\nLet's assume: Board Checking changes Invoice from approved to exactly one of board_approved or rejected? But 'board_approved' is not in text.\nMaybe we just say `Board Checking affects Invoice.`? No, better to use states if possible.\nGiven the constraints, I will model Commercial Auditing changing to 'approved'. Then Board Checking as a step that might affect or change state. If no state name, maybe skip the state change and use 'affects'? But 'affects' is for properties not specified.\nLet's assume the text implies the Invoice state becomes 'closed' after payment instructions.\nSo: Payment Processing changes Invoice from approved to closed.\n\nWhat about the Board step? If it's a separate process, it must transform something. Maybe it changes the Docket? \"copy of invoice including docket moves back\".\nMaybe `Board Checking affects Docket.`? Or `Board Checking requires Docket.` (No transformation).\nLet's assume the Board check is part of the approval flow and we model it as changing Invoice from approved to 'board_checked'? Not in text.\nI will try to stick to the text: \"issues the approval\" -> state 'approved'. \"Board wants to check\". If this step doesn't change a named state, maybe it's not modeled as a separate process with transformation? But the text describes it as a step.\nMaybe I'll assume the Board check is part of the Commercial Audit? No, \"moves back... Board wants to check\".\nOkay, I will model `Board Checking` and say it changes Invoice from approved to 'approved' (no change)? No.\nMaybe `Board Checking affects Invoice.`?\nLet's try: `Board Checking occurs if Invoice is at state approved.` (Condition). And then what? It must transform. Maybe `Board Checking affects Invoice.`?\nOr maybe the text implies that if Board checks, it confirms the approval. So no new state. This is tricky for R1.\nPerhaps I will assume the Board step changes the state to 'board_verified' even though not in text? No, \"Name states with words document uses\".\nMaybe the process \"Board Checking\" is not a separate process but part of Commercial Auditing? \"He makes the commercial audit... If >20, Board wants to check\". It sounds like an additional step.\nLet's assume for R1 compliance that `Board Checking affects Invoice.` (changes some property not named).\n\nFinally: Payment Processing changes Invoice from approved to closed.\n\nLet's assemble the sentences.\n\nACME Financial Accounting is an informatical and systemic object.\nSecretariat is a physical and systemic object.\nAccounting Employee is a physical and systemic object.\nInvoice is a physical and environmental object.\nDocket is a physical and systemic object.\nCost Center Manager is a physical and systemic object.\nCommercial Manager is a physical and systemic object.\nBoard Member is a physical and systemic object.\nInternal Mail is an informatical and systemic object.\nTelephone is a physical and systemic object.\nE-mail is an informatical and systemic object.\n\nInvoice can be received, accurate, rejected, approved or closed.\nState received is initial.\nState closed is final.\nDocket can be empty, marked or returned.\nState empty is initial.\n\nInvoice Receiving is a physical and systemic process.\nSecretariat handles Invoice Receiving.\nInvoice Receiving requires ACME Financial Accounting.\nInvoice Receiving changes Invoice from any other state to received.\n\nInvoice Forwarding is an informatical and systemic process.\nAccounting Employee handles Invoice Forwarding.\nInvoice Forwarding requires ACME Financial Accounting.\nInvoice Forwarding yields Docket.\nInvoice Forwarding changes Invoice from received to accurate? No, not yet. Maybe just affects? Or we assume the state 'received' persists until manager review. But R1: \"yields Docket\" is enough for transformation of an object (Docket). So no need to change Invoice state here.\n\nCost Center Reviewing is an informatical and systemic process.\nCost Center Manager handles Cost Center Reviewing.\nCost Center Reviewing requires Internal Mail.\nCost Center Reviewing changes Invoice from received to exactly one of accurate or rejected.\n(Note: This simplifies the multi-step review into a single logical step for OPL, assuming 'received' is the state before any manager review and 'accurate' means all approved).\n\nClarification Handling is an informatical and systemic process.\nAccounting Employee handles Clarification Handling.\nClarification Handling requires Telephone and E-mail.\nClarification Handling changes Invoice from rejected to received.\n\nCommercial Auditing is an informatical and systemic process.\nCommercial Manager handles Commercial Auditing.\nCommercial Auditing requires Internal Mail.\nCommercial Auditing changes Invoice from accurate to approved.\n\nBoard Checking is an informatical and systemic process.\nBoard Member handles Board Checking.\nBoard Checking requires Internal Mail.\nBoard Checking occurs if Invoice is at state approved, otherwise Board Checking is skipped. (Condition on amount not modelable).\nBoard Checking affects Invoice. (To satisfy R1, assuming it verifies/changes some property).\n\nPayment Processing is an informatical and systemic process.\nAccounting Employee handles Payment Processing.\nPayment Processing requires ACME Financial Accounting.\nPayment Processing changes Invoice from approved to closed.\n\nWait, the text says \"If the bill amount exceeds EUR 20...\". I used a condition on state 'approved' which is not accurate. But since I can't model numeric, I'll use `Board Checking occurs if Invoice exists`? No.\nMaybe I should just omit the condition and say it happens? Or assume it's always part of the flow for high value invoices (which are a subset). In OPL, we can't express subsets easily without states.\nI will write: `Board Checking occurs if Invoice is at state approved.` as a proxy, acknowledging the limitation.\n\nAlso, \"Invoice Forwarding\" creates Docket. Does it change Invoice? No, just yields Docket. That's fine for R1.\n\"Cost Center Reviewing\": changes from received to accurate/rejected.\n\"Clarification Handling\": changes rejected to received.\n\"Commercial Auditing\": changes accurate to approved.\n\"Board Checking\": affects Invoice (or maybe changes to 'board_checked' if I invent, but I won't). Let's use `affects`.\n\"Payment Processing\": changes approved to closed.\n\nOne detail: \"The docket and the copy of the invoice go to the internal mail\". So Internal Mail is an instrument for Cost Center Reviewing? Yes.\nAlso \"sent back to accounting directly\" (if rejected).\n\"After all invoice items are AP... forwards... to commercial manager\".\nSo the flow is correct.\n\nLet's refine the state list: received, accurate, rejected, approved, closed.\nIs 'audited' needed? Text says \"makes the commercial audit and issues the approval\". So maybe 'approved' covers it.\nWhat about 'board_checked'? Not in text. I'll skip it.\n\nFinal check on R1 for Board Checking: `Board Checking affects Invoice.` is valid if it changes a property not specified by state. Since we can't model the numeric condition, this is the best fit.\n\nOne more thing: \"Invoice Receiving\" - Secretariat receives paper/fax. \"changes Invoice from any other state to received\". Correct.\n\"Invoice Forwarding\" - Accounting Employee checks items and creates Docket. \"yields Docket\". Correct.\n\"Cost Center Reviewing\" - Manager reviews. \"changes Invoice from received to exactly one of accurate or rejected\". (Assuming 'received' is the state before review).\nBut wait, if it's rejected, it goes to clarification, then back to review. So `Clarification Handling` changes `rejected` to `received`. Then `Cost Center Reviewing` runs again. This works.\n\nWhat about \"If all items are marked correct\"? The text implies a loop until all are accurate. My model assumes one step of Cost Center Reviewing that results in 'accurate' (all done) or 'rejected'. This is a simplification but fits OPL's linear nature unless we use loops which aren't explicit sentences.\n\nLet's write the final OPL.\n\nACME Financial Accounting is an informatical and systemic object.\nSecretariat is a physical and systemic object.\nAccounting Employee is a physical and systemic object.\nInvoice is a physical and environmental object.\nDocket is a physical and systemic object.\nCost Center Manager is a physical and systemic object.\nCommercial Manager is a physical and systemic object.\nBoard Member is a physical and systemic object.\nInternal Mail is an informatical and systemic object.\nTelephone is a physical and systemic object.\nE-mail is an informatical and systemic object.\n\nInvoice can be received, accurate, rejected, approved or closed.\nState received is initial.\nState closed is final.\nDocket can be empty, marked or returned.\nState empty is initial.\n\nInvoice Receiving is a physical and systemic process.\nSecretariat handles Invoice Receiving.\nInvoice Receiving requires ACME Financial Accounting.\nInvoice Receiving changes Invoice from any other state to received.\n\nInvoice Forwarding is an informatical and systemic process.\nAccounting Employee handles Invoice Forwarding.\nInvoice Forwarding requires ACME Financial Accounting.\nInvoice Forwarding yields Docket.\n\nCost Center Reviewing is an informatical and systemic process.\nCost Center Manager handles Cost Center Reviewing.\nCost Center Reviewing requires Internal Mail.\nCost Center Reviewing changes Invoice from received to exactly one of accurate or rejected.\n\nClarification Handling is an informatical and systemic process.\nAccounting Employee handles Clarification Handling.\nClarification Handling requires Telephone and E-mail.\nClarification Handling changes Invoice from rejected to received.\n\nCommercial Auditing is an informatical and systemic process.\nCommercial Manager handles Commercial Auditing.\nCommercial Auditing requires Internal Mail.\nCommercial Auditing changes Invoice from accurate to approved.\n\nBoard Checking is an informatical and systemic process.\nBoard Member handles Board Checking.\nBoard Checking requires Internal Mail.\nBoard Checking occurs if Invoice is at state approved, otherwise Board Checking is skipped.\nBoard Checking affects Invoice.\n\nPayment Processing is an informatical and systemic process.\nAccounting Employee handles Payment Processing.\nPayment Processing requires ACME Financial Accounting.\nPayment Processing changes Invoice from approved to closed.\n\nWait, \"Invoice Forwarding\" - does it change the state of Invoice? The text says \"checks... notes\". Maybe it changes to 'checked'? But not in text. I'll stick with just yielding Docket.\nAlso, \"Cost Center Reviewing\" requires Internal Mail? Yes, \"go to internal mail\".\n\"Clarification Handling\" - \"consults... by telephone or e-mail\". So `requires Telephone and E-mail`. Or `at least one of`? Text says \"by telephone or e-mail again\". So `at least one of`.\nTemplate: `P requires at least one of O1 and O2.`\nSo: `Clarification Handling requires at least one of Telephone and E-mail.`\n\nAlso, \"Board Checking\" condition: I used `occurs if Invoice is at state approved`. This is a proxy for the amount condition. It's the best we can do without inventing states.\n\nOne correction: \"Invoice Receiving\" - Secretariat receives paper/fax. Is ACME Financial Accounting required? Text says \"received by Secretariat... forwarded to accounting employee\". The software is used later. Maybe Invoice Receiving doesn't require the software yet? \"In 'ACME Financial Accounting'... she identifies...\". So Software is used in Invoice Forwarding/Checking.\nSo `Invoice Receiving` might not require ACME Financial Accounting. But the text says \"received by Secretariat in the central inbox and forwarded... In 'ACME Financial Accounting'... she identifies\". The receiving step (Secretariat) might be manual. Then forwarding involves the software?\n\"In 'ACME Financial Accounting', a software... she identifies... and creates a new instance\". This is part of Invoice Forwarding/Processing by Accounting Employee.\nSo `Invoice Receiving` (Secretariat) -> no software required? Or maybe \"central inbox\" implies a system? Text says \"paper or fax\". So likely manual. I will remove `requires ACME Financial Accounting` from `Invoice Receiving`.\n\nRevised:\nInvoice Receiving is a physical and systemic process.\nSecretariat handles Invoice Receiving.\nInvoice Receiving changes Invoice from any other state to received.\n\nInvoice Forwarding (Accounting Employee) requires ACME Financial Accounting.\n\nAlso, \"Cost Center Reviewing\" - does it require Internal Mail? Yes.\n\"Commercial Auditing\" - requires Internal Mail? Yes (\"moves back...\").\n\"Board Checking\" - requires Internal Mail? Yes (\"copy... moves back\").\n\nFinal check on states:\nInvoice: received, accurate, rejected, approved, closed.\nDocket: empty, marked, returned. (Text says \"notes his code\", \"returns the copy\". Docket is marked/returned).\n\nOne detail: \"The docket and the copy of the invoice go to the internal mail together\". So Internal Mail is an instrument for Cost Center Reviewing? Yes.\n\"From it [internal mail], the copy... passed on\".\n\nLooks good.\n\n```opl\nACME Financial Accounting is an informatical and systemic object.\nSecretariat is a physical and systemic object.\nAccounting Employee is a physical and systemic object.\nInvoice is a physical and environmental object.\nDocket is a physical and systemic object.\nCost Center Manager is a physical and systemic object.\nCommercial Manager is a physical and systemic object.\nBoard Member is a physical and systemic object.\nInternal Mail is an informatical and systemic object.\nTelephone is a physical and systemic object.\nE-mail is an informatical and systemic object.\n\nInvoice can be received, accurate, rejected, approved or closed.\nState received is initial.\nState closed is final.\nDocket can be empty, marked or returned.\nState empty is initial.\n\nInvoice Receiving is a physical and systemic process.\nSecretariat handles Invoice Receiving.\nInvoice Receiving changes Invoice from any other state to received.\n\nInvoice Forwarding is an informatical and systemic process.\nAccounting Employee handles Invoice Forwarding.\nInvoice Forwarding requires ACME Financial Accounting.\nInvoice Forwarding yields Docket.\n\nCost Center Reviewing is an informatical and systemic process.\nCost Center Manager handles Cost Center Reviewing.\nCost Center Reviewing requires Internal Mail.\nCost Center Reviewing changes Invoice from received to exactly one of accurate or rejected.\n\nClarification Handling is an informatical and systemic process.\nAccounting Employee handles Clarification Handling.\nClarification Handling requires at least one of Telephone and E-mail.\nClarification Handling changes Invoice from rejected to received.\n\nCommercial Auditing is an informatical and systemic process.\nCommercial Manager handles Commercial Auditing.\nCommercial Auditing requires Internal Mail.\nCommercial Auditing changes Invoice from accurate to approved.\n\nBoard Checking is an informatical and systemic process.\nBoard Member handles Board Checking.\nBoard Checking requires Internal Mail.\nBoard Checking occurs if Invoice is at state approved, otherwise Board Checking is skipped.\nBoard Checking affects Invoice.\n\nPayment Processing is an informatical and systemic process.\nAccounting Employee handles Payment Processing.\nPayment Processing requires ACME Financial Accounting.\nPayment Processing changes Invoice from approved to closed.\n```",
+   "opl": "ACME Financial Accounting is an informatical and systemic object.\nSecretariat is a physical and systemic object.\nAccounting Employee is a physical and systemic object.\nInvoice is a physical and environmental object.\nDocket is a physical and systemic object.\nCost Center Manager is a physical and systemic object.\nCommercial Manager is a physical and systemic object.\nBoard Member is a physical and systemic object.\nInternal Mail is an informatical and systemic object.\nTelephone is a physical and systemic object.\nE-mail is an informatical and systemic object.\n\nInvoice can be received, accurate, rejected, approved or closed.\nState received is initial.\nState closed is final.\nDocket can be empty, marked or returned.\nState empty is initial.\n\nInvoice Receiving is a physical and systemic process.\nSecretariat handles Invoice Receiving.\nInvoice Receiving changes Invoice from any other state to received.\n\nInvoice Forwarding is an informatical and systemic process.\nAccounting Employee handles Invoice Forwarding.\nInvoice Forwarding requires ACME Financial Accounting.\nInvoice Forwarding yields Docket.\n\nCost Center Reviewing is an informatical and systemic process.\nCost Center Manager handles Cost Center Reviewing.\nCost Center Reviewing requires Internal Mail.\nCost Center Reviewing changes Invoice from received to exactly one of accurate or rejected.\n\nClarification Handling is an informatical and systemic process.\nAccounting Employee handles Clarification Handling.\nClarification Handling requires at least one of Telephone and E-mail.\nClarification Handling changes Invoice from rejected to received.\n\nCommercial Auditing is an informatical and systemic process.\nCommercial Manager handles Commercial Auditing.\nCommercial Auditing requires Internal Mail.\nCommercial Auditing changes Invoice from accurate to approved.\n\nBoard Checking is an informatical and systemic process.\nBoard Member handles Board Checking.\nBoard Checking requires Internal Mail.\nBoard Checking occurs if Invoice is at state approved, otherwise Board Checking is skipped.\nBoard Checking affects Invoice.\n\nPayment Processing is an informatical and systemic process.\nAccounting Employee handles Payment Processing.\nPayment Processing requires ACME Financial Accounting.\nPayment Processing changes Invoice from approved to closed.",
+   "report": {
+    "sentences": 44,
+    "unreadable": 0,
+    "E": 1,
+    "W": 26,
+    "I": 7,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "ACME Financial Accounting is an informatical and systemic object",
+      "message": "\"ACME Financial Accounting is an informatical and systemic object\" states the default essence of \"ACME Financial Accounting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "ACME Financial Accounting is an informatical and systemic object",
+      "message": "\"ACME Financial Accounting is an informatical and systemic object\" states the default affiliation of \"ACME Financial Accounting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Secretariat is a physical and systemic object",
+      "message": "\"Secretariat is a physical and systemic object\" states the default affiliation of \"Secretariat\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Accounting Employee is a physical and systemic object",
+      "message": "\"Accounting Employee is a physical and systemic object\" states the default affiliation of \"Accounting Employee\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 5,
+      "column": 1,
+      "sentence": "Docket is a physical and systemic object",
+      "message": "\"Docket is a physical and systemic object\" states the default affiliation of \"Docket\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Cost Center Manager is a physical and systemic object",
+      "message": "\"Cost Center Manager is a physical and systemic object\" states the default affiliation of \"Cost Center Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Commercial Manager is a physical and systemic object",
+      "message": "\"Commercial Manager is a physical and systemic object\" states the default affiliation of \"Commercial Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Board Member is a physical and systemic object",
+      "message": "\"Board Member is a physical and systemic object\" states the default affiliation of \"Board Member\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Internal Mail is an informatical and systemic object",
+      "message": "\"Internal Mail is an informatical and systemic object\" states the default essence of \"Internal Mail\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Internal Mail is an informatical and systemic object",
+      "message": "\"Internal Mail is an informatical and systemic object\" states the default affiliation of \"Internal Mail\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Telephone is a physical and systemic object",
+      "message": "\"Telephone is a physical and systemic object\" states the default affiliation of \"Telephone\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "E-mail is an informatical and systemic object",
+      "message": "\"E-mail is an informatical and systemic object\" states the default essence of \"E-mail\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "E-mail is an informatical and systemic object",
+      "message": "\"E-mail is an informatical and systemic object\" states the default affiliation of \"E-mail\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 14,
+      "column": 1,
+      "sentence": "State received is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 15,
+      "column": 1,
+      "sentence": "State closed is final",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 17,
+      "column": 1,
+      "sentence": "State empty is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 19,
+      "column": 1,
+      "sentence": "Invoice Receiving is a physical and systemic process",
+      "message": "\"Invoice Receiving is a physical and systemic process\" states the default affiliation of \"Invoice Receiving\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 21,
+      "column": 1,
+      "sentence": "Invoice Receiving changes Invoice from any other state to received",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 23,
+      "column": 1,
+      "sentence": "Invoice Forwarding is an informatical and systemic process",
+      "message": "\"Invoice Forwarding is an informatical and systemic process\" states the default essence of \"Invoice Forwarding\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 23,
+      "column": 1,
+      "sentence": "Invoice Forwarding is an informatical and systemic process",
+      "message": "\"Invoice Forwarding is an informatical and systemic process\" states the default affiliation of \"Invoice Forwarding\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 28,
+      "column": 1,
+      "sentence": "Cost Center Reviewing is an informatical and systemic process",
+      "message": "\"Cost Center Reviewing is an informatical and systemic process\" states the default essence of \"Cost Center Reviewing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 28,
+      "column": 1,
+      "sentence": "Cost Center Reviewing is an informatical and systemic process",
+      "message": "\"Cost Center Reviewing is an informatical and systemic process\" states the default affiliation of \"Cost Center Reviewing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 33,
+      "column": 1,
+      "sentence": "Clarification Handling is an informatical and systemic process",
+      "message": "\"Clarification Handling is an informatical and systemic process\" states the default essence of \"Clarification Handling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 33,
+      "column": 1,
+      "sentence": "Clarification Handling is an informatical and systemic process",
+      "message": "\"Clarification Handling is an informatical and systemic process\" states the default affiliation of \"Clarification Handling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 38,
+      "column": 1,
+      "sentence": "Commercial Auditing is an informatical and systemic process",
+      "message": "\"Commercial Auditing is an informatical and systemic process\" states the default essence of \"Commercial Auditing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 38,
+      "column": 1,
+      "sentence": "Commercial Auditing is an informatical and systemic process",
+      "message": "\"Commercial Auditing is an informatical and systemic process\" states the default affiliation of \"Commercial Auditing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 43,
+      "column": 1,
+      "sentence": "Board Checking is an informatical and systemic process",
+      "message": "\"Board Checking is an informatical and systemic process\" states the default essence of \"Board Checking\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 43,
+      "column": 1,
+      "sentence": "Board Checking is an informatical and systemic process",
+      "message": "\"Board Checking is an informatical and systemic process\" states the default affiliation of \"Board Checking\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 46,
+      "column": 1,
+      "sentence": "Board Checking occurs if Invoice is at state approved, otherwise Board Checking is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 47,
+      "column": 1,
+      "sentence": "Board Checking affects Invoice",
+      "message": "\"Invoice\" is linked to \"Board Checking\" twice (instrument in line 46, effect in line 47); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only affects it: \"Board Checking affects Invoice.\" (with \"changes ... from ... to ...\" only between declared states of the object)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 49,
+      "column": 1,
+      "sentence": "Payment Processing is an informatical and systemic process",
+      "message": "\"Payment Processing is an informatical and systemic process\" states the default essence of \"Payment Processing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 49,
+      "column": 1,
+      "sentence": "Payment Processing is an informatical and systemic process",
+      "message": "\"Payment Processing is an informatical and systemic process\" states the default affiliation of \"Payment Processing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 35.3,
+   "usage": {
+    "input": 10528,
+    "output": 442,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "ACME Financial Accounting is an informatical and systemic object.\nSecretariat is a physical and systemic object.\nAccounting Employee is a physical and systemic object.\nInvoice is a physical and environmental object.\nDocket is a physical and systemic object.\nCost Center Manager is a physical and systemic object.\nCommercial Manager is a physical and systemic object.\nBoard Member is a physical and systemic object.\nInternal Mail is an informatical and systemic object.\nTelephone is a physical and systemic object.\nE-mail is an informatical and systemic object.\n\nInvoice can be accurate, approved, closed, received or rejected.\nState received is initial.\nState closed is final.\nDocket can be empty, marked or returned.\nState empty is initial.\n\nInvoice Receiving is a physical and systemic process.\nSecretariat handles Invoice Receiving.\nInvoice Receiving changes Invoice from any other state to received.\n\nInvoice Forwarding is an informatical and systemic process.\nAccounting Employee handles Invoice Forwarding.\nInvoice Forwarding requires ACME Financial Accounting.\nInvoice Forwarding yields Docket.\n\nCost Center Reviewing is an informatical and systemic process.\nCost Center Manager handles Cost Center Reviewing.\nCost Center Reviewing requires Internal Mail.\nCost Center Reviewing changes Invoice from received to exactly one of accurate or rejected.\n\nClarification Handling is an informatical and systemic process.\nAccounting Employee handles Clarification Handling.\nClarification Handling requires at least one of Telephone and E-mail.\nClarification Handling changes Invoice from rejected to received.\n\nCommercial Auditing is an informatical and systemic process.\nCommercial Manager handles Commercial Auditing.\nCommercial Auditing requires Internal Mail.\nCommercial Auditing changes Invoice from accurate to approved.\n\nBoard Checking is an informatical and systemic process.\nBoard Member handles Board Checking.\nBoard Checking occurs if Invoice is at state approved, otherwise Board Checking is skipped.\nBoard Checking affects Invoice.\n\nPayment Processing is an informatical and systemic process.\nAccounting Employee handles Payment Processing.\nPayment Processing requires ACME Financial Accounting.\nPayment Processing changes Invoice from approved to closed.",
+   "opl": "ACME Financial Accounting is an informatical and systemic object.\nSecretariat is a physical and systemic object.\nAccounting Employee is a physical and systemic object.\nInvoice is a physical and environmental object.\nDocket is a physical and systemic object.\nCost Center Manager is a physical and systemic object.\nCommercial Manager is a physical and systemic object.\nBoard Member is a physical and systemic object.\nInternal Mail is an informatical and systemic object.\nTelephone is a physical and systemic object.\nE-mail is an informatical and systemic object.\n\nInvoice can be accurate, approved, closed, received or rejected.\nState received is initial.\nState closed is final.\nDocket can be empty, marked or returned.\nState empty is initial.\n\nInvoice Receiving is a physical and systemic process.\nSecretariat handles Invoice Receiving.\nInvoice Receiving changes Invoice from any other state to received.\n\nInvoice Forwarding is an informatical and systemic process.\nAccounting Employee handles Invoice Forwarding.\nInvoice Forwarding requires ACME Financial Accounting.\nInvoice Forwarding yields Docket.\n\nCost Center Reviewing is an informatical and systemic process.\nCost Center Manager handles Cost Center Reviewing.\nCost Center Reviewing requires Internal Mail.\nCost Center Reviewing changes Invoice from received to exactly one of accurate or rejected.\n\nClarification Handling is an informatical and systemic process.\nAccounting Employee handles Clarification Handling.\nClarification Handling requires at least one of Telephone and E-mail.\nClarification Handling changes Invoice from rejected to received.\n\nCommercial Auditing is an informatical and systemic process.\nCommercial Manager handles Commercial Auditing.\nCommercial Auditing requires Internal Mail.\nCommercial Auditing changes Invoice from accurate to approved.\n\nBoard Checking is an informatical and systemic process.\nBoard Member handles Board Checking.\nBoard Checking occurs if Invoice is at state approved, otherwise Board Checking is skipped.\nBoard Checking affects Invoice.\n\nPayment Processing is an informatical and systemic process.\nAccounting Employee handles Payment Processing.\nPayment Processing requires ACME Financial Accounting.\nPayment Processing changes Invoice from approved to closed.",
+   "report": {
+    "sentences": 43,
+    "unreadable": 0,
+    "E": 1,
+    "W": 26,
+    "I": 7,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "ACME Financial Accounting is an informatical and systemic object",
+      "message": "\"ACME Financial Accounting is an informatical and systemic object\" states the default essence of \"ACME Financial Accounting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "ACME Financial Accounting is an informatical and systemic object",
+      "message": "\"ACME Financial Accounting is an informatical and systemic object\" states the default affiliation of \"ACME Financial Accounting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Secretariat is a physical and systemic object",
+      "message": "\"Secretariat is a physical and systemic object\" states the default affiliation of \"Secretariat\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Accounting Employee is a physical and systemic object",
+      "message": "\"Accounting Employee is a physical and systemic object\" states the default affiliation of \"Accounting Employee\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 5,
+      "column": 1,
+      "sentence": "Docket is a physical and systemic object",
+      "message": "\"Docket is a physical and systemic object\" states the default affiliation of \"Docket\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Cost Center Manager is a physical and systemic object",
+      "message": "\"Cost Center Manager is a physical and systemic object\" states the default affiliation of \"Cost Center Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Commercial Manager is a physical and systemic object",
+      "message": "\"Commercial Manager is a physical and systemic object\" states the default affiliation of \"Commercial Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Board Member is a physical and systemic object",
+      "message": "\"Board Member is a physical and systemic object\" states the default affiliation of \"Board Member\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Internal Mail is an informatical and systemic object",
+      "message": "\"Internal Mail is an informatical and systemic object\" states the default essence of \"Internal Mail\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Internal Mail is an informatical and systemic object",
+      "message": "\"Internal Mail is an informatical and systemic object\" states the default affiliation of \"Internal Mail\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Telephone is a physical and systemic object",
+      "message": "\"Telephone is a physical and systemic object\" states the default affiliation of \"Telephone\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "E-mail is an informatical and systemic object",
+      "message": "\"E-mail is an informatical and systemic object\" states the default essence of \"E-mail\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "E-mail is an informatical and systemic object",
+      "message": "\"E-mail is an informatical and systemic object\" states the default affiliation of \"E-mail\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 14,
+      "column": 1,
+      "sentence": "State received is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 15,
+      "column": 1,
+      "sentence": "State closed is final",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 17,
+      "column": 1,
+      "sentence": "State empty is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 19,
+      "column": 1,
+      "sentence": "Invoice Receiving is a physical and systemic process",
+      "message": "\"Invoice Receiving is a physical and systemic process\" states the default affiliation of \"Invoice Receiving\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 21,
+      "column": 1,
+      "sentence": "Invoice Receiving changes Invoice from any other state to received",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 23,
+      "column": 1,
+      "sentence": "Invoice Forwarding is an informatical and systemic process",
+      "message": "\"Invoice Forwarding is an informatical and systemic process\" states the default essence of \"Invoice Forwarding\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 23,
+      "column": 1,
+      "sentence": "Invoice Forwarding is an informatical and systemic process",
+      "message": "\"Invoice Forwarding is an informatical and systemic process\" states the default affiliation of \"Invoice Forwarding\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 28,
+      "column": 1,
+      "sentence": "Cost Center Reviewing is an informatical and systemic process",
+      "message": "\"Cost Center Reviewing is an informatical and systemic process\" states the default essence of \"Cost Center Reviewing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 28,
+      "column": 1,
+      "sentence": "Cost Center Reviewing is an informatical and systemic process",
+      "message": "\"Cost Center Reviewing is an informatical and systemic process\" states the default affiliation of \"Cost Center Reviewing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 33,
+      "column": 1,
+      "sentence": "Clarification Handling is an informatical and systemic process",
+      "message": "\"Clarification Handling is an informatical and systemic process\" states the default essence of \"Clarification Handling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 33,
+      "column": 1,
+      "sentence": "Clarification Handling is an informatical and systemic process",
+      "message": "\"Clarification Handling is an informatical and systemic process\" states the default affiliation of \"Clarification Handling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 38,
+      "column": 1,
+      "sentence": "Commercial Auditing is an informatical and systemic process",
+      "message": "\"Commercial Auditing is an informatical and systemic process\" states the default essence of \"Commercial Auditing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 38,
+      "column": 1,
+      "sentence": "Commercial Auditing is an informatical and systemic process",
+      "message": "\"Commercial Auditing is an informatical and systemic process\" states the default affiliation of \"Commercial Auditing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 43,
+      "column": 1,
+      "sentence": "Board Checking is an informatical and systemic process",
+      "message": "\"Board Checking is an informatical and systemic process\" states the default essence of \"Board Checking\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 43,
+      "column": 1,
+      "sentence": "Board Checking is an informatical and systemic process",
+      "message": "\"Board Checking is an informatical and systemic process\" states the default affiliation of \"Board Checking\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 45,
+      "column": 1,
+      "sentence": "Board Checking occurs if Invoice is at state approved, otherwise Board Checking is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 46,
+      "column": 1,
+      "sentence": "Board Checking affects Invoice",
+      "message": "\"Invoice\" is linked to \"Board Checking\" twice (instrument in line 45, effect in line 46); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only affects it: \"Board Checking affects Invoice.\" (with \"changes ... from ... to ...\" only between declared states of the object)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 48,
+      "column": 1,
+      "sentence": "Payment Processing is an informatical and systemic process",
+      "message": "\"Payment Processing is an informatical and systemic process\" states the default essence of \"Payment Processing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 48,
+      "column": 1,
+      "sentence": "Payment Processing is an informatical and systemic process",
+      "message": "\"Payment Processing is an informatical and systemic process\" states the default affiliation of \"Payment Processing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "kind": "repair",
+   "seconds": 35.2,
+   "usage": {
+    "input": 10521,
+    "output": 442,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "ACME Financial Accounting is an informatical and systemic object.\nSecretariat is a physical and systemic object.\nAccounting Employee is a physical and systemic object.\nInvoice is a physical and environmental object.\nDocket is a physical and systemic object.\nCost Center Manager is a physical and systemic object.\nCommercial Manager is a physical and systemic object.\nBoard Member is a physical and systemic object.\nInternal Mail is an informatical and systemic object.\nTelephone is a physical and systemic object.\nE-mail is an informatical and systemic object.\n\nInvoice can be accurate, approved, closed, received or rejected.\nState received is initial.\nState closed is final.\nDocket can be empty, marked or returned.\nState empty is initial.\n\nInvoice Receiving is a physical and systemic process.\nSecretariat handles Invoice Receiving.\nInvoice Receiving changes Invoice from any other state to received.\n\nInvoice Forwarding is an informatical and systemic process.\nAccounting Employee handles Invoice Forwarding.\nInvoice Forwarding requires ACME Financial Accounting.\nInvoice Forwarding yields Docket.\n\nCost Center Reviewing is an informatical and systemic process.\nCost Center Manager handles Cost Center Reviewing.\nCost Center Reviewing requires Internal Mail.\nCost Center Reviewing changes Invoice from received to exactly one of accurate or rejected.\n\nClarification Handling is an informatical and systemic process.\nAccounting Employee handles Clarification Handling.\nClarification Handling requires at least one of Telephone and E-mail.\nClarification Handling changes Invoice from rejected to received.\n\nCommercial Auditing is an informatical and systemic process.\nCommercial Manager handles Commercial Auditing.\nCommercial Auditing requires Internal Mail.\nCommercial Auditing changes Invoice from accurate to approved.\n\nBoard Checking is an informatical and systemic process.\nBoard Member handles Board Checking.\nBoard Checking occurs if Invoice is at state approved, otherwise Board Checking is skipped.\nBoard Checking affects Invoice.\n\nPayment Processing is an informatical and systemic process.\nAccounting Employee handles Payment Processing.\nPayment Processing requires ACME Financial Accounting.\nPayment Processing changes Invoice from approved to closed.",
+   "opl": "ACME Financial Accounting is an informatical and systemic object.\nSecretariat is a physical and systemic object.\nAccounting Employee is a physical and systemic object.\nInvoice is a physical and environmental object.\nDocket is a physical and systemic object.\nCost Center Manager is a physical and systemic object.\nCommercial Manager is a physical and systemic object.\nBoard Member is a physical and systemic object.\nInternal Mail is an informatical and systemic object.\nTelephone is a physical and systemic object.\nE-mail is an informatical and systemic object.\n\nInvoice can be accurate, approved, closed, received or rejected.\nState received is initial.\nState closed is final.\nDocket can be empty, marked or returned.\nState empty is initial.\n\nInvoice Receiving is a physical and systemic process.\nSecretariat handles Invoice Receiving.\nInvoice Receiving changes Invoice from any other state to received.\n\nInvoice Forwarding is an informatical and systemic process.\nAccounting Employee handles Invoice Forwarding.\nInvoice Forwarding requires ACME Financial Accounting.\nInvoice Forwarding yields Docket.\n\nCost Center Reviewing is an informatical and systemic process.\nCost Center Manager handles Cost Center Reviewing.\nCost Center Reviewing requires Internal Mail.\nCost Center Reviewing changes Invoice from received to exactly one of accurate or rejected.\n\nClarification Handling is an informatical and systemic process.\nAccounting Employee handles Clarification Handling.\nClarification Handling requires at least one of Telephone and E-mail.\nClarification Handling changes Invoice from rejected to received.\n\nCommercial Auditing is an informatical and systemic process.\nCommercial Manager handles Commercial Auditing.\nCommercial Auditing requires Internal Mail.\nCommercial Auditing changes Invoice from accurate to approved.\n\nBoard Checking is an informatical and systemic process.\nBoard Member handles Board Checking.\nBoard Checking occurs if Invoice is at state approved, otherwise Board Checking is skipped.\nBoard Checking affects Invoice.\n\nPayment Processing is an informatical and systemic process.\nAccounting Employee handles Payment Processing.\nPayment Processing requires ACME Financial Accounting.\nPayment Processing changes Invoice from approved to closed.",
+   "report": {
+    "sentences": 43,
+    "unreadable": 0,
+    "E": 1,
+    "W": 26,
+    "I": 7,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "ACME Financial Accounting is an informatical and systemic object",
+      "message": "\"ACME Financial Accounting is an informatical and systemic object\" states the default essence of \"ACME Financial Accounting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "ACME Financial Accounting is an informatical and systemic object",
+      "message": "\"ACME Financial Accounting is an informatical and systemic object\" states the default affiliation of \"ACME Financial Accounting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Secretariat is a physical and systemic object",
+      "message": "\"Secretariat is a physical and systemic object\" states the default affiliation of \"Secretariat\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Accounting Employee is a physical and systemic object",
+      "message": "\"Accounting Employee is a physical and systemic object\" states the default affiliation of \"Accounting Employee\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 5,
+      "column": 1,
+      "sentence": "Docket is a physical and systemic object",
+      "message": "\"Docket is a physical and systemic object\" states the default affiliation of \"Docket\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Cost Center Manager is a physical and systemic object",
+      "message": "\"Cost Center Manager is a physical and systemic object\" states the default affiliation of \"Cost Center Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Commercial Manager is a physical and systemic object",
+      "message": "\"Commercial Manager is a physical and systemic object\" states the default affiliation of \"Commercial Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Board Member is a physical and systemic object",
+      "message": "\"Board Member is a physical and systemic object\" states the default affiliation of \"Board Member\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Internal Mail is an informatical and systemic object",
+      "message": "\"Internal Mail is an informatical and systemic object\" states the default essence of \"Internal Mail\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Internal Mail is an informatical and systemic object",
+      "message": "\"Internal Mail is an informatical and systemic object\" states the default affiliation of \"Internal Mail\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Telephone is a physical and systemic object",
+      "message": "\"Telephone is a physical and systemic object\" states the default affiliation of \"Telephone\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "E-mail is an informatical and systemic object",
+      "message": "\"E-mail is an informatical and systemic object\" states the default essence of \"E-mail\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "E-mail is an informatical and systemic object",
+      "message": "\"E-mail is an informatical and systemic object\" states the default affiliation of \"E-mail\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 14,
+      "column": 1,
+      "sentence": "State received is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 15,
+      "column": 1,
+      "sentence": "State closed is final",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 17,
+      "column": 1,
+      "sentence": "State empty is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 19,
+      "column": 1,
+      "sentence": "Invoice Receiving is a physical and systemic process",
+      "message": "\"Invoice Receiving is a physical and systemic process\" states the default affiliation of \"Invoice Receiving\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 21,
+      "column": 1,
+      "sentence": "Invoice Receiving changes Invoice from any other state to received",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 23,
+      "column": 1,
+      "sentence": "Invoice Forwarding is an informatical and systemic process",
+      "message": "\"Invoice Forwarding is an informatical and systemic process\" states the default essence of \"Invoice Forwarding\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 23,
+      "column": 1,
+      "sentence": "Invoice Forwarding is an informatical and systemic process",
+      "message": "\"Invoice Forwarding is an informatical and systemic process\" states the default affiliation of \"Invoice Forwarding\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 28,
+      "column": 1,
+      "sentence": "Cost Center Reviewing is an informatical and systemic process",
+      "message": "\"Cost Center Reviewing is an informatical and systemic process\" states the default essence of \"Cost Center Reviewing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 28,
+      "column": 1,
+      "sentence": "Cost Center Reviewing is an informatical and systemic process",
+      "message": "\"Cost Center Reviewing is an informatical and systemic process\" states the default affiliation of \"Cost Center Reviewing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 33,
+      "column": 1,
+      "sentence": "Clarification Handling is an informatical and systemic process",
+      "message": "\"Clarification Handling is an informatical and systemic process\" states the default essence of \"Clarification Handling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 33,
+      "column": 1,
+      "sentence": "Clarification Handling is an informatical and systemic process",
+      "message": "\"Clarification Handling is an informatical and systemic process\" states the default affiliation of \"Clarification Handling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 38,
+      "column": 1,
+      "sentence": "Commercial Auditing is an informatical and systemic process",
+      "message": "\"Commercial Auditing is an informatical and systemic process\" states the default essence of \"Commercial Auditing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 38,
+      "column": 1,
+      "sentence": "Commercial Auditing is an informatical and systemic process",
+      "message": "\"Commercial Auditing is an informatical and systemic process\" states the default affiliation of \"Commercial Auditing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 43,
+      "column": 1,
+      "sentence": "Board Checking is an informatical and systemic process",
+      "message": "\"Board Checking is an informatical and systemic process\" states the default essence of \"Board Checking\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 43,
+      "column": 1,
+      "sentence": "Board Checking is an informatical and systemic process",
+      "message": "\"Board Checking is an informatical and systemic process\" states the default affiliation of \"Board Checking\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 45,
+      "column": 1,
+      "sentence": "Board Checking occurs if Invoice is at state approved, otherwise Board Checking is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 46,
+      "column": 1,
+      "sentence": "Board Checking affects Invoice",
+      "message": "\"Invoice\" is linked to \"Board Checking\" twice (instrument in line 45, effect in line 46); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only affects it: \"Board Checking affects Invoice.\" (with \"changes ... from ... to ...\" only between declared states of the object)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 48,
+      "column": 1,
+      "sentence": "Payment Processing is an informatical and systemic process",
+      "message": "\"Payment Processing is an informatical and systemic process\" states the default essence of \"Payment Processing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 48,
+      "column": 1,
+      "sentence": "Payment Processing is an informatical and systemic process",
+      "message": "\"Payment Processing is an informatical and systemic process\" states the default affiliation of \"Payment Processing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "kind": "repair",
+   "seconds": 33.6,
+   "usage": {
+    "input": 10521,
+    "output": 442,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "ACME Financial Accounting is an informatical and systemic object.\nSecretariat is a physical and systemic object.\nAccounting Employee is a physical and systemic object.\nInvoice is a physical and environmental object.\nDocket is a physical and systemic object.\nCost Center Manager is a physical and systemic object.\nCommercial Manager is a physical and systemic object.\nBoard Member is a physical and systemic object.\nInternal Mail is an informatical and systemic object.\nTelephone is a physical and systemic object.\nE-mail is an informatical and systemic object.\n\nInvoice can be accurate, approved, closed, received or rejected.\nState received is initial.\nState closed is final.\nDocket can be empty, marked or returned.\nState empty is initial.\n\nInvoice Receiving is a physical and systemic process.\nSecretariat handles Invoice Receiving.\nInvoice Receiving changes Invoice from any other state to received.\n\nInvoice Forwarding is an informatical and systemic process.\nAccounting Employee handles Invoice Forwarding.\nInvoice Forwarding requires ACME Financial Accounting.\nInvoice Forwarding yields Docket.\n\nCost Center Reviewing is an informatical and systemic process.\nCost Center Manager handles Cost Center Reviewing.\nCost Center Reviewing requires Internal Mail.\nCost Center Reviewing changes Invoice from received to exactly one of accurate or rejected.\n\nClarification Handling is an informatical and systemic process.\nAccounting Employee handles Clarification Handling.\nClarification Handling requires at least one of Telephone and E-mail.\nClarification Handling changes Invoice from rejected to received.\n\nCommercial Auditing is an informatical and systemic process.\nCommercial Manager handles Commercial Auditing.\nCommercial Auditing requires Internal Mail.\nCommercial Auditing changes Invoice from accurate to approved.\n\nBoard Checking is an informatical and systemic process.\nBoard Member handles Board Checking.\nBoard Checking occurs if Invoice is at state approved, otherwise Board Checking is skipped.\nBoard Checking affects Invoice.\n\nPayment Processing is an informatical and systemic process.\nAccounting Employee handles Payment Processing.\nPayment Processing requires ACME Financial Accounting.\nPayment Processing changes Invoice from approved to closed.",
+   "opl": "ACME Financial Accounting is an informatical and systemic object.\nSecretariat is a physical and systemic object.\nAccounting Employee is a physical and systemic object.\nInvoice is a physical and environmental object.\nDocket is a physical and systemic object.\nCost Center Manager is a physical and systemic object.\nCommercial Manager is a physical and systemic object.\nBoard Member is a physical and systemic object.\nInternal Mail is an informatical and systemic object.\nTelephone is a physical and systemic object.\nE-mail is an informatical and systemic object.\n\nInvoice can be accurate, approved, closed, received or rejected.\nState received is initial.\nState closed is final.\nDocket can be empty, marked or returned.\nState empty is initial.\n\nInvoice Receiving is a physical and systemic process.\nSecretariat handles Invoice Receiving.\nInvoice Receiving changes Invoice from any other state to received.\n\nInvoice Forwarding is an informatical and systemic process.\nAccounting Employee handles Invoice Forwarding.\nInvoice Forwarding requires ACME Financial Accounting.\nInvoice Forwarding yields Docket.\n\nCost Center Reviewing is an informatical and systemic process.\nCost Center Manager handles Cost Center Reviewing.\nCost Center Reviewing requires Internal Mail.\nCost Center Reviewing changes Invoice from received to exactly one of accurate or rejected.\n\nClarification Handling is an informatical and systemic process.\nAccounting Employee handles Clarification Handling.\nClarification Handling requires at least one of Telephone and E-mail.\nClarification Handling changes Invoice from rejected to received.\n\nCommercial Auditing is an informatical and systemic process.\nCommercial Manager handles Commercial Auditing.\nCommercial Auditing requires Internal Mail.\nCommercial Auditing changes Invoice from accurate to approved.\n\nBoard Checking is an informatical and systemic process.\nBoard Member handles Board Checking.\nBoard Checking occurs if Invoice is at state approved, otherwise Board Checking is skipped.\nBoard Checking affects Invoice.\n\nPayment Processing is an informatical and systemic process.\nAccounting Employee handles Payment Processing.\nPayment Processing requires ACME Financial Accounting.\nPayment Processing changes Invoice from approved to closed.",
+   "report": {
+    "sentences": 43,
+    "unreadable": 0,
+    "E": 1,
+    "W": 26,
+    "I": 7,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "ACME Financial Accounting is an informatical and systemic object",
+      "message": "\"ACME Financial Accounting is an informatical and systemic object\" states the default essence of \"ACME Financial Accounting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "ACME Financial Accounting is an informatical and systemic object",
+      "message": "\"ACME Financial Accounting is an informatical and systemic object\" states the default affiliation of \"ACME Financial Accounting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Secretariat is a physical and systemic object",
+      "message": "\"Secretariat is a physical and systemic object\" states the default affiliation of \"Secretariat\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Accounting Employee is a physical and systemic object",
+      "message": "\"Accounting Employee is a physical and systemic object\" states the default affiliation of \"Accounting Employee\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 5,
+      "column": 1,
+      "sentence": "Docket is a physical and systemic object",
+      "message": "\"Docket is a physical and systemic object\" states the default affiliation of \"Docket\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Cost Center Manager is a physical and systemic object",
+      "message": "\"Cost Center Manager is a physical and systemic object\" states the default affiliation of \"Cost Center Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Commercial Manager is a physical and systemic object",
+      "message": "\"Commercial Manager is a physical and systemic object\" states the default affiliation of \"Commercial Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Board Member is a physical and systemic object",
+      "message": "\"Board Member is a physical and systemic object\" states the default affiliation of \"Board Member\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Internal Mail is an informatical and systemic object",
+      "message": "\"Internal Mail is an informatical and systemic object\" states the default essence of \"Internal Mail\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Internal Mail is an informatical and systemic object",
+      "message": "\"Internal Mail is an informatical and systemic object\" states the default affiliation of \"Internal Mail\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Telephone is a physical and systemic object",
+      "message": "\"Telephone is a physical and systemic object\" states the default affiliation of \"Telephone\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "E-mail is an informatical and systemic object",
+      "message": "\"E-mail is an informatical and systemic object\" states the default essence of \"E-mail\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "E-mail is an informatical and systemic object",
+      "message": "\"E-mail is an informatical and systemic object\" states the default affiliation of \"E-mail\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 14,
+      "column": 1,
+      "sentence": "State received is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 15,
+      "column": 1,
+      "sentence": "State closed is final",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 17,
+      "column": 1,
+      "sentence": "State empty is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 19,
+      "column": 1,
+      "sentence": "Invoice Receiving is a physical and systemic process",
+      "message": "\"Invoice Receiving is a physical and systemic process\" states the default affiliation of \"Invoice Receiving\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 21,
+      "column": 1,
+      "sentence": "Invoice Receiving changes Invoice from any other state to received",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 23,
+      "column": 1,
+      "sentence": "Invoice Forwarding is an informatical and systemic process",
+      "message": "\"Invoice Forwarding is an informatical and systemic process\" states the default essence of \"Invoice Forwarding\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 23,
+      "column": 1,
+      "sentence": "Invoice Forwarding is an informatical and systemic process",
+      "message": "\"Invoice Forwarding is an informatical and systemic process\" states the default affiliation of \"Invoice Forwarding\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 28,
+      "column": 1,
+      "sentence": "Cost Center Reviewing is an informatical and systemic process",
+      "message": "\"Cost Center Reviewing is an informatical and systemic process\" states the default essence of \"Cost Center Reviewing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 28,
+      "column": 1,
+      "sentence": "Cost Center Reviewing is an informatical and systemic process",
+      "message": "\"Cost Center Reviewing is an informatical and systemic process\" states the default affiliation of \"Cost Center Reviewing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 33,
+      "column": 1,
+      "sentence": "Clarification Handling is an informatical and systemic process",
+      "message": "\"Clarification Handling is an informatical and systemic process\" states the default essence of \"Clarification Handling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 33,
+      "column": 1,
+      "sentence": "Clarification Handling is an informatical and systemic process",
+      "message": "\"Clarification Handling is an informatical and systemic process\" states the default affiliation of \"Clarification Handling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 38,
+      "column": 1,
+      "sentence": "Commercial Auditing is an informatical and systemic process",
+      "message": "\"Commercial Auditing is an informatical and systemic process\" states the default essence of \"Commercial Auditing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 38,
+      "column": 1,
+      "sentence": "Commercial Auditing is an informatical and systemic process",
+      "message": "\"Commercial Auditing is an informatical and systemic process\" states the default affiliation of \"Commercial Auditing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 43,
+      "column": 1,
+      "sentence": "Board Checking is an informatical and systemic process",
+      "message": "\"Board Checking is an informatical and systemic process\" states the default essence of \"Board Checking\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 43,
+      "column": 1,
+      "sentence": "Board Checking is an informatical and systemic process",
+      "message": "\"Board Checking is an informatical and systemic process\" states the default affiliation of \"Board Checking\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 45,
+      "column": 1,
+      "sentence": "Board Checking occurs if Invoice is at state approved, otherwise Board Checking is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 46,
+      "column": 1,
+      "sentence": "Board Checking affects Invoice",
+      "message": "\"Invoice\" is linked to \"Board Checking\" twice (instrument in line 45, effect in line 46); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only affects it: \"Board Checking affects Invoice.\" (with \"changes ... from ... to ...\" only between declared states of the object)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 48,
+      "column": 1,
+      "sentence": "Payment Processing is an informatical and systemic process",
+      "message": "\"Payment Processing is an informatical and systemic process\" states the default essence of \"Payment Processing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 48,
+      "column": 1,
+      "sentence": "Payment Processing is an informatical and systemic process",
+      "message": "\"Payment Processing is an informatical and systemic process\" states the default affiliation of \"Payment Processing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "kind": "repair",
+   "seconds": 33.6,
+   "usage": {
+    "input": 10521,
+    "output": 442,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "ACME Financial Accounting is an informatical and systemic object.\nSecretariat is a physical and systemic object.\nAccounting Employee is a physical and systemic object.\nInvoice is a physical and environmental object.\nDocket is a physical and systemic object.\nCost Center Manager is a physical and systemic object.\nCommercial Manager is a physical and systemic object.\nBoard Member is a physical and systemic object.\nInternal Mail is an informatical and systemic object.\nTelephone is a physical and systemic object.\nE-mail is an informatical and systemic object.\n\nInvoice can be accurate, approved, closed, received or rejected.\nState received is initial.\nState closed is final.\nDocket can be empty, marked or returned.\nState empty is initial.\n\nInvoice Receiving is a physical and systemic process.\nSecretariat handles Invoice Receiving.\nInvoice Receiving changes Invoice from any other state to received.\n\nInvoice Forwarding is an informatical and systemic process.\nAccounting Employee handles Invoice Forwarding.\nInvoice Forwarding requires ACME Financial Accounting.\nInvoice Forwarding yields Docket.\n\nCost Center Reviewing is an informatical and systemic process.\nCost Center Manager handles Cost Center Reviewing.\nCost Center Reviewing requires Internal Mail.\nCost Center Reviewing changes Invoice from received to exactly one of accurate or rejected.\n\nClarification Handling is an informatical and systemic process.\nAccounting Employee handles Clarification Handling.\nClarification Handling requires at least one of Telephone and E-mail.\nClarification Handling changes Invoice from rejected to received.\n\nCommercial Auditing is an informatical and systemic process.\nCommercial Manager handles Commercial Auditing.\nCommercial Auditing requires Internal Mail.\nCommercial Auditing changes Invoice from accurate to approved.\n\nBoard Checking is an informatical and systemic process.\nBoard Member handles Board Checking.\nBoard Checking occurs if Invoice is at state approved, otherwise Board Checking is skipped.\nBoard Checking affects Invoice.\n\nPayment Processing is an informatical and systemic process.\nAccounting Employee handles Payment Processing.\nPayment Processing requires ACME Financial Accounting.\nPayment Processing changes Invoice from approved to closed.",
+   "opl": "ACME Financial Accounting is an informatical and systemic object.\nSecretariat is a physical and systemic object.\nAccounting Employee is a physical and systemic object.\nInvoice is a physical and environmental object.\nDocket is a physical and systemic object.\nCost Center Manager is a physical and systemic object.\nCommercial Manager is a physical and systemic object.\nBoard Member is a physical and systemic object.\nInternal Mail is an informatical and systemic object.\nTelephone is a physical and systemic object.\nE-mail is an informatical and systemic object.\n\nInvoice can be accurate, approved, closed, received or rejected.\nState received is initial.\nState closed is final.\nDocket can be empty, marked or returned.\nState empty is initial.\n\nInvoice Receiving is a physical and systemic process.\nSecretariat handles Invoice Receiving.\nInvoice Receiving changes Invoice from any other state to received.\n\nInvoice Forwarding is an informatical and systemic process.\nAccounting Employee handles Invoice Forwarding.\nInvoice Forwarding requires ACME Financial Accounting.\nInvoice Forwarding yields Docket.\n\nCost Center Reviewing is an informatical and systemic process.\nCost Center Manager handles Cost Center Reviewing.\nCost Center Reviewing requires Internal Mail.\nCost Center Reviewing changes Invoice from received to exactly one of accurate or rejected.\n\nClarification Handling is an informatical and systemic process.\nAccounting Employee handles Clarification Handling.\nClarification Handling requires at least one of Telephone and E-mail.\nClarification Handling changes Invoice from rejected to received.\n\nCommercial Auditing is an informatical and systemic process.\nCommercial Manager handles Commercial Auditing.\nCommercial Auditing requires Internal Mail.\nCommercial Auditing changes Invoice from accurate to approved.\n\nBoard Checking is an informatical and systemic process.\nBoard Member handles Board Checking.\nBoard Checking occurs if Invoice is at state approved, otherwise Board Checking is skipped.\nBoard Checking affects Invoice.\n\nPayment Processing is an informatical and systemic process.\nAccounting Employee handles Payment Processing.\nPayment Processing requires ACME Financial Accounting.\nPayment Processing changes Invoice from approved to closed.",
+   "report": {
+    "sentences": 43,
+    "unreadable": 0,
+    "E": 1,
+    "W": 26,
+    "I": 7,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "ACME Financial Accounting is an informatical and systemic object",
+      "message": "\"ACME Financial Accounting is an informatical and systemic object\" states the default essence of \"ACME Financial Accounting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "ACME Financial Accounting is an informatical and systemic object",
+      "message": "\"ACME Financial Accounting is an informatical and systemic object\" states the default affiliation of \"ACME Financial Accounting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Secretariat is a physical and systemic object",
+      "message": "\"Secretariat is a physical and systemic object\" states the default affiliation of \"Secretariat\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Accounting Employee is a physical and systemic object",
+      "message": "\"Accounting Employee is a physical and systemic object\" states the default affiliation of \"Accounting Employee\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 5,
+      "column": 1,
+      "sentence": "Docket is a physical and systemic object",
+      "message": "\"Docket is a physical and systemic object\" states the default affiliation of \"Docket\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Cost Center Manager is a physical and systemic object",
+      "message": "\"Cost Center Manager is a physical and systemic object\" states the default affiliation of \"Cost Center Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Commercial Manager is a physical and systemic object",
+      "message": "\"Commercial Manager is a physical and systemic object\" states the default affiliation of \"Commercial Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Board Member is a physical and systemic object",
+      "message": "\"Board Member is a physical and systemic object\" states the default affiliation of \"Board Member\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Internal Mail is an informatical and systemic object",
+      "message": "\"Internal Mail is an informatical and systemic object\" states the default essence of \"Internal Mail\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Internal Mail is an informatical and systemic object",
+      "message": "\"Internal Mail is an informatical and systemic object\" states the default affiliation of \"Internal Mail\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Telephone is a physical and systemic object",
+      "message": "\"Telephone is a physical and systemic object\" states the default affiliation of \"Telephone\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "E-mail is an informatical and systemic object",
+      "message": "\"E-mail is an informatical and systemic object\" states the default essence of \"E-mail\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "E-mail is an informatical and systemic object",
+      "message": "\"E-mail is an informatical and systemic object\" states the default affiliation of \"E-mail\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 14,
+      "column": 1,
+      "sentence": "State received is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 15,
+      "column": 1,
+      "sentence": "State closed is final",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 17,
+      "column": 1,
+      "sentence": "State empty is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 19,
+      "column": 1,
+      "sentence": "Invoice Receiving is a physical and systemic process",
+      "message": "\"Invoice Receiving is a physical and systemic process\" states the default affiliation of \"Invoice Receiving\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 21,
+      "column": 1,
+      "sentence": "Invoice Receiving changes Invoice from any other state to received",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 23,
+      "column": 1,
+      "sentence": "Invoice Forwarding is an informatical and systemic process",
+      "message": "\"Invoice Forwarding is an informatical and systemic process\" states the default essence of \"Invoice Forwarding\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 23,
+      "column": 1,
+      "sentence": "Invoice Forwarding is an informatical and systemic process",
+      "message": "\"Invoice Forwarding is an informatical and systemic process\" states the default affiliation of \"Invoice Forwarding\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 28,
+      "column": 1,
+      "sentence": "Cost Center Reviewing is an informatical and systemic process",
+      "message": "\"Cost Center Reviewing is an informatical and systemic process\" states the default essence of \"Cost Center Reviewing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 28,
+      "column": 1,
+      "sentence": "Cost Center Reviewing is an informatical and systemic process",
+      "message": "\"Cost Center Reviewing is an informatical and systemic process\" states the default affiliation of \"Cost Center Reviewing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 33,
+      "column": 1,
+      "sentence": "Clarification Handling is an informatical and systemic process",
+      "message": "\"Clarification Handling is an informatical and systemic process\" states the default essence of \"Clarification Handling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 33,
+      "column": 1,
+      "sentence": "Clarification Handling is an informatical and systemic process",
+      "message": "\"Clarification Handling is an informatical and systemic process\" states the default affiliation of \"Clarification Handling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 38,
+      "column": 1,
+      "sentence": "Commercial Auditing is an informatical and systemic process",
+      "message": "\"Commercial Auditing is an informatical and systemic process\" states the default essence of \"Commercial Auditing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 38,
+      "column": 1,
+      "sentence": "Commercial Auditing is an informatical and systemic process",
+      "message": "\"Commercial Auditing is an informatical and systemic process\" states the default affiliation of \"Commercial Auditing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 43,
+      "column": 1,
+      "sentence": "Board Checking is an informatical and systemic process",
+      "message": "\"Board Checking is an informatical and systemic process\" states the default essence of \"Board Checking\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 43,
+      "column": 1,
+      "sentence": "Board Checking is an informatical and systemic process",
+      "message": "\"Board Checking is an informatical and systemic process\" states the default affiliation of \"Board Checking\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 45,
+      "column": 1,
+      "sentence": "Board Checking occurs if Invoice is at state approved, otherwise Board Checking is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 46,
+      "column": 1,
+      "sentence": "Board Checking affects Invoice",
+      "message": "\"Invoice\" is linked to \"Board Checking\" twice (instrument in line 45, effect in line 46); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only affects it: \"Board Checking affects Invoice.\" (with \"changes ... from ... to ...\" only between declared states of the object)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 48,
+      "column": 1,
+      "sentence": "Payment Processing is an informatical and systemic process",
+      "message": "\"Payment Processing is an informatical and systemic process\" states the default essence of \"Payment Processing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 48,
+      "column": 1,
+      "sentence": "Payment Processing is an informatical and systemic process",
+      "message": "\"Payment Processing is an informatical and systemic process\" states the default affiliation of \"Payment Processing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     }
+    ]
+   }
+  }
+ ],
+ "model_file": {
+  "publisher": "unsloth",
+  "key": "qwen3.5-27b",
+  "format": "gguf",
+  "quantization": "Q4_K_M",
+  "size_bytes": 18583752864
+ },
+ "finished": "2026-12-13T03:28:01",
+ "calls_to_pass": null
+}

@@ -1,0 +1,2528 @@
+{
+ "model": "gemma4-e4b-think",
+ "model_id": "google/gemma-4-e4b",
+ "provider": "local",
+ "settings": {
+  "thinking": true
+ },
+ "quant": "Q4_K_M",
+ "load": {
+  "context_length": 32768,
+  "gpu": "auto",
+  "parallel": 1
+ },
+ "style": "bare",
+ "document": "case23",
+ "repetition": 1,
+ "prompt_sha256": "c44e34fab8145604",
+ "validator": "2.0",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "pc1",
+ "started": "2026-12-08T16:48:23",
+ "status": "failed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 38.7,
+   "usage": {
+    "input": 409,
+    "output": 1514,
+    "cached": 0,
+    "reasoning": 1038
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "OBJECT HardwareRequest\nPROPERTY RequestDetails: String\nPROPERTY Status: String\n\nPROCESS BuyNewHardware\nINPUT request_received: HardwareRequest\nOUTPUT hardware_delivered: HardwareRequest\n\nSTART process_buy_new_hardware\n  // Initial Analysis by IT Department\n  analyze_request(self, requesting_employee): AnalyzeITRequest\n  DECISION analyze_result\n    IF analyze_result == DENIED\n      inform_denial(self, employee_email): NotifyEmployeeOfDenial\n      END process_buy_new_hardware // Termination Path A: Denial by IT\n    ELSE IF analyze_result == APPROVED\n      edit_complete(self, it_department): EditAndCompleteRequest\n      // Interaction with Supplier\n      send_price_inquiry(self, supplier_contact): EmailSupplierForPrices\n      receive_supplier_offer(self, offer_details): ReceiveOfferFromSupplier\n\n      // Submission to Management\n      fill_submit_form(self, management_department): SubmitFormToManagement\n      analyze_request(self, management_reviewers): AnalyzeManagementRequest\n      DECISION management_result\n        IF management_result == APPROVED\n          forward_offer(self, financial_department): ForwardOfferToFinance\n\n          // Finance & IT Coordination\n          find_resources(self, finance_department): SecureFinancialResources\n          prepare_send_order(self, it_department): PrepareAndSendOrder\n          receive_hardware(self, item_received: HardwareRequest): ReceiveHardwareItems // Wait for acceptance and delivery\n\n          process_invoice(self, financial_department): HandleInvoice\n          END process_buy_new_hardware // Successful Completion Path\n        ELSE IF management_result == DENIED\n          inform_denial(self, requesting_employee): NotifyEmployeeOfDenial\n          END process_buy_new_hardware // Termination Path B: Denial by Management\n        ELSE IF management_result == NEEDS_REWORK\n          send_for_rework(self, it_department): SendRequestForRework\n          // Loop back to editing/completing stage\n          goto edit_complete_request\n      END decision_management_result\n\n    END if analyze_result\nEND process_buy_new_hardware",
+   "opl": "OBJECT HardwareRequest\nPROPERTY RequestDetails: String\nPROPERTY Status: String\n\nPROCESS BuyNewHardware\nINPUT request_received: HardwareRequest\nOUTPUT hardware_delivered: HardwareRequest\n\nSTART process_buy_new_hardware\n  // Initial Analysis by IT Department\n  analyze_request(self, requesting_employee): AnalyzeITRequest\n  DECISION analyze_result\n    IF analyze_result == DENIED\n      inform_denial(self, employee_email): NotifyEmployeeOfDenial\n      END process_buy_new_hardware // Termination Path A: Denial by IT\n    ELSE IF analyze_result == APPROVED\n      edit_complete(self, it_department): EditAndCompleteRequest\n      // Interaction with Supplier\n      send_price_inquiry(self, supplier_contact): EmailSupplierForPrices\n      receive_supplier_offer(self, offer_details): ReceiveOfferFromSupplier\n\n      // Submission to Management\n      fill_submit_form(self, management_department): SubmitFormToManagement\n      analyze_request(self, management_reviewers): AnalyzeManagementRequest\n      DECISION management_result\n        IF management_result == APPROVED\n          forward_offer(self, financial_department): ForwardOfferToFinance\n\n          // Finance & IT Coordination\n          find_resources(self, finance_department): SecureFinancialResources\n          prepare_send_order(self, it_department): PrepareAndSendOrder\n          receive_hardware(self, item_received: HardwareRequest): ReceiveHardwareItems // Wait for acceptance and delivery\n\n          process_invoice(self, financial_department): HandleInvoice\n          END process_buy_new_hardware // Successful Completion Path\n        ELSE IF management_result == DENIED\n          inform_denial(self, requesting_employee): NotifyEmployeeOfDenial\n          END process_buy_new_hardware // Termination Path B: Denial by Management\n        ELSE IF management_result == NEEDS_REWORK\n          send_for_rework(self, it_department): SendRequestForRework\n          // Loop back to editing/completing stage\n          goto edit_complete_request\n      END decision_management_result\n\n    END if analyze_result\nEND process_buy_new_hardware",
+   "report": {
+    "sentences": 40,
+    "unreadable": 40,
+    "E": 40,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 23,
+      "sentence": "OBJECT HardwareRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 24,
+      "sentence": "PROPERTY RequestDetails: String",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \": String\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 16,
+      "sentence": "PROPERTY Status: String",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": String\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 23,
+      "sentence": "PROCESS BuyNewHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 23,
+      "sentence": "INPUT request_received: HardwareRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \": HardwareRequest\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 26,
+      "sentence": "OUTPUT hardware_delivered: HardwareRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \": HardwareRequest\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 31,
+      "sentence": "START process_buy_new_hardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 3,
+      "sentence": "// Initial Analysis by IT Department",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"// Initial Analysis by IT\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 18,
+      "sentence": "analyze_request(self, requesting_employee): AnalyzeITRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \"(self, requesting_employe\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 26,
+      "sentence": "DECISION analyze_result",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 23,
+      "sentence": "IF analyze_result == DENIED",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"== DENIED\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 20,
+      "sentence": "inform_denial(self, employee_email): NotifyEmployeeOfDenial",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(self, employee_email): N\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 36,
+      "sentence": "END process_buy_new_hardware // Termination Path A: Denial by IT",
+      "message": "Not a valid OPL sentence: reading stopped at column 36, near \"// Termination Path A: De\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 28,
+      "sentence": "ELSE IF analyze_result == APPROVED",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \"== APPROVED\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 20,
+      "sentence": "edit_complete(self, it_department): EditAndCompleteRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(self, it_department): Ed\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 7,
+      "sentence": "// Interaction with Supplier",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"// Interaction with Suppl\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 25,
+      "sentence": "send_price_inquiry(self, supplier_contact): EmailSupplierForPrices",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"(self, supplier_contact):\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 29,
+      "sentence": "receive_supplier_offer(self, offer_details): ReceiveOfferFromSupplier",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \"(self, offer_details): Re\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 7,
+      "sentence": "// Submission to Management",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"// Submission to Manageme\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 23,
+      "sentence": "fill_submit_form(self, management_department): SubmitFormToManagement",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"(self, management_departm\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 22,
+      "sentence": "analyze_request(self, management_reviewers): AnalyzeManagementRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"(self, management_reviewe\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 33,
+      "sentence": "DECISION management_result",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 30,
+      "sentence": "IF management_result == APPROVED",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"== APPROVED\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 24,
+      "sentence": "forward_offer(self, financial_department): ForwardOfferToFinance",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(self, financial_departme\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 11,
+      "sentence": "// Finance & IT Coordination",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \"// Finance & IT Coordinat\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 25,
+      "sentence": "find_resources(self, finance_department): SecureFinancialResources",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"(self, finance_department\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 29,
+      "sentence": "prepare_send_order(self, it_department): PrepareAndSendOrder",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \"(self, it_department): Pr\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 27,
+      "sentence": "receive_hardware(self, item_received: HardwareRequest): ReceiveHardwareItems // Wait for acceptance and delivery",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"(self, item_received: Har\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 26,
+      "sentence": "process_invoice(self, financial_department): HandleInvoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"(self, financial_departme\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 40,
+      "sentence": "END process_buy_new_hardware // Successful Completion Path",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, near \"// Successful Completion \"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 35,
+      "sentence": "ELSE IF management_result == DENIED",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"== DENIED\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 24,
+      "sentence": "inform_denial(self, requesting_employee): NotifyEmployeeOfDenial",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(self, requesting_employe\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 40,
+      "sentence": "END process_buy_new_hardware // Termination Path B: Denial by Management",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, near \"// Termination Path B: De\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 35,
+      "sentence": "ELSE IF management_result == NEEDS_REWORK",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"== NEEDS_REWORK\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 26,
+      "sentence": "send_for_rework(self, it_department): SendRequestForRework",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"(self, it_department): Se\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 11,
+      "sentence": "// Loop back to editing/completing stage",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \"// Loop back to editing/c\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 37,
+      "sentence": "goto edit_complete_request",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 37,
+      "sentence": "END decision_management_result",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 45,
+      "column": 26,
+      "sentence": "END if analyze_result",
+      "message": "Name \"analyze_result\" in \"END if analyze_result\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"END if Analyze_result\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 29,
+      "sentence": "END process_buy_new_hardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 38.8,
+   "usage": {
+    "input": 3649,
+    "output": 1235,
+    "cached": 0,
+    "reasoning": 713
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nOBJECT HardwareRequest\n  PROPERTY RequestDetails: String\n  PROPERTY Status: String\n\nPROCESS BuyNewHardware\n  INPUT request_received: HardwareRequest\n  OUTPUT hardware_delivered: HardwareRequest\n\nSTART process_buy_new_hardware\n  // Initial Analysis by IT Department\n  analyze_request(self, requesting_employee): AnalyzeITRequest\n  DECISION analyze_result\n    IF analyze_result == DENIED\n      inform_denial(self, employee_email): NotifyEmployeeOfDenial\n      END process_buy_new_hardware // Termination Path A: Denial by IT\n\n    ELSE IF analyze_result == APPROVED\n      edit_complete(self, it_department): EditAndCompleteRequest\n      // Interaction with Supplier\n      send_price_inquiry(self, supplier_contact): EmailSupplierForPrices\n      receive_supplier_offer(self, offer_details): ReceiveOfferFromSupplier\n\n      // Submission to Management\n      fill_submit_form(self, management_department): SubmitFormToManagement\n      analyze_request(self, management_reviewers): AnalyzeManagementRequest\n      DECISION management_result\n        IF management_result == APPROVED\n          forward_offer(self, financial_department): ForwardOfferToFinance\n\n          // Finance & IT Coordination (Sequential steps)\n          find_resources(self, finance_department): SecureFinancialResources\n          prepare_send_order(self, it_department): PrepareAndSendOrder\n          receive_hardware(self, item_received: HardwareRequest): ReceiveHardwareItems // Wait for acceptance and delivery\n\n          process_invoice(self, financial_department): HandleInvoice\n          END process_buy_new_hardware // Successful Completion Path\n\n        ELSE IF management_result == DENIED\n          inform_denial(self, requesting_employee): NotifyEmployeeOfDenial\n          END process_buy_new_hardware // Termination Path B: Denial by Management\n\n        ELSE IF management_result == NEEDS_REWORK\n          send_for_rework(self, it_department): SendRequestForRework\n          // Loop back to editing/completing stage (Represents a restart of the EditAndCompleteRequest step)\n          edit_complete(self, it_department): EditAndCompleteRequest\n\n      END decision_management_result\n\n  END if Analyze_result // Corrected capitalization for IF/END block\nEND process_buy_new_hardware\n</opl>",
+   "opl": "<opl>\nOBJECT HardwareRequest\n  PROPERTY RequestDetails: String\n  PROPERTY Status: String\n\nPROCESS BuyNewHardware\n  INPUT request_received: HardwareRequest\n  OUTPUT hardware_delivered: HardwareRequest\n\nSTART process_buy_new_hardware\n  // Initial Analysis by IT Department\n  analyze_request(self, requesting_employee): AnalyzeITRequest\n  DECISION analyze_result\n    IF analyze_result == DENIED\n      inform_denial(self, employee_email): NotifyEmployeeOfDenial\n      END process_buy_new_hardware // Termination Path A: Denial by IT\n\n    ELSE IF analyze_result == APPROVED\n      edit_complete(self, it_department): EditAndCompleteRequest\n      // Interaction with Supplier\n      send_price_inquiry(self, supplier_contact): EmailSupplierForPrices\n      receive_supplier_offer(self, offer_details): ReceiveOfferFromSupplier\n\n      // Submission to Management\n      fill_submit_form(self, management_department): SubmitFormToManagement\n      analyze_request(self, management_reviewers): AnalyzeManagementRequest\n      DECISION management_result\n        IF management_result == APPROVED\n          forward_offer(self, financial_department): ForwardOfferToFinance\n\n          // Finance & IT Coordination (Sequential steps)\n          find_resources(self, finance_department): SecureFinancialResources\n          prepare_send_order(self, it_department): PrepareAndSendOrder\n          receive_hardware(self, item_received: HardwareRequest): ReceiveHardwareItems // Wait for acceptance and delivery\n\n          process_invoice(self, financial_department): HandleInvoice\n          END process_buy_new_hardware // Successful Completion Path\n\n        ELSE IF management_result == DENIED\n          inform_denial(self, requesting_employee): NotifyEmployeeOfDenial\n          END process_buy_new_hardware // Termination Path B: Denial by Management\n\n        ELSE IF management_result == NEEDS_REWORK\n          send_for_rework(self, it_department): SendRequestForRework\n          // Loop back to editing/completing stage (Represents a restart of the EditAndCompleteRequest step)\n          edit_complete(self, it_department): EditAndCompleteRequest\n\n      END decision_management_result\n\n  END if Analyze_result // Corrected capitalization for IF/END block\nEND process_buy_new_hardware\n</opl>",
+   "report": {
+    "sentences": 42,
+    "unreadable": 42,
+    "E": 42,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 23,
+      "sentence": "OBJECT HardwareRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 26,
+      "sentence": "PROPERTY RequestDetails: String",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \": String\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 18,
+      "sentence": "PROPERTY Status: String",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \": String\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 23,
+      "sentence": "PROCESS BuyNewHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 25,
+      "sentence": "INPUT request_received: HardwareRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": HardwareRequest\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 28,
+      "sentence": "OUTPUT hardware_delivered: HardwareRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \": HardwareRequest\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 31,
+      "sentence": "START process_buy_new_hardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 3,
+      "sentence": "// Initial Analysis by IT Department",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"// Initial Analysis by IT\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 18,
+      "sentence": "analyze_request(self, requesting_employee): AnalyzeITRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \"(self, requesting_employe\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 26,
+      "sentence": "DECISION analyze_result",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 23,
+      "sentence": "IF analyze_result == DENIED",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"== DENIED\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 20,
+      "sentence": "inform_denial(self, employee_email): NotifyEmployeeOfDenial",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(self, employee_email): N\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 36,
+      "sentence": "END process_buy_new_hardware // Termination Path A: Denial by IT",
+      "message": "Not a valid OPL sentence: reading stopped at column 36, near \"// Termination Path A: De\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 28,
+      "sentence": "ELSE IF analyze_result == APPROVED",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \"== APPROVED\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 20,
+      "sentence": "edit_complete(self, it_department): EditAndCompleteRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(self, it_department): Ed\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 7,
+      "sentence": "// Interaction with Supplier",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"// Interaction with Suppl\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 25,
+      "sentence": "send_price_inquiry(self, supplier_contact): EmailSupplierForPrices",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"(self, supplier_contact):\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 29,
+      "sentence": "receive_supplier_offer(self, offer_details): ReceiveOfferFromSupplier",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \"(self, offer_details): Re\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 7,
+      "sentence": "// Submission to Management",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"// Submission to Manageme\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 23,
+      "sentence": "fill_submit_form(self, management_department): SubmitFormToManagement",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"(self, management_departm\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 22,
+      "sentence": "analyze_request(self, management_reviewers): AnalyzeManagementRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"(self, management_reviewe\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 33,
+      "sentence": "DECISION management_result",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 30,
+      "sentence": "IF management_result == APPROVED",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"== APPROVED\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 24,
+      "sentence": "forward_offer(self, financial_department): ForwardOfferToFinance",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(self, financial_departme\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 11,
+      "sentence": "// Finance & IT Coordination (Sequential steps)",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \"// Finance & IT Coordinat\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 25,
+      "sentence": "find_resources(self, finance_department): SecureFinancialResources",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"(self, finance_department\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 29,
+      "sentence": "prepare_send_order(self, it_department): PrepareAndSendOrder",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \"(self, it_department): Pr\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 27,
+      "sentence": "receive_hardware(self, item_received: HardwareRequest): ReceiveHardwareItems // Wait for acceptance and delivery",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"(self, item_received: Har\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 26,
+      "sentence": "process_invoice(self, financial_department): HandleInvoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"(self, financial_departme\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 40,
+      "sentence": "END process_buy_new_hardware // Successful Completion Path",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, near \"// Successful Completion \"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 35,
+      "sentence": "ELSE IF management_result == DENIED",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"== DENIED\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 24,
+      "sentence": "inform_denial(self, requesting_employee): NotifyEmployeeOfDenial",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(self, requesting_employe\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 40,
+      "sentence": "END process_buy_new_hardware // Termination Path B: Denial by Management",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, near \"// Termination Path B: De\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 35,
+      "sentence": "ELSE IF management_result == NEEDS_REWORK",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"== NEEDS_REWORK\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 26,
+      "sentence": "send_for_rework(self, it_department): SendRequestForRework",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"(self, it_department): Se\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 11,
+      "sentence": "// Loop back to editing/completing stage (Represents a restart of the EditAndCompleteRequest step)",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \"// Loop back to editing/c\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 24,
+      "sentence": "edit_complete(self, it_department): EditAndCompleteRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(self, it_department): Ed\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 37,
+      "sentence": "END decision_management_result",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 25,
+      "sentence": "END if Analyze_result // Corrected capitalization for IF/END block",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"// Corrected capitalizati\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 29,
+      "sentence": "END process_buy_new_hardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "kind": "repair",
+   "seconds": 38.4,
+   "usage": {
+    "input": 3846,
+    "output": 1184,
+    "cached": 0,
+    "reasoning": 666
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nOBJECT HardwareRequest\n  PROPERTY RequestDetails: String\n  PROPERTY Status: String\n\nPROCESS BuyNewHardware\n  INPUT request_received: HardwareRequest\n  OUTPUT hardware_delivered: HardwareRequest\n\nSTART process_buy_new_hardware\n  // 1. Initial Analysis by IT Department\n  analyze_request(self, requesting_employee): AnalyzeITRequest\n  DECISION analyze_result\n    IF analyze_result == DENIED THEN\n      inform_denial(self, employee_email): NotifyEmployeeOfDenial\n      END process_buy_new_hardware // Termination Path A: Denial by IT\n\n    ELSE IF analyze_result == APPROVED THEN\n      edit_complete(self, it_department): EditAndCompleteRequest\n      // 2. Interaction with Supplier\n      send_price_inquiry(self, supplier_contact): EmailSupplierForPrices\n      receive_supplier_offer(self, offer_details): ReceiveOfferFromSupplier\n\n      // 3. Submission to Management\n      fill_submit_form(self, management_department): SubmitFormToManagement\n      analyze_request(self, management_reviewers): AnalyzeManagementRequest\n      DECISION management_result\n        IF management_result == APPROVED THEN\n          forward_offer(self, financial_department): ForwardOfferToFinance\n\n          // 4. Finance & IT Coordination (Sequential steps)\n          find_resources(self, finance_department): SecureFinancialResources\n          prepare_send_order(self, it_department): PrepareAndSendOrder\n          receive_hardware(self, item_received: HardwareRequest): ReceiveHardwareItems\n\n          // 5. Conclusion\n          process_invoice(self, financial_department): HandleInvoice\n          END process_buy_new_hardware // Successful Completion Path\n\n        ELSE IF management_result == DENIED THEN\n          inform_denial(self, requesting_employee): NotifyEmployeeOfDenial\n          END process_buy_new_hardware // Termination Path B: Denial by Management\n\n        ELSE IF management_result == NEEDS_REWORK THEN\n          send_for_rework(self, it_department): SendRequestForRework\n          // Loop back to editing/completing stage\n          edit_complete(self, it_department): EditAndCompleteRequest\n      END decision_management_result\n  END if analyze_result\nEND process_buy_new_hardware\n</opl>",
+   "opl": "<opl>\nOBJECT HardwareRequest\n  PROPERTY RequestDetails: String\n  PROPERTY Status: String\n\nPROCESS BuyNewHardware\n  INPUT request_received: HardwareRequest\n  OUTPUT hardware_delivered: HardwareRequest\n\nSTART process_buy_new_hardware\n  // 1. Initial Analysis by IT Department\n  analyze_request(self, requesting_employee): AnalyzeITRequest\n  DECISION analyze_result\n    IF analyze_result == DENIED THEN\n      inform_denial(self, employee_email): NotifyEmployeeOfDenial\n      END process_buy_new_hardware // Termination Path A: Denial by IT\n\n    ELSE IF analyze_result == APPROVED THEN\n      edit_complete(self, it_department): EditAndCompleteRequest\n      // 2. Interaction with Supplier\n      send_price_inquiry(self, supplier_contact): EmailSupplierForPrices\n      receive_supplier_offer(self, offer_details): ReceiveOfferFromSupplier\n\n      // 3. Submission to Management\n      fill_submit_form(self, management_department): SubmitFormToManagement\n      analyze_request(self, management_reviewers): AnalyzeManagementRequest\n      DECISION management_result\n        IF management_result == APPROVED THEN\n          forward_offer(self, financial_department): ForwardOfferToFinance\n\n          // 4. Finance & IT Coordination (Sequential steps)\n          find_resources(self, finance_department): SecureFinancialResources\n          prepare_send_order(self, it_department): PrepareAndSendOrder\n          receive_hardware(self, item_received: HardwareRequest): ReceiveHardwareItems\n\n          // 5. Conclusion\n          process_invoice(self, financial_department): HandleInvoice\n          END process_buy_new_hardware // Successful Completion Path\n\n        ELSE IF management_result == DENIED THEN\n          inform_denial(self, requesting_employee): NotifyEmployeeOfDenial\n          END process_buy_new_hardware // Termination Path B: Denial by Management\n\n        ELSE IF management_result == NEEDS_REWORK THEN\n          send_for_rework(self, it_department): SendRequestForRework\n          // Loop back to editing/completing stage\n          edit_complete(self, it_department): EditAndCompleteRequest\n      END decision_management_result\n  END if analyze_result\nEND process_buy_new_hardware\n</opl>",
+   "report": {
+    "sentences": 48,
+    "unreadable": 45,
+    "E": 45,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 23,
+      "sentence": "OBJECT HardwareRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 26,
+      "sentence": "PROPERTY RequestDetails: String",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \": String\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 18,
+      "sentence": "PROPERTY Status: String",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \": String\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 23,
+      "sentence": "PROCESS BuyNewHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 25,
+      "sentence": "INPUT request_received: HardwareRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": HardwareRequest\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 28,
+      "sentence": "OUTPUT hardware_delivered: HardwareRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \": HardwareRequest\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 31,
+      "sentence": "START process_buy_new_hardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 3,
+      "sentence": "// 1",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"// 1\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 18,
+      "sentence": "analyze_request(self, requesting_employee): AnalyzeITRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \"(self, requesting_employe\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 26,
+      "sentence": "DECISION analyze_result",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 23,
+      "sentence": "IF analyze_result == DENIED THEN",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"== DENIED THEN\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 20,
+      "sentence": "inform_denial(self, employee_email): NotifyEmployeeOfDenial",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(self, employee_email): N\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 36,
+      "sentence": "END process_buy_new_hardware // Termination Path A: Denial by IT",
+      "message": "Not a valid OPL sentence: reading stopped at column 36, near \"// Termination Path A: De\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 28,
+      "sentence": "ELSE IF analyze_result == APPROVED THEN",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \"== APPROVED THEN\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 20,
+      "sentence": "edit_complete(self, it_department): EditAndCompleteRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(self, it_department): Ed\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 7,
+      "sentence": "// 2",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"// 2\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 25,
+      "sentence": "send_price_inquiry(self, supplier_contact): EmailSupplierForPrices",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"(self, supplier_contact):\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 29,
+      "sentence": "receive_supplier_offer(self, offer_details): ReceiveOfferFromSupplier",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \"(self, offer_details): Re\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 7,
+      "sentence": "// 3",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"// 3\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 23,
+      "sentence": "fill_submit_form(self, management_department): SubmitFormToManagement",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"(self, management_departm\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 22,
+      "sentence": "analyze_request(self, management_reviewers): AnalyzeManagementRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"(self, management_reviewe\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 33,
+      "sentence": "DECISION management_result",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 30,
+      "sentence": "IF management_result == APPROVED THEN",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"== APPROVED THEN\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 24,
+      "sentence": "forward_offer(self, financial_department): ForwardOfferToFinance",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(self, financial_departme\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 11,
+      "sentence": "// 4",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \"// 4\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 43,
+      "sentence": "Finance & IT Coordination (Sequential steps)",
+      "message": "Not a valid OPL sentence: reading stopped at column 43, near \"(Sequential steps)\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 25,
+      "sentence": "find_resources(self, finance_department): SecureFinancialResources",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"(self, finance_department\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 29,
+      "sentence": "prepare_send_order(self, it_department): PrepareAndSendOrder",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \"(self, it_department): Pr\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 27,
+      "sentence": "receive_hardware(self, item_received: HardwareRequest): ReceiveHardwareItems",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"(self, item_received: Har\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 11,
+      "sentence": "// 5",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \"// 5\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 27,
+      "sentence": "Conclusion",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 26,
+      "sentence": "process_invoice(self, financial_department): HandleInvoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"(self, financial_departme\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 40,
+      "sentence": "END process_buy_new_hardware // Successful Completion Path",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, near \"// Successful Completion \"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 35,
+      "sentence": "ELSE IF management_result == DENIED THEN",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"== DENIED THEN\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 24,
+      "sentence": "inform_denial(self, requesting_employee): NotifyEmployeeOfDenial",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(self, requesting_employe\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 40,
+      "sentence": "END process_buy_new_hardware // Termination Path B: Denial by Management",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, near \"// Termination Path B: De\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 35,
+      "sentence": "ELSE IF management_result == NEEDS_REWORK THEN",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"== NEEDS_REWORK THEN\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 26,
+      "sentence": "send_for_rework(self, it_department): SendRequestForRework",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"(self, it_department): Se\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 11,
+      "sentence": "// Loop back to editing/completing stage",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \"// Loop back to editing/c\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 24,
+      "sentence": "edit_complete(self, it_department): EditAndCompleteRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(self, it_department): Ed\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 37,
+      "sentence": "END decision_management_result",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 49,
+      "column": 24,
+      "sentence": "END if analyze_result",
+      "message": "Name \"analyze_result\" in \"END if analyze_result\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"END if Analyze_result\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 29,
+      "sentence": "END process_buy_new_hardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "kind": "repair",
+   "seconds": 48.9,
+   "usage": {
+    "input": 4012,
+    "output": 1566,
+    "cached": 0,
+    "reasoning": 1057
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "OBJECT HardwareRequest\n  PROPERTY RequestDetails: String\n  PROPERTY Status: String\n\nPROCESS BuyNewHardware\n  INPUT request_received: HardwareRequest\n  OUTPUT hardware_delivered: HardwareRequest\n\nSTART process_buy_new_hardware\n  // 1. Initial Analysis by IT Department\n  analyze_request(self, requesting_employee): AnalyzeITRequest\n  DECISION analyze_result\n    IF analyze_result == DENIED THEN\n      inform_denial(self, employee_email)\n      END process_buy_new_hardware // Termination Path A: Denial by IT\n\n    ELSE IF analyze_result == APPROVED THEN\n      edit_complete(self, it_department)\n      // 2. Interaction with Supplier\n      send_price_inquiry(self, supplier_contact): EmailSupplierForPrices\n      receive_supplier_offer(self, offer_details): ReceiveOfferFromSupplier\n\n      // 3. Submission to Management\n      fill_submit_form(self, management_department): SubmitFormToManagement\n      analyze_request(self, management_reviewers): AnalyzeManagementRequest\n      DECISION management_result\n        IF management_result == APPROVED THEN\n          forward_offer(self, financial_department): ForwardOfferToFinance\n\n          // 4. Finance & IT Coordination (Sequential steps)\n          find_resources(self, finance_department): SecureFinancialResources\n          prepare_send_order(self, it_department): PrepareAndSendOrder\n          receive_hardware(self, item_received: HardwareRequest): ReceiveHardwareItems\n\n          // 5. Conclusion\n          process_invoice(self, financial_department): HandleInvoice\n          END process_buy_new_hardware // Successful Completion Path\n\n        ELSE IF management_result == NEEDS_REWORK THEN\n          send_for_rework(self, it_department): SendRequestForRework\n          // Loop back to editing/completing stage\n          edit_complete(self, it_department): EditAndCompleteRequest\n      END decision_management_result\n\n        ELSE IF management_result == DENIED THEN\n          inform_denial(self, requesting_employee): NotifyEmployeeOfDenial\n          END process_buy_new_hardware // Termination Path B: Denial by Management\n      END decision_management_result\n  END if Analyze_result\nEND process_buy_new_hardware",
+   "opl": "OBJECT HardwareRequest\n  PROPERTY RequestDetails: String\n  PROPERTY Status: String\n\nPROCESS BuyNewHardware\n  INPUT request_received: HardwareRequest\n  OUTPUT hardware_delivered: HardwareRequest\n\nSTART process_buy_new_hardware\n  // 1. Initial Analysis by IT Department\n  analyze_request(self, requesting_employee): AnalyzeITRequest\n  DECISION analyze_result\n    IF analyze_result == DENIED THEN\n      inform_denial(self, employee_email)\n      END process_buy_new_hardware // Termination Path A: Denial by IT\n\n    ELSE IF analyze_result == APPROVED THEN\n      edit_complete(self, it_department)\n      // 2. Interaction with Supplier\n      send_price_inquiry(self, supplier_contact): EmailSupplierForPrices\n      receive_supplier_offer(self, offer_details): ReceiveOfferFromSupplier\n\n      // 3. Submission to Management\n      fill_submit_form(self, management_department): SubmitFormToManagement\n      analyze_request(self, management_reviewers): AnalyzeManagementRequest\n      DECISION management_result\n        IF management_result == APPROVED THEN\n          forward_offer(self, financial_department): ForwardOfferToFinance\n\n          // 4. Finance & IT Coordination (Sequential steps)\n          find_resources(self, finance_department): SecureFinancialResources\n          prepare_send_order(self, it_department): PrepareAndSendOrder\n          receive_hardware(self, item_received: HardwareRequest): ReceiveHardwareItems\n\n          // 5. Conclusion\n          process_invoice(self, financial_department): HandleInvoice\n          END process_buy_new_hardware // Successful Completion Path\n\n        ELSE IF management_result == NEEDS_REWORK THEN\n          send_for_rework(self, it_department): SendRequestForRework\n          // Loop back to editing/completing stage\n          edit_complete(self, it_department): EditAndCompleteRequest\n      END decision_management_result\n\n        ELSE IF management_result == DENIED THEN\n          inform_denial(self, requesting_employee): NotifyEmployeeOfDenial\n          END process_buy_new_hardware // Termination Path B: Denial by Management\n      END decision_management_result\n  END if Analyze_result\nEND process_buy_new_hardware",
+   "report": {
+    "sentences": 47,
+    "unreadable": 43,
+    "E": 43,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 23,
+      "sentence": "OBJECT HardwareRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 26,
+      "sentence": "PROPERTY RequestDetails: String",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \": String\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 18,
+      "sentence": "PROPERTY Status: String",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \": String\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 23,
+      "sentence": "PROCESS BuyNewHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 25,
+      "sentence": "INPUT request_received: HardwareRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": HardwareRequest\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 28,
+      "sentence": "OUTPUT hardware_delivered: HardwareRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \": HardwareRequest\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 31,
+      "sentence": "START process_buy_new_hardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 3,
+      "sentence": "// 1",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"// 1\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 18,
+      "sentence": "analyze_request(self, requesting_employee): AnalyzeITRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \"(self, requesting_employe\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 26,
+      "sentence": "DECISION analyze_result",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 23,
+      "sentence": "IF analyze_result == DENIED THEN",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"== DENIED THEN\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 20,
+      "sentence": "inform_denial(self, employee_email)",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(self, employee_email)\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 36,
+      "sentence": "END process_buy_new_hardware // Termination Path A: Denial by IT",
+      "message": "Not a valid OPL sentence: reading stopped at column 36, near \"// Termination Path A: De\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 28,
+      "sentence": "ELSE IF analyze_result == APPROVED THEN",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \"== APPROVED THEN\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 20,
+      "sentence": "edit_complete(self, it_department)",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(self, it_department)\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 7,
+      "sentence": "// 2",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"// 2\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 25,
+      "sentence": "send_price_inquiry(self, supplier_contact): EmailSupplierForPrices",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"(self, supplier_contact):\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 29,
+      "sentence": "receive_supplier_offer(self, offer_details): ReceiveOfferFromSupplier",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \"(self, offer_details): Re\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 7,
+      "sentence": "// 3",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"// 3\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 23,
+      "sentence": "fill_submit_form(self, management_department): SubmitFormToManagement",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"(self, management_departm\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 22,
+      "sentence": "analyze_request(self, management_reviewers): AnalyzeManagementRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"(self, management_reviewe\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 33,
+      "sentence": "DECISION management_result",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 30,
+      "sentence": "IF management_result == APPROVED THEN",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"== APPROVED THEN\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 24,
+      "sentence": "forward_offer(self, financial_department): ForwardOfferToFinance",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(self, financial_departme\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 11,
+      "sentence": "// 4",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \"// 4\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 43,
+      "sentence": "Finance & IT Coordination (Sequential steps)",
+      "message": "Not a valid OPL sentence: reading stopped at column 43, near \"(Sequential steps)\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 25,
+      "sentence": "find_resources(self, finance_department): SecureFinancialResources",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"(self, finance_department\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 29,
+      "sentence": "prepare_send_order(self, it_department): PrepareAndSendOrder",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \"(self, it_department): Pr\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 27,
+      "sentence": "receive_hardware(self, item_received: HardwareRequest): ReceiveHardwareItems",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"(self, item_received: Har\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 11,
+      "sentence": "// 5",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \"// 5\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 27,
+      "sentence": "Conclusion",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 26,
+      "sentence": "process_invoice(self, financial_department): HandleInvoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"(self, financial_departme\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 40,
+      "sentence": "END process_buy_new_hardware // Successful Completion Path",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, near \"// Successful Completion \"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 35,
+      "sentence": "ELSE IF management_result == NEEDS_REWORK THEN",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"== NEEDS_REWORK THEN\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 26,
+      "sentence": "send_for_rework(self, it_department): SendRequestForRework",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"(self, it_department): Se\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 11,
+      "sentence": "// Loop back to editing/completing stage",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \"// Loop back to editing/c\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 24,
+      "sentence": "edit_complete(self, it_department): EditAndCompleteRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(self, it_department): Ed\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 37,
+      "sentence": "END decision_management_result",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 35,
+      "sentence": "ELSE IF management_result == DENIED THEN",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"== DENIED THEN\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 24,
+      "sentence": "inform_denial(self, requesting_employee): NotifyEmployeeOfDenial",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(self, requesting_employe\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 40,
+      "sentence": "END process_buy_new_hardware // Termination Path B: Denial by Management",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, near \"// Termination Path B: De\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 37,
+      "sentence": "END decision_management_result",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 29,
+      "sentence": "END process_buy_new_hardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "kind": "repair",
+   "seconds": 43.7,
+   "usage": {
+    "input": 3856,
+    "output": 1384,
+    "cached": 0,
+    "reasoning": 754
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "```opl\nOBJECT HardwareRequest\n  PROPERTY RequestID: String\n  PROPERTY CurrentStatus: StatusType\nEND OBJECT\n\nENUM StateType {\n  INITIALIZED,\n  ANALYSIS_IT,\n  AWAITING_SUPPLIER_QUOTE,\n  AWAITING_MANAGEMENT_REVIEW,\n  AWAITING_FINANCE_APPROVAL,\n  AWAITING_ORDER_CONFIRMATION,\n  HARDWARE_RECEIVED,\n  COMPLETED\n}\n\nPROCESS BuyNewHardware\n  INPUT initial_request: HardwareRequest\n  OUTPUT final_status: Boolean\nSTART process_buy_new_hardware(initial_request)\n\n// 1. IT Department Analysis (Initial Review)\nPERFORM analyze_by_it(self, requesting_employee): AnalyzeITRequest\nDECISION it_analysis_result\n  IF it_analysis_result == DENIED THEN\n    INFORM_EMPLOYEE_EMAIL(self, employee_email, \"denied by IT\")\n    END process_buy_new_hardware // End Path: Denial by IT\n\n  ELSE IF it_analysis_result == APPROVED THEN\n    PERFORM edit_and_complete_request(self)\n\n    // 2. Supplier Interaction\n    PERFORM send_price_inquiry(self, supplier): EmailSupplierForPrices\n    PERFORM receive_supplier_offer(self, offer_details): ReceiveOfferFromSupplier\n\n    // 3. Management Submission and Review\n    PERFORM fill_and_submit_form(self): SubmitFormToManagement\n    PERFORM analyze_by_management(self, management_reviewers): AnalyzeManagementRequest\n    DECISION management_result\n      IF management_result == APPROVED THEN\n        PERFORM forward_offer_to_finance(self): ForwardOfferToFinance\n\n        // 4. Finance and IT Coordination\n        PERFORM secure_financial_resources(self, finance_department): FindResources\n        PERFORM prepare_and_send_order(self, it_department): PrepareAndSendOrder\n        PERFORM receive_hardware_items(self)\n        SET self.CurrentStatus = HARDWARE_RECEIVED\n\n        // 5. Completion\n        PERFORM handle_invoice(self, financial_department)\n        SET self.CurrentStatus = COMPLETED\n      END decision_management_result\n\n      IF management_result == NEEDS_REWORK THEN\n        PERFORM send_for_rework(self, it_department): SendRequestForRework\n        // Loop back to editing/completing stage\n        PERFORM edit_and_complete_request(self)\n      END decision_management_result\n\n      IF management_result == DENIED THEN\n        INFORM_EMPLOYEE_EMAIL(self, requesting_employee, \"denied by Management\")\n        END process_buy_new_hardware // End Path: Denial by Management\n    END decision_management_result\nEND PROCESS buy_new_hardware\n```",
+   "opl": "OBJECT HardwareRequest\n  PROPERTY RequestID: String\n  PROPERTY CurrentStatus: StatusType\nEND OBJECT\n\nENUM StateType {\n  INITIALIZED,\n  ANALYSIS_IT,\n  AWAITING_SUPPLIER_QUOTE,\n  AWAITING_MANAGEMENT_REVIEW,\n  AWAITING_FINANCE_APPROVAL,\n  AWAITING_ORDER_CONFIRMATION,\n  HARDWARE_RECEIVED,\n  COMPLETED\n}\n\nPROCESS BuyNewHardware\n  INPUT initial_request: HardwareRequest\n  OUTPUT final_status: Boolean\nSTART process_buy_new_hardware(initial_request)\n\n// 1. IT Department Analysis (Initial Review)\nPERFORM analyze_by_it(self, requesting_employee): AnalyzeITRequest\nDECISION it_analysis_result\n  IF it_analysis_result == DENIED THEN\n    INFORM_EMPLOYEE_EMAIL(self, employee_email, \"denied by IT\")\n    END process_buy_new_hardware // End Path: Denial by IT\n\n  ELSE IF it_analysis_result == APPROVED THEN\n    PERFORM edit_and_complete_request(self)\n\n    // 2. Supplier Interaction\n    PERFORM send_price_inquiry(self, supplier): EmailSupplierForPrices\n    PERFORM receive_supplier_offer(self, offer_details): ReceiveOfferFromSupplier\n\n    // 3. Management Submission and Review\n    PERFORM fill_and_submit_form(self): SubmitFormToManagement\n    PERFORM analyze_by_management(self, management_reviewers): AnalyzeManagementRequest\n    DECISION management_result\n      IF management_result == APPROVED THEN\n        PERFORM forward_offer_to_finance(self): ForwardOfferToFinance\n\n        // 4. Finance and IT Coordination\n        PERFORM secure_financial_resources(self, finance_department): FindResources\n        PERFORM prepare_and_send_order(self, it_department): PrepareAndSendOrder\n        PERFORM receive_hardware_items(self)\n        SET self.CurrentStatus = HARDWARE_RECEIVED\n\n        // 5. Completion\n        PERFORM handle_invoice(self, financial_department)\n        SET self.CurrentStatus = COMPLETED\n      END decision_management_result\n\n      IF management_result == NEEDS_REWORK THEN\n        PERFORM send_for_rework(self, it_department): SendRequestForRework\n        // Loop back to editing/completing stage\n        PERFORM edit_and_complete_request(self)\n      END decision_management_result\n\n      IF management_result == DENIED THEN\n        INFORM_EMPLOYEE_EMAIL(self, requesting_employee, \"denied by Management\")\n        END process_buy_new_hardware // End Path: Denial by Management\n    END decision_management_result\nEND PROCESS buy_new_hardware",
+   "report": {
+    "sentences": 59,
+    "unreadable": 57,
+    "E": 57,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 23,
+      "sentence": "OBJECT HardwareRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 21,
+      "sentence": "PROPERTY RequestID: String",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \": String\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 25,
+      "sentence": "PROPERTY CurrentStatus: StatusType",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": StatusType\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 11,
+      "sentence": "END OBJECT",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 16,
+      "sentence": "ENUM StateType {",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 15,
+      "sentence": "INITIALIZED,",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 15,
+      "sentence": "ANALYSIS_IT,",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 27,
+      "sentence": "AWAITING_SUPPLIER_QUOTE,",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 30,
+      "sentence": "AWAITING_MANAGEMENT_REVIEW,",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 29,
+      "sentence": "AWAITING_FINANCE_APPROVAL,",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 31,
+      "sentence": "AWAITING_ORDER_CONFIRMATION,",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 21,
+      "sentence": "HARDWARE_RECEIVED,",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 12,
+      "sentence": "COMPLETED",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 23,
+      "sentence": "PROCESS BuyNewHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 24,
+      "sentence": "INPUT initial_request: HardwareRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \": HardwareRequest\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 22,
+      "sentence": "OUTPUT final_status: Boolean",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": Boolean\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 31,
+      "sentence": "START process_buy_new_hardware(initial_request)",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \"(initial_request)\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 1,
+      "sentence": "// 1",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"// 1\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 30,
+      "sentence": "IT Department Analysis (Initial Review)",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"(Initial Review)\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 22,
+      "sentence": "PERFORM analyze_by_it(self, requesting_employee): AnalyzeITRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"(self, requesting_employe\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 28,
+      "sentence": "DECISION it_analysis_result",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 25,
+      "sentence": "IF it_analysis_result == DENIED THEN",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"== DENIED THEN\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 26,
+      "sentence": "INFORM_EMPLOYEE_EMAIL(self, employee_email, \"denied by IT\")",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"(self, employee_email, \"d\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 34,
+      "sentence": "END process_buy_new_hardware // End Path: Denial by IT",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \"// End Path: Denial by IT\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 30,
+      "sentence": "ELSE IF it_analysis_result == APPROVED THEN",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"== APPROVED THEN\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 38,
+      "sentence": "PERFORM edit_and_complete_request(self)",
+      "message": "Not a valid OPL sentence: reading stopped at column 38, near \"(self)\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 5,
+      "sentence": "// 2",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"// 2\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 31,
+      "sentence": "Supplier Interaction",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 31,
+      "sentence": "PERFORM send_price_inquiry(self, supplier): EmailSupplierForPrices",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \"(self, supplier): EmailSu\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 35,
+      "sentence": "PERFORM receive_supplier_offer(self, offer_details): ReceiveOfferFromSupplier",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"(self, offer_details): Re\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 5,
+      "sentence": "// 3",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"// 3\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 33,
+      "sentence": "PERFORM fill_and_submit_form(self): SubmitFormToManagement",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, near \"(self): SubmitFormToManag\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 34,
+      "sentence": "PERFORM analyze_by_management(self, management_reviewers): AnalyzeManagementRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \"(self, management_reviewe\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 31,
+      "sentence": "DECISION management_result",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 28,
+      "sentence": "IF management_result == APPROVED THEN",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \"== APPROVED THEN\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 41,
+      "sentence": "PERFORM forward_offer_to_finance(self): ForwardOfferToFinance",
+      "message": "Not a valid OPL sentence: reading stopped at column 41, near \"(self): ForwardOfferToFin\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 9,
+      "sentence": "// 4",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"// 4\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 43,
+      "sentence": "PERFORM secure_financial_resources(self, finance_department): FindResources",
+      "message": "Not a valid OPL sentence: reading stopped at column 43, near \"(self, finance_department\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 39,
+      "sentence": "PERFORM prepare_and_send_order(self, it_department): PrepareAndSendOrder",
+      "message": "Not a valid OPL sentence: reading stopped at column 39, near \"(self, it_department): Pr\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 39,
+      "sentence": "PERFORM receive_hardware_items(self)",
+      "message": "Not a valid OPL sentence: reading stopped at column 39, near \"(self)\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 17,
+      "sentence": "SET self.CurrentStatus = HARDWARE_RECEIVED",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \".CurrentStatus = HARDWARE\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 9,
+      "sentence": "// 5",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"// 5\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 25,
+      "sentence": "Completion",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 31,
+      "sentence": "PERFORM handle_invoice(self, financial_department)",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \"(self, financial_departme\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 17,
+      "sentence": "SET self.CurrentStatus = COMPLETED",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \".CurrentStatus = COMPLETE\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 37,
+      "sentence": "END decision_management_result",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 28,
+      "sentence": "IF management_result == NEEDS_REWORK THEN",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \"== NEEDS_REWORK THEN\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 32,
+      "sentence": "PERFORM send_for_rework(self, it_department): SendRequestForRework",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"(self, it_department): Se\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 9,
+      "sentence": "// Loop back to editing/completing stage",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"// Loop back to editing/c\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 42,
+      "sentence": "PERFORM edit_and_complete_request(self)",
+      "message": "Not a valid OPL sentence: reading stopped at column 42, near \"(self)\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 37,
+      "sentence": "END decision_management_result",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 28,
+      "sentence": "IF management_result == DENIED THEN",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \"== DENIED THEN\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 30,
+      "sentence": "INFORM_EMPLOYEE_EMAIL(self, requesting_employee, \"denied by Management\")",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"(self, requesting_employe\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 38,
+      "sentence": "END process_buy_new_hardware // End Path: Denial by Management",
+      "message": "Not a valid OPL sentence: reading stopped at column 38, near \"// End Path: Denial by Ma\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 35,
+      "sentence": "END decision_management_result",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 64,
+      "column": 29,
+      "sentence": "END PROCESS buy_new_hardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  }
+ ],
+ "finished": "2026-12-08T16:51:58",
+ "calls_to_pass": null
+}

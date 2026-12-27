@@ -1,0 +1,745 @@
+{
+ "model": "qwen4-35b-low",
+ "model_id": "qwen4-35b-a3b-iq4xs",
+ "provider": "local",
+ "settings": {
+  "thinking": true,
+  "reasoning_effort": "low",
+  "thinking_budget": 24000
+ },
+ "quant": "UD-IQ4_XS",
+ "load": {
+  "context_length": 65536,
+  "gpu": "max",
+  "parallel": 1,
+  "mtp": 2
+ },
+ "style": "graph_rag",
+ "document": "case21",
+ "repetition": 2,
+ "prompt_sha256": "33f6340a04105c6f",
+ "validator": "2.0.2",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "gcp1",
+ "started": "2026-12-18T20:38:04",
+ "status": "passed",
+ "calls": [
+  {
+   "seconds": 76.6,
+   "usage": {
+    "input": 4843,
+    "output": 5447,
+    "cached": 13,
+    "reasoning": 5071
+   },
+   "finish": "stop",
+   "attempts": 1,
+   "raw": "SD\nAccounts Receivable Department is a physical and systemic object.\nClient is a physical and environmental object.\nClient Notification is an informatical and systemic object.\nMonthly Invoice is an informatical and systemic object.\nPaper Invoice is a physical and systemic object.\nPaper Invoice can be archived or paid.\nPayment is an informatical and systemic object.\nPayment Invoice is an informatical and systemic object.\nPayment Office is a physical and systemic object.\nPayment Report is an informatical and systemic object.\nPayment Report consists of Payment Invoice.\nRegistry Office is a physical and systemic object.\nVendor is a physical and environmental object.\nPayment Report Generating is an informatical and systemic process.\nPayment Office handles Payment Report Generating.\nPayment Report Generating yields Payment Report.\nVendor Paying is an informatical and systemic process.\nPayment Office handles Vendor Paying.\nVendor Paying requires Payment Report.\nVendor Paying yields Payment.\nPayment Report Sending is an informatical and systemic process.\nPayment Office handles Payment Report Sending.\nPayment Report Sending affects Payment Report.\nMonthly Invoice Generating is an informatical and systemic process.\nAccounts Receivable Department handles Monthly Invoice Generating.\nMonthly Invoice Generating yields Monthly Invoice.\nInvoice Charging is an informatical and systemic process.\nAccounts Receivable Department handles Invoice Charging.\nInvoice Charging affects Monthly Invoice.\nClient Notifying is an informatical and systemic process.\nAccounts Receivable Department handles Client Notifying.\nClient Notifying requires Monthly Invoice.\nClient Notifying yields Client Notification.\nPaper Invoice Archiving is a physical and systemic process.\nRegistry Office handles Paper Invoice Archiving.\nPaper Invoice Archiving changes Paper Invoice from paid to archived.\nPayment Tracking is an informatical and systemic process.\nRegistry Office handles Payment Tracking.\nPayment Tracking affects Payment.",
+   "opl": "SD\nAccounts Receivable Department is a physical and systemic object.\nClient is a physical and environmental object.\nClient Notification is an informatical and systemic object.\nMonthly Invoice is an informatical and systemic object.\nPaper Invoice is a physical and systemic object.\nPaper Invoice can be archived or paid.\nPayment is an informatical and systemic object.\nPayment Invoice is an informatical and systemic object.\nPayment Office is a physical and systemic object.\nPayment Report is an informatical and systemic object.\nPayment Report consists of Payment Invoice.\nRegistry Office is a physical and systemic object.\nVendor is a physical and environmental object.\nPayment Report Generating is an informatical and systemic process.\nPayment Office handles Payment Report Generating.\nPayment Report Generating yields Payment Report.\nVendor Paying is an informatical and systemic process.\nPayment Office handles Vendor Paying.\nVendor Paying requires Payment Report.\nVendor Paying yields Payment.\nPayment Report Sending is an informatical and systemic process.\nPayment Office handles Payment Report Sending.\nPayment Report Sending affects Payment Report.\nMonthly Invoice Generating is an informatical and systemic process.\nAccounts Receivable Department handles Monthly Invoice Generating.\nMonthly Invoice Generating yields Monthly Invoice.\nInvoice Charging is an informatical and systemic process.\nAccounts Receivable Department handles Invoice Charging.\nInvoice Charging affects Monthly Invoice.\nClient Notifying is an informatical and systemic process.\nAccounts Receivable Department handles Client Notifying.\nClient Notifying requires Monthly Invoice.\nClient Notifying yields Client Notification.\nPaper Invoice Archiving is a physical and systemic process.\nRegistry Office handles Paper Invoice Archiving.\nPaper Invoice Archiving changes Paper Invoice from paid to archived.\nPayment Tracking is an informatical and systemic process.\nRegistry Office handles Payment Tracking.\nPayment Tracking affects Payment.",
+   "n": 1,
+   "kind": "generate",
+   "cost_usd": 0.0,
+   "error": null,
+   "reused_from": "vysledky/behy/qwen4-35b-low/graph_rag/case21_r2.json",
+   "cost_usd_original": 0.0,
+   "validator_original": "2.0.2",
+   "report": {
+    "sentences": 39,
+    "unreadable": 0,
+    "E": 1,
+    "W": 30,
+    "I": 1,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-14-068",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "SD contains 8 systemic processes (Client Notifying, Invoice Charging, Monthly Invoice Generating, Paper Invoice Archiving, Payment Report Generating, Payment Report Sending, Payment Tracking, Vendor Paying); it must contain exactly one, the system function.",
+      "iso": "14.2.2.6.1.3",
+      "hint": "Keep the main function in SD and move the others into its refinement, or declare them environmental (\"<Process> is environmental.\")."
+     },
+     {
+      "code": "OPM-14-078",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "The OPL specification has no title (\"OPL specification of <System>\").",
+      "iso": "14.2.2.6.2",
+      "hint": "Start with \"OPL specification of <System>\" and end with \"End of OPL specification of <System>\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Accounts Receivable Department is a physical and systemic object",
+      "message": "\"Accounts Receivable Department is a physical and systemic object\" states the default affiliation of \"Accounts Receivable Department\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Client Notification is an informatical and systemic object",
+      "message": "\"Client Notification is an informatical and systemic object\" states the default essence of \"Client Notification\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Client Notification is an informatical and systemic object",
+      "message": "\"Client Notification is an informatical and systemic object\" states the default affiliation of \"Client Notification\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 5,
+      "column": 1,
+      "sentence": "Monthly Invoice is an informatical and systemic object",
+      "message": "\"Monthly Invoice is an informatical and systemic object\" states the default essence of \"Monthly Invoice\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 5,
+      "column": 1,
+      "sentence": "Monthly Invoice is an informatical and systemic object",
+      "message": "\"Monthly Invoice is an informatical and systemic object\" states the default affiliation of \"Monthly Invoice\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Paper Invoice is a physical and systemic object",
+      "message": "\"Paper Invoice is a physical and systemic object\" states the default affiliation of \"Paper Invoice\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Payment is an informatical and systemic object",
+      "message": "\"Payment is an informatical and systemic object\" states the default essence of \"Payment\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Payment is an informatical and systemic object",
+      "message": "\"Payment is an informatical and systemic object\" states the default affiliation of \"Payment\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Payment Invoice is an informatical and systemic object",
+      "message": "\"Payment Invoice is an informatical and systemic object\" states the default essence of \"Payment Invoice\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Payment Invoice is an informatical and systemic object",
+      "message": "\"Payment Invoice is an informatical and systemic object\" states the default affiliation of \"Payment Invoice\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Payment Office is a physical and systemic object",
+      "message": "\"Payment Office is a physical and systemic object\" states the default affiliation of \"Payment Office\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Payment Report is an informatical and systemic object",
+      "message": "\"Payment Report is an informatical and systemic object\" states the default essence of \"Payment Report\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Payment Report is an informatical and systemic object",
+      "message": "\"Payment Report is an informatical and systemic object\" states the default affiliation of \"Payment Report\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 13,
+      "column": 1,
+      "sentence": "Registry Office is a physical and systemic object",
+      "message": "\"Registry Office is a physical and systemic object\" states the default affiliation of \"Registry Office\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 15,
+      "column": 1,
+      "sentence": "Payment Report Generating is an informatical and systemic process",
+      "message": "\"Payment Report Generating is an informatical and systemic process\" states the default essence of \"Payment Report Generating\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 15,
+      "column": 1,
+      "sentence": "Payment Report Generating is an informatical and systemic process",
+      "message": "\"Payment Report Generating is an informatical and systemic process\" states the default affiliation of \"Payment Report Generating\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 18,
+      "column": 1,
+      "sentence": "Vendor Paying is an informatical and systemic process",
+      "message": "\"Vendor Paying is an informatical and systemic process\" states the default essence of \"Vendor Paying\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 18,
+      "column": 1,
+      "sentence": "Vendor Paying is an informatical and systemic process",
+      "message": "\"Vendor Paying is an informatical and systemic process\" states the default affiliation of \"Vendor Paying\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 22,
+      "column": 1,
+      "sentence": "Payment Report Sending is an informatical and systemic process",
+      "message": "\"Payment Report Sending is an informatical and systemic process\" states the default essence of \"Payment Report Sending\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 22,
+      "column": 1,
+      "sentence": "Payment Report Sending is an informatical and systemic process",
+      "message": "\"Payment Report Sending is an informatical and systemic process\" states the default affiliation of \"Payment Report Sending\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 25,
+      "column": 1,
+      "sentence": "Monthly Invoice Generating is an informatical and systemic process",
+      "message": "\"Monthly Invoice Generating is an informatical and systemic process\" states the default essence of \"Monthly Invoice Generating\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 25,
+      "column": 1,
+      "sentence": "Monthly Invoice Generating is an informatical and systemic process",
+      "message": "\"Monthly Invoice Generating is an informatical and systemic process\" states the default affiliation of \"Monthly Invoice Generating\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 28,
+      "column": 1,
+      "sentence": "Invoice Charging is an informatical and systemic process",
+      "message": "\"Invoice Charging is an informatical and systemic process\" states the default essence of \"Invoice Charging\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 28,
+      "column": 1,
+      "sentence": "Invoice Charging is an informatical and systemic process",
+      "message": "\"Invoice Charging is an informatical and systemic process\" states the default affiliation of \"Invoice Charging\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 31,
+      "column": 1,
+      "sentence": "Client Notifying is an informatical and systemic process",
+      "message": "\"Client Notifying is an informatical and systemic process\" states the default essence of \"Client Notifying\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 31,
+      "column": 1,
+      "sentence": "Client Notifying is an informatical and systemic process",
+      "message": "\"Client Notifying is an informatical and systemic process\" states the default affiliation of \"Client Notifying\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 35,
+      "column": 1,
+      "sentence": "Paper Invoice Archiving is a physical and systemic process",
+      "message": "\"Paper Invoice Archiving is a physical and systemic process\" states the default affiliation of \"Paper Invoice Archiving\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 38,
+      "column": 1,
+      "sentence": "Payment Tracking is an informatical and systemic process",
+      "message": "\"Payment Tracking is an informatical and systemic process\" states the default essence of \"Payment Tracking\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 38,
+      "column": 1,
+      "sentence": "Payment Tracking is an informatical and systemic process",
+      "message": "\"Payment Tracking is an informatical and systemic process\" states the default affiliation of \"Payment Tracking\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 14.2,
+   "usage": {
+    "input": 5368,
+    "output": 1118,
+    "cached": 4755,
+    "reasoning": 672
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "SD\nAccounts Receivable Department is a physical and systemic object.\nClient is a physical and environmental object.\nClient Notification is an informatical and systemic object.\nMonthly Invoice is an informatical and systemic object.\nPaper Invoice is a physical and systemic object.\nPaper Invoice can be archived or paid.\nPayment is an informatical and systemic object.\nPayment Invoice is an informatical and systemic object.\nPayment Office is a physical and systemic object.\nPayment Report is an informatical and systemic object.\nPayment Report consists of Payment Invoice.\nRegistry Office is a physical and systemic object.\nVendor is a physical and environmental object.\nPayment Handling is a physical and systemic process.\nPayment Office handles Payment Handling.\nSD1\nPayment Handling from SD zooms in SD1 into Payment Report Generating, Vendor Paying, Payment Report Sending, Monthly Invoice Generating, Invoice Charging, Client Notifying, Paper Invoice Archiving, and Payment Tracking, which occur in that time sequence.\nPayment Report Generating is an informatical and systemic process.\nPayment Office handles Payment Report Generating.\nPayment Report Generating yields Payment Report.\nVendor Paying is an informatical and systemic process.\nPayment Office handles Vendor Paying.\nVendor Paying requires Payment Report.\nVendor Paying yields Payment.\nPayment Report Sending is an informatical and systemic process.\nPayment Office handles Payment Report Sending.\nPayment Report Sending affects Payment Report.\nMonthly Invoice Generating is an informatical and systemic process.\nAccounts Receivable Department handles Monthly Invoice Generating.\nMonthly Invoice Generating yields Monthly Invoice.\nInvoice Charging is an informatical and systemic process.\nAccounts Receivable Department handles Invoice Charging.\nInvoice Charging affects Monthly Invoice.\nClient Notifying is an informatical and systemic process.\nAccounts Receivable Department handles Client Notifying.\nClient Notifying requires Monthly Invoice.\nClient Notifying yields Client Notification.\nPaper Invoice Archiving is a physical and systemic process.\nRegistry Office handles Paper Invoice Archiving.\nPaper Invoice Archiving changes Paper Invoice from paid to archived.\nPayment Tracking is an informatical and systemic process.\nRegistry Office handles Payment Tracking.\nPayment Tracking affects Payment.",
+   "opl": "SD\nAccounts Receivable Department is a physical and systemic object.\nClient is a physical and environmental object.\nClient Notification is an informatical and systemic object.\nMonthly Invoice is an informatical and systemic object.\nPaper Invoice is a physical and systemic object.\nPaper Invoice can be archived or paid.\nPayment is an informatical and systemic object.\nPayment Invoice is an informatical and systemic object.\nPayment Office is a physical and systemic object.\nPayment Report is an informatical and systemic object.\nPayment Report consists of Payment Invoice.\nRegistry Office is a physical and systemic object.\nVendor is a physical and environmental object.\nPayment Handling is a physical and systemic process.\nPayment Office handles Payment Handling.\nSD1\nPayment Handling from SD zooms in SD1 into Payment Report Generating, Vendor Paying, Payment Report Sending, Monthly Invoice Generating, Invoice Charging, Client Notifying, Paper Invoice Archiving, and Payment Tracking, which occur in that time sequence.\nPayment Report Generating is an informatical and systemic process.\nPayment Office handles Payment Report Generating.\nPayment Report Generating yields Payment Report.\nVendor Paying is an informatical and systemic process.\nPayment Office handles Vendor Paying.\nVendor Paying requires Payment Report.\nVendor Paying yields Payment.\nPayment Report Sending is an informatical and systemic process.\nPayment Office handles Payment Report Sending.\nPayment Report Sending affects Payment Report.\nMonthly Invoice Generating is an informatical and systemic process.\nAccounts Receivable Department handles Monthly Invoice Generating.\nMonthly Invoice Generating yields Monthly Invoice.\nInvoice Charging is an informatical and systemic process.\nAccounts Receivable Department handles Invoice Charging.\nInvoice Charging affects Monthly Invoice.\nClient Notifying is an informatical and systemic process.\nAccounts Receivable Department handles Client Notifying.\nClient Notifying requires Monthly Invoice.\nClient Notifying yields Client Notification.\nPaper Invoice Archiving is a physical and systemic process.\nRegistry Office handles Paper Invoice Archiving.\nPaper Invoice Archiving changes Paper Invoice from paid to archived.\nPayment Tracking is an informatical and systemic process.\nRegistry Office handles Payment Tracking.\nPayment Tracking affects Payment.",
+   "report": {
+    "sentences": 42,
+    "unreadable": 0,
+    "E": 0,
+    "W": 31,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-14-078",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "The OPL specification has no title (\"OPL specification of <System>\").",
+      "iso": "14.2.2.6.2",
+      "hint": "Start with \"OPL specification of <System>\" and end with \"End of OPL specification of <System>\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Accounts Receivable Department is a physical and systemic object",
+      "message": "\"Accounts Receivable Department is a physical and systemic object\" states the default affiliation of \"Accounts Receivable Department\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Client Notification is an informatical and systemic object",
+      "message": "\"Client Notification is an informatical and systemic object\" states the default essence of \"Client Notification\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Client Notification is an informatical and systemic object",
+      "message": "\"Client Notification is an informatical and systemic object\" states the default affiliation of \"Client Notification\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 5,
+      "column": 1,
+      "sentence": "Monthly Invoice is an informatical and systemic object",
+      "message": "\"Monthly Invoice is an informatical and systemic object\" states the default essence of \"Monthly Invoice\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 5,
+      "column": 1,
+      "sentence": "Monthly Invoice is an informatical and systemic object",
+      "message": "\"Monthly Invoice is an informatical and systemic object\" states the default affiliation of \"Monthly Invoice\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Paper Invoice is a physical and systemic object",
+      "message": "\"Paper Invoice is a physical and systemic object\" states the default affiliation of \"Paper Invoice\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Payment is an informatical and systemic object",
+      "message": "\"Payment is an informatical and systemic object\" states the default essence of \"Payment\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Payment is an informatical and systemic object",
+      "message": "\"Payment is an informatical and systemic object\" states the default affiliation of \"Payment\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Payment Invoice is an informatical and systemic object",
+      "message": "\"Payment Invoice is an informatical and systemic object\" states the default essence of \"Payment Invoice\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Payment Invoice is an informatical and systemic object",
+      "message": "\"Payment Invoice is an informatical and systemic object\" states the default affiliation of \"Payment Invoice\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Payment Office is a physical and systemic object",
+      "message": "\"Payment Office is a physical and systemic object\" states the default affiliation of \"Payment Office\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Payment Report is an informatical and systemic object",
+      "message": "\"Payment Report is an informatical and systemic object\" states the default essence of \"Payment Report\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Payment Report is an informatical and systemic object",
+      "message": "\"Payment Report is an informatical and systemic object\" states the default affiliation of \"Payment Report\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 13,
+      "column": 1,
+      "sentence": "Registry Office is a physical and systemic object",
+      "message": "\"Registry Office is a physical and systemic object\" states the default affiliation of \"Registry Office\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 15,
+      "column": 1,
+      "sentence": "Payment Handling is a physical and systemic process",
+      "message": "\"Payment Handling is a physical and systemic process\" states the default affiliation of \"Payment Handling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 18,
+      "column": 1,
+      "sentence": "Payment Handling from SD zooms in SD1 into Payment Report Generating, Vendor Paying, Payment Report Sending, Monthly Invoice Generating, Invoice Charging, Client Notifying, Paper Invoice Archiving, and Payment Tracking, which occur in that time sequence",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 19,
+      "column": 1,
+      "sentence": "Payment Report Generating is an informatical and systemic process",
+      "message": "\"Payment Report Generating is an informatical and systemic process\" states the default essence of \"Payment Report Generating\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 19,
+      "column": 1,
+      "sentence": "Payment Report Generating is an informatical and systemic process",
+      "message": "\"Payment Report Generating is an informatical and systemic process\" states the default affiliation of \"Payment Report Generating\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 22,
+      "column": 1,
+      "sentence": "Vendor Paying is an informatical and systemic process",
+      "message": "\"Vendor Paying is an informatical and systemic process\" states the default essence of \"Vendor Paying\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 22,
+      "column": 1,
+      "sentence": "Vendor Paying is an informatical and systemic process",
+      "message": "\"Vendor Paying is an informatical and systemic process\" states the default affiliation of \"Vendor Paying\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 26,
+      "column": 1,
+      "sentence": "Payment Report Sending is an informatical and systemic process",
+      "message": "\"Payment Report Sending is an informatical and systemic process\" states the default essence of \"Payment Report Sending\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 26,
+      "column": 1,
+      "sentence": "Payment Report Sending is an informatical and systemic process",
+      "message": "\"Payment Report Sending is an informatical and systemic process\" states the default affiliation of \"Payment Report Sending\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 29,
+      "column": 1,
+      "sentence": "Monthly Invoice Generating is an informatical and systemic process",
+      "message": "\"Monthly Invoice Generating is an informatical and systemic process\" states the default essence of \"Monthly Invoice Generating\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 29,
+      "column": 1,
+      "sentence": "Monthly Invoice Generating is an informatical and systemic process",
+      "message": "\"Monthly Invoice Generating is an informatical and systemic process\" states the default affiliation of \"Monthly Invoice Generating\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 32,
+      "column": 1,
+      "sentence": "Invoice Charging is an informatical and systemic process",
+      "message": "\"Invoice Charging is an informatical and systemic process\" states the default essence of \"Invoice Charging\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 32,
+      "column": 1,
+      "sentence": "Invoice Charging is an informatical and systemic process",
+      "message": "\"Invoice Charging is an informatical and systemic process\" states the default affiliation of \"Invoice Charging\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 35,
+      "column": 1,
+      "sentence": "Client Notifying is an informatical and systemic process",
+      "message": "\"Client Notifying is an informatical and systemic process\" states the default essence of \"Client Notifying\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 35,
+      "column": 1,
+      "sentence": "Client Notifying is an informatical and systemic process",
+      "message": "\"Client Notifying is an informatical and systemic process\" states the default affiliation of \"Client Notifying\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 39,
+      "column": 1,
+      "sentence": "Paper Invoice Archiving is a physical and systemic process",
+      "message": "\"Paper Invoice Archiving is a physical and systemic process\" states the default affiliation of \"Paper Invoice Archiving\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 42,
+      "column": 1,
+      "sentence": "Payment Tracking is an informatical and systemic process",
+      "message": "\"Payment Tracking is an informatical and systemic process\" states the default essence of \"Payment Tracking\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 42,
+      "column": 1,
+      "sentence": "Payment Tracking is an informatical and systemic process",
+      "message": "\"Payment Tracking is an informatical and systemic process\" states the default affiliation of \"Payment Tracking\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     }
+    ]
+   }
+  }
+ ],
+ "model_file": {
+  "publisher": "unsloth",
+  "key": "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+  "format": "gguf",
+  "quantization": "UD-IQ4_XS",
+  "size_bytes": 32036540704,
+  "engine": "llama.cpp b13171-88405c1af"
+ },
+ "feedback": "errors",
+ "finished": "2026-12-18T20:38:23",
+ "calls_to_pass": 2
+}

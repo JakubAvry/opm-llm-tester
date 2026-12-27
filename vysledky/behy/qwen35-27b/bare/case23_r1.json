@@ -1,0 +1,2263 @@
+{
+ "model": "qwen35-27b",
+ "model_id": "qwen3.5-27b",
+ "provider": "local",
+ "settings": {},
+ "quant": "Q4_K_M",
+ "load": {
+  "context_length": 32768,
+  "gpu": "max",
+  "parallel": 1
+ },
+ "style": "bare",
+ "document": "case23",
+ "repetition": 1,
+ "prompt_sha256": "c44e34fab8145604",
+ "validator": "2.0.2",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "gcp1",
+ "started": "2026-12-13T06:44:20",
+ "status": "failed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 54.8,
+   "usage": {
+    "input": 406,
+    "output": 738,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Object: RequestForNewHardware\nObject: ITDepartment\nObject: Employee\nObject: EmailDenial\nObject: ApprovedRequest\nObject: Supplier\nObject: PriceInquiryEmail\nObject: Offer\nObject: Form\nObject: Management\nObject: FinancialDepartment\nObject: Order\nObject: Hardware\nObject: Invoice\n\nProcess: ReceiveRequestForNewHardware\nProcess: AnalyseRequest\nProcess: DenyRequest\nProcess: InformEmployeeOfDenial\nProcess: EditAndCompleteRequest\nProcess: SendPriceInquiryEmail\nProcess: ReplyWithOffer\nProcess: FillAndSendFormToManagement\nProcess: AnalyseRequestByManagement\nProcess: ForwardOfferToFinancialAndIT\nProcess: FindResources\nProcess: PrepareOrder\nProcess: SendOrderToSupplier\nProcess: AcceptOrder\nProcess: ReceiveHardware\nProcess: HandleInvoice\nProcess: ReworkRequest\nProcess: DenyRequestByManagement\n\nState: Denied\nState: Approved\nState: RejectedByManagement\nState: SentBackForRework\n\nReceiveRequestForNewHardware transforms RequestForNewHardware into ApprovedRequest.\nAnalyseRequest transforms RequestForNewHardware into Denied or ApprovedRequest.\nDenyRequest transforms RequestForNewHardware into Denied.\nInformEmployeeOfDenial consumes EmailDenial and Employee; InformEmployeeOfDenial is triggered by Denied state of RequestForNewHardware.\nEditAndCompleteRequest transforms RequestForNewHardware into ApprovedRequest.\nSendPriceInquiryEmail produces PriceInquiryEmail from ITDepartment to Supplier.\nReplyWithOffer produces Offer from Supplier.\nFillAndSendFormToManagement consumes Offer and produces Form for Management.\nAnalyseRequestByManagement transforms Form into RejectedByManagement or SentBackForRework or Approved state of RequestForNewHardware.\nForwardOfferToFinancialAndIT distributes Offer to FinancialDepartment and ITDepartment when RequestForNewHardware is in Approved state by Management.\nFindResources is performed by FinancialDepartment.\nPrepareOrder is performed by ITDepartment producing Order.\nSendOrderToSupplier sends Order from ITDepartment to Supplier.\nAcceptOrder transforms Order into Accepted state (implicit) enabling ReceiveHardware.\nReceiveHardware produces Hardware for ITDepartment when Order is accepted and Resources are found.\nHandleInvoice consumes Invoice by FinancialDepartment.\nReworkRequest returns RequestForNewHardware to EditAndCompleteRequest process when in SentBackForRework state.\nDenyRequestByManagement transforms RequestForNewHardware into RejectedByManagement state ending the process.\n\nReceiveRequestForNewHardware is triggered by arrival of RequestForNewHardware at ITDepartment.\nAnalyseRequest follows ReceiveRequestForNewHardware.\nIf AnalyseRequest results in Denied, then InformEmployeeOfDenial occurs and process ends.\nIf AnalyseRequest results in Approved, then EditAndCompleteRequest occurs.\nSendPriceInquiryEmail follows EditAndCompleteRequest.\nReplyWithOffer follows SendPriceInquiryEmail.\nFillAndSendFormToManagement follows ReplyWithOffer.\nAnalyseRequestByManagement follows FillAndSendFormToManagement.\nIf AnalyseRequestByManagement results in Approved, then ForwardOfferToFinancialAndIT occurs.\nFindResources and PrepareOrder occur concurrently after ForwardOfferToFinancialAndIT.\nSendOrderToSupplier follows PrepareOrder.\nReceiveHardware follows AcceptOrder and FindResources.\nHandleInvoice follows ReceiveHardware and ends the process.\nIf AnalyseRequestByManagement results in SentBackForRework, then ReworkRequest occurs leading back to EditAndCompleteRequest.\nIf AnalyseRequestByManagement results in RejectedByManagement, then DenyRequestByManagement occurs and process ends.",
+   "opl": "Object: RequestForNewHardware\nObject: ITDepartment\nObject: Employee\nObject: EmailDenial\nObject: ApprovedRequest\nObject: Supplier\nObject: PriceInquiryEmail\nObject: Offer\nObject: Form\nObject: Management\nObject: FinancialDepartment\nObject: Order\nObject: Hardware\nObject: Invoice\n\nProcess: ReceiveRequestForNewHardware\nProcess: AnalyseRequest\nProcess: DenyRequest\nProcess: InformEmployeeOfDenial\nProcess: EditAndCompleteRequest\nProcess: SendPriceInquiryEmail\nProcess: ReplyWithOffer\nProcess: FillAndSendFormToManagement\nProcess: AnalyseRequestByManagement\nProcess: ForwardOfferToFinancialAndIT\nProcess: FindResources\nProcess: PrepareOrder\nProcess: SendOrderToSupplier\nProcess: AcceptOrder\nProcess: ReceiveHardware\nProcess: HandleInvoice\nProcess: ReworkRequest\nProcess: DenyRequestByManagement\n\nState: Denied\nState: Approved\nState: RejectedByManagement\nState: SentBackForRework\n\nReceiveRequestForNewHardware transforms RequestForNewHardware into ApprovedRequest.\nAnalyseRequest transforms RequestForNewHardware into Denied or ApprovedRequest.\nDenyRequest transforms RequestForNewHardware into Denied.\nInformEmployeeOfDenial consumes EmailDenial and Employee; InformEmployeeOfDenial is triggered by Denied state of RequestForNewHardware.\nEditAndCompleteRequest transforms RequestForNewHardware into ApprovedRequest.\nSendPriceInquiryEmail produces PriceInquiryEmail from ITDepartment to Supplier.\nReplyWithOffer produces Offer from Supplier.\nFillAndSendFormToManagement consumes Offer and produces Form for Management.\nAnalyseRequestByManagement transforms Form into RejectedByManagement or SentBackForRework or Approved state of RequestForNewHardware.\nForwardOfferToFinancialAndIT distributes Offer to FinancialDepartment and ITDepartment when RequestForNewHardware is in Approved state by Management.\nFindResources is performed by FinancialDepartment.\nPrepareOrder is performed by ITDepartment producing Order.\nSendOrderToSupplier sends Order from ITDepartment to Supplier.\nAcceptOrder transforms Order into Accepted state (implicit) enabling ReceiveHardware.\nReceiveHardware produces Hardware for ITDepartment when Order is accepted and Resources are found.\nHandleInvoice consumes Invoice by FinancialDepartment.\nReworkRequest returns RequestForNewHardware to EditAndCompleteRequest process when in SentBackForRework state.\nDenyRequestByManagement transforms RequestForNewHardware into RejectedByManagement state ending the process.\n\nReceiveRequestForNewHardware is triggered by arrival of RequestForNewHardware at ITDepartment.\nAnalyseRequest follows ReceiveRequestForNewHardware.\nIf AnalyseRequest results in Denied, then InformEmployeeOfDenial occurs and process ends.\nIf AnalyseRequest results in Approved, then EditAndCompleteRequest occurs.\nSendPriceInquiryEmail follows EditAndCompleteRequest.\nReplyWithOffer follows SendPriceInquiryEmail.\nFillAndSendFormToManagement follows ReplyWithOffer.\nAnalyseRequestByManagement follows FillAndSendFormToManagement.\nIf AnalyseRequestByManagement results in Approved, then ForwardOfferToFinancialAndIT occurs.\nFindResources and PrepareOrder occur concurrently after ForwardOfferToFinancialAndIT.\nSendOrderToSupplier follows PrepareOrder.\nReceiveHardware follows AcceptOrder and FindResources.\nHandleInvoice follows ReceiveHardware and ends the process.\nIf AnalyseRequestByManagement results in SentBackForRework, then ReworkRequest occurs leading back to EditAndCompleteRequest.\nIf AnalyseRequestByManagement results in RejectedByManagement, then DenyRequestByManagement occurs and process ends.",
+   "report": {
+    "sentences": 69,
+    "unreadable": 62,
+    "E": 62,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 7,
+      "sentence": "Object: RequestForNewHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": RequestForNewHardware\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 7,
+      "sentence": "Object: ITDepartment",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": ITDepartment\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 7,
+      "sentence": "Object: Employee",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Employee\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 7,
+      "sentence": "Object: EmailDenial",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": EmailDenial\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 7,
+      "sentence": "Object: ApprovedRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": ApprovedRequest\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 7,
+      "sentence": "Object: Supplier",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Supplier\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 7,
+      "sentence": "Object: PriceInquiryEmail",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": PriceInquiryEmail\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 7,
+      "sentence": "Object: Offer",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Offer\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 7,
+      "sentence": "Object: Form",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Form\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 7,
+      "sentence": "Object: Management",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Management\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 7,
+      "sentence": "Object: FinancialDepartment",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": FinancialDepartment\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 7,
+      "sentence": "Object: Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Order\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 7,
+      "sentence": "Object: Hardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Hardware\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 7,
+      "sentence": "Object: Invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Invoice\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 8,
+      "sentence": "Process: ReceiveRequestForNewHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": ReceiveRequestForNewHar\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 8,
+      "sentence": "Process: AnalyseRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": AnalyseRequest\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 8,
+      "sentence": "Process: DenyRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": DenyRequest\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 8,
+      "sentence": "Process: InformEmployeeOfDenial",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": InformEmployeeOfDenial\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 8,
+      "sentence": "Process: EditAndCompleteRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": EditAndCompleteRequest\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 8,
+      "sentence": "Process: SendPriceInquiryEmail",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": SendPriceInquiryEmail\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 8,
+      "sentence": "Process: ReplyWithOffer",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": ReplyWithOffer\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 8,
+      "sentence": "Process: FillAndSendFormToManagement",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": FillAndSendFormToManage\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 8,
+      "sentence": "Process: AnalyseRequestByManagement",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": AnalyseRequestByManagem\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 8,
+      "sentence": "Process: ForwardOfferToFinancialAndIT",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": ForwardOfferToFinancial\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 8,
+      "sentence": "Process: FindResources",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": FindResources\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 8,
+      "sentence": "Process: PrepareOrder",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": PrepareOrder\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 8,
+      "sentence": "Process: SendOrderToSupplier",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": SendOrderToSupplier\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 8,
+      "sentence": "Process: AcceptOrder",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": AcceptOrder\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 8,
+      "sentence": "Process: ReceiveHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": ReceiveHardware\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 8,
+      "sentence": "Process: HandleInvoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": HandleInvoice\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 8,
+      "sentence": "Process: ReworkRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": ReworkRequest\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 8,
+      "sentence": "Process: DenyRequestByManagement",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": DenyRequestByManagement\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 6,
+      "sentence": "State: Denied",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \": Denied\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 6,
+      "sentence": "State: Approved",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \": Approved\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 6,
+      "sentence": "State: RejectedByManagement",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \": RejectedByManagement\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 6,
+      "sentence": "State: SentBackForRework",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \": SentBackForRework\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 63,
+      "sentence": "ReceiveRequestForNewHardware transforms RequestForNewHardware into ApprovedRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 63, near \"into ApprovedRequest\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 49,
+      "sentence": "AnalyseRequest transforms RequestForNewHardware into Denied or ApprovedRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 49, near \"into Denied or ApprovedRe\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 46,
+      "sentence": "DenyRequest transforms RequestForNewHardware into Denied",
+      "message": "Not a valid OPL sentence: reading stopped at column 46, near \"into Denied\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-006",
+      "severity": "E",
+      "line": 43,
+      "column": 57,
+      "sentence": "InformEmployeeOfDenial consumes EmailDenial and Employee; InformEmployeeOfDenial is triggered by Denied state of RequestForNewHardware",
+      "message": "Not a valid consumption sentence: \"InformEmployeeOfDenial consumes EmailDenial and Employee; InformEmployeeOfDenial is triggered by Denied state of RequestForNewHardware\". Expected \"<Process> consumes <Object>.\" (reading stopped at column 57, near \"; InformEmployeeOfDenial \"; expected ,, at, in, of).",
+      "iso": "9.1.2",
+      "hint": "The consuming process is the subject; the consumed object follows \"consumes\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 57,
+      "sentence": "EditAndCompleteRequest transforms RequestForNewHardware into ApprovedRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 57, near \"into ApprovedRequest\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 50,
+      "sentence": "SendPriceInquiryEmail produces PriceInquiryEmail from ITDepartment to Supplier",
+      "message": "Not a valid OPL sentence: reading stopped at column 50, near \"from ITDepartment to Supp\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 31,
+      "sentence": "ReplyWithOffer produces Offer from Supplier",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \"from Supplier\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 47,
+      "column": 62,
+      "sentence": "FillAndSendFormToManagement consumes Offer and produces Form for Management",
+      "message": "Name \"produces Form for\" in \"FillAndSendFormToManagement consumes Offer and produces Form for Management\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"FillAndSendFormToManagement consumes Offer and Produces Form For Management\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 44,
+      "sentence": "AnalyseRequestByManagement transforms Form into RejectedByManagement or SentBackForRework or Approved state of RequestForNewHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 44, near \"into RejectedByManagement\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 48,
+      "sentence": "ForwardOfferToFinancialAndIT distributes Offer to FinancialDepartment and ITDepartment when RequestForNewHardware is in Approved state by Management",
+      "message": "Not a valid OPL sentence: reading stopped at column 48, near \"to FinancialDepartment an\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 43,
+      "sentence": "PrepareOrder is performed by ITDepartment producing Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 43, near \"producing Order\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 33,
+      "sentence": "SendOrderToSupplier sends Order from ITDepartment to Supplier",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, near \"from ITDepartment to Supp\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 30,
+      "sentence": "AcceptOrder transforms Order into Accepted state (implicit) enabling ReceiveHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"into Accepted state (impl\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 35,
+      "sentence": "ReceiveHardware produces Hardware for ITDepartment when Order is accepted and Resources are found",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"for ITDepartment when Ord\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-006",
+      "severity": "E",
+      "line": 55,
+      "column": 32,
+      "sentence": "HandleInvoice consumes Invoice by FinancialDepartment",
+      "message": "Not a valid consumption sentence: \"HandleInvoice consumes Invoice by FinancialDepartment\". Expected \"<Process> consumes <Object>.\" (reading stopped at column 32, near \"by FinancialDepartment\"; expected ,, and, at, in, of).",
+      "iso": "9.1.2",
+      "hint": "The consuming process is the subject; the consumed object follows \"consumes\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 45,
+      "sentence": "ReworkRequest returns RequestForNewHardware to EditAndCompleteRequest process when in SentBackForRework state",
+      "message": "Not a valid OPL sentence: reading stopped at column 45, near \"to EditAndCompleteRequest\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 58,
+      "sentence": "DenyRequestByManagement transforms RequestForNewHardware into RejectedByManagement state ending the process",
+      "message": "Not a valid OPL sentence: reading stopped at column 58, near \"into RejectedByManagement\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 82,
+      "sentence": "ReceiveRequestForNewHardware is triggered by arrival of RequestForNewHardware at ITDepartment",
+      "message": "Not a valid OPL sentence: reading stopped at column 82, near \"ITDepartment\"; expected state.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-141",
+      "severity": "E",
+      "line": 61,
+      "column": 19,
+      "sentence": "If AnalyseRequest results in Denied, then InformEmployeeOfDenial occurs and process ends",
+      "message": "Not a valid condition instrument sentence: \"If AnalyseRequest results in Denied, then InformEmployeeOfDenial occurs and process ends\". Expected \"<Process> occurs if <Instrument> exists, else <Process> is skipped.\" (reading stopped at column 19, near \"results in Denied, then I\"; expected ,, at, does, exists, in, is, of, then).",
+      "iso": "9.5.3.2.2",
+      "hint": "Use one of the two forms of 9.5.3.2.2."
+     },
+     {
+      "code": "OPM-9-141",
+      "severity": "E",
+      "line": 62,
+      "column": 19,
+      "sentence": "If AnalyseRequest results in Approved, then EditAndCompleteRequest occurs",
+      "message": "Not a valid condition instrument sentence: \"If AnalyseRequest results in Approved, then EditAndCompleteRequest occurs\". Expected \"<Process> occurs if <Instrument> exists, else <Process> is skipped.\" (reading stopped at column 19, near \"results in Approved, then\"; expected ,, at, does, exists, in, is, of, then).",
+      "iso": "9.5.3.2.2",
+      "hint": "Use one of the two forms of 9.5.3.2.2."
+     },
+     {
+      "code": "OPM-9-141",
+      "severity": "E",
+      "line": 67,
+      "column": 31,
+      "sentence": "If AnalyseRequestByManagement results in Approved, then ForwardOfferToFinancialAndIT occurs",
+      "message": "Not a valid condition instrument sentence: \"If AnalyseRequestByManagement results in Approved, then ForwardOfferToFinancialAndIT occurs\". Expected \"<Process> occurs if <Instrument> exists, else <Process> is skipped.\" (reading stopped at column 31, near \"results in Approved, then\"; expected ,, at, does, exists, in, is, of, then).",
+      "iso": "9.5.3.2.2",
+      "hint": "Use one of the two forms of 9.5.3.2.2."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 68,
+      "column": 32,
+      "sentence": "FindResources and PrepareOrder occur concurrently after ForwardOfferToFinancialAndIT",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"occur concurrently after \"; expected ,, are, at, handle, handles, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 70,
+      "column": 37,
+      "sentence": "ReceiveHardware follows AcceptOrder and FindResources",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"and FindResources\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 71,
+      "column": 39,
+      "sentence": "HandleInvoice follows ReceiveHardware and ends the process",
+      "message": "Not a valid OPL sentence: reading stopped at column 39, near \"and ends the process\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-141",
+      "severity": "E",
+      "line": 72,
+      "column": 31,
+      "sentence": "If AnalyseRequestByManagement results in SentBackForRework, then ReworkRequest occurs leading back to EditAndCompleteRequest",
+      "message": "Not a valid condition instrument sentence: \"If AnalyseRequestByManagement results in SentBackForRework, then ReworkRequest occurs leading back to EditAndCompleteRequest\". Expected \"<Process> occurs if <Instrument> exists, else <Process> is skipped.\" (reading stopped at column 31, near \"results in SentBackForRew\"; expected ,, at, does, exists, in, is, of, then).",
+      "iso": "9.5.3.2.2",
+      "hint": "Use one of the two forms of 9.5.3.2.2."
+     },
+     {
+      "code": "OPM-9-141",
+      "severity": "E",
+      "line": 73,
+      "column": 31,
+      "sentence": "If AnalyseRequestByManagement results in RejectedByManagement, then DenyRequestByManagement occurs and process ends",
+      "message": "Not a valid condition instrument sentence: \"If AnalyseRequestByManagement results in RejectedByManagement, then DenyRequestByManagement occurs and process ends\". Expected \"<Process> occurs if <Instrument> exists, else <Process> is skipped.\" (reading stopped at column 31, near \"results in RejectedByMana\"; expected ,, at, does, exists, in, is, of, then).",
+      "iso": "9.5.3.2.2",
+      "hint": "Use one of the two forms of 9.5.3.2.2."
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 67.6,
+   "usage": {
+    "input": 5651,
+    "output": 812,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "RequestForNewHardware is an Object.\nITDepartment is an Object.\nEmployee is an Object.\nEmailDenial is an Object.\nApprovedRequest is an Object.\nSupplier is an Object.\nPriceInquiryEmail is an Object.\nOffer is an Object.\nForm is an Object.\nManagement is an Object.\nFinancialDepartment is an Object.\nOrder is an Object.\nHardware is an Object.\nInvoice is an Object.\n\nReceiveRequestForNewHardware is a Process.\nAnalyseRequest is a Process.\nDenyRequest is a Process.\nInformEmployeeOfDenial is a Process.\nEditAndCompleteRequest is a Process.\nSendPriceInquiryEmail is a Process.\nReplyWithOffer is a Process.\nFillAndSendFormToManagement is a Process.\nAnalyseRequestByManagement is a Process.\nForwardOfferToFinancialAndIT is a Process.\nFindResources is a Process.\nPrepareOrder is a Process.\nSendOrderToSupplier is a Process.\nAcceptOrder is a Process.\nReceiveHardware is a Process.\nHandleInvoice is a Process.\nReworkRequest is a Process.\nDenyRequestByManagement is a Process.\n\nDenied is a State of RequestForNewHardware.\nApproved is a State of RequestForNewHardware.\nRejectedByManagement is a State of RequestForNewHardware.\nSentBackForRework is a State of RequestForNewHardware.\n\nReceiveRequestForNewHardware transforms RequestForNewHardware into ApprovedRequest.\nAnalyseRequest transforms RequestForNewHardware into Denied or ApprovedRequest.\nDenyRequest transforms RequestForNewHardware into Denied.\nInformEmployeeOfDenial consumes EmailDenial and Employee.\nEditAndCompleteRequest transforms RequestForNewHardware into ApprovedRequest.\nSendPriceInquiryEmail produces PriceInquiryEmail from ITDepartment to Supplier.\nReplyWithOffer produces Offer from Supplier.\nFillAndSendFormToManagement consumes Offer and Produces Form For Management.\nAnalyseRequestByManagement transforms Form into RejectedByManagement or SentBackForRework or Approved state of RequestForNewHardware.\nForwardOfferToFinancialAndIT distributes Offer to FinancialDepartment and ITDepartment when RequestForNewHardware is in Approved state by Management.\nFindResources is performed by FinancialDepartment.\nPrepareOrder is performed by ITDepartment producing Order.\nSendOrderToSupplier sends Order from ITDepartment to Supplier.\nAcceptOrder transforms Order into Accepted state enabling ReceiveHardware.\nReceiveHardware produces Hardware for ITDepartment when Order is accepted and Resources are found.\nHandleInvoice consumes Invoice by FinancialDepartment.\nReworkRequest returns RequestForNewHardware to EditAndCompleteRequest process when in SentBackForRework state.\nDenyRequestByManagement transforms RequestForNewHardware into RejectedByManagement state ending the process.\n\nReceiveRequestForNewHardware is triggered by arrival of RequestForNewHardware at ITDepartment.\nAnalyseRequest follows ReceiveRequestForNewHardware.\nInformEmployeeOfDenial occurs if Denied exists, else InformEmployeeOfDenial is skipped.\nEditAndCompleteRequest occurs if Approved exists, else EditAndCompleteRequest is skipped.\nSendPriceInquiryEmail follows EditAndCompleteRequest.\nReplyWithOffer follows SendPriceInquiryEmail.\nFillAndSendFormToManagement follows ReplyWithOffer.\nAnalyseRequestByManagement follows FillAndSendFormToManagement.\nForwardOfferToFinancialAndIT occurs if Approved exists, else ForwardOfferToFinancialAndIT is skipped.\nFindResources and PrepareOrder occur concurrently after ForwardOfferToFinancialAndIT.\nSendOrderToSupplier follows PrepareOrder.\nReceiveHardware follows AcceptOrder and FindResources.\nHandleInvoice follows ReceiveHardware and ends the process.\nReworkRequest occurs if SentBackForRework exists, else ReworkRequest is skipped.\nDenyRequestByManagement occurs if RejectedByManagement exists, else DenyRequestByManagement is skipped.",
+   "opl": "RequestForNewHardware is an Object.\nITDepartment is an Object.\nEmployee is an Object.\nEmailDenial is an Object.\nApprovedRequest is an Object.\nSupplier is an Object.\nPriceInquiryEmail is an Object.\nOffer is an Object.\nForm is an Object.\nManagement is an Object.\nFinancialDepartment is an Object.\nOrder is an Object.\nHardware is an Object.\nInvoice is an Object.\n\nReceiveRequestForNewHardware is a Process.\nAnalyseRequest is a Process.\nDenyRequest is a Process.\nInformEmployeeOfDenial is a Process.\nEditAndCompleteRequest is a Process.\nSendPriceInquiryEmail is a Process.\nReplyWithOffer is a Process.\nFillAndSendFormToManagement is a Process.\nAnalyseRequestByManagement is a Process.\nForwardOfferToFinancialAndIT is a Process.\nFindResources is a Process.\nPrepareOrder is a Process.\nSendOrderToSupplier is a Process.\nAcceptOrder is a Process.\nReceiveHardware is a Process.\nHandleInvoice is a Process.\nReworkRequest is a Process.\nDenyRequestByManagement is a Process.\n\nDenied is a State of RequestForNewHardware.\nApproved is a State of RequestForNewHardware.\nRejectedByManagement is a State of RequestForNewHardware.\nSentBackForRework is a State of RequestForNewHardware.\n\nReceiveRequestForNewHardware transforms RequestForNewHardware into ApprovedRequest.\nAnalyseRequest transforms RequestForNewHardware into Denied or ApprovedRequest.\nDenyRequest transforms RequestForNewHardware into Denied.\nInformEmployeeOfDenial consumes EmailDenial and Employee.\nEditAndCompleteRequest transforms RequestForNewHardware into ApprovedRequest.\nSendPriceInquiryEmail produces PriceInquiryEmail from ITDepartment to Supplier.\nReplyWithOffer produces Offer from Supplier.\nFillAndSendFormToManagement consumes Offer and Produces Form For Management.\nAnalyseRequestByManagement transforms Form into RejectedByManagement or SentBackForRework or Approved state of RequestForNewHardware.\nForwardOfferToFinancialAndIT distributes Offer to FinancialDepartment and ITDepartment when RequestForNewHardware is in Approved state by Management.\nFindResources is performed by FinancialDepartment.\nPrepareOrder is performed by ITDepartment producing Order.\nSendOrderToSupplier sends Order from ITDepartment to Supplier.\nAcceptOrder transforms Order into Accepted state enabling ReceiveHardware.\nReceiveHardware produces Hardware for ITDepartment when Order is accepted and Resources are found.\nHandleInvoice consumes Invoice by FinancialDepartment.\nReworkRequest returns RequestForNewHardware to EditAndCompleteRequest process when in SentBackForRework state.\nDenyRequestByManagement transforms RequestForNewHardware into RejectedByManagement state ending the process.\n\nReceiveRequestForNewHardware is triggered by arrival of RequestForNewHardware at ITDepartment.\nAnalyseRequest follows ReceiveRequestForNewHardware.\nInformEmployeeOfDenial occurs if Denied exists, else InformEmployeeOfDenial is skipped.\nEditAndCompleteRequest occurs if Approved exists, else EditAndCompleteRequest is skipped.\nSendPriceInquiryEmail follows EditAndCompleteRequest.\nReplyWithOffer follows SendPriceInquiryEmail.\nFillAndSendFormToManagement follows ReplyWithOffer.\nAnalyseRequestByManagement follows FillAndSendFormToManagement.\nForwardOfferToFinancialAndIT occurs if Approved exists, else ForwardOfferToFinancialAndIT is skipped.\nFindResources and PrepareOrder occur concurrently after ForwardOfferToFinancialAndIT.\nSendOrderToSupplier follows PrepareOrder.\nReceiveHardware follows AcceptOrder and FindResources.\nHandleInvoice follows ReceiveHardware and ends the process.\nReworkRequest occurs if SentBackForRework exists, else ReworkRequest is skipped.\nDenyRequestByManagement occurs if RejectedByManagement exists, else DenyRequestByManagement is skipped.",
+   "report": {
+    "sentences": 69,
+    "unreadable": 23,
+    "E": 24,
+    "W": 6,
+    "I": 3,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-8-002) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-8-010",
+      "severity": "E",
+      "line": 23,
+      "column": 1,
+      "sentence": "FillAndSendFormToManagement is a Process",
+      "message": "\"FillAndSendFormToManagement\" has no output: it yields, affects or uses nothing after it completes.",
+      "iso": "8.2.2",
+      "hint": "Add what \"FillAndSendFormToManagement\" yields or changes."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 13,
+      "sentence": "Denied is a State of RequestForNewHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"State of RequestForNewHar\"; expected <Name>, <expression>, <number>, <parameter>, <physical|informatical|systemic|environmental>, <relation>, <state>, An.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 15,
+      "sentence": "Approved is a State of RequestForNewHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \"State of RequestForNewHar\"; expected <Name>, <expression>, <number>, <parameter>, <physical|informatical|systemic|environmental>, <relation>, <state>, An.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 27,
+      "sentence": "RejectedByManagement is a State of RequestForNewHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"State of RequestForNewHar\"; expected <Name>, <expression>, <number>, <parameter>, <physical|informatical|systemic|environmental>, <relation>, <state>, An.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 24,
+      "sentence": "SentBackForRework is a State of RequestForNewHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"State of RequestForNewHar\"; expected <Name>, <expression>, <number>, <parameter>, <physical|informatical|systemic|environmental>, <relation>, <state>, An.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 63,
+      "sentence": "ReceiveRequestForNewHardware transforms RequestForNewHardware into ApprovedRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 63, near \"into ApprovedRequest\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 49,
+      "sentence": "AnalyseRequest transforms RequestForNewHardware into Denied or ApprovedRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 49, near \"into Denied or ApprovedRe\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 46,
+      "sentence": "DenyRequest transforms RequestForNewHardware into Denied",
+      "message": "Not a valid OPL sentence: reading stopped at column 46, near \"into Denied\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 43,
+      "column": 1,
+      "sentence": "InformEmployeeOfDenial consumes EmailDenial and Employee",
+      "message": "Process name \"InformEmployeeOfDenial\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 57,
+      "sentence": "EditAndCompleteRequest transforms RequestForNewHardware into ApprovedRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 57, near \"into ApprovedRequest\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 50,
+      "sentence": "SendPriceInquiryEmail produces PriceInquiryEmail from ITDepartment to Supplier",
+      "message": "Not a valid OPL sentence: reading stopped at column 50, near \"from ITDepartment to Supp\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 31,
+      "sentence": "ReplyWithOffer produces Offer from Supplier",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \"from Supplier\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 47,
+      "column": 1,
+      "sentence": "FillAndSendFormToManagement consumes Offer and Produces Form For Management",
+      "message": "Process name \"FillAndSendFormToManagement\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 44,
+      "sentence": "AnalyseRequestByManagement transforms Form into RejectedByManagement or SentBackForRework or Approved state of RequestForNewHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 44, near \"into RejectedByManagement\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 48,
+      "sentence": "ForwardOfferToFinancialAndIT distributes Offer to FinancialDepartment and ITDepartment when RequestForNewHardware is in Approved state by Management",
+      "message": "Not a valid OPL sentence: reading stopped at column 48, near \"to FinancialDepartment an\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 43,
+      "sentence": "PrepareOrder is performed by ITDepartment producing Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 43, near \"producing Order\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 33,
+      "sentence": "SendOrderToSupplier sends Order from ITDepartment to Supplier",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, near \"from ITDepartment to Supp\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 30,
+      "sentence": "AcceptOrder transforms Order into Accepted state enabling ReceiveHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"into Accepted state enabl\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 35,
+      "sentence": "ReceiveHardware produces Hardware for ITDepartment when Order is accepted and Resources are found",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"for ITDepartment when Ord\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-006",
+      "severity": "E",
+      "line": 55,
+      "column": 32,
+      "sentence": "HandleInvoice consumes Invoice by FinancialDepartment",
+      "message": "Not a valid consumption sentence: \"HandleInvoice consumes Invoice by FinancialDepartment\". Expected \"<Process> consumes <Object>.\" (reading stopped at column 32, near \"by FinancialDepartment\"; expected ,, and, at, in, of).",
+      "iso": "9.1.2",
+      "hint": "The consuming process is the subject; the consumed object follows \"consumes\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 45,
+      "sentence": "ReworkRequest returns RequestForNewHardware to EditAndCompleteRequest process when in SentBackForRework state",
+      "message": "Not a valid OPL sentence: reading stopped at column 45, near \"to EditAndCompleteRequest\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 58,
+      "sentence": "DenyRequestByManagement transforms RequestForNewHardware into RejectedByManagement state ending the process",
+      "message": "Not a valid OPL sentence: reading stopped at column 58, near \"into RejectedByManagement\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 82,
+      "sentence": "ReceiveRequestForNewHardware is triggered by arrival of RequestForNewHardware at ITDepartment",
+      "message": "Not a valid OPL sentence: reading stopped at column 82, near \"ITDepartment\"; expected state.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 62,
+      "column": 1,
+      "sentence": "EditAndCompleteRequest occurs if Approved exists, else EditAndCompleteRequest is skipped",
+      "message": "Process name \"EditAndCompleteRequest\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 67,
+      "column": 1,
+      "sentence": "ForwardOfferToFinancialAndIT occurs if Approved exists, else ForwardOfferToFinancialAndIT is skipped",
+      "message": "Process name \"ForwardOfferToFinancialAndIT\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 68,
+      "column": 32,
+      "sentence": "FindResources and PrepareOrder occur concurrently after ForwardOfferToFinancialAndIT",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"occur concurrently after \"; expected ,, are, at, handle, handles, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 70,
+      "column": 37,
+      "sentence": "ReceiveHardware follows AcceptOrder and FindResources",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"and FindResources\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 71,
+      "column": 39,
+      "sentence": "HandleInvoice follows ReceiveHardware and ends the process",
+      "message": "Not a valid OPL sentence: reading stopped at column 39, near \"and ends the process\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 72,
+      "column": 1,
+      "sentence": "ReworkRequest occurs if SentBackForRework exists, else ReworkRequest is skipped",
+      "message": "Process name \"ReworkRequest\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 73,
+      "column": 1,
+      "sentence": "DenyRequestByManagement occurs if RejectedByManagement exists, else DenyRequestByManagement is skipped",
+      "message": "Process name \"DenyRequestByManagement\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "kind": "repair",
+   "seconds": 63.7,
+   "usage": {
+    "input": 2990,
+    "output": 810,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "RequestForNewHardware is an Object.\nITDepartment is an Object.\nEmployee is an Object.\nEmailDenial is an Object.\nApprovedRequest is an Object.\nSupplier is an Object.\nPriceInquiryEmail is an Object.\nOffer is an Object.\nForm is an Object.\nManagement is an Object.\nFinancialDepartment is an Object.\nOrder is an Object.\nHardware is an Object.\nInvoice is an Object.\n\nReceiveRequestForNewHardware is a Process.\nAnalyseRequest is a Process.\nDenyRequest is a Process.\nInformEmployeeOfDenial is a Process.\nEditAndCompleteRequest is a Process.\nSendPriceInquiryEmail is a Process.\nReplyWithOffer is a Process.\nFillAndSendFormToManagement is a Process.\nAnalyseRequestByManagement is a Process.\nForwardOfferToFinancialAndIT is a Process.\nFindResources is a Process.\nPrepareOrder is a Process.\nSendOrderToSupplier is a Process.\nAcceptOrder is a Process.\nReceiveHardware is a Process.\nHandleInvoice is a Process.\nReworkRequest is a Process.\nDenyRequestByManagement is a Process.\n\nDenied is a State of RequestForNewHardware.\nApproved is a State of RequestForNewHardware.\nRejectedByManagement is a State of RequestForNewHardware.\nSentBackForRework is a State of RequestForNewHardware.\n\nReceiveRequestForNewHardware transforms RequestForNewHardware into ApprovedRequest.\nAnalyseRequest transforms RequestForNewHardware into Denied or ApprovedRequest.\nDenyRequest transforms RequestForNewHardware into Denied.\nInformEmployeeOfDenial consumes EmailDenial and Employee.\nEditAndCompleteRequest transforms RequestForNewHardware into ApprovedRequest.\nSendPriceInquiryEmail produces PriceInquiryEmail from ITDepartment to Supplier.\nReplyWithOffer produces Offer from Supplier.\nFillAndSendFormToManagement produces Form from Offer for Management.\nAnalyseRequestByManagement transforms Form into RejectedByManagement or SentBackForRework or Approved state of RequestForNewHardware.\nForwardOfferToFinancialAndIT distributes Offer to FinancialDepartment and ITDepartment when RequestForNewHardware is in Approved state by Management.\nFindResources is performed by FinancialDepartment.\nPrepareOrder is performed by ITDepartment producing Order.\nSendOrderToSupplier sends Order from ITDepartment to Supplier.\nAcceptOrder transforms Order into Accepted state enabling ReceiveHardware.\nReceiveHardware produces Hardware for ITDepartment when Order is accepted and Resources are found.\nHandleInvoice consumes Invoice by FinancialDepartment.\nReworkRequest returns RequestForNewHardware to EditAndCompleteRequest process when in SentBackForRework state.\nDenyRequestByManagement transforms RequestForNewHardware into RejectedByManagement state ending the process.\n\nReceiveRequestForNewHardware is triggered by arrival of RequestForNewHardware at ITDepartment.\nAnalyseRequest follows ReceiveRequestForNewHardware.\nInformEmployeeOfDenial occurs if Denied exists, else InformEmployeeOfDenial is skipped.\nEditAndCompleteRequest occurs if Approved exists, else EditAndCompleteRequest is skipped.\nSendPriceInquiryEmail follows EditAndCompleteRequest.\nReplyWithOffer follows SendPriceInquiryEmail.\nFillAndSendFormToManagement follows ReplyWithOffer.\nAnalyseRequestByManagement follows FillAndSendFormToManagement.\nForwardOfferToFinancialAndIT occurs if Approved exists, else ForwardOfferToFinancialAndIT is skipped.\nFindResources and PrepareOrder occur concurrently after ForwardOfferToFinancialAndIT.\nSendOrderToSupplier follows PrepareOrder.\nReceiveHardware follows AcceptOrder and FindResources.\nHandleInvoice follows ReceiveHardware and ends the process.\nReworkRequest occurs if SentBackForRework exists, else ReworkRequest is skipped.\nDenyRequestByManagement occurs if RejectedByManagement exists, else DenyRequestByManagement is skipped.",
+   "opl": "RequestForNewHardware is an Object.\nITDepartment is an Object.\nEmployee is an Object.\nEmailDenial is an Object.\nApprovedRequest is an Object.\nSupplier is an Object.\nPriceInquiryEmail is an Object.\nOffer is an Object.\nForm is an Object.\nManagement is an Object.\nFinancialDepartment is an Object.\nOrder is an Object.\nHardware is an Object.\nInvoice is an Object.\n\nReceiveRequestForNewHardware is a Process.\nAnalyseRequest is a Process.\nDenyRequest is a Process.\nInformEmployeeOfDenial is a Process.\nEditAndCompleteRequest is a Process.\nSendPriceInquiryEmail is a Process.\nReplyWithOffer is a Process.\nFillAndSendFormToManagement is a Process.\nAnalyseRequestByManagement is a Process.\nForwardOfferToFinancialAndIT is a Process.\nFindResources is a Process.\nPrepareOrder is a Process.\nSendOrderToSupplier is a Process.\nAcceptOrder is a Process.\nReceiveHardware is a Process.\nHandleInvoice is a Process.\nReworkRequest is a Process.\nDenyRequestByManagement is a Process.\n\nDenied is a State of RequestForNewHardware.\nApproved is a State of RequestForNewHardware.\nRejectedByManagement is a State of RequestForNewHardware.\nSentBackForRework is a State of RequestForNewHardware.\n\nReceiveRequestForNewHardware transforms RequestForNewHardware into ApprovedRequest.\nAnalyseRequest transforms RequestForNewHardware into Denied or ApprovedRequest.\nDenyRequest transforms RequestForNewHardware into Denied.\nInformEmployeeOfDenial consumes EmailDenial and Employee.\nEditAndCompleteRequest transforms RequestForNewHardware into ApprovedRequest.\nSendPriceInquiryEmail produces PriceInquiryEmail from ITDepartment to Supplier.\nReplyWithOffer produces Offer from Supplier.\nFillAndSendFormToManagement produces Form from Offer for Management.\nAnalyseRequestByManagement transforms Form into RejectedByManagement or SentBackForRework or Approved state of RequestForNewHardware.\nForwardOfferToFinancialAndIT distributes Offer to FinancialDepartment and ITDepartment when RequestForNewHardware is in Approved state by Management.\nFindResources is performed by FinancialDepartment.\nPrepareOrder is performed by ITDepartment producing Order.\nSendOrderToSupplier sends Order from ITDepartment to Supplier.\nAcceptOrder transforms Order into Accepted state enabling ReceiveHardware.\nReceiveHardware produces Hardware for ITDepartment when Order is accepted and Resources are found.\nHandleInvoice consumes Invoice by FinancialDepartment.\nReworkRequest returns RequestForNewHardware to EditAndCompleteRequest process when in SentBackForRework state.\nDenyRequestByManagement transforms RequestForNewHardware into RejectedByManagement state ending the process.\n\nReceiveRequestForNewHardware is triggered by arrival of RequestForNewHardware at ITDepartment.\nAnalyseRequest follows ReceiveRequestForNewHardware.\nInformEmployeeOfDenial occurs if Denied exists, else InformEmployeeOfDenial is skipped.\nEditAndCompleteRequest occurs if Approved exists, else EditAndCompleteRequest is skipped.\nSendPriceInquiryEmail follows EditAndCompleteRequest.\nReplyWithOffer follows SendPriceInquiryEmail.\nFillAndSendFormToManagement follows ReplyWithOffer.\nAnalyseRequestByManagement follows FillAndSendFormToManagement.\nForwardOfferToFinancialAndIT occurs if Approved exists, else ForwardOfferToFinancialAndIT is skipped.\nFindResources and PrepareOrder occur concurrently after ForwardOfferToFinancialAndIT.\nSendOrderToSupplier follows PrepareOrder.\nReceiveHardware follows AcceptOrder and FindResources.\nHandleInvoice follows ReceiveHardware and ends the process.\nReworkRequest occurs if SentBackForRework exists, else ReworkRequest is skipped.\nDenyRequestByManagement occurs if RejectedByManagement exists, else DenyRequestByManagement is skipped.",
+   "report": {
+    "sentences": 69,
+    "unreadable": 24,
+    "E": 24,
+    "W": 5,
+    "I": 3,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-8-002) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 13,
+      "sentence": "Denied is a State of RequestForNewHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"State of RequestForNewHar\"; expected <Name>, <expression>, <number>, <parameter>, <physical|informatical|systemic|environmental>, <relation>, <state>, An.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 15,
+      "sentence": "Approved is a State of RequestForNewHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \"State of RequestForNewHar\"; expected <Name>, <expression>, <number>, <parameter>, <physical|informatical|systemic|environmental>, <relation>, <state>, An.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 27,
+      "sentence": "RejectedByManagement is a State of RequestForNewHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"State of RequestForNewHar\"; expected <Name>, <expression>, <number>, <parameter>, <physical|informatical|systemic|environmental>, <relation>, <state>, An.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 24,
+      "sentence": "SentBackForRework is a State of RequestForNewHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"State of RequestForNewHar\"; expected <Name>, <expression>, <number>, <parameter>, <physical|informatical|systemic|environmental>, <relation>, <state>, An.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 63,
+      "sentence": "ReceiveRequestForNewHardware transforms RequestForNewHardware into ApprovedRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 63, near \"into ApprovedRequest\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 49,
+      "sentence": "AnalyseRequest transforms RequestForNewHardware into Denied or ApprovedRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 49, near \"into Denied or ApprovedRe\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 46,
+      "sentence": "DenyRequest transforms RequestForNewHardware into Denied",
+      "message": "Not a valid OPL sentence: reading stopped at column 46, near \"into Denied\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 43,
+      "column": 1,
+      "sentence": "InformEmployeeOfDenial consumes EmailDenial and Employee",
+      "message": "Process name \"InformEmployeeOfDenial\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 57,
+      "sentence": "EditAndCompleteRequest transforms RequestForNewHardware into ApprovedRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 57, near \"into ApprovedRequest\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 50,
+      "sentence": "SendPriceInquiryEmail produces PriceInquiryEmail from ITDepartment to Supplier",
+      "message": "Not a valid OPL sentence: reading stopped at column 50, near \"from ITDepartment to Supp\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 31,
+      "sentence": "ReplyWithOffer produces Offer from Supplier",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \"from Supplier\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 43,
+      "sentence": "FillAndSendFormToManagement produces Form from Offer for Management",
+      "message": "Not a valid OPL sentence: reading stopped at column 43, near \"from Offer for Management\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 44,
+      "sentence": "AnalyseRequestByManagement transforms Form into RejectedByManagement or SentBackForRework or Approved state of RequestForNewHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 44, near \"into RejectedByManagement\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 48,
+      "sentence": "ForwardOfferToFinancialAndIT distributes Offer to FinancialDepartment and ITDepartment when RequestForNewHardware is in Approved state by Management",
+      "message": "Not a valid OPL sentence: reading stopped at column 48, near \"to FinancialDepartment an\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 43,
+      "sentence": "PrepareOrder is performed by ITDepartment producing Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 43, near \"producing Order\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 33,
+      "sentence": "SendOrderToSupplier sends Order from ITDepartment to Supplier",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, near \"from ITDepartment to Supp\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 30,
+      "sentence": "AcceptOrder transforms Order into Accepted state enabling ReceiveHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"into Accepted state enabl\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 35,
+      "sentence": "ReceiveHardware produces Hardware for ITDepartment when Order is accepted and Resources are found",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"for ITDepartment when Ord\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-006",
+      "severity": "E",
+      "line": 55,
+      "column": 32,
+      "sentence": "HandleInvoice consumes Invoice by FinancialDepartment",
+      "message": "Not a valid consumption sentence: \"HandleInvoice consumes Invoice by FinancialDepartment\". Expected \"<Process> consumes <Object>.\" (reading stopped at column 32, near \"by FinancialDepartment\"; expected ,, and, at, in, of).",
+      "iso": "9.1.2",
+      "hint": "The consuming process is the subject; the consumed object follows \"consumes\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 45,
+      "sentence": "ReworkRequest returns RequestForNewHardware to EditAndCompleteRequest process when in SentBackForRework state",
+      "message": "Not a valid OPL sentence: reading stopped at column 45, near \"to EditAndCompleteRequest\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 58,
+      "sentence": "DenyRequestByManagement transforms RequestForNewHardware into RejectedByManagement state ending the process",
+      "message": "Not a valid OPL sentence: reading stopped at column 58, near \"into RejectedByManagement\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 82,
+      "sentence": "ReceiveRequestForNewHardware is triggered by arrival of RequestForNewHardware at ITDepartment",
+      "message": "Not a valid OPL sentence: reading stopped at column 82, near \"ITDepartment\"; expected state.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 62,
+      "column": 1,
+      "sentence": "EditAndCompleteRequest occurs if Approved exists, else EditAndCompleteRequest is skipped",
+      "message": "Process name \"EditAndCompleteRequest\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 67,
+      "column": 1,
+      "sentence": "ForwardOfferToFinancialAndIT occurs if Approved exists, else ForwardOfferToFinancialAndIT is skipped",
+      "message": "Process name \"ForwardOfferToFinancialAndIT\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 68,
+      "column": 32,
+      "sentence": "FindResources and PrepareOrder occur concurrently after ForwardOfferToFinancialAndIT",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"occur concurrently after \"; expected ,, are, at, handle, handles, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 70,
+      "column": 37,
+      "sentence": "ReceiveHardware follows AcceptOrder and FindResources",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"and FindResources\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 71,
+      "column": 39,
+      "sentence": "HandleInvoice follows ReceiveHardware and ends the process",
+      "message": "Not a valid OPL sentence: reading stopped at column 39, near \"and ends the process\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 72,
+      "column": 1,
+      "sentence": "ReworkRequest occurs if SentBackForRework exists, else ReworkRequest is skipped",
+      "message": "Process name \"ReworkRequest\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 73,
+      "column": 1,
+      "sentence": "DenyRequestByManagement occurs if RejectedByManagement exists, else DenyRequestByManagement is skipped",
+      "message": "Process name \"DenyRequestByManagement\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "kind": "repair",
+   "seconds": 70.9,
+   "usage": {
+    "input": 2973,
+    "output": 908,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "RequestForNewHardware is an Object.\nITDepartment is an Object.\nEmployee is an Object.\nEmailDenial is an Object.\nApprovedRequest is an Object.\nSupplier is an Object.\nPriceInquiryEmail is an Object.\nOffer is an Object.\nForm is an Object.\nManagement is an Object.\nFinancialDepartment is an Object.\nOrder is an Object.\nHardware is an Object.\nInvoice is an Object.\n\nReceiveRequestForNewHardware is a Process.\nAnalyseRequest is a Process.\nDenyRequest is a Process.\nInformEmployeeOfDenial is a Process.\nEditAndCompleteRequest is a Process.\nSendPriceInquiryEmail is a Process.\nReplyWithOffer is a Process.\nFillAndSendFormToManagement is a Process.\nAnalyseRequestByManagement is a Process.\nForwardOfferToFinancialAndIT is a Process.\nFindResources is a Process.\nPrepareOrder is a Process.\nSendOrderToSupplier is a Process.\nAcceptOrder is a Process.\nReceiveHardware is a Process.\nHandleInvoice is a Process.\nReworkRequest is a Process.\nDenyRequestByManagement is a Process.\n\nDenied is a State of RequestForNewHardware.\nApproved is a State of RequestForNewHardware.\nRejectedByManagement is a State of RequestForNewHardware.\nSentBackForRework is a State of RequestForNewHardware.\n\nReceiveRequestForNewHardware handles RequestForNewHardware.\nAnalyseRequest handles RequestForNewHardware.\nDenyRequest handles RequestForNewHardware.\nInformEmployeeOfDenial consumes EmailDenial, Employee.\nEditAndCompleteRequest handles RequestForNewHardware.\nSendPriceInquiryEmail produces PriceInquiryEmail.\nReplyWithOffer produces Offer.\nFillAndSendFormToManagement produces Form.\nAnalyseRequestByManagement handles Form.\nForwardOfferToFinancialAndIT distributes Offer to FinancialDepartment, ITDepartment.\nFindResources is performed by FinancialDepartment.\nPrepareOrder is performed by ITDepartment producing Order.\nSendOrderToSupplier sends Order from ITDepartment to Supplier.\nAcceptOrder handles Order.\nReceiveHardware produces Hardware for ITDepartment.\nHandleInvoice consumes Invoice.\nReworkRequest handles RequestForNewHardware.\nDenyRequestByManagement handles RequestForNewHardware.\n\nAnalyseRequest transforms RequestForNewHardware into Denied or Approved state of RequestForNewHardware.\nEditAndCompleteRequest transforms RequestForNewHardware into Approved state of RequestForNewHardware.\nSendPriceInquiryEmail is performed by ITDepartment for Supplier.\nReplyWithOffer is performed by Supplier.\nFillAndSendFormToManagement is performed by ITDepartment for Management.\nAnalyseRequestByManagement transforms Form into RejectedByManagement or SentBackForRework or Approved state of RequestForNewHardware.\nForwardOfferToFinancialAndIT occurs when RequestForNewHardware is in Approved state.\nAcceptOrder transforms Order into Accepted state.\nReceiveHardware occurs when Order is in Accepted state and Resources are found.\nDenyRequestByManagement transforms RequestForNewHardware into RejectedByManagement state.\n\nReceiveRequestForNewHardware triggers AnalyseRequest.\nAnalyseRequest triggers DenyRequest if RequestForNewHardware is in Denied state.\nDenyRequest triggers InformEmployeeOfDenial.\nInformEmployeeOfDenial ends the process.\nAnalyseRequest triggers EditAndCompleteRequest if RequestForNewHardware is in Approved state.\nEditAndCompleteRequest triggers SendPriceInquiryEmail.\nSendPriceInquiryEmail triggers ReplyWithOffer.\nReplyWithOffer triggers FillAndSendFormToManagement.\nFillAndSendFormToManagement triggers AnalyseRequestByManagement.\nAnalyseRequestByManagement triggers ForwardOfferToFinancialAndIT if RequestForNewHardware is in Approved state.\nForwardOfferToFinancialAndIT triggers FindResources, PrepareOrder.\nPrepareOrder triggers SendOrderToSupplier.\nSendOrderToSupplier triggers AcceptOrder.\nAcceptOrder triggers ReceiveHardware when Resources are found.\nReceiveHardware triggers HandleInvoice.\nHandleInvoice ends the process.\nAnalyseRequestByManagement triggers ReworkRequest if RequestForNewHardware is in SentBackForRework state.\nReworkRequest triggers EditAndCompleteRequest.\nAnalyseRequestByManagement triggers DenyRequestByManagement if RequestForNewHardware is in RejectedByManagement state.",
+   "opl": "RequestForNewHardware is an Object.\nITDepartment is an Object.\nEmployee is an Object.\nEmailDenial is an Object.\nApprovedRequest is an Object.\nSupplier is an Object.\nPriceInquiryEmail is an Object.\nOffer is an Object.\nForm is an Object.\nManagement is an Object.\nFinancialDepartment is an Object.\nOrder is an Object.\nHardware is an Object.\nInvoice is an Object.\n\nReceiveRequestForNewHardware is a Process.\nAnalyseRequest is a Process.\nDenyRequest is a Process.\nInformEmployeeOfDenial is a Process.\nEditAndCompleteRequest is a Process.\nSendPriceInquiryEmail is a Process.\nReplyWithOffer is a Process.\nFillAndSendFormToManagement is a Process.\nAnalyseRequestByManagement is a Process.\nForwardOfferToFinancialAndIT is a Process.\nFindResources is a Process.\nPrepareOrder is a Process.\nSendOrderToSupplier is a Process.\nAcceptOrder is a Process.\nReceiveHardware is a Process.\nHandleInvoice is a Process.\nReworkRequest is a Process.\nDenyRequestByManagement is a Process.\n\nDenied is a State of RequestForNewHardware.\nApproved is a State of RequestForNewHardware.\nRejectedByManagement is a State of RequestForNewHardware.\nSentBackForRework is a State of RequestForNewHardware.\n\nReceiveRequestForNewHardware handles RequestForNewHardware.\nAnalyseRequest handles RequestForNewHardware.\nDenyRequest handles RequestForNewHardware.\nInformEmployeeOfDenial consumes EmailDenial, Employee.\nEditAndCompleteRequest handles RequestForNewHardware.\nSendPriceInquiryEmail produces PriceInquiryEmail.\nReplyWithOffer produces Offer.\nFillAndSendFormToManagement produces Form.\nAnalyseRequestByManagement handles Form.\nForwardOfferToFinancialAndIT distributes Offer to FinancialDepartment, ITDepartment.\nFindResources is performed by FinancialDepartment.\nPrepareOrder is performed by ITDepartment producing Order.\nSendOrderToSupplier sends Order from ITDepartment to Supplier.\nAcceptOrder handles Order.\nReceiveHardware produces Hardware for ITDepartment.\nHandleInvoice consumes Invoice.\nReworkRequest handles RequestForNewHardware.\nDenyRequestByManagement handles RequestForNewHardware.\n\nAnalyseRequest transforms RequestForNewHardware into Denied or Approved state of RequestForNewHardware.\nEditAndCompleteRequest transforms RequestForNewHardware into Approved state of RequestForNewHardware.\nSendPriceInquiryEmail is performed by ITDepartment for Supplier.\nReplyWithOffer is performed by Supplier.\nFillAndSendFormToManagement is performed by ITDepartment for Management.\nAnalyseRequestByManagement transforms Form into RejectedByManagement or SentBackForRework or Approved state of RequestForNewHardware.\nForwardOfferToFinancialAndIT occurs when RequestForNewHardware is in Approved state.\nAcceptOrder transforms Order into Accepted state.\nReceiveHardware occurs when Order is in Accepted state and Resources are found.\nDenyRequestByManagement transforms RequestForNewHardware into RejectedByManagement state.\n\nReceiveRequestForNewHardware triggers AnalyseRequest.\nAnalyseRequest triggers DenyRequest if RequestForNewHardware is in Denied state.\nDenyRequest triggers InformEmployeeOfDenial.\nInformEmployeeOfDenial ends the process.\nAnalyseRequest triggers EditAndCompleteRequest if RequestForNewHardware is in Approved state.\nEditAndCompleteRequest triggers SendPriceInquiryEmail.\nSendPriceInquiryEmail triggers ReplyWithOffer.\nReplyWithOffer triggers FillAndSendFormToManagement.\nFillAndSendFormToManagement triggers AnalyseRequestByManagement.\nAnalyseRequestByManagement triggers ForwardOfferToFinancialAndIT if RequestForNewHardware is in Approved state.\nForwardOfferToFinancialAndIT triggers FindResources, PrepareOrder.\nPrepareOrder triggers SendOrderToSupplier.\nSendOrderToSupplier triggers AcceptOrder.\nAcceptOrder triggers ReceiveHardware when Resources are found.\nReceiveHardware triggers HandleInvoice.\nHandleInvoice ends the process.\nAnalyseRequestByManagement triggers ReworkRequest if RequestForNewHardware is in SentBackForRework state.\nReworkRequest triggers EditAndCompleteRequest.\nAnalyseRequestByManagement triggers DenyRequestByManagement if RequestForNewHardware is in RejectedByManagement state.",
+   "report": {
+    "sentences": 83,
+    "unreadable": 27,
+    "E": 27,
+    "W": 4,
+    "I": 8,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-8-002, OPM-8-010) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 13,
+      "sentence": "Denied is a State of RequestForNewHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"State of RequestForNewHar\"; expected <Name>, <expression>, <number>, <parameter>, <physical|informatical|systemic|environmental>, <relation>, <state>, An.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 15,
+      "sentence": "Approved is a State of RequestForNewHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \"State of RequestForNewHar\"; expected <Name>, <expression>, <number>, <parameter>, <physical|informatical|systemic|environmental>, <relation>, <state>, An.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 27,
+      "sentence": "RejectedByManagement is a State of RequestForNewHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"State of RequestForNewHar\"; expected <Name>, <expression>, <number>, <parameter>, <physical|informatical|systemic|environmental>, <relation>, <state>, An.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 24,
+      "sentence": "SentBackForRework is a State of RequestForNewHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"State of RequestForNewHar\"; expected <Name>, <expression>, <number>, <parameter>, <physical|informatical|systemic|environmental>, <relation>, <state>, An.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 40,
+      "column": 1,
+      "sentence": "ReceiveRequestForNewHardware handles RequestForNewHardware",
+      "message": "Process name \"RequestForNewHardware\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 41,
+      "column": 1,
+      "sentence": "AnalyseRequest handles RequestForNewHardware",
+      "message": "Links with AND semantics in separate sentences: \"AnalyseRequest handles RequestForNewHardware\" and the sentence on line 40 (\"ReceiveRequestForNewHardware handles RequestForNewHardware\") both give agent (handles) links of \"RequestForNewHardware\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ReceiveRequestForNewHardware and AnalyseRequest handle RequestForNewHardware.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 42,
+      "column": 1,
+      "sentence": "DenyRequest handles RequestForNewHardware",
+      "message": "Links with AND semantics in separate sentences: \"DenyRequest handles RequestForNewHardware\" and the sentence on line 40 (\"ReceiveRequestForNewHardware handles RequestForNewHardware\") both give agent (handles) links of \"RequestForNewHardware\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ReceiveRequestForNewHardware and DenyRequest handle RequestForNewHardware.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-9-006",
+      "severity": "E",
+      "line": 43,
+      "column": 54,
+      "sentence": "InformEmployeeOfDenial consumes EmailDenial, Employee",
+      "message": "Not a valid consumption sentence: \"InformEmployeeOfDenial consumes EmailDenial, Employee\". Expected \"<Process> consumes <Object>.\" (reading stopped at column 54, at the end; expected ,, and, at, in, of).",
+      "iso": "9.1.2",
+      "hint": "The consuming process is the subject; the consumed object follows \"consumes\"."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 44,
+      "column": 1,
+      "sentence": "EditAndCompleteRequest handles RequestForNewHardware",
+      "message": "Links with AND semantics in separate sentences: \"EditAndCompleteRequest handles RequestForNewHardware\" and the sentence on line 40 (\"ReceiveRequestForNewHardware handles RequestForNewHardware\") both give agent (handles) links of \"RequestForNewHardware\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ReceiveRequestForNewHardware and EditAndCompleteRequest handle RequestForNewHardware.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 48,
+      "column": 1,
+      "sentence": "AnalyseRequestByManagement handles Form",
+      "message": "Process name \"Form\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 48,
+      "sentence": "ForwardOfferToFinancialAndIT distributes Offer to FinancialDepartment, ITDepartment",
+      "message": "Not a valid OPL sentence: reading stopped at column 48, near \"to FinancialDepartment, I\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 43,
+      "sentence": "PrepareOrder is performed by ITDepartment producing Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 43, near \"producing Order\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 33,
+      "sentence": "SendOrderToSupplier sends Order from ITDepartment to Supplier",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, near \"from ITDepartment to Supp\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 53,
+      "column": 1,
+      "sentence": "AcceptOrder handles Order",
+      "message": "Process name \"Order\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 35,
+      "sentence": "ReceiveHardware produces Hardware for ITDepartment",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"for ITDepartment\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 55,
+      "column": 1,
+      "sentence": "HandleInvoice consumes Invoice",
+      "message": "Process name \"HandleInvoice\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 56,
+      "column": 1,
+      "sentence": "ReworkRequest handles RequestForNewHardware",
+      "message": "Links with AND semantics in separate sentences: \"ReworkRequest handles RequestForNewHardware\" and the sentence on line 40 (\"ReceiveRequestForNewHardware handles RequestForNewHardware\") both give agent (handles) links of \"RequestForNewHardware\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ReceiveRequestForNewHardware and ReworkRequest handle RequestForNewHardware.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 57,
+      "column": 1,
+      "sentence": "DenyRequestByManagement handles RequestForNewHardware",
+      "message": "Links with AND semantics in separate sentences: \"DenyRequestByManagement handles RequestForNewHardware\" and the sentence on line 40 (\"ReceiveRequestForNewHardware handles RequestForNewHardware\") both give agent (handles) links of \"RequestForNewHardware\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ReceiveRequestForNewHardware and DenyRequestByManagement handle RequestForNewHardware.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 49,
+      "sentence": "AnalyseRequest transforms RequestForNewHardware into Denied or Approved state of RequestForNewHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 49, near \"into Denied or Approved s\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 57,
+      "sentence": "EditAndCompleteRequest transforms RequestForNewHardware into Approved state of RequestForNewHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 57, near \"into Approved state of Re\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 52,
+      "sentence": "SendPriceInquiryEmail is performed by ITDepartment for Supplier",
+      "message": "Not a valid OPL sentence: reading stopped at column 52, near \"for Supplier\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 58,
+      "sentence": "FillAndSendFormToManagement is performed by ITDepartment for Management",
+      "message": "Not a valid OPL sentence: reading stopped at column 58, near \"for Management\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 64,
+      "column": 44,
+      "sentence": "AnalyseRequestByManagement transforms Form into RejectedByManagement or SentBackForRework or Approved state of RequestForNewHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 44, near \"into RejectedByManagement\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 65,
+      "column": 64,
+      "sentence": "ForwardOfferToFinancialAndIT occurs when RequestForNewHardware is in Approved state",
+      "message": "Not a valid OPL sentence: reading stopped at column 64, near \"is in Approved state\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 66,
+      "column": 30,
+      "sentence": "AcceptOrder transforms Order into Accepted state",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"into Accepted state\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 67,
+      "column": 35,
+      "sentence": "ReceiveHardware occurs when Order is in Accepted state and Resources are found",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"is in Accepted state and \"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 68,
+      "column": 58,
+      "sentence": "DenyRequestByManagement transforms RequestForNewHardware into RejectedByManagement state",
+      "message": "Not a valid OPL sentence: reading stopped at column 58, near \"into RejectedByManagement\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 71,
+      "column": 37,
+      "sentence": "AnalyseRequest triggers DenyRequest if RequestForNewHardware is in Denied state",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"if RequestForNewHardware \"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 73,
+      "column": 40,
+      "sentence": "InformEmployeeOfDenial ends the process",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 74,
+      "column": 48,
+      "sentence": "AnalyseRequest triggers EditAndCompleteRequest if RequestForNewHardware is in Approved state",
+      "message": "Not a valid OPL sentence: reading stopped at column 48, near \"if RequestForNewHardware \"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 79,
+      "column": 66,
+      "sentence": "AnalyseRequestByManagement triggers ForwardOfferToFinancialAndIT if RequestForNewHardware is in Approved state",
+      "message": "Not a valid OPL sentence: reading stopped at column 66, near \"if RequestForNewHardware \"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 80,
+      "column": 54,
+      "sentence": "ForwardOfferToFinancialAndIT triggers FindResources, PrepareOrder",
+      "message": "Not a valid OPL sentence: reading stopped at column 54, near \"PrepareOrder\"; expected where.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 83,
+      "column": 38,
+      "sentence": "AcceptOrder triggers ReceiveHardware when Resources are found",
+      "message": "Not a valid OPL sentence: reading stopped at column 38, near \"when Resources are found\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 85,
+      "column": 31,
+      "sentence": "HandleInvoice ends the process",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 86,
+      "column": 51,
+      "sentence": "AnalyseRequestByManagement triggers ReworkRequest if RequestForNewHardware is in SentBackForRework state",
+      "message": "Not a valid OPL sentence: reading stopped at column 51, near \"if RequestForNewHardware \"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 88,
+      "column": 61,
+      "sentence": "AnalyseRequestByManagement triggers DenyRequestByManagement if RequestForNewHardware is in RejectedByManagement state",
+      "message": "Not a valid OPL sentence: reading stopped at column 61, near \"if RequestForNewHardware \"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "kind": "repair",
+   "seconds": 76.8,
+   "usage": {
+    "input": 3295,
+    "output": 983,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "RequestForNewHardware is an Object.\nITDepartment is an Object.\nEmployee is an Object.\nEmailDenial is an Object.\nApprovedRequest is an Object.\nSupplier is an Object.\nPriceInquiryEmail is an Object.\nOffer is an Object.\nForm is an Object.\nManagement is an Object.\nFinancialDepartment is an Object.\nOrder is an Object.\nHardware is an Object.\nInvoice is an Object.\n\nReceiveRequestForNewHardware is a Process.\nAnalyseRequest is a Process.\nDenyRequest is a Process.\nInformEmployeeOfDenial is a Process.\nEditAndCompleteRequest is a Process.\nSendPriceInquiryEmail is a Process.\nReplyWithOffer is a Process.\nFillAndSendFormToManagement is a Process.\nAnalyseRequestByManagement is a Process.\nForwardOfferToFinancialAndIT is a Process.\nFindResources is a Process.\nPrepareOrder is a Process.\nSendOrderToSupplier is a Process.\nAcceptOrder is a Process.\nReceiveHardware is a Process.\nHandleInvoice is a Process.\nReworkRequest is a Process.\nDenyRequestByManagement is a Process.\n\nDenied is a State of RequestForNewHardware.\nApproved is a State of RequestForNewHardware.\nRejectedByManagement is a State of RequestForNewHardware.\nSentBackForRework is a State of RequestForNewHardware.\n\nReceiveRequestForNewHardware handles RequestForNewHardware.\nAnalyseRequest handles RequestForNewHardware.\nDenyRequest handles RequestForNewHardware.\nInformEmployeeOfDenial consumes EmailDenial.\nInformEmployeeOfDenial involves Employee.\nEditAndCompleteRequest handles RequestForNewHardware.\nSendPriceInquiryEmail produces PriceInquiryEmail.\nReplyWithOffer produces Offer.\nFillAndSendFormToManagement produces Form.\nAnalyseRequestByManagement handles Form.\nForwardOfferToFinancialAndIT distributes Offer to FinancialDepartment.\nForwardOfferToFinancialAndIT distributes Offer to ITDepartment.\nFindResources is performed by FinancialDepartment.\nPrepareOrder is performed by ITDepartment.\nPrepareOrder produces Order.\nSendOrderToSupplier sends Order from ITDepartment to Supplier.\nAcceptOrder handles Order.\nReceiveHardware produces Hardware for ITDepartment.\nHandleInvoice consumes Invoice.\nReworkRequest handles RequestForNewHardware.\nDenyRequestByManagement handles RequestForNewHardware.\n\nAnalyseRequest transforms RequestForNewHardware into Denied state of RequestForNewHardware.\nAnalyseRequest transforms RequestForNewHardware into Approved state of RequestForNewHardware.\nEditAndCompleteRequest transforms RequestForNewHardware into Approved state of RequestForNewHardware.\nSendPriceInquiryEmail is performed by ITDepartment for Supplier.\nReplyWithOffer is performed by Supplier.\nFillAndSendFormToManagement is performed by ITDepartment for Management.\nAnalyseRequestByManagement transforms Form into RejectedByManagement state of RequestForNewHardware.\nAnalyseRequestByManagement transforms Form into SentBackForRework state of RequestForNewHardware.\nAnalyseRequestByManagement transforms Form into Approved state of RequestForNewHardware.\nForwardOfferToFinancialAndIT occurs when RequestForNewHardware is in Approved state.\nAcceptOrder transforms Order into Accepted state.\nReceiveHardware occurs when Order is in Accepted state and Resources are found.\nDenyRequestByManagement transforms RequestForNewHardware into RejectedByManagement state.\n\nReceiveRequestForNewHardware triggers AnalyseRequest.\nAnalyseRequest triggers DenyRequest where RequestForNewHardware is in Denied state.\nDenyRequest triggers InformEmployeeOfDenial.\nInformEmployeeOfDenial ends the process.\nAnalyseRequest triggers EditAndCompleteRequest where RequestForNewHardware is in Approved state.\nEditAndCompleteRequest triggers SendPriceInquiryEmail.\nSendPriceInquiryEmail triggers ReplyWithOffer.\nReplyWithOffer triggers FillAndSendFormToManagement.\nFillAndSendFormToManagement triggers AnalyseRequestByManagement.\nAnalyseRequestByManagement triggers ForwardOfferToFinancialAndIT where RequestForNewHardware is in Approved state.\nForwardOfferToFinancialAndIT triggers FindResources.\nForwardOfferToFinancialAndIT triggers PrepareOrder.\nPrepareOrder triggers SendOrderToSupplier.\nSendOrderToSupplier triggers AcceptOrder.\nAcceptOrder triggers ReceiveHardware when Resources are found.\nReceiveHardware triggers HandleInvoice.\nHandleInvoice ends the process.\nAnalyseRequestByManagement triggers ReworkRequest where RequestForNewHardware is in SentBackForRework state.\nReworkRequest triggers EditAndCompleteRequest.\nAnalyseRequestByManagement triggers DenyRequestByManagement where RequestForNewHardware is in RejectedByManagement state.",
+   "opl": "RequestForNewHardware is an Object.\nITDepartment is an Object.\nEmployee is an Object.\nEmailDenial is an Object.\nApprovedRequest is an Object.\nSupplier is an Object.\nPriceInquiryEmail is an Object.\nOffer is an Object.\nForm is an Object.\nManagement is an Object.\nFinancialDepartment is an Object.\nOrder is an Object.\nHardware is an Object.\nInvoice is an Object.\n\nReceiveRequestForNewHardware is a Process.\nAnalyseRequest is a Process.\nDenyRequest is a Process.\nInformEmployeeOfDenial is a Process.\nEditAndCompleteRequest is a Process.\nSendPriceInquiryEmail is a Process.\nReplyWithOffer is a Process.\nFillAndSendFormToManagement is a Process.\nAnalyseRequestByManagement is a Process.\nForwardOfferToFinancialAndIT is a Process.\nFindResources is a Process.\nPrepareOrder is a Process.\nSendOrderToSupplier is a Process.\nAcceptOrder is a Process.\nReceiveHardware is a Process.\nHandleInvoice is a Process.\nReworkRequest is a Process.\nDenyRequestByManagement is a Process.\n\nDenied is a State of RequestForNewHardware.\nApproved is a State of RequestForNewHardware.\nRejectedByManagement is a State of RequestForNewHardware.\nSentBackForRework is a State of RequestForNewHardware.\n\nReceiveRequestForNewHardware handles RequestForNewHardware.\nAnalyseRequest handles RequestForNewHardware.\nDenyRequest handles RequestForNewHardware.\nInformEmployeeOfDenial consumes EmailDenial.\nInformEmployeeOfDenial involves Employee.\nEditAndCompleteRequest handles RequestForNewHardware.\nSendPriceInquiryEmail produces PriceInquiryEmail.\nReplyWithOffer produces Offer.\nFillAndSendFormToManagement produces Form.\nAnalyseRequestByManagement handles Form.\nForwardOfferToFinancialAndIT distributes Offer to FinancialDepartment.\nForwardOfferToFinancialAndIT distributes Offer to ITDepartment.\nFindResources is performed by FinancialDepartment.\nPrepareOrder is performed by ITDepartment.\nPrepareOrder produces Order.\nSendOrderToSupplier sends Order from ITDepartment to Supplier.\nAcceptOrder handles Order.\nReceiveHardware produces Hardware for ITDepartment.\nHandleInvoice consumes Invoice.\nReworkRequest handles RequestForNewHardware.\nDenyRequestByManagement handles RequestForNewHardware.\n\nAnalyseRequest transforms RequestForNewHardware into Denied state of RequestForNewHardware.\nAnalyseRequest transforms RequestForNewHardware into Approved state of RequestForNewHardware.\nEditAndCompleteRequest transforms RequestForNewHardware into Approved state of RequestForNewHardware.\nSendPriceInquiryEmail is performed by ITDepartment for Supplier.\nReplyWithOffer is performed by Supplier.\nFillAndSendFormToManagement is performed by ITDepartment for Management.\nAnalyseRequestByManagement transforms Form into RejectedByManagement state of RequestForNewHardware.\nAnalyseRequestByManagement transforms Form into SentBackForRework state of RequestForNewHardware.\nAnalyseRequestByManagement transforms Form into Approved state of RequestForNewHardware.\nForwardOfferToFinancialAndIT occurs when RequestForNewHardware is in Approved state.\nAcceptOrder transforms Order into Accepted state.\nReceiveHardware occurs when Order is in Accepted state and Resources are found.\nDenyRequestByManagement transforms RequestForNewHardware into RejectedByManagement state.\n\nReceiveRequestForNewHardware triggers AnalyseRequest.\nAnalyseRequest triggers DenyRequest where RequestForNewHardware is in Denied state.\nDenyRequest triggers InformEmployeeOfDenial.\nInformEmployeeOfDenial ends the process.\nAnalyseRequest triggers EditAndCompleteRequest where RequestForNewHardware is in Approved state.\nEditAndCompleteRequest triggers SendPriceInquiryEmail.\nSendPriceInquiryEmail triggers ReplyWithOffer.\nReplyWithOffer triggers FillAndSendFormToManagement.\nFillAndSendFormToManagement triggers AnalyseRequestByManagement.\nAnalyseRequestByManagement triggers ForwardOfferToFinancialAndIT where RequestForNewHardware is in Approved state.\nForwardOfferToFinancialAndIT triggers FindResources.\nForwardOfferToFinancialAndIT triggers PrepareOrder.\nPrepareOrder triggers SendOrderToSupplier.\nSendOrderToSupplier triggers AcceptOrder.\nAcceptOrder triggers ReceiveHardware when Resources are found.\nReceiveHardware triggers HandleInvoice.\nHandleInvoice ends the process.\nAnalyseRequestByManagement triggers ReworkRequest where RequestForNewHardware is in SentBackForRework state.\nReworkRequest triggers EditAndCompleteRequest.\nAnalyseRequestByManagement triggers DenyRequestByManagement where RequestForNewHardware is in RejectedByManagement state.",
+   "report": {
+    "sentences": 90,
+    "unreadable": 28,
+    "E": 29,
+    "W": 5,
+    "I": 8,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-8-002, OPM-8-010) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 13,
+      "sentence": "Denied is a State of RequestForNewHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"State of RequestForNewHar\"; expected <Name>, <expression>, <number>, <parameter>, <physical|informatical|systemic|environmental>, <relation>, <state>, An.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 15,
+      "sentence": "Approved is a State of RequestForNewHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \"State of RequestForNewHar\"; expected <Name>, <expression>, <number>, <parameter>, <physical|informatical|systemic|environmental>, <relation>, <state>, An.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 27,
+      "sentence": "RejectedByManagement is a State of RequestForNewHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"State of RequestForNewHar\"; expected <Name>, <expression>, <number>, <parameter>, <physical|informatical|systemic|environmental>, <relation>, <state>, An.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 24,
+      "sentence": "SentBackForRework is a State of RequestForNewHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"State of RequestForNewHar\"; expected <Name>, <expression>, <number>, <parameter>, <physical|informatical|systemic|environmental>, <relation>, <state>, An.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 40,
+      "column": 1,
+      "sentence": "ReceiveRequestForNewHardware handles RequestForNewHardware",
+      "message": "Process name \"RequestForNewHardware\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 41,
+      "column": 1,
+      "sentence": "AnalyseRequest handles RequestForNewHardware",
+      "message": "Links with AND semantics in separate sentences: \"AnalyseRequest handles RequestForNewHardware\" and the sentence on line 40 (\"ReceiveRequestForNewHardware handles RequestForNewHardware\") both give agent (handles) links of \"RequestForNewHardware\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ReceiveRequestForNewHardware and AnalyseRequest handle RequestForNewHardware.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 42,
+      "column": 1,
+      "sentence": "DenyRequest handles RequestForNewHardware",
+      "message": "Links with AND semantics in separate sentences: \"DenyRequest handles RequestForNewHardware\" and the sentence on line 40 (\"ReceiveRequestForNewHardware handles RequestForNewHardware\") both give agent (handles) links of \"RequestForNewHardware\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ReceiveRequestForNewHardware and DenyRequest handle RequestForNewHardware.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 43,
+      "column": 1,
+      "sentence": "InformEmployeeOfDenial consumes EmailDenial",
+      "message": "Process name \"InformEmployeeOfDenial\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 45,
+      "column": 1,
+      "sentence": "EditAndCompleteRequest handles RequestForNewHardware",
+      "message": "Links with AND semantics in separate sentences: \"EditAndCompleteRequest handles RequestForNewHardware\" and the sentence on line 40 (\"ReceiveRequestForNewHardware handles RequestForNewHardware\") both give agent (handles) links of \"RequestForNewHardware\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ReceiveRequestForNewHardware and EditAndCompleteRequest handle RequestForNewHardware.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 49,
+      "column": 1,
+      "sentence": "AnalyseRequestByManagement handles Form",
+      "message": "Process name \"Form\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 48,
+      "sentence": "ForwardOfferToFinancialAndIT distributes Offer to FinancialDepartment",
+      "message": "Not a valid OPL sentence: reading stopped at column 48, near \"to FinancialDepartment\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 48,
+      "sentence": "ForwardOfferToFinancialAndIT distributes Offer to ITDepartment",
+      "message": "Not a valid OPL sentence: reading stopped at column 48, near \"to ITDepartment\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 33,
+      "sentence": "SendOrderToSupplier sends Order from ITDepartment to Supplier",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, near \"from ITDepartment to Supp\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 56,
+      "column": 1,
+      "sentence": "AcceptOrder handles Order",
+      "message": "Process name \"Order\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 35,
+      "sentence": "ReceiveHardware produces Hardware for ITDepartment",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"for ITDepartment\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 58,
+      "column": 1,
+      "sentence": "HandleInvoice consumes Invoice",
+      "message": "Process name \"HandleInvoice\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 59,
+      "column": 1,
+      "sentence": "ReworkRequest handles RequestForNewHardware",
+      "message": "Links with AND semantics in separate sentences: \"ReworkRequest handles RequestForNewHardware\" and the sentence on line 40 (\"ReceiveRequestForNewHardware handles RequestForNewHardware\") both give agent (handles) links of \"RequestForNewHardware\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ReceiveRequestForNewHardware and ReworkRequest handle RequestForNewHardware.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 60,
+      "column": 1,
+      "sentence": "DenyRequestByManagement handles RequestForNewHardware",
+      "message": "Links with AND semantics in separate sentences: \"DenyRequestByManagement handles RequestForNewHardware\" and the sentence on line 40 (\"ReceiveRequestForNewHardware handles RequestForNewHardware\") both give agent (handles) links of \"RequestForNewHardware\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ReceiveRequestForNewHardware and DenyRequestByManagement handle RequestForNewHardware.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 49,
+      "sentence": "AnalyseRequest transforms RequestForNewHardware into Denied state of RequestForNewHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 49, near \"into Denied state of Requ\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 49,
+      "sentence": "AnalyseRequest transforms RequestForNewHardware into Approved state of RequestForNewHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 49, near \"into Approved state of Re\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 64,
+      "column": 57,
+      "sentence": "EditAndCompleteRequest transforms RequestForNewHardware into Approved state of RequestForNewHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 57, near \"into Approved state of Re\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 65,
+      "column": 52,
+      "sentence": "SendPriceInquiryEmail is performed by ITDepartment for Supplier",
+      "message": "Not a valid OPL sentence: reading stopped at column 52, near \"for Supplier\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 67,
+      "column": 58,
+      "sentence": "FillAndSendFormToManagement is performed by ITDepartment for Management",
+      "message": "Not a valid OPL sentence: reading stopped at column 58, near \"for Management\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 68,
+      "column": 44,
+      "sentence": "AnalyseRequestByManagement transforms Form into RejectedByManagement state of RequestForNewHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 44, near \"into RejectedByManagement\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 69,
+      "column": 44,
+      "sentence": "AnalyseRequestByManagement transforms Form into SentBackForRework state of RequestForNewHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 44, near \"into SentBackForRework st\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 70,
+      "column": 44,
+      "sentence": "AnalyseRequestByManagement transforms Form into Approved state of RequestForNewHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 44, near \"into Approved state of Re\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 71,
+      "column": 64,
+      "sentence": "ForwardOfferToFinancialAndIT occurs when RequestForNewHardware is in Approved state",
+      "message": "Not a valid OPL sentence: reading stopped at column 64, near \"is in Approved state\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 72,
+      "column": 30,
+      "sentence": "AcceptOrder transforms Order into Accepted state",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"into Accepted state\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 73,
+      "column": 35,
+      "sentence": "ReceiveHardware occurs when Order is in Accepted state and Resources are found",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"is in Accepted state and \"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 74,
+      "column": 58,
+      "sentence": "DenyRequestByManagement transforms RequestForNewHardware into RejectedByManagement state",
+      "message": "Not a valid OPL sentence: reading stopped at column 58, near \"into RejectedByManagement\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 77,
+      "column": 37,
+      "sentence": "AnalyseRequest triggers DenyRequest where RequestForNewHardware is in Denied state",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"where RequestForNewHardwa\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 78,
+      "column": 1,
+      "sentence": "DenyRequest triggers InformEmployeeOfDenial",
+      "message": "Link not possible: \"DenyRequest triggers InformEmployeeOfDenial\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "An object that starts a process is an event link, not a structural one: \"DenyRequest initiates InformEmployeeOfDenial, which requires DenyRequest.\" (or \"which consumes\" / \"which affects\")."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 79,
+      "column": 40,
+      "sentence": "InformEmployeeOfDenial ends the process",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 80,
+      "column": 48,
+      "sentence": "AnalyseRequest triggers EditAndCompleteRequest where RequestForNewHardware is in Approved state",
+      "message": "Not a valid OPL sentence: reading stopped at column 48, near \"where RequestForNewHardwa\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 85,
+      "column": 66,
+      "sentence": "AnalyseRequestByManagement triggers ForwardOfferToFinancialAndIT where RequestForNewHardware is in Approved state",
+      "message": "Not a valid OPL sentence: reading stopped at column 66, near \"where RequestForNewHardwa\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 90,
+      "column": 38,
+      "sentence": "AcceptOrder triggers ReceiveHardware when Resources are found",
+      "message": "Not a valid OPL sentence: reading stopped at column 38, near \"when Resources are found\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 92,
+      "column": 31,
+      "sentence": "HandleInvoice ends the process",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 93,
+      "column": 51,
+      "sentence": "AnalyseRequestByManagement triggers ReworkRequest where RequestForNewHardware is in SentBackForRework state",
+      "message": "Not a valid OPL sentence: reading stopped at column 51, near \"where RequestForNewHardwa\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 95,
+      "column": 61,
+      "sentence": "AnalyseRequestByManagement triggers DenyRequestByManagement where RequestForNewHardware is in RejectedByManagement state",
+      "message": "Not a valid OPL sentence: reading stopped at column 61, near \"where RequestForNewHardwa\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  }
+ ],
+ "model_file": {
+  "publisher": "unsloth",
+  "key": "qwen3.5-27b",
+  "format": "gguf",
+  "quantization": "Q4_K_M",
+  "size_bytes": 18583752864
+ },
+ "finished": "2026-12-13T06:50:27",
+ "calls_to_pass": null
+}

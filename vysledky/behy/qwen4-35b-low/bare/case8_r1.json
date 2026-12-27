@@ -1,0 +1,2959 @@
+{
+ "model": "qwen4-35b-low",
+ "model_id": "qwen4-35b-a3b-iq4xs",
+ "provider": "local",
+ "settings": {
+  "thinking": true,
+  "reasoning_effort": "low",
+  "thinking_budget": 24000
+ },
+ "quant": "UD-IQ4_XS",
+ "load": {
+  "context_length": 65536,
+  "gpu": "max",
+  "parallel": 1,
+  "mtp": 2
+ },
+ "style": "bare",
+ "document": "case8",
+ "repetition": 1,
+ "prompt_sha256": "4de9ace09fa05dcb",
+ "validator": "2.0.2",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "gcp1",
+ "started": "2026-12-16T19:37:51",
+ "status": "passed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 52.2,
+   "usage": {
+    "input": 324,
+    "output": 4559,
+    "cached": 13,
+    "reasoning": 2538
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "**Object types, instances and states**\n\nThe Object Type Sales Department is instantiated as The Sales Department.\nThe Object Type Sales Department Member is instantiated as The Sales Department Member.\nThe Object Type Storehouse is instantiated as The Storehouse.\nThe Object Type Engineering Department is instantiated as The Engineering Department.\nThe Object Type Customer is instantiated as The Customer.\nThe Object Type Order for a Customized Bike is instantiated as The Order for a Customized Bike.\nThe Object Type Order for a Customized Bike has the possible state New.\nThe Object Type Order for a Customized Bike has the possible state Accepted.\nThe Object Type Order for a Customized Bike has the possible state Rejected.\nThe Object Type Process Instance is instantiated as The Process Instance.\nThe Object Type Process Instance has the possible state In Progress.\nThe Object Type Process Instance has the possible state Finished.\nThe Object Type Part List is instantiated as The Part List of the Order.\nThe Object Type Part is instantiated as The Part.\nThe Object Type Part has the possible state Available In-House.\nThe Object Type Part has the possible state Not Available In-House.\nThe Object Type Part has the possible state Reserved.\nThe Object Type Part has the possible state Back-ordered.\nThe Object Type Required Quantity of a Part is instantiated as The Required Quantity of the Part.\nThe Object Type Bicycle is instantiated as The Bicycle.\n\n**Object aggregations**\n\nThe Object Type Order for a Customized Bike is aggregated of The Part List of the Order.\nThe Object Type Part List of the Order is aggregated of The Part.\nThe Object Type Bicycle is aggregated of The Part.\n\n**Processes**\n\nThe process of Receiving an Order for a Customized Bike is performed by The Sales Department.\nThe process of Receiving an Order for a Customized Bike has The Order for a Customized Bike in the role of Received Order.\nThe process of Receiving an Order for a Customized Bike has The Customer in the role of Ordering Customer.\nThe process of Receiving an Order for a Customized Bike has The Part List of the Order in the role of Received Part List.\nThe process of Receiving an Order for a Customized Bike results in The Order for a Customized Bike in the state New.\nThe process of Receiving an Order for a Customized Bike precedes The process of Creating a Process Instance.\n\nThe process of Creating a Process Instance is performed by The Sales Department.\nThe process of Creating a Process Instance has The Order for a Customized Bike in the role of Processed Order.\nThe process of Creating a Process Instance has The Process Instance in the role of Created Instance.\nThe process of Creating a Process Instance results in The Process Instance in the state In Progress.\nThe process of Creating a Process Instance precedes The process of Accepting or Rejecting the Order.\n\nThe process of Accepting or Rejecting the Order is performed by The Sales Department Member.\nThe process of Accepting or Rejecting the Order has The Order for a Customized Bike in the role of Evaluated Order.\nThe process of Accepting or Rejecting the Order is an alternative to either The process of Accepting the Order or The process of Rejecting the Order.\n\nThe process of Rejecting the Order is performed by The Sales Department Member.\nThe process of Rejecting the Order has The Order for a Customized Bike in the role of Rejected Order.\nThe process of Rejecting the Order results in The Order for a Customized Bike in the state Rejected.\nThe process of Rejecting the Order precedes The process of Finishing the Process Instance after Rejection.\nThe process of Finishing the Process Instance after Rejection is performed by The Sales Department.\nThe process of Finishing the Process Instance after Rejection has The Process Instance in the role of Finished Instance.\nThe process of Finishing the Process Instance after Rejection results in The Process Instance in the state Finished.\n\nThe process of Accepting the Order is performed by The Sales Department Member.\nThe process of Accepting the Order has The Order for a Customized Bike in the role of Accepted Order.\nThe process of Accepting the Order results in The Order for a Customized Bike in the state Accepted.\nThe process of Accepting the Order has The Storehouse in the role of Informed Storehouse.\nThe process of Accepting the Order has The Engineering Department in the role of Informed Engineering Department.\nThe process of Accepting the Order precedes The process of Processing the Part List.\nThe process of Accepting the Order precedes The process of Preparing for the Assembly of the Bicycle.\n\nThe process of Processing the Part List is performed by The Storehouse.\nThe process of Processing the Part List has The Part List of the Order in the role of Processed Part List.\nThe process of Processing the Part List has The Order for a Customized Bike in the role of Related Order.\nThe process of Processing the Part List is aggregated of The process of Checking the Required Quantity of a Part.\nThe process of Processing the Part List is repeated for each item on The Part List of the Order.\nThe process of Processing the Part List precedes The process of Verifying Completeness of the Part List.\n\nThe process of Checking the Required Quantity of a Part is performed by The Storehouse.\nThe process of Checking the Required Quantity of a Part has The Part in the role of Checked Part.\nThe process of Checking the Required Quantity of a Part has The Required Quantity of the Part in the role of Checked Quantity.\nThe process of Checking the Required Quantity of a Part precedes The process of Reserving a Part and The process of Back-Ordering a Part.\n\nThe process of Reserving a Part is performed by The Storehouse.\nThe process of Reserving a Part has The Part in the role of Reserved Part.\nThe process of Reserving a Part has The Required Quantity of the Part in the role of Reserved Quantity.\nThe process of Reserving a Part results in The Part in the state Reserved.\nThe process of Reserving a Part follows The process of Checking the Required Quantity of a Part in the case that The Part is in the state Available In-House.\n\nThe process of Back-Ordering a Part is performed by The Storehouse.\nThe process of Back-Ordering a Part has The Part in the role of Back-ordered Part.\nThe process of Back-Ordering a Part has The Required Quantity of the Part in the role of Back-ordered Quantity.\nThe process of Back-Ordering a Part results in The Part in the state Back-ordered.\nThe process of Back-Ordering a Part follows The process of Checking the Required Quantity of a Part in the case that The Part is in the state Not Available In-House.\n\nThe process of Reserving a Part is an alternative to The process of Back-Ordering a Part.\nThe process of Reserving a Part and The process of Back-Ordering a Part are siblings.\n\nThe process of Verifying Completeness of the Part List is performed by The Storehouse.\nThe process of Verifying Completeness of the Part List has The Part List of the Order in the role of Verified Part List.\nThe process of Verifying Completeness of the Part List has The Part in the role of Verified Parts.\nThe process of Verifying Completeness of the Part List requires The Part in the state Reserved or The Part in the state Back-ordered.\n\nThe process of Preparing for the Assembly of the Bicycle is performed by The Engineering Department.\nThe process of Preparing for the Assembly of the Bicycle has The Order for a Customized Bike in the role of Prepared Order.\nThe process of Preparing for the Assembly of the Bicycle has The Part in the role of Prepared Part.\nThe process of Preparing for the Assembly of the Bicycle has The Bicycle in the role of Prepared Bicycle.\nThe process of Preparing for the Assembly of the Bicycle is a parallel sibling of The process of Processing the Part List.\nThe process of Preparing for the Assembly of the Bicycle precedes The process of Assembling the Bicycle.\n\nThe process of Assembling the Bicycle is performed by The Engineering Department.\nThe process of Assembling the Bicycle has The Bicycle in the role of Assembled Bicycle.\nThe process of Assembling the Bicycle has The Part in the role of Assembling Part.\nThe process of Assembling the Bicycle has The Order for a Customized Bike in the role of Ordered Bicycle Specification.\nThe process of Assembling the Bicycle requires The Part in the state Reserved or The Part in the state Back-ordered.\nThe process of Assembling the Bicycle requires The process of Preparing for the Assembly of the Bicycle to be finished.\nThe process of Assembling the Bicycle requires The process of Verifying Completeness of the Part List to be finished.\nThe process of Assembling the Bicycle precedes The process of Shipping the Bicycle to the Customer.\n\nThe process of Shipping the Bicycle to the Customer is performed by The Sales Department.\nThe process of Shipping the Bicycle to the Customer has The Bicycle in the role of Shipped Bicycle.\nThe process of Shipping the Bicycle to the Customer has The Customer in the role of Receiving Customer.\nThe process of Shipping the Bicycle to the Customer precedes The process of Finishing the Process Instance.\n\nThe process of Finishing the Process Instance is performed by The Sales Department.\nThe process of Finishing the Process Instance has The Process Instance in the role of Finished Instance.\nThe process of Finishing the Process Instance has The Order for a Customized Bike in the role of Finished Order.\nThe process of Finishing the Process Instance results in The Process Instance in the state Finished.",
+   "opl": "**Object types, instances and states**\n\nThe Object Type Sales Department is instantiated as The Sales Department.\nThe Object Type Sales Department Member is instantiated as The Sales Department Member.\nThe Object Type Storehouse is instantiated as The Storehouse.\nThe Object Type Engineering Department is instantiated as The Engineering Department.\nThe Object Type Customer is instantiated as The Customer.\nThe Object Type Order for a Customized Bike is instantiated as The Order for a Customized Bike.\nThe Object Type Order for a Customized Bike has the possible state New.\nThe Object Type Order for a Customized Bike has the possible state Accepted.\nThe Object Type Order for a Customized Bike has the possible state Rejected.\nThe Object Type Process Instance is instantiated as The Process Instance.\nThe Object Type Process Instance has the possible state In Progress.\nThe Object Type Process Instance has the possible state Finished.\nThe Object Type Part List is instantiated as The Part List of the Order.\nThe Object Type Part is instantiated as The Part.\nThe Object Type Part has the possible state Available In-House.\nThe Object Type Part has the possible state Not Available In-House.\nThe Object Type Part has the possible state Reserved.\nThe Object Type Part has the possible state Back-ordered.\nThe Object Type Required Quantity of a Part is instantiated as The Required Quantity of the Part.\nThe Object Type Bicycle is instantiated as The Bicycle.\n\n**Object aggregations**\n\nThe Object Type Order for a Customized Bike is aggregated of The Part List of the Order.\nThe Object Type Part List of the Order is aggregated of The Part.\nThe Object Type Bicycle is aggregated of The Part.\n\n**Processes**\n\nThe process of Receiving an Order for a Customized Bike is performed by The Sales Department.\nThe process of Receiving an Order for a Customized Bike has The Order for a Customized Bike in the role of Received Order.\nThe process of Receiving an Order for a Customized Bike has The Customer in the role of Ordering Customer.\nThe process of Receiving an Order for a Customized Bike has The Part List of the Order in the role of Received Part List.\nThe process of Receiving an Order for a Customized Bike results in The Order for a Customized Bike in the state New.\nThe process of Receiving an Order for a Customized Bike precedes The process of Creating a Process Instance.\n\nThe process of Creating a Process Instance is performed by The Sales Department.\nThe process of Creating a Process Instance has The Order for a Customized Bike in the role of Processed Order.\nThe process of Creating a Process Instance has The Process Instance in the role of Created Instance.\nThe process of Creating a Process Instance results in The Process Instance in the state In Progress.\nThe process of Creating a Process Instance precedes The process of Accepting or Rejecting the Order.\n\nThe process of Accepting or Rejecting the Order is performed by The Sales Department Member.\nThe process of Accepting or Rejecting the Order has The Order for a Customized Bike in the role of Evaluated Order.\nThe process of Accepting or Rejecting the Order is an alternative to either The process of Accepting the Order or The process of Rejecting the Order.\n\nThe process of Rejecting the Order is performed by The Sales Department Member.\nThe process of Rejecting the Order has The Order for a Customized Bike in the role of Rejected Order.\nThe process of Rejecting the Order results in The Order for a Customized Bike in the state Rejected.\nThe process of Rejecting the Order precedes The process of Finishing the Process Instance after Rejection.\nThe process of Finishing the Process Instance after Rejection is performed by The Sales Department.\nThe process of Finishing the Process Instance after Rejection has The Process Instance in the role of Finished Instance.\nThe process of Finishing the Process Instance after Rejection results in The Process Instance in the state Finished.\n\nThe process of Accepting the Order is performed by The Sales Department Member.\nThe process of Accepting the Order has The Order for a Customized Bike in the role of Accepted Order.\nThe process of Accepting the Order results in The Order for a Customized Bike in the state Accepted.\nThe process of Accepting the Order has The Storehouse in the role of Informed Storehouse.\nThe process of Accepting the Order has The Engineering Department in the role of Informed Engineering Department.\nThe process of Accepting the Order precedes The process of Processing the Part List.\nThe process of Accepting the Order precedes The process of Preparing for the Assembly of the Bicycle.\n\nThe process of Processing the Part List is performed by The Storehouse.\nThe process of Processing the Part List has The Part List of the Order in the role of Processed Part List.\nThe process of Processing the Part List has The Order for a Customized Bike in the role of Related Order.\nThe process of Processing the Part List is aggregated of The process of Checking the Required Quantity of a Part.\nThe process of Processing the Part List is repeated for each item on The Part List of the Order.\nThe process of Processing the Part List precedes The process of Verifying Completeness of the Part List.\n\nThe process of Checking the Required Quantity of a Part is performed by The Storehouse.\nThe process of Checking the Required Quantity of a Part has The Part in the role of Checked Part.\nThe process of Checking the Required Quantity of a Part has The Required Quantity of the Part in the role of Checked Quantity.\nThe process of Checking the Required Quantity of a Part precedes The process of Reserving a Part and The process of Back-Ordering a Part.\n\nThe process of Reserving a Part is performed by The Storehouse.\nThe process of Reserving a Part has The Part in the role of Reserved Part.\nThe process of Reserving a Part has The Required Quantity of the Part in the role of Reserved Quantity.\nThe process of Reserving a Part results in The Part in the state Reserved.\nThe process of Reserving a Part follows The process of Checking the Required Quantity of a Part in the case that The Part is in the state Available In-House.\n\nThe process of Back-Ordering a Part is performed by The Storehouse.\nThe process of Back-Ordering a Part has The Part in the role of Back-ordered Part.\nThe process of Back-Ordering a Part has The Required Quantity of the Part in the role of Back-ordered Quantity.\nThe process of Back-Ordering a Part results in The Part in the state Back-ordered.\nThe process of Back-Ordering a Part follows The process of Checking the Required Quantity of a Part in the case that The Part is in the state Not Available In-House.\n\nThe process of Reserving a Part is an alternative to The process of Back-Ordering a Part.\nThe process of Reserving a Part and The process of Back-Ordering a Part are siblings.\n\nThe process of Verifying Completeness of the Part List is performed by The Storehouse.\nThe process of Verifying Completeness of the Part List has The Part List of the Order in the role of Verified Part List.\nThe process of Verifying Completeness of the Part List has The Part in the role of Verified Parts.\nThe process of Verifying Completeness of the Part List requires The Part in the state Reserved or The Part in the state Back-ordered.\n\nThe process of Preparing for the Assembly of the Bicycle is performed by The Engineering Department.\nThe process of Preparing for the Assembly of the Bicycle has The Order for a Customized Bike in the role of Prepared Order.\nThe process of Preparing for the Assembly of the Bicycle has The Part in the role of Prepared Part.\nThe process of Preparing for the Assembly of the Bicycle has The Bicycle in the role of Prepared Bicycle.\nThe process of Preparing for the Assembly of the Bicycle is a parallel sibling of The process of Processing the Part List.\nThe process of Preparing for the Assembly of the Bicycle precedes The process of Assembling the Bicycle.\n\nThe process of Assembling the Bicycle is performed by The Engineering Department.\nThe process of Assembling the Bicycle has The Bicycle in the role of Assembled Bicycle.\nThe process of Assembling the Bicycle has The Part in the role of Assembling Part.\nThe process of Assembling the Bicycle has The Order for a Customized Bike in the role of Ordered Bicycle Specification.\nThe process of Assembling the Bicycle requires The Part in the state Reserved or The Part in the state Back-ordered.\nThe process of Assembling the Bicycle requires The process of Preparing for the Assembly of the Bicycle to be finished.\nThe process of Assembling the Bicycle requires The process of Verifying Completeness of the Part List to be finished.\nThe process of Assembling the Bicycle precedes The process of Shipping the Bicycle to the Customer.\n\nThe process of Shipping the Bicycle to the Customer is performed by The Sales Department.\nThe process of Shipping the Bicycle to the Customer has The Bicycle in the role of Shipped Bicycle.\nThe process of Shipping the Bicycle to the Customer has The Customer in the role of Receiving Customer.\nThe process of Shipping the Bicycle to the Customer precedes The process of Finishing the Process Instance.\n\nThe process of Finishing the Process Instance is performed by The Sales Department.\nThe process of Finishing the Process Instance has The Process Instance in the role of Finished Instance.\nThe process of Finishing the Process Instance has The Order for a Customized Bike in the role of Finished Order.\nThe process of Finishing the Process Instance results in The Process Instance in the state Finished.",
+   "report": {
+    "sentences": 102,
+    "unreadable": 102,
+    "E": 102,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "**Object types, instances and states**",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"**Object types, instances\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 5,
+      "sentence": "The Object Type Sales Department is instantiated as The Sales Department",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Object Type Sales Departm\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 5,
+      "sentence": "The Object Type Sales Department Member is instantiated as The Sales Department Member",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Object Type Sales Departm\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 5,
+      "sentence": "The Object Type Storehouse is instantiated as The Storehouse",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Object Type Storehouse is\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 5,
+      "sentence": "The Object Type Engineering Department is instantiated as The Engineering Department",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Object Type Engineering D\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 5,
+      "sentence": "The Object Type Customer is instantiated as The Customer",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Object Type Customer is i\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 5,
+      "sentence": "The Object Type Order for a Customized Bike is instantiated as The Order for a Customized Bike",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Object Type Order for a C\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 5,
+      "sentence": "The Object Type Order for a Customized Bike has the possible state New",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Object Type Order for a C\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 5,
+      "sentence": "The Object Type Order for a Customized Bike has the possible state Accepted",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Object Type Order for a C\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 5,
+      "sentence": "The Object Type Order for a Customized Bike has the possible state Rejected",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Object Type Order for a C\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 5,
+      "sentence": "The Object Type Process Instance is instantiated as The Process Instance",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Object Type Process Insta\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 5,
+      "sentence": "The Object Type Process Instance has the possible state In Progress",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Object Type Process Insta\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 5,
+      "sentence": "The Object Type Process Instance has the possible state Finished",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Object Type Process Insta\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 5,
+      "sentence": "The Object Type Part List is instantiated as The Part List of the Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Object Type Part List is \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 5,
+      "sentence": "The Object Type Part is instantiated as The Part",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Object Type Part is insta\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 5,
+      "sentence": "The Object Type Part has the possible state Available In-House",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Object Type Part has the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 5,
+      "sentence": "The Object Type Part has the possible state Not Available In-House",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Object Type Part has the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 5,
+      "sentence": "The Object Type Part has the possible state Reserved",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Object Type Part has the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 5,
+      "sentence": "The Object Type Part has the possible state Back-ordered",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Object Type Part has the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 5,
+      "sentence": "The Object Type Required Quantity of a Part is instantiated as The Required Quantity of the Part",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Object Type Required Quan\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 5,
+      "sentence": "The Object Type Bicycle is instantiated as The Bicycle",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Object Type Bicycle is in\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 1,
+      "sentence": "**Object aggregations**",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"**Object aggregations**\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 5,
+      "sentence": "The Object Type Order for a Customized Bike is aggregated of The Part List of the Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Object Type Order for a C\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 5,
+      "sentence": "The Object Type Part List of the Order is aggregated of The Part",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Object Type Part List of \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 5,
+      "sentence": "The Object Type Bicycle is aggregated of The Part",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Object Type Bicycle is ag\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 1,
+      "sentence": "**Processes**",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"**Processes**\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 5,
+      "sentence": "The process of Receiving an Order for a Customized Bike is performed by The Sales Department",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Receiving an O\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 5,
+      "sentence": "The process of Receiving an Order for a Customized Bike has The Order for a Customized Bike in the role of Received Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Receiving an O\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 5,
+      "sentence": "The process of Receiving an Order for a Customized Bike has The Customer in the role of Ordering Customer",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Receiving an O\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 5,
+      "sentence": "The process of Receiving an Order for a Customized Bike has The Part List of the Order in the role of Received Part List",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Receiving an O\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 5,
+      "sentence": "The process of Receiving an Order for a Customized Bike results in The Order for a Customized Bike in the state New",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Receiving an O\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 5,
+      "sentence": "The process of Receiving an Order for a Customized Bike precedes The process of Creating a Process Instance",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Receiving an O\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 5,
+      "sentence": "The process of Creating a Process Instance is performed by The Sales Department",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Creating a Pro\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 5,
+      "sentence": "The process of Creating a Process Instance has The Order for a Customized Bike in the role of Processed Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Creating a Pro\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 5,
+      "sentence": "The process of Creating a Process Instance has The Process Instance in the role of Created Instance",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Creating a Pro\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 5,
+      "sentence": "The process of Creating a Process Instance results in The Process Instance in the state In Progress",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Creating a Pro\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 5,
+      "sentence": "The process of Creating a Process Instance precedes The process of Accepting or Rejecting the Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Creating a Pro\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 5,
+      "sentence": "The process of Accepting or Rejecting the Order is performed by The Sales Department Member",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Accepting or R\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 5,
+      "sentence": "The process of Accepting or Rejecting the Order has The Order for a Customized Bike in the role of Evaluated Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Accepting or R\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 5,
+      "sentence": "The process of Accepting or Rejecting the Order is an alternative to either The process of Accepting the Order or The process of Rejecting the Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Accepting or R\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 5,
+      "sentence": "The process of Rejecting the Order is performed by The Sales Department Member",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Rejecting the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 5,
+      "sentence": "The process of Rejecting the Order has The Order for a Customized Bike in the role of Rejected Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Rejecting the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 5,
+      "sentence": "The process of Rejecting the Order results in The Order for a Customized Bike in the state Rejected",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Rejecting the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 5,
+      "sentence": "The process of Rejecting the Order precedes The process of Finishing the Process Instance after Rejection",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Rejecting the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 5,
+      "sentence": "The process of Finishing the Process Instance after Rejection is performed by The Sales Department",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Finishing the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 5,
+      "sentence": "The process of Finishing the Process Instance after Rejection has The Process Instance in the role of Finished Instance",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Finishing the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 5,
+      "sentence": "The process of Finishing the Process Instance after Rejection results in The Process Instance in the state Finished",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Finishing the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 5,
+      "sentence": "The process of Accepting the Order is performed by The Sales Department Member",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Accepting the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 5,
+      "sentence": "The process of Accepting the Order has The Order for a Customized Bike in the role of Accepted Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Accepting the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 5,
+      "sentence": "The process of Accepting the Order results in The Order for a Customized Bike in the state Accepted",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Accepting the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 5,
+      "sentence": "The process of Accepting the Order has The Storehouse in the role of Informed Storehouse",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Accepting the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 5,
+      "sentence": "The process of Accepting the Order has The Engineering Department in the role of Informed Engineering Department",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Accepting the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 5,
+      "sentence": "The process of Accepting the Order precedes The process of Processing the Part List",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Accepting the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 5,
+      "sentence": "The process of Accepting the Order precedes The process of Preparing for the Assembly of the Bicycle",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Accepting the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 65,
+      "column": 5,
+      "sentence": "The process of Processing the Part List is performed by The Storehouse",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Processing the\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 66,
+      "column": 5,
+      "sentence": "The process of Processing the Part List has The Part List of the Order in the role of Processed Part List",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Processing the\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 67,
+      "column": 5,
+      "sentence": "The process of Processing the Part List has The Order for a Customized Bike in the role of Related Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Processing the\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 68,
+      "column": 5,
+      "sentence": "The process of Processing the Part List is aggregated of The process of Checking the Required Quantity of a Part",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Processing the\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 69,
+      "column": 5,
+      "sentence": "The process of Processing the Part List is repeated for each item on The Part List of the Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Processing the\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 70,
+      "column": 5,
+      "sentence": "The process of Processing the Part List precedes The process of Verifying Completeness of the Part List",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Processing the\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 72,
+      "column": 5,
+      "sentence": "The process of Checking the Required Quantity of a Part is performed by The Storehouse",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Checking the R\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 73,
+      "column": 5,
+      "sentence": "The process of Checking the Required Quantity of a Part has The Part in the role of Checked Part",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Checking the R\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 74,
+      "column": 5,
+      "sentence": "The process of Checking the Required Quantity of a Part has The Required Quantity of the Part in the role of Checked Quantity",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Checking the R\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 75,
+      "column": 5,
+      "sentence": "The process of Checking the Required Quantity of a Part precedes The process of Reserving a Part and The process of Back-Ordering a Part",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Checking the R\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 77,
+      "column": 5,
+      "sentence": "The process of Reserving a Part is performed by The Storehouse",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Reserving a Pa\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 78,
+      "column": 5,
+      "sentence": "The process of Reserving a Part has The Part in the role of Reserved Part",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Reserving a Pa\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 79,
+      "column": 5,
+      "sentence": "The process of Reserving a Part has The Required Quantity of the Part in the role of Reserved Quantity",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Reserving a Pa\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 80,
+      "column": 5,
+      "sentence": "The process of Reserving a Part results in The Part in the state Reserved",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Reserving a Pa\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 81,
+      "column": 5,
+      "sentence": "The process of Reserving a Part follows The process of Checking the Required Quantity of a Part in the case that The Part is in the state Available In-House",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Reserving a Pa\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 83,
+      "column": 5,
+      "sentence": "The process of Back-Ordering a Part is performed by The Storehouse",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Back-Ordering \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 84,
+      "column": 5,
+      "sentence": "The process of Back-Ordering a Part has The Part in the role of Back-ordered Part",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Back-Ordering \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 85,
+      "column": 5,
+      "sentence": "The process of Back-Ordering a Part has The Required Quantity of the Part in the role of Back-ordered Quantity",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Back-Ordering \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 86,
+      "column": 5,
+      "sentence": "The process of Back-Ordering a Part results in The Part in the state Back-ordered",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Back-Ordering \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 87,
+      "column": 5,
+      "sentence": "The process of Back-Ordering a Part follows The process of Checking the Required Quantity of a Part in the case that The Part is in the state Not Available In-House",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Back-Ordering \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 89,
+      "column": 5,
+      "sentence": "The process of Reserving a Part is an alternative to The process of Back-Ordering a Part",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Reserving a Pa\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 90,
+      "column": 5,
+      "sentence": "The process of Reserving a Part and The process of Back-Ordering a Part are siblings",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Reserving a Pa\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 92,
+      "column": 5,
+      "sentence": "The process of Verifying Completeness of the Part List is performed by The Storehouse",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Verifying Comp\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 93,
+      "column": 5,
+      "sentence": "The process of Verifying Completeness of the Part List has The Part List of the Order in the role of Verified Part List",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Verifying Comp\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 94,
+      "column": 5,
+      "sentence": "The process of Verifying Completeness of the Part List has The Part in the role of Verified Parts",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Verifying Comp\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-035",
+      "severity": "E",
+      "line": 95,
+      "column": 5,
+      "sentence": "The process of Verifying Completeness of the Part List requires The Part in the state Reserved or The Part in the state Back-ordered",
+      "message": "Not a valid instrument sentence: \"The process of Verifying Completeness of the Part List requires The Part in the state Reserved or The Part in the state Back-ordered\". Expected \"<Process> requires <Instrument>.\" (reading stopped at column 5, near \"process of Verifying Comp\"; expected expected, maximal, minimal).",
+      "iso": "9.2.3",
+      "hint": "The process is the subject; the instrument follows \"requires\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 97,
+      "column": 5,
+      "sentence": "The process of Preparing for the Assembly of the Bicycle is performed by The Engineering Department",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Preparing for \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 98,
+      "column": 5,
+      "sentence": "The process of Preparing for the Assembly of the Bicycle has The Order for a Customized Bike in the role of Prepared Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Preparing for \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 99,
+      "column": 5,
+      "sentence": "The process of Preparing for the Assembly of the Bicycle has The Part in the role of Prepared Part",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Preparing for \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 100,
+      "column": 5,
+      "sentence": "The process of Preparing for the Assembly of the Bicycle has The Bicycle in the role of Prepared Bicycle",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Preparing for \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 101,
+      "column": 5,
+      "sentence": "The process of Preparing for the Assembly of the Bicycle is a parallel sibling of The process of Processing the Part List",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Preparing for \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 102,
+      "column": 5,
+      "sentence": "The process of Preparing for the Assembly of the Bicycle precedes The process of Assembling the Bicycle",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Preparing for \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 104,
+      "column": 5,
+      "sentence": "The process of Assembling the Bicycle is performed by The Engineering Department",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Assembling the\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 105,
+      "column": 5,
+      "sentence": "The process of Assembling the Bicycle has The Bicycle in the role of Assembled Bicycle",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Assembling the\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 106,
+      "column": 5,
+      "sentence": "The process of Assembling the Bicycle has The Part in the role of Assembling Part",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Assembling the\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 107,
+      "column": 5,
+      "sentence": "The process of Assembling the Bicycle has The Order for a Customized Bike in the role of Ordered Bicycle Specification",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Assembling the\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-035",
+      "severity": "E",
+      "line": 108,
+      "column": 5,
+      "sentence": "The process of Assembling the Bicycle requires The Part in the state Reserved or The Part in the state Back-ordered",
+      "message": "Not a valid instrument sentence: \"The process of Assembling the Bicycle requires The Part in the state Reserved or The Part in the state Back-ordered\". Expected \"<Process> requires <Instrument>.\" (reading stopped at column 5, near \"process of Assembling the\"; expected expected, maximal, minimal).",
+      "iso": "9.2.3",
+      "hint": "The process is the subject; the instrument follows \"requires\"."
+     },
+     {
+      "code": "OPM-9-035",
+      "severity": "E",
+      "line": 109,
+      "column": 5,
+      "sentence": "The process of Assembling the Bicycle requires The process of Preparing for the Assembly of the Bicycle to be finished",
+      "message": "Not a valid instrument sentence: \"The process of Assembling the Bicycle requires The process of Preparing for the Assembly of the Bicycle to be finished\". Expected \"<Process> requires <Instrument>.\" (reading stopped at column 5, near \"process of Assembling the\"; expected expected, maximal, minimal).",
+      "iso": "9.2.3",
+      "hint": "The process is the subject; the instrument follows \"requires\"."
+     },
+     {
+      "code": "OPM-9-035",
+      "severity": "E",
+      "line": 110,
+      "column": 5,
+      "sentence": "The process of Assembling the Bicycle requires The process of Verifying Completeness of the Part List to be finished",
+      "message": "Not a valid instrument sentence: \"The process of Assembling the Bicycle requires The process of Verifying Completeness of the Part List to be finished\". Expected \"<Process> requires <Instrument>.\" (reading stopped at column 5, near \"process of Assembling the\"; expected expected, maximal, minimal).",
+      "iso": "9.2.3",
+      "hint": "The process is the subject; the instrument follows \"requires\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 111,
+      "column": 5,
+      "sentence": "The process of Assembling the Bicycle precedes The process of Shipping the Bicycle to the Customer",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Assembling the\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 113,
+      "column": 5,
+      "sentence": "The process of Shipping the Bicycle to the Customer is performed by The Sales Department",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Shipping the B\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 114,
+      "column": 5,
+      "sentence": "The process of Shipping the Bicycle to the Customer has The Bicycle in the role of Shipped Bicycle",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Shipping the B\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 115,
+      "column": 5,
+      "sentence": "The process of Shipping the Bicycle to the Customer has The Customer in the role of Receiving Customer",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Shipping the B\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 116,
+      "column": 5,
+      "sentence": "The process of Shipping the Bicycle to the Customer precedes The process of Finishing the Process Instance",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Shipping the B\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 118,
+      "column": 5,
+      "sentence": "The process of Finishing the Process Instance is performed by The Sales Department",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Finishing the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 119,
+      "column": 5,
+      "sentence": "The process of Finishing the Process Instance has The Process Instance in the role of Finished Instance",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Finishing the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 120,
+      "column": 5,
+      "sentence": "The process of Finishing the Process Instance has The Order for a Customized Bike in the role of Finished Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Finishing the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 121,
+      "column": 5,
+      "sentence": "The process of Finishing the Process Instance results in The Process Instance in the state Finished",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Finishing the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 116.9,
+   "usage": {
+    "input": 9533,
+    "output": 9113,
+    "cached": 13,
+    "reasoning": 7494
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "The Sales Department is an instance of the Sales Department.\nThe Sales Department Member is an instance of the Sales Department Member.\nThe Storehouse is an instance of the Storehouse.\nThe Engineering Department is an instance of the Engineering Department.\nThe Customer is an instance of the Customer.\nThe Order for a Customized Bike is an instance of the Order for a Customized Bike.\nThe Order for a Customized Bike is in the state of New.\nThe Order for a Customized Bike is in the state of Accepted.\nThe Order for a Customized Bike is in the state of Rejected.\nThe Order for a Customized Bike is in the state of Fulfilled.\nThe Order for a Customized Bike is aggregated of the Part List.\nThe Part List is an instance of the Part List.\nThe Part List is aggregated of the Part.\nThe Part is an instance of the Part.\nThe Part is in the state of Available In-House.\nThe Part is in the state of Not Available In-House.\nThe Part is in the state of Reserved.\nThe Part is in the state of Back-ordered.\nThe Bicycle is an instance of the Bicycle.\nThe Bicycle is in the state of Prepared for Assembling.\nThe Bicycle is in the state of Assembled.\nThe Bicycle is aggregated of the Part.\nThe Process Instance is an instance of the Process Instance.\nThe Process Instance is in the state of In Progress.\nThe Process Instance is in the state of Finished.\n\nThe process of Receiving an Order is performed by the Sales Department.\nThe process of Receiving an Order has the Customer in the role of the Ordering Customer.\nThe process of Receiving an Order has the Order for a Customized Bike in the role of the Received Order.\nThe process of Receiving an Order results in the Order for a Customized Bike in the state of New.\nThe process of Receiving an Order precedes the process of Creating a Process Instance.\n\nThe process of Creating a Process Instance is performed by the Sales Department.\nThe process of Creating a Process Instance has the Order for a Customized Bike in the role of the Processed Order.\nThe process of Creating a Process Instance results in the Process Instance in the state of In Progress.\nThe process of Creating a Process Instance precedes the process of Accepting the Order.\nThe process of Creating a Process Instance precedes the process of Rejecting the Order.\n\nThe process of Accepting the Order is performed by the Sales Department Member.\nThe process of Accepting the Order has the Order for a Customized Bike in the role of the Accepted Order.\nThe process of Accepting the Order has the Storehouse in the role of the Informed Storehouse.\nThe process of Accepting the Order has the Engineering Department in the role of the Informed Engineering Department.\nThe process of Accepting the Order results in the Order for a Customized Bike in the state of Accepted.\nThe process of Accepting the Order is an alternative to the process of Rejecting the Order.\nThe process of Accepting the Order precedes the process of Processing the Part List.\nThe process of Accepting the Order precedes the process of Preparing for the Assembling of the Bicycle.\n\nThe process of Rejecting the Order is performed by the Sales Department Member.\nThe process of Rejecting the Order has the Order for a Customized Bike in the role of the Rejected Order.\nThe process of Rejecting the Order results in the Order for a Customized Bike in the state of Rejected.\nThe process of Rejecting the Order precedes the process of Finishing the Process Instance after Rejection.\n\nThe process of Finishing the Process Instance after Rejection is performed by the Sales Department.\nThe process of Finishing the Process Instance after Rejection has the Process Instance in the role of the Finished Process Instance.\nThe process of Finishing the Process Instance after Rejection results in the Process Instance in the state of Finished.\n\nThe process of Processing the Part List is performed by the Storehouse.\nThe process of Processing the Part List has the Order for a Customized Bike in the role of the Ordered Order.\nThe process of Processing the Part List has the Part List in the role of the Processed Part List.\nThe process of Processing the Part List is aggregated of the process of Checking the Quantity of a Part.\nThe process of Processing the Part List precedes the process of Assembling the Bicycle.\n\nThe process of Checking the Quantity of a Part is performed by the Storehouse.\nThe process of Checking the Quantity of a Part has the Part in the role of the Checked Part.\nThe process of Checking the Quantity of a Part precedes the process of Reserving the Part.\nThe process of Checking the Quantity of a Part precedes the process of Back-Ordering the Part.\n\nThe process of Reserving the Part is performed by the Storehouse.\nThe process of Reserving the Part has the Part in the role of the Reserved Part.\nThe process of Reserving the Part results in the Part in the state of Reserved.\nThe process of Reserving the Part is an alternative to the process of Back-Ordering the Part.\n\nThe process of Back-Ordering the Part is performed by the Storehouse.\nThe process of Back-Ordering the Part has the Part in the role of the Back-ordered Part.\nThe process of Back-Ordering the Part results in the Part in the state of Back-ordered.\n\nThe process of Preparing for the Assembling of the Bicycle is performed by the Engineering Department.\nThe process of Preparing for the Assembling of the Bicycle has the Order for a Customized Bike in the role of the Ordered Bicycle.\nThe process of Preparing for the Assembling of the Bicycle has the Bicycle in the role of the Prepared Bicycle.\nThe process of Preparing for the Assembling of the Bicycle results in the Bicycle in the state of Prepared for Assembling.\nThe process of Preparing for the Assembling of the Bicycle is a parallel sibling of the process of Processing the Part List.\nThe process of Preparing for the Assembling of the Bicycle precedes the process of Assembling the Bicycle.\n\nThe process of Assembling the Bicycle is performed by the Engineering Department.\nThe process of Assembling the Bicycle has the Part in the role of the Assembled Part.\nThe process of Assembling the Bicycle has the Bicycle in the role of the Assembled Bicycle.\nThe process of Assembling the Bicycle has the Order for a Customized Bike in the role of the Assembled Order.\nThe process of Assembling the Bicycle requires the Part List.\nThe process of Assembling the Bicycle results in the Bicycle in the state of Assembled.\nThe process of Assembling the Bicycle precedes the process of Shipping the Bicycle to the Customer.\n\nThe process of Shipping the Bicycle to the Customer is performed by the Sales Department.\nThe process of Shipping the Bicycle to the Customer has the Bicycle in the role of the Shipped Bicycle.\nThe process of Shipping the Bicycle to the Customer has the Customer in the role of the Receiving Customer.\nThe process of Shipping the Bicycle to the Customer precedes the process of Finishing the Process Instance.\n\nThe process of Finishing the Process Instance is performed by the Sales Department.\nThe process of Finishing the Process Instance has the Process Instance in the role of the Finished Process Instance.\nThe process of Finishing the Process Instance has the Order for a Customized Bike in the role of the Fulfilled Order.\nThe process of Finishing the Process Instance results in the Order for a Customized Bike in the state of Fulfilled.\nThe process of Finishing the Process Instance results in the Process Instance in the state of Finished.",
+   "opl": "The Sales Department is an instance of the Sales Department.\nThe Sales Department Member is an instance of the Sales Department Member.\nThe Storehouse is an instance of the Storehouse.\nThe Engineering Department is an instance of the Engineering Department.\nThe Customer is an instance of the Customer.\nThe Order for a Customized Bike is an instance of the Order for a Customized Bike.\nThe Order for a Customized Bike is in the state of New.\nThe Order for a Customized Bike is in the state of Accepted.\nThe Order for a Customized Bike is in the state of Rejected.\nThe Order for a Customized Bike is in the state of Fulfilled.\nThe Order for a Customized Bike is aggregated of the Part List.\nThe Part List is an instance of the Part List.\nThe Part List is aggregated of the Part.\nThe Part is an instance of the Part.\nThe Part is in the state of Available In-House.\nThe Part is in the state of Not Available In-House.\nThe Part is in the state of Reserved.\nThe Part is in the state of Back-ordered.\nThe Bicycle is an instance of the Bicycle.\nThe Bicycle is in the state of Prepared for Assembling.\nThe Bicycle is in the state of Assembled.\nThe Bicycle is aggregated of the Part.\nThe Process Instance is an instance of the Process Instance.\nThe Process Instance is in the state of In Progress.\nThe Process Instance is in the state of Finished.\n\nThe process of Receiving an Order is performed by the Sales Department.\nThe process of Receiving an Order has the Customer in the role of the Ordering Customer.\nThe process of Receiving an Order has the Order for a Customized Bike in the role of the Received Order.\nThe process of Receiving an Order results in the Order for a Customized Bike in the state of New.\nThe process of Receiving an Order precedes the process of Creating a Process Instance.\n\nThe process of Creating a Process Instance is performed by the Sales Department.\nThe process of Creating a Process Instance has the Order for a Customized Bike in the role of the Processed Order.\nThe process of Creating a Process Instance results in the Process Instance in the state of In Progress.\nThe process of Creating a Process Instance precedes the process of Accepting the Order.\nThe process of Creating a Process Instance precedes the process of Rejecting the Order.\n\nThe process of Accepting the Order is performed by the Sales Department Member.\nThe process of Accepting the Order has the Order for a Customized Bike in the role of the Accepted Order.\nThe process of Accepting the Order has the Storehouse in the role of the Informed Storehouse.\nThe process of Accepting the Order has the Engineering Department in the role of the Informed Engineering Department.\nThe process of Accepting the Order results in the Order for a Customized Bike in the state of Accepted.\nThe process of Accepting the Order is an alternative to the process of Rejecting the Order.\nThe process of Accepting the Order precedes the process of Processing the Part List.\nThe process of Accepting the Order precedes the process of Preparing for the Assembling of the Bicycle.\n\nThe process of Rejecting the Order is performed by the Sales Department Member.\nThe process of Rejecting the Order has the Order for a Customized Bike in the role of the Rejected Order.\nThe process of Rejecting the Order results in the Order for a Customized Bike in the state of Rejected.\nThe process of Rejecting the Order precedes the process of Finishing the Process Instance after Rejection.\n\nThe process of Finishing the Process Instance after Rejection is performed by the Sales Department.\nThe process of Finishing the Process Instance after Rejection has the Process Instance in the role of the Finished Process Instance.\nThe process of Finishing the Process Instance after Rejection results in the Process Instance in the state of Finished.\n\nThe process of Processing the Part List is performed by the Storehouse.\nThe process of Processing the Part List has the Order for a Customized Bike in the role of the Ordered Order.\nThe process of Processing the Part List has the Part List in the role of the Processed Part List.\nThe process of Processing the Part List is aggregated of the process of Checking the Quantity of a Part.\nThe process of Processing the Part List precedes the process of Assembling the Bicycle.\n\nThe process of Checking the Quantity of a Part is performed by the Storehouse.\nThe process of Checking the Quantity of a Part has the Part in the role of the Checked Part.\nThe process of Checking the Quantity of a Part precedes the process of Reserving the Part.\nThe process of Checking the Quantity of a Part precedes the process of Back-Ordering the Part.\n\nThe process of Reserving the Part is performed by the Storehouse.\nThe process of Reserving the Part has the Part in the role of the Reserved Part.\nThe process of Reserving the Part results in the Part in the state of Reserved.\nThe process of Reserving the Part is an alternative to the process of Back-Ordering the Part.\n\nThe process of Back-Ordering the Part is performed by the Storehouse.\nThe process of Back-Ordering the Part has the Part in the role of the Back-ordered Part.\nThe process of Back-Ordering the Part results in the Part in the state of Back-ordered.\n\nThe process of Preparing for the Assembling of the Bicycle is performed by the Engineering Department.\nThe process of Preparing for the Assembling of the Bicycle has the Order for a Customized Bike in the role of the Ordered Bicycle.\nThe process of Preparing for the Assembling of the Bicycle has the Bicycle in the role of the Prepared Bicycle.\nThe process of Preparing for the Assembling of the Bicycle results in the Bicycle in the state of Prepared for Assembling.\nThe process of Preparing for the Assembling of the Bicycle is a parallel sibling of the process of Processing the Part List.\nThe process of Preparing for the Assembling of the Bicycle precedes the process of Assembling the Bicycle.\n\nThe process of Assembling the Bicycle is performed by the Engineering Department.\nThe process of Assembling the Bicycle has the Part in the role of the Assembled Part.\nThe process of Assembling the Bicycle has the Bicycle in the role of the Assembled Bicycle.\nThe process of Assembling the Bicycle has the Order for a Customized Bike in the role of the Assembled Order.\nThe process of Assembling the Bicycle requires the Part List.\nThe process of Assembling the Bicycle results in the Bicycle in the state of Assembled.\nThe process of Assembling the Bicycle precedes the process of Shipping the Bicycle to the Customer.\n\nThe process of Shipping the Bicycle to the Customer is performed by the Sales Department.\nThe process of Shipping the Bicycle to the Customer has the Bicycle in the role of the Shipped Bicycle.\nThe process of Shipping the Bicycle to the Customer has the Customer in the role of the Receiving Customer.\nThe process of Shipping the Bicycle to the Customer precedes the process of Finishing the Process Instance.\n\nThe process of Finishing the Process Instance is performed by the Sales Department.\nThe process of Finishing the Process Instance has the Process Instance in the role of the Finished Process Instance.\nThe process of Finishing the Process Instance has the Order for a Customized Bike in the role of the Fulfilled Order.\nThe process of Finishing the Process Instance results in the Order for a Customized Bike in the state of Fulfilled.\nThe process of Finishing the Process Instance results in the Process Instance in the state of Finished.",
+   "report": {
+    "sentences": 88,
+    "unreadable": 88,
+    "E": 88,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-10-072",
+      "severity": "E",
+      "line": 1,
+      "column": 5,
+      "sentence": "The Sales Department is an instance of the Sales Department",
+      "message": "Not a valid instantiation sentence: \"The Sales Department is an instance of the Sales Department\". Expected \"<Instance> is an instance of <Class>.\" (reading stopped at column 5, near \"Sales Department is an in\"; expected expected, maximal, minimal).",
+      "iso": "10.3.5.1",
+      "hint": "Write \"is an instance of\" between the instance and its class."
+     },
+     {
+      "code": "OPM-10-072",
+      "severity": "E",
+      "line": 2,
+      "column": 5,
+      "sentence": "The Sales Department Member is an instance of the Sales Department Member",
+      "message": "Not a valid instantiation sentence: \"The Sales Department Member is an instance of the Sales Department Member\". Expected \"<Instance> is an instance of <Class>.\" (reading stopped at column 5, near \"Sales Department Member i\"; expected expected, maximal, minimal).",
+      "iso": "10.3.5.1",
+      "hint": "Write \"is an instance of\" between the instance and its class."
+     },
+     {
+      "code": "OPM-10-072",
+      "severity": "E",
+      "line": 3,
+      "column": 5,
+      "sentence": "The Storehouse is an instance of the Storehouse",
+      "message": "Not a valid instantiation sentence: \"The Storehouse is an instance of the Storehouse\". Expected \"<Instance> is an instance of <Class>.\" (reading stopped at column 5, near \"Storehouse is an instance\"; expected expected, maximal, minimal).",
+      "iso": "10.3.5.1",
+      "hint": "Write \"is an instance of\" between the instance and its class."
+     },
+     {
+      "code": "OPM-10-072",
+      "severity": "E",
+      "line": 4,
+      "column": 5,
+      "sentence": "The Engineering Department is an instance of the Engineering Department",
+      "message": "Not a valid instantiation sentence: \"The Engineering Department is an instance of the Engineering Department\". Expected \"<Instance> is an instance of <Class>.\" (reading stopped at column 5, near \"Engineering Department is\"; expected expected, maximal, minimal).",
+      "iso": "10.3.5.1",
+      "hint": "Write \"is an instance of\" between the instance and its class."
+     },
+     {
+      "code": "OPM-10-072",
+      "severity": "E",
+      "line": 5,
+      "column": 5,
+      "sentence": "The Customer is an instance of the Customer",
+      "message": "Not a valid instantiation sentence: \"The Customer is an instance of the Customer\". Expected \"<Instance> is an instance of <Class>.\" (reading stopped at column 5, near \"Customer is an instance o\"; expected expected, maximal, minimal).",
+      "iso": "10.3.5.1",
+      "hint": "Write \"is an instance of\" between the instance and its class."
+     },
+     {
+      "code": "OPM-10-072",
+      "severity": "E",
+      "line": 6,
+      "column": 5,
+      "sentence": "The Order for a Customized Bike is an instance of the Order for a Customized Bike",
+      "message": "Not a valid instantiation sentence: \"The Order for a Customized Bike is an instance of the Order for a Customized Bike\". Expected \"<Instance> is an instance of <Class>.\" (reading stopped at column 5, near \"Order for a Customized Bi\"; expected expected, maximal, minimal).",
+      "iso": "10.3.5.1",
+      "hint": "Write \"is an instance of\" between the instance and its class."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 5,
+      "sentence": "The Order for a Customized Bike is in the state of New",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Order for a Customized Bi\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 5,
+      "sentence": "The Order for a Customized Bike is in the state of Accepted",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Order for a Customized Bi\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 5,
+      "sentence": "The Order for a Customized Bike is in the state of Rejected",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Order for a Customized Bi\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 5,
+      "sentence": "The Order for a Customized Bike is in the state of Fulfilled",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Order for a Customized Bi\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 5,
+      "sentence": "The Order for a Customized Bike is aggregated of the Part List",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Order for a Customized Bi\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-10-072",
+      "severity": "E",
+      "line": 12,
+      "column": 5,
+      "sentence": "The Part List is an instance of the Part List",
+      "message": "Not a valid instantiation sentence: \"The Part List is an instance of the Part List\". Expected \"<Instance> is an instance of <Class>.\" (reading stopped at column 5, near \"Part List is an instance \"; expected expected, maximal, minimal).",
+      "iso": "10.3.5.1",
+      "hint": "Write \"is an instance of\" between the instance and its class."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 5,
+      "sentence": "The Part List is aggregated of the Part",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Part List is aggregated o\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-10-072",
+      "severity": "E",
+      "line": 14,
+      "column": 5,
+      "sentence": "The Part is an instance of the Part",
+      "message": "Not a valid instantiation sentence: \"The Part is an instance of the Part\". Expected \"<Instance> is an instance of <Class>.\" (reading stopped at column 5, near \"Part is an instance of th\"; expected expected, maximal, minimal).",
+      "iso": "10.3.5.1",
+      "hint": "Write \"is an instance of\" between the instance and its class."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 5,
+      "sentence": "The Part is in the state of Available In-House",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Part is in the state of A\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 5,
+      "sentence": "The Part is in the state of Not Available In-House",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Part is in the state of N\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 5,
+      "sentence": "The Part is in the state of Reserved",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Part is in the state of R\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 5,
+      "sentence": "The Part is in the state of Back-ordered",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Part is in the state of B\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-10-072",
+      "severity": "E",
+      "line": 19,
+      "column": 5,
+      "sentence": "The Bicycle is an instance of the Bicycle",
+      "message": "Not a valid instantiation sentence: \"The Bicycle is an instance of the Bicycle\". Expected \"<Instance> is an instance of <Class>.\" (reading stopped at column 5, near \"Bicycle is an instance of\"; expected expected, maximal, minimal).",
+      "iso": "10.3.5.1",
+      "hint": "Write \"is an instance of\" between the instance and its class."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 5,
+      "sentence": "The Bicycle is in the state of Prepared for Assembling",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Bicycle is in the state o\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 5,
+      "sentence": "The Bicycle is in the state of Assembled",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Bicycle is in the state o\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 5,
+      "sentence": "The Bicycle is aggregated of the Part",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Bicycle is aggregated of \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-10-072",
+      "severity": "E",
+      "line": 23,
+      "column": 5,
+      "sentence": "The Process Instance is an instance of the Process Instance",
+      "message": "Not a valid instantiation sentence: \"The Process Instance is an instance of the Process Instance\". Expected \"<Instance> is an instance of <Class>.\" (reading stopped at column 5, near \"Process Instance is an in\"; expected expected, maximal, minimal).",
+      "iso": "10.3.5.1",
+      "hint": "Write \"is an instance of\" between the instance and its class."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 5,
+      "sentence": "The Process Instance is in the state of In Progress",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Process Instance is in th\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 5,
+      "sentence": "The Process Instance is in the state of Finished",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"Process Instance is in th\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 5,
+      "sentence": "The process of Receiving an Order is performed by the Sales Department",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Receiving an O\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 5,
+      "sentence": "The process of Receiving an Order has the Customer in the role of the Ordering Customer",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Receiving an O\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 5,
+      "sentence": "The process of Receiving an Order has the Order for a Customized Bike in the role of the Received Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Receiving an O\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 5,
+      "sentence": "The process of Receiving an Order results in the Order for a Customized Bike in the state of New",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Receiving an O\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 5,
+      "sentence": "The process of Receiving an Order precedes the process of Creating a Process Instance",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Receiving an O\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 5,
+      "sentence": "The process of Creating a Process Instance is performed by the Sales Department",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Creating a Pro\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 5,
+      "sentence": "The process of Creating a Process Instance has the Order for a Customized Bike in the role of the Processed Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Creating a Pro\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 5,
+      "sentence": "The process of Creating a Process Instance results in the Process Instance in the state of In Progress",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Creating a Pro\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 5,
+      "sentence": "The process of Creating a Process Instance precedes the process of Accepting the Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Creating a Pro\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 5,
+      "sentence": "The process of Creating a Process Instance precedes the process of Rejecting the Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Creating a Pro\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 5,
+      "sentence": "The process of Accepting the Order is performed by the Sales Department Member",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Accepting the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 5,
+      "sentence": "The process of Accepting the Order has the Order for a Customized Bike in the role of the Accepted Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Accepting the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 5,
+      "sentence": "The process of Accepting the Order has the Storehouse in the role of the Informed Storehouse",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Accepting the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 5,
+      "sentence": "The process of Accepting the Order has the Engineering Department in the role of the Informed Engineering Department",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Accepting the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 5,
+      "sentence": "The process of Accepting the Order results in the Order for a Customized Bike in the state of Accepted",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Accepting the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 5,
+      "sentence": "The process of Accepting the Order is an alternative to the process of Rejecting the Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Accepting the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 5,
+      "sentence": "The process of Accepting the Order precedes the process of Processing the Part List",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Accepting the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 5,
+      "sentence": "The process of Accepting the Order precedes the process of Preparing for the Assembling of the Bicycle",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Accepting the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 5,
+      "sentence": "The process of Rejecting the Order is performed by the Sales Department Member",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Rejecting the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 5,
+      "sentence": "The process of Rejecting the Order has the Order for a Customized Bike in the role of the Rejected Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Rejecting the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 5,
+      "sentence": "The process of Rejecting the Order results in the Order for a Customized Bike in the state of Rejected",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Rejecting the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 5,
+      "sentence": "The process of Rejecting the Order precedes the process of Finishing the Process Instance after Rejection",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Rejecting the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 5,
+      "sentence": "The process of Finishing the Process Instance after Rejection is performed by the Sales Department",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Finishing the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 5,
+      "sentence": "The process of Finishing the Process Instance after Rejection has the Process Instance in the role of the Finished Process Instance",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Finishing the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 5,
+      "sentence": "The process of Finishing the Process Instance after Rejection results in the Process Instance in the state of Finished",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Finishing the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 5,
+      "sentence": "The process of Processing the Part List is performed by the Storehouse",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Processing the\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 5,
+      "sentence": "The process of Processing the Part List has the Order for a Customized Bike in the role of the Ordered Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Processing the\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 5,
+      "sentence": "The process of Processing the Part List has the Part List in the role of the Processed Part List",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Processing the\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 5,
+      "sentence": "The process of Processing the Part List is aggregated of the process of Checking the Quantity of a Part",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Processing the\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 5,
+      "sentence": "The process of Processing the Part List precedes the process of Assembling the Bicycle",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Processing the\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 5,
+      "sentence": "The process of Checking the Quantity of a Part is performed by the Storehouse",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Checking the Q\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 64,
+      "column": 5,
+      "sentence": "The process of Checking the Quantity of a Part has the Part in the role of the Checked Part",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Checking the Q\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 65,
+      "column": 5,
+      "sentence": "The process of Checking the Quantity of a Part precedes the process of Reserving the Part",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Checking the Q\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 66,
+      "column": 5,
+      "sentence": "The process of Checking the Quantity of a Part precedes the process of Back-Ordering the Part",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Checking the Q\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 68,
+      "column": 5,
+      "sentence": "The process of Reserving the Part is performed by the Storehouse",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Reserving the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 69,
+      "column": 5,
+      "sentence": "The process of Reserving the Part has the Part in the role of the Reserved Part",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Reserving the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 70,
+      "column": 5,
+      "sentence": "The process of Reserving the Part results in the Part in the state of Reserved",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Reserving the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 71,
+      "column": 5,
+      "sentence": "The process of Reserving the Part is an alternative to the process of Back-Ordering the Part",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Reserving the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 73,
+      "column": 5,
+      "sentence": "The process of Back-Ordering the Part is performed by the Storehouse",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Back-Ordering \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 74,
+      "column": 5,
+      "sentence": "The process of Back-Ordering the Part has the Part in the role of the Back-ordered Part",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Back-Ordering \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 75,
+      "column": 5,
+      "sentence": "The process of Back-Ordering the Part results in the Part in the state of Back-ordered",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Back-Ordering \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 77,
+      "column": 5,
+      "sentence": "The process of Preparing for the Assembling of the Bicycle is performed by the Engineering Department",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Preparing for \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 78,
+      "column": 5,
+      "sentence": "The process of Preparing for the Assembling of the Bicycle has the Order for a Customized Bike in the role of the Ordered Bicycle",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Preparing for \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 79,
+      "column": 5,
+      "sentence": "The process of Preparing for the Assembling of the Bicycle has the Bicycle in the role of the Prepared Bicycle",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Preparing for \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 80,
+      "column": 5,
+      "sentence": "The process of Preparing for the Assembling of the Bicycle results in the Bicycle in the state of Prepared for Assembling",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Preparing for \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 81,
+      "column": 5,
+      "sentence": "The process of Preparing for the Assembling of the Bicycle is a parallel sibling of the process of Processing the Part List",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Preparing for \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 82,
+      "column": 5,
+      "sentence": "The process of Preparing for the Assembling of the Bicycle precedes the process of Assembling the Bicycle",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Preparing for \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 84,
+      "column": 5,
+      "sentence": "The process of Assembling the Bicycle is performed by the Engineering Department",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Assembling the\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 85,
+      "column": 5,
+      "sentence": "The process of Assembling the Bicycle has the Part in the role of the Assembled Part",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Assembling the\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 86,
+      "column": 5,
+      "sentence": "The process of Assembling the Bicycle has the Bicycle in the role of the Assembled Bicycle",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Assembling the\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 87,
+      "column": 5,
+      "sentence": "The process of Assembling the Bicycle has the Order for a Customized Bike in the role of the Assembled Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Assembling the\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-035",
+      "severity": "E",
+      "line": 88,
+      "column": 5,
+      "sentence": "The process of Assembling the Bicycle requires the Part List",
+      "message": "Not a valid instrument sentence: \"The process of Assembling the Bicycle requires the Part List\". Expected \"<Process> requires <Instrument>.\" (reading stopped at column 5, near \"process of Assembling the\"; expected expected, maximal, minimal).",
+      "iso": "9.2.3",
+      "hint": "The process is the subject; the instrument follows \"requires\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 89,
+      "column": 5,
+      "sentence": "The process of Assembling the Bicycle results in the Bicycle in the state of Assembled",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Assembling the\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 90,
+      "column": 5,
+      "sentence": "The process of Assembling the Bicycle precedes the process of Shipping the Bicycle to the Customer",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Assembling the\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 92,
+      "column": 5,
+      "sentence": "The process of Shipping the Bicycle to the Customer is performed by the Sales Department",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Shipping the B\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 93,
+      "column": 5,
+      "sentence": "The process of Shipping the Bicycle to the Customer has the Bicycle in the role of the Shipped Bicycle",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Shipping the B\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 94,
+      "column": 5,
+      "sentence": "The process of Shipping the Bicycle to the Customer has the Customer in the role of the Receiving Customer",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Shipping the B\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 95,
+      "column": 5,
+      "sentence": "The process of Shipping the Bicycle to the Customer precedes the process of Finishing the Process Instance",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Shipping the B\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 97,
+      "column": 5,
+      "sentence": "The process of Finishing the Process Instance is performed by the Sales Department",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Finishing the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 98,
+      "column": 5,
+      "sentence": "The process of Finishing the Process Instance has the Process Instance in the role of the Finished Process Instance",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Finishing the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 99,
+      "column": 5,
+      "sentence": "The process of Finishing the Process Instance has the Order for a Customized Bike in the role of the Fulfilled Order",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Finishing the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 100,
+      "column": 5,
+      "sentence": "The process of Finishing the Process Instance results in the Order for a Customized Bike in the state of Fulfilled",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Finishing the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 101,
+      "column": 5,
+      "sentence": "The process of Finishing the Process Instance results in the Process Instance in the state of Finished",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"process of Finishing the \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "kind": "repair",
+   "seconds": 60.3,
+   "usage": {
+    "input": 8365,
+    "output": 4699,
+    "cached": 13,
+    "reasoning": 3556
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Company Sales Department is an instance of Sales Department.\nSales Employee is an instance of Sales Department Member.\nCompany Storehouse is an instance of Storehouse.\nCompany Engineering Department is an instance of Engineering Department.\nBicycle Customer is an instance of Customer.\nBike Order is an instance of Order.\nOrder Part List is an instance of Part List.\nBike Part is an instance of Part.\nOrdered Bicycle is an instance of Bicycle.\nOrder Process Instance is an instance of Process Instance.\n\nBike Order is in the state of New.\nBike Order is in the state of Accepted.\nBike Order is in the state of Rejected.\nBike Order is in the state of Fulfilled.\nBike Part is in the state of Available In House.\nBike Part is in the state of Not Available In House.\nBike Part is in the state of Reserved.\nBike Part is in the state of Back Ordered.\nOrdered Bicycle is in the state of Prepared for Assembling.\nOrdered Bicycle is in the state of Assembled.\nOrder Process Instance is in the state of In Progress.\nOrder Process Instance is in the state of Finished.\n\nBike Order is aggregated of Order Part List.\nOrder Part List is aggregated of Bike Part.\nOrdered Bicycle is aggregated of Bike Part.\n\nOrder Receiving is performed by Company Sales Department.\nOrder Receiving has Bicycle Customer in the role of Ordering Customer.\nOrder Receiving has Bike Order in the role of Received Order.\nOrder Receiving results in Bike Order in the state of New.\nOrder Receiving precedes Process Instance Creation.\n\nProcess Instance Creation is performed by Company Sales Department.\nProcess Instance Creation has Bike Order in the role of Ordered Order.\nProcess Instance Creation has Order Process Instance in the role of Created Process Instance.\nProcess Instance Creation results in Order Process Instance in the state of In Progress.\nProcess Instance Creation precedes Order Acceptance.\nProcess Instance Creation precedes Order Rejection.\n\nOrder Acceptance is performed by Sales Employee.\nOrder Acceptance has Bike Order in the role of Accepted Order.\nOrder Acceptance has Company Storehouse in the role of Informed Storehouse.\nOrder Acceptance has Company Engineering Department in the role of Informed Engineering Department.\nOrder Acceptance results in Bike Order in the state of Accepted.\nOrder Acceptance is an alternative to Order Rejection.\nOrder Acceptance precedes Part List Processing.\nOrder Acceptance precedes Bicycle Assembling Preparation.\n\nOrder Rejection is performed by Sales Employee.\nOrder Rejection has Bike Order in the role of Rejected Order.\nOrder Rejection results in Bike Order in the state of Rejected.\nOrder Rejection precedes Rejected Order Process Instance Finishing.\n\nRejected Order Process Instance Finishing is performed by Company Sales Department.\nRejected Order Process Instance Finishing has Order Process Instance in the role of Finished Process Instance.\nRejected Order Process Instance Finishing results in Order Process Instance in the state of Finished.\n\nPart List Processing is performed by Company Storehouse.\nPart List Processing has Bike Order in the role of Processed Order.\nPart List Processing has Order Part List in the role of Processed Part List.\nPart List Processing has Bike Part in the role of Checked Part.\nPart List Processing is a parallel sibling of Bicycle Assembling Preparation.\nPart List Processing precedes Bicycle Assembling.\n\nPart Quantity Checking is performed by Company Storehouse.\nPart Quantity Checking has Bike Part in the role of Quantity Checked Part.\nPart Quantity Checking precedes Part Reserving.\nPart Quantity Checking precedes Part Back Ordering.\n\nPart Reserving is performed by Company Storehouse.\nPart Reserving has Bike Part in the role of Reserved Part.\nPart Reserving results in Bike Part in the state of Reserved.\nPart Reserving is an alternative to Part Back Ordering.\n\nPart Back Ordering is performed by Company Storehouse.\nPart Back Ordering has Bike Part in the role of Back Ordered Part.\nPart Back Ordering results in Bike Part in the state of Back Ordered.\n\nBicycle Assembling Preparation is performed by Company Engineering Department.\nBicycle Assembling Preparation has Bike Order in the role of Prepared Order.\nBicycle Assembling Preparation has Ordered Bicycle in the role of Prepared Bicycle.\nBicycle Assembling Preparation results in Ordered Bicycle in the state of Prepared for Assembling.\nBicycle Assembling Preparation precedes Bicycle Assembling.\n\nBicycle Assembling is performed by Company Engineering Department.\nBicycle Assembling has Bike Part in the role of Assembled Part.\nBicycle Assembling has Ordered Bicycle in the role of Assembled Bicycle.\nBicycle Assembling requires Order Part List.\nBicycle Assembling results in Ordered Bicycle in the state of Assembled.\nBicycle Assembling precedes Bicycle Shipping.\n\nBicycle Shipping is performed by Company Sales Department.\nBicycle Shipping has Ordered Bicycle in the role of Shipped Bicycle.\nBicycle Shipping has Bicycle Customer in the role of Receiving Customer.\nBicycle Shipping precedes Accepted Order Process Instance Finishing.\n\nAccepted Order Process Instance Finishing is performed by Company Sales Department.\nAccepted Order Process Instance Finishing has Order Process Instance in the role of Finished Process Instance.\nAccepted Order Process Instance Finishing has Bike Order in the role of Fulfilled Order.\nAccepted Order Process Instance Finishing results in Bike Order in the state of Fulfilled.\nAccepted Order Process Instance Finishing results in Order Process Instance in the state of Finished.",
+   "opl": "Company Sales Department is an instance of Sales Department.\nSales Employee is an instance of Sales Department Member.\nCompany Storehouse is an instance of Storehouse.\nCompany Engineering Department is an instance of Engineering Department.\nBicycle Customer is an instance of Customer.\nBike Order is an instance of Order.\nOrder Part List is an instance of Part List.\nBike Part is an instance of Part.\nOrdered Bicycle is an instance of Bicycle.\nOrder Process Instance is an instance of Process Instance.\n\nBike Order is in the state of New.\nBike Order is in the state of Accepted.\nBike Order is in the state of Rejected.\nBike Order is in the state of Fulfilled.\nBike Part is in the state of Available In House.\nBike Part is in the state of Not Available In House.\nBike Part is in the state of Reserved.\nBike Part is in the state of Back Ordered.\nOrdered Bicycle is in the state of Prepared for Assembling.\nOrdered Bicycle is in the state of Assembled.\nOrder Process Instance is in the state of In Progress.\nOrder Process Instance is in the state of Finished.\n\nBike Order is aggregated of Order Part List.\nOrder Part List is aggregated of Bike Part.\nOrdered Bicycle is aggregated of Bike Part.\n\nOrder Receiving is performed by Company Sales Department.\nOrder Receiving has Bicycle Customer in the role of Ordering Customer.\nOrder Receiving has Bike Order in the role of Received Order.\nOrder Receiving results in Bike Order in the state of New.\nOrder Receiving precedes Process Instance Creation.\n\nProcess Instance Creation is performed by Company Sales Department.\nProcess Instance Creation has Bike Order in the role of Ordered Order.\nProcess Instance Creation has Order Process Instance in the role of Created Process Instance.\nProcess Instance Creation results in Order Process Instance in the state of In Progress.\nProcess Instance Creation precedes Order Acceptance.\nProcess Instance Creation precedes Order Rejection.\n\nOrder Acceptance is performed by Sales Employee.\nOrder Acceptance has Bike Order in the role of Accepted Order.\nOrder Acceptance has Company Storehouse in the role of Informed Storehouse.\nOrder Acceptance has Company Engineering Department in the role of Informed Engineering Department.\nOrder Acceptance results in Bike Order in the state of Accepted.\nOrder Acceptance is an alternative to Order Rejection.\nOrder Acceptance precedes Part List Processing.\nOrder Acceptance precedes Bicycle Assembling Preparation.\n\nOrder Rejection is performed by Sales Employee.\nOrder Rejection has Bike Order in the role of Rejected Order.\nOrder Rejection results in Bike Order in the state of Rejected.\nOrder Rejection precedes Rejected Order Process Instance Finishing.\n\nRejected Order Process Instance Finishing is performed by Company Sales Department.\nRejected Order Process Instance Finishing has Order Process Instance in the role of Finished Process Instance.\nRejected Order Process Instance Finishing results in Order Process Instance in the state of Finished.\n\nPart List Processing is performed by Company Storehouse.\nPart List Processing has Bike Order in the role of Processed Order.\nPart List Processing has Order Part List in the role of Processed Part List.\nPart List Processing has Bike Part in the role of Checked Part.\nPart List Processing is a parallel sibling of Bicycle Assembling Preparation.\nPart List Processing precedes Bicycle Assembling.\n\nPart Quantity Checking is performed by Company Storehouse.\nPart Quantity Checking has Bike Part in the role of Quantity Checked Part.\nPart Quantity Checking precedes Part Reserving.\nPart Quantity Checking precedes Part Back Ordering.\n\nPart Reserving is performed by Company Storehouse.\nPart Reserving has Bike Part in the role of Reserved Part.\nPart Reserving results in Bike Part in the state of Reserved.\nPart Reserving is an alternative to Part Back Ordering.\n\nPart Back Ordering is performed by Company Storehouse.\nPart Back Ordering has Bike Part in the role of Back Ordered Part.\nPart Back Ordering results in Bike Part in the state of Back Ordered.\n\nBicycle Assembling Preparation is performed by Company Engineering Department.\nBicycle Assembling Preparation has Bike Order in the role of Prepared Order.\nBicycle Assembling Preparation has Ordered Bicycle in the role of Prepared Bicycle.\nBicycle Assembling Preparation results in Ordered Bicycle in the state of Prepared for Assembling.\nBicycle Assembling Preparation precedes Bicycle Assembling.\n\nBicycle Assembling is performed by Company Engineering Department.\nBicycle Assembling has Bike Part in the role of Assembled Part.\nBicycle Assembling has Ordered Bicycle in the role of Assembled Bicycle.\nBicycle Assembling requires Order Part List.\nBicycle Assembling results in Ordered Bicycle in the state of Assembled.\nBicycle Assembling precedes Bicycle Shipping.\n\nBicycle Shipping is performed by Company Sales Department.\nBicycle Shipping has Ordered Bicycle in the role of Shipped Bicycle.\nBicycle Shipping has Bicycle Customer in the role of Receiving Customer.\nBicycle Shipping precedes Accepted Order Process Instance Finishing.\n\nAccepted Order Process Instance Finishing is performed by Company Sales Department.\nAccepted Order Process Instance Finishing has Order Process Instance in the role of Finished Process Instance.\nAccepted Order Process Instance Finishing has Bike Order in the role of Fulfilled Order.\nAccepted Order Process Instance Finishing results in Bike Order in the state of Fulfilled.\nAccepted Order Process Instance Finishing results in Order Process Instance in the state of Finished.",
+   "report": {
+    "sentences": 88,
+    "unreadable": 1,
+    "E": 34,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 45,
+      "sentence": "Ordered Bicycle is in the state of Prepared for Assembling",
+      "message": "Not a valid OPL sentence: reading stopped at column 45, near \"for Assembling\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 30,
+      "column": 1,
+      "sentence": "Order Receiving has Bicycle Customer in the role of Ordering Customer",
+      "message": "\"Bicycle Customer in the role\" is used as a feature of \"Ordering Customer\", but \"Ordering Customer\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Ordering Customer exhibits Bicycle Customer in the role.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 31,
+      "column": 1,
+      "sentence": "Order Receiving has Bike Order in the role of Received Order",
+      "message": "\"Bike Order in the role\" is used as a feature of \"Received Order\", but \"Received Order\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Received Order exhibits Bike Order in the role.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 32,
+      "column": 1,
+      "sentence": "Order Receiving results in Bike Order in the state of New",
+      "message": "\"Bike Order in the state\" is used as a feature of \"New\", but \"New\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"New exhibits Bike Order in the state.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 36,
+      "column": 1,
+      "sentence": "Process Instance Creation has Bike Order in the role of Ordered Order",
+      "message": "\"Bike Order in the role\" is used as a feature of \"Ordered Order\", but \"Ordered Order\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Ordered Order exhibits Bike Order in the role.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 37,
+      "column": 1,
+      "sentence": "Process Instance Creation has Order Process Instance in the role of Created Process Instance",
+      "message": "\"Order Process Instance in the role\" is used as a feature of \"Created Process Instance\", but \"Created Process Instance\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Created Process Instance exhibits Order Process Instance in the role.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 38,
+      "column": 1,
+      "sentence": "Process Instance Creation results in Order Process Instance in the state of In Progress",
+      "message": "\"Order Process Instance in the state\" is used as a feature of \"In Progress\", but \"In Progress\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"In Progress exhibits Order Process Instance in the state.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 43,
+      "column": 1,
+      "sentence": "Order Acceptance has Bike Order in the role of Accepted Order",
+      "message": "\"Bike Order in the role\" is used as a feature of \"Accepted Order\", but \"Accepted Order\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Accepted Order exhibits Bike Order in the role.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 44,
+      "column": 1,
+      "sentence": "Order Acceptance has Company Storehouse in the role of Informed Storehouse",
+      "message": "\"Company Storehouse in the role\" is used as a feature of \"Informed Storehouse\", but \"Informed Storehouse\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Informed Storehouse exhibits Company Storehouse in the role.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 45,
+      "column": 1,
+      "sentence": "Order Acceptance has Company Engineering Department in the role of Informed Engineering Department",
+      "message": "\"Company Engineering Department in the role\" is used as a feature of \"Informed Engineering Department\", but \"Informed Engineering Department\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Informed Engineering Department exhibits Company Engineering Department in the role.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 46,
+      "column": 1,
+      "sentence": "Order Acceptance results in Bike Order in the state of Accepted",
+      "message": "\"Bike Order in the state\" is used as a feature of \"Accepted\", but \"Accepted\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Accepted exhibits Bike Order in the state.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 52,
+      "column": 1,
+      "sentence": "Order Rejection has Bike Order in the role of Rejected Order",
+      "message": "\"Bike Order in the role\" is used as a feature of \"Rejected Order\", but \"Rejected Order\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Rejected Order exhibits Bike Order in the role.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 53,
+      "column": 1,
+      "sentence": "Order Rejection results in Bike Order in the state of Rejected",
+      "message": "\"Bike Order in the state\" is used as a feature of \"Rejected\", but \"Rejected\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Rejected exhibits Bike Order in the state.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 57,
+      "column": 1,
+      "sentence": "Rejected Order Process Instance Finishing has Order Process Instance in the role of Finished Process Instance",
+      "message": "\"Order Process Instance in the role\" is used as a feature of \"Finished Process Instance\", but \"Finished Process Instance\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Finished Process Instance exhibits Order Process Instance in the role.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 58,
+      "column": 1,
+      "sentence": "Rejected Order Process Instance Finishing results in Order Process Instance in the state of Finished",
+      "message": "\"Order Process Instance in the state\" is used as a feature of \"Finished\", but \"Finished\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Finished exhibits Order Process Instance in the state.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 61,
+      "column": 1,
+      "sentence": "Part List Processing has Bike Order in the role of Processed Order",
+      "message": "\"Bike Order in the role\" is used as a feature of \"Processed Order\", but \"Processed Order\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Processed Order exhibits Bike Order in the role.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 62,
+      "column": 1,
+      "sentence": "Part List Processing has Order Part List in the role of Processed Part List",
+      "message": "\"Order Part List in the role\" is used as a feature of \"Processed Part List\", but \"Processed Part List\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Processed Part List exhibits Order Part List in the role.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 63,
+      "column": 1,
+      "sentence": "Part List Processing has Bike Part in the role of Checked Part",
+      "message": "\"Bike Part in the role\" is used as a feature of \"Checked Part\", but \"Checked Part\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Checked Part exhibits Bike Part in the role.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 65,
+      "column": 1,
+      "sentence": "Part List Processing precedes Bicycle Assembling",
+      "message": "\"Bicycle Assembling\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Bicycle Assembling\" creates, uses up or changes, e.g. \"Bicycle Assembling yields <Object>.\""
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 68,
+      "column": 1,
+      "sentence": "Part Quantity Checking has Bike Part in the role of Quantity Checked Part",
+      "message": "\"Bike Part in the role\" is used as a feature of \"Quantity Checked Part\", but \"Quantity Checked Part\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Quantity Checked Part exhibits Bike Part in the role.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 73,
+      "column": 1,
+      "sentence": "Part Reserving has Bike Part in the role of Reserved Part",
+      "message": "\"Bike Part in the role\" is used as a feature of \"Reserved Part\", but \"Reserved Part\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Reserved Part exhibits Bike Part in the role.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 74,
+      "column": 1,
+      "sentence": "Part Reserving results in Bike Part in the state of Reserved",
+      "message": "\"Bike Part in the state\" is used as a feature of \"Reserved\", but \"Reserved\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Reserved exhibits Bike Part in the state.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 78,
+      "column": 1,
+      "sentence": "Part Back Ordering has Bike Part in the role of Back Ordered Part",
+      "message": "\"Bike Part in the role\" is used as a feature of \"Back Ordered Part\", but \"Back Ordered Part\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Back Ordered Part exhibits Bike Part in the role.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 79,
+      "column": 1,
+      "sentence": "Part Back Ordering results in Bike Part in the state of Back Ordered",
+      "message": "\"Bike Part in the state\" is used as a feature of \"Back Ordered\", but \"Back Ordered\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Back Ordered exhibits Bike Part in the state.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 82,
+      "column": 1,
+      "sentence": "Bicycle Assembling Preparation has Bike Order in the role of Prepared Order",
+      "message": "\"Bike Order in the role\" is used as a feature of \"Prepared Order\", but \"Prepared Order\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Prepared Order exhibits Bike Order in the role.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 83,
+      "column": 1,
+      "sentence": "Bicycle Assembling Preparation has Ordered Bicycle in the role of Prepared Bicycle",
+      "message": "\"Ordered Bicycle in the role\" is used as a feature of \"Prepared Bicycle\", but \"Prepared Bicycle\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Prepared Bicycle exhibits Ordered Bicycle in the role.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 84,
+      "column": 1,
+      "sentence": "Bicycle Assembling Preparation results in Ordered Bicycle in the state of Prepared for Assembling",
+      "message": "\"Ordered Bicycle in the state\" is used as a feature of \"Prepared for Assembling\", but \"Prepared for Assembling\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Prepared for Assembling exhibits Ordered Bicycle in the state.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 88,
+      "column": 1,
+      "sentence": "Bicycle Assembling has Bike Part in the role of Assembled Part",
+      "message": "\"Bike Part in the role\" is used as a feature of \"Assembled Part\", but \"Assembled Part\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Assembled Part exhibits Bike Part in the role.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 89,
+      "column": 1,
+      "sentence": "Bicycle Assembling has Ordered Bicycle in the role of Assembled Bicycle",
+      "message": "\"Ordered Bicycle in the role\" is used as a feature of \"Assembled Bicycle\", but \"Assembled Bicycle\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Assembled Bicycle exhibits Ordered Bicycle in the role.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 91,
+      "column": 1,
+      "sentence": "Bicycle Assembling results in Ordered Bicycle in the state of Assembled",
+      "message": "\"Ordered Bicycle in the state\" is used as a feature of \"Assembled\", but \"Assembled\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Assembled exhibits Ordered Bicycle in the state.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 95,
+      "column": 1,
+      "sentence": "Bicycle Shipping has Ordered Bicycle in the role of Shipped Bicycle",
+      "message": "\"Ordered Bicycle in the role\" is used as a feature of \"Shipped Bicycle\", but \"Shipped Bicycle\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Shipped Bicycle exhibits Ordered Bicycle in the role.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 96,
+      "column": 1,
+      "sentence": "Bicycle Shipping has Bicycle Customer in the role of Receiving Customer",
+      "message": "\"Bicycle Customer in the role\" is used as a feature of \"Receiving Customer\", but \"Receiving Customer\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Receiving Customer exhibits Bicycle Customer in the role.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 101,
+      "column": 1,
+      "sentence": "Accepted Order Process Instance Finishing has Bike Order in the role of Fulfilled Order",
+      "message": "\"Bike Order in the role\" is used as a feature of \"Fulfilled Order\", but \"Fulfilled Order\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Fulfilled Order exhibits Bike Order in the role.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 102,
+      "column": 1,
+      "sentence": "Accepted Order Process Instance Finishing results in Bike Order in the state of Fulfilled",
+      "message": "\"Bike Order in the state\" is used as a feature of \"Fulfilled\", but \"Fulfilled\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Fulfilled exhibits Bike Order in the state.\" or correct the owner after \"of\"."
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "kind": "repair",
+   "seconds": 37.2,
+   "usage": {
+    "input": 4950,
+    "output": 2766,
+    "cached": 13,
+    "reasoning": 1803
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nCompany is an instance of Manufacturing Company.\nCompany Sales Department is an instance of Sales Department.\nSales Employee is an instance of Sales Department Member.\nCompany Storehouse is an instance of Storehouse.\nCompany Engineering Department is an instance of Engineering Department.\nBicycle Customer is an instance of Customer.\nBike Order is an instance of Order.\nOrder Part List is an instance of Part List.\nBike Part is an instance of Part.\nOrdered Bicycle is an instance of Bicycle.\nOrder Process Instance is an instance of Process Instance.\n\nCompany is aggregated of Company Sales Department.\nCompany is aggregated of Company Storehouse.\nCompany is aggregated of Company Engineering Department.\nBike Order is aggregated of Order Part List.\nOrder Part List is aggregated of Bike Part.\nOrdered Bicycle is aggregated of Bike Part.\n\nBike Order is in the state of New.\nBike Order is in the state of Accepted.\nBike Order is in the state of Rejected.\nBike Order is in the state of Fulfilled.\nBike Part is in the state of Available In House.\nBike Part is in the state of Not Available In House.\nBike Part is in the state of Reserved.\nBike Part is in the state of Back Ordered.\nOrdered Bicycle is in the state of Prepared.\nOrdered Bicycle is in the state of Assembled.\nOrder Process Instance is in the state of In Progress.\nOrder Process Instance is in the state of Finished.\n\nOrder Receiving is performed by Company Sales Department.\nOrder Receiving has Bike Order.\nOrder Receiving has Bicycle Customer.\nOrder Receiving affects Bike Order.\nOrder Receiving precedes Process Instance Creation.\n\nProcess Instance Creation is performed by Company Sales Department.\nProcess Instance Creation has Bike Order.\nProcess Instance Creation has Order Process Instance.\nProcess Instance Creation yields Order Process Instance.\nProcess Instance Creation precedes Order Acceptance.\nProcess Instance Creation precedes Order Rejection.\n\nOrder Acceptance is performed by Sales Employee.\nOrder Acceptance has Bike Order.\nOrder Acceptance affects Bike Order.\nOrder Acceptance has Company Storehouse.\nOrder Acceptance has Company Engineering Department.\nOrder Acceptance affects Company Storehouse.\nOrder Acceptance affects Company Engineering Department.\nOrder Acceptance is an alternative to Order Rejection.\nOrder Acceptance precedes Part List Processing.\nOrder Acceptance precedes Bicycle Assembling Preparation.\n\nOrder Rejection is performed by Sales Employee.\nOrder Rejection has Bike Order.\nOrder Rejection affects Bike Order.\nOrder Rejection precedes Process Instance Termination.\n\nPart List Processing is performed by Company Storehouse.\nPart List Processing has Bike Order.\nPart List Processing has Order Part List.\nPart List Processing affects Order Part List.\nPart List Processing is a parallel sibling of Bicycle Assembling Preparation.\nPart List Processing precedes Part Quantity Checking.\n\nPart Quantity Checking is performed by Company Storehouse.\nPart Quantity Checking has Bike Part.\nPart Quantity Checking affects Bike Part.\nPart Quantity Checking precedes Part Reserving.\nPart Quantity Checking precedes Part Back Ordering.\n\nPart Reserving is performed by Company Storehouse.\nPart Reserving has Bike Part.\nPart Reserving affects Bike Part.\nPart Reserving is an alternative to Part Back Ordering.\n\nPart Back Ordering is performed by Company Storehouse.\nPart Back Ordering has Bike Part.\nPart Back Ordering affects Bike Part.\n\nBicycle Assembling Preparation is performed by Company Engineering Department.\nBicycle Assembling Preparation has Bike Order.\nBicycle Assembling Preparation has Ordered Bicycle.\nBicycle Assembling Preparation affects Ordered Bicycle.\nBicycle Assembling Preparation precedes Bicycle Assembling.\n\nBicycle Assembling is performed by Company Engineering Department.\nBicycle Assembling consumes Bike Part.\nBicycle Assembling has Bike Part.\nBicycle Assembling has Ordered Bicycle.\nBicycle Assembling yields Ordered Bicycle.\nBicycle Assembling has Order Part List.\nBicycle Assembling affects Order Part List.\nBicycle Assembling precedes Bicycle Shipping.\n\nBicycle Shipping is performed by Company Sales Department.\nBicycle Shipping has Ordered Bicycle.\nBicycle Shipping affects Ordered Bicycle.\nBicycle Shipping has Bicycle Customer.\nBicycle Shipping affects Bicycle Customer.\nBicycle Shipping precedes Process Instance Termination.\n\nProcess Instance Termination is performed by Company Sales Department.\nProcess Instance Termination has Order Process Instance.\nProcess Instance Termination yields Order Process Instance.\nProcess Instance Termination has Bike Order.\nProcess Instance Termination affects Bike Order.\n</opl>",
+   "opl": "Company is an instance of Manufacturing Company.\nCompany Sales Department is an instance of Sales Department.\nSales Employee is an instance of Sales Department Member.\nCompany Storehouse is an instance of Storehouse.\nCompany Engineering Department is an instance of Engineering Department.\nBicycle Customer is an instance of Customer.\nBike Order is an instance of Order.\nOrder Part List is an instance of Part List.\nBike Part is an instance of Part.\nOrdered Bicycle is an instance of Bicycle.\nOrder Process Instance is an instance of Process Instance.\n\nCompany is aggregated of Company Sales Department.\nCompany is aggregated of Company Storehouse.\nCompany is aggregated of Company Engineering Department.\nBike Order is aggregated of Order Part List.\nOrder Part List is aggregated of Bike Part.\nOrdered Bicycle is aggregated of Bike Part.\n\nBike Order is in the state of New.\nBike Order is in the state of Accepted.\nBike Order is in the state of Rejected.\nBike Order is in the state of Fulfilled.\nBike Part is in the state of Available In House.\nBike Part is in the state of Not Available In House.\nBike Part is in the state of Reserved.\nBike Part is in the state of Back Ordered.\nOrdered Bicycle is in the state of Prepared.\nOrdered Bicycle is in the state of Assembled.\nOrder Process Instance is in the state of In Progress.\nOrder Process Instance is in the state of Finished.\n\nOrder Receiving is performed by Company Sales Department.\nOrder Receiving has Bike Order.\nOrder Receiving has Bicycle Customer.\nOrder Receiving affects Bike Order.\nOrder Receiving precedes Process Instance Creation.\n\nProcess Instance Creation is performed by Company Sales Department.\nProcess Instance Creation has Bike Order.\nProcess Instance Creation has Order Process Instance.\nProcess Instance Creation yields Order Process Instance.\nProcess Instance Creation precedes Order Acceptance.\nProcess Instance Creation precedes Order Rejection.\n\nOrder Acceptance is performed by Sales Employee.\nOrder Acceptance has Bike Order.\nOrder Acceptance affects Bike Order.\nOrder Acceptance has Company Storehouse.\nOrder Acceptance has Company Engineering Department.\nOrder Acceptance affects Company Storehouse.\nOrder Acceptance affects Company Engineering Department.\nOrder Acceptance is an alternative to Order Rejection.\nOrder Acceptance precedes Part List Processing.\nOrder Acceptance precedes Bicycle Assembling Preparation.\n\nOrder Rejection is performed by Sales Employee.\nOrder Rejection has Bike Order.\nOrder Rejection affects Bike Order.\nOrder Rejection precedes Process Instance Termination.\n\nPart List Processing is performed by Company Storehouse.\nPart List Processing has Bike Order.\nPart List Processing has Order Part List.\nPart List Processing affects Order Part List.\nPart List Processing is a parallel sibling of Bicycle Assembling Preparation.\nPart List Processing precedes Part Quantity Checking.\n\nPart Quantity Checking is performed by Company Storehouse.\nPart Quantity Checking has Bike Part.\nPart Quantity Checking affects Bike Part.\nPart Quantity Checking precedes Part Reserving.\nPart Quantity Checking precedes Part Back Ordering.\n\nPart Reserving is performed by Company Storehouse.\nPart Reserving has Bike Part.\nPart Reserving affects Bike Part.\nPart Reserving is an alternative to Part Back Ordering.\n\nPart Back Ordering is performed by Company Storehouse.\nPart Back Ordering has Bike Part.\nPart Back Ordering affects Bike Part.\n\nBicycle Assembling Preparation is performed by Company Engineering Department.\nBicycle Assembling Preparation has Bike Order.\nBicycle Assembling Preparation has Ordered Bicycle.\nBicycle Assembling Preparation affects Ordered Bicycle.\nBicycle Assembling Preparation precedes Bicycle Assembling.\n\nBicycle Assembling is performed by Company Engineering Department.\nBicycle Assembling consumes Bike Part.\nBicycle Assembling has Bike Part.\nBicycle Assembling has Ordered Bicycle.\nBicycle Assembling yields Ordered Bicycle.\nBicycle Assembling has Order Part List.\nBicycle Assembling affects Order Part List.\nBicycle Assembling precedes Bicycle Shipping.\n\nBicycle Shipping is performed by Company Sales Department.\nBicycle Shipping has Ordered Bicycle.\nBicycle Shipping affects Ordered Bicycle.\nBicycle Shipping has Bicycle Customer.\nBicycle Shipping affects Bicycle Customer.\nBicycle Shipping precedes Process Instance Termination.\n\nProcess Instance Termination is performed by Company Sales Department.\nProcess Instance Termination has Order Process Instance.\nProcess Instance Termination yields Order Process Instance.\nProcess Instance Termination has Bike Order.\nProcess Instance Termination affects Bike Order.",
+   "report": {
+    "sentences": 96,
+    "unreadable": 0,
+    "E": 29,
+    "W": 5,
+    "I": 5,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 34,
+      "column": 1,
+      "sentence": "Order Receiving has Bike Order",
+      "message": "Link not possible: \"Order Receiving has Bike Order\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 35,
+      "column": 1,
+      "sentence": "Order Receiving has Bicycle Customer",
+      "message": "Link not possible: \"Order Receiving has Bicycle Customer\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-8-008",
+      "severity": "E",
+      "line": 37,
+      "column": 1,
+      "sentence": "Order Receiving precedes Process Instance Creation",
+      "message": "\"Process Instance Creation\" has no input: nothing is consumed, affected, or needed by it.",
+      "iso": "8.2.2",
+      "hint": "Add what \"Process Instance Creation\" needs or works on, e.g. \"<Agent> handles Process Instance Creation.\" or \"Process Instance Creation requires <Instrument>.\""
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 40,
+      "column": 1,
+      "sentence": "Process Instance Creation has Bike Order",
+      "message": "Link not possible: \"Process Instance Creation has Bike Order\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 41,
+      "column": 1,
+      "sentence": "Process Instance Creation has Order Process Instance",
+      "message": "Link not possible: \"Process Instance Creation has Order Process Instance\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 42,
+      "column": 1,
+      "sentence": "Process Instance Creation yields Order Process Instance",
+      "message": "Process name \"Process Instance Creation\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 47,
+      "column": 1,
+      "sentence": "Order Acceptance has Bike Order",
+      "message": "Link not possible: \"Order Acceptance has Bike Order\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 48,
+      "column": 1,
+      "sentence": "Order Acceptance affects Bike Order",
+      "message": "Process name \"Order Acceptance\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 49,
+      "column": 1,
+      "sentence": "Order Acceptance has Company Storehouse",
+      "message": "Link not possible: \"Order Acceptance has Company Storehouse\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 50,
+      "column": 1,
+      "sentence": "Order Acceptance has Company Engineering Department",
+      "message": "Link not possible: \"Order Acceptance has Company Engineering Department\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 51,
+      "column": 1,
+      "sentence": "Order Acceptance affects Company Storehouse",
+      "message": "Links with AND semantics in separate sentences: \"Order Acceptance affects Company Storehouse\" and the sentence on line 48 (\"Order Acceptance affects Bike Order\") both give effect (affects) links of \"Order Acceptance\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Order Acceptance affects Bike Order and Company Storehouse.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 52,
+      "column": 1,
+      "sentence": "Order Acceptance affects Company Engineering Department",
+      "message": "Links with AND semantics in separate sentences: \"Order Acceptance affects Company Engineering Department\" and the sentence on line 48 (\"Order Acceptance affects Bike Order\") both give effect (affects) links of \"Order Acceptance\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Order Acceptance affects Bike Order and Company Engineering Department.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 58,
+      "column": 1,
+      "sentence": "Order Rejection has Bike Order",
+      "message": "Link not possible: \"Order Rejection has Bike Order\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 59,
+      "column": 1,
+      "sentence": "Order Rejection affects Bike Order",
+      "message": "Process name \"Order Rejection\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 62,
+      "column": 1,
+      "sentence": "Part List Processing is performed by Company Storehouse",
+      "message": "Link not possible: \"Part List Processing is performed by Company Storehouse\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "A human who performs a process is an agent link, not a structural one: \"Company Storehouse handles Part List Processing.\""
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 63,
+      "column": 1,
+      "sentence": "Part List Processing has Bike Order",
+      "message": "Link not possible: \"Part List Processing has Bike Order\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 64,
+      "column": 1,
+      "sentence": "Part List Processing has Order Part List",
+      "message": "Link not possible: \"Part List Processing has Order Part List\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 69,
+      "column": 1,
+      "sentence": "Part Quantity Checking is performed by Company Storehouse",
+      "message": "Link not possible: \"Part Quantity Checking is performed by Company Storehouse\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "A human who performs a process is an agent link, not a structural one: \"Company Storehouse handles Part Quantity Checking.\""
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 70,
+      "column": 1,
+      "sentence": "Part Quantity Checking has Bike Part",
+      "message": "Link not possible: \"Part Quantity Checking has Bike Part\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 75,
+      "column": 1,
+      "sentence": "Part Reserving is performed by Company Storehouse",
+      "message": "Link not possible: \"Part Reserving is performed by Company Storehouse\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "A human who performs a process is an agent link, not a structural one: \"Company Storehouse handles Part Reserving.\""
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 76,
+      "column": 1,
+      "sentence": "Part Reserving has Bike Part",
+      "message": "Link not possible: \"Part Reserving has Bike Part\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 80,
+      "column": 1,
+      "sentence": "Part Back Ordering is performed by Company Storehouse",
+      "message": "Link not possible: \"Part Back Ordering is performed by Company Storehouse\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "A human who performs a process is an agent link, not a structural one: \"Company Storehouse handles Part Back Ordering.\""
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 81,
+      "column": 1,
+      "sentence": "Part Back Ordering has Bike Part",
+      "message": "Link not possible: \"Part Back Ordering has Bike Part\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 84,
+      "column": 1,
+      "sentence": "Bicycle Assembling Preparation is performed by Company Engineering Department",
+      "message": "Link not possible: \"Bicycle Assembling Preparation is performed by Company Engineering Department\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "A human who performs a process is an agent link, not a structural one: \"Company Engineering Department handles Bicycle Assembling Preparation.\""
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 85,
+      "column": 1,
+      "sentence": "Bicycle Assembling Preparation has Bike Order",
+      "message": "Link not possible: \"Bicycle Assembling Preparation has Bike Order\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 86,
+      "column": 1,
+      "sentence": "Bicycle Assembling Preparation has Ordered Bicycle",
+      "message": "Link not possible: \"Bicycle Assembling Preparation has Ordered Bicycle\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 87,
+      "column": 1,
+      "sentence": "Bicycle Assembling Preparation affects Ordered Bicycle",
+      "message": "Process name \"Bicycle Assembling Preparation\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 90,
+      "column": 1,
+      "sentence": "Bicycle Assembling is performed by Company Engineering Department",
+      "message": "Link not possible: \"Bicycle Assembling is performed by Company Engineering Department\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "A human who performs a process is an agent link, not a structural one: \"Company Engineering Department handles Bicycle Assembling.\""
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 92,
+      "column": 1,
+      "sentence": "Bicycle Assembling has Bike Part",
+      "message": "Link not possible: \"Bicycle Assembling has Bike Part\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 93,
+      "column": 1,
+      "sentence": "Bicycle Assembling has Ordered Bicycle",
+      "message": "Link not possible: \"Bicycle Assembling has Ordered Bicycle\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 95,
+      "column": 1,
+      "sentence": "Bicycle Assembling has Order Part List",
+      "message": "Link not possible: \"Bicycle Assembling has Order Part List\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 100,
+      "column": 1,
+      "sentence": "Bicycle Shipping has Ordered Bicycle",
+      "message": "Link not possible: \"Bicycle Shipping has Ordered Bicycle\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 102,
+      "column": 1,
+      "sentence": "Bicycle Shipping has Bicycle Customer",
+      "message": "Link not possible: \"Bicycle Shipping has Bicycle Customer\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 103,
+      "column": 1,
+      "sentence": "Bicycle Shipping affects Bicycle Customer",
+      "message": "Links with AND semantics in separate sentences: \"Bicycle Shipping affects Bicycle Customer\" and the sentence on line 101 (\"Bicycle Shipping affects Ordered Bicycle\") both give effect (affects) links of \"Bicycle Shipping\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Bicycle Shipping affects Ordered Bicycle and Bicycle Customer.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 107,
+      "column": 1,
+      "sentence": "Process Instance Termination has Order Process Instance",
+      "message": "Link not possible: \"Process Instance Termination has Order Process Instance\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 108,
+      "column": 1,
+      "sentence": "Process Instance Termination yields Order Process Instance",
+      "message": "Process name \"Process Instance Termination\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 109,
+      "column": 1,
+      "sentence": "Process Instance Termination has Bike Order",
+      "message": "Link not possible: \"Process Instance Termination has Bike Order\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "kind": "repair",
+   "seconds": 55.9,
+   "usage": {
+    "input": 4094,
+    "output": 4384,
+    "cached": 13,
+    "reasoning": 3420
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Company is an instance of Manufacturing Company.\nCompany Sales Department is an instance of Sales Department.\nSales Employee is an instance of Sales Department Member.\nCompany Storehouse is an instance of Storehouse.\nCompany Engineering Department is an instance of Engineering Department.\nBicycle Customer is an instance of Customer.\nBike Order is an instance of Order.\nOrder Part List is an instance of Part List.\nBike Part is an instance of Part.\nOrdered Bicycle is an instance of Bicycle.\nOrder Process Instance is an instance of Process Instance.\n\nCompany is aggregated of Company Sales Department.\nCompany is aggregated of Company Storehouse.\nCompany is aggregated of Company Engineering Department.\nBike Order is aggregated of Order Part List.\nOrder Part List is aggregated of Bike Part.\nOrdered Bicycle is aggregated of Bike Part.\n\nBike Order is in the state of New.\nBike Order is in the state of Accepted.\nBike Order is in the state of Rejected.\nBike Order is in the state of Fulfilled.\nBike Part is in the state of Available In House.\nBike Part is in the state of Not Available In House.\nBike Part is in the state of Reserved.\nBike Part is in the state of Back Ordered.\nOrdered Bicycle is in the state of Prepared.\nOrdered Bicycle is in the state of Assembled.\nOrder Process Instance is in the state of In Progress.\nOrder Process Instance is in the state of Finished.\n\nOrder Receiving is performed by Company Sales Department.\nBike Order exhibits Order Receiving.\nBicycle Customer exhibits Order Receiving.\nOrder Receiving affects Bike Order.\nOrder Receiving precedes Process Instance Creation.\n\nProcess Instance Creation is performed by Company Sales Department.\nBike Order exhibits Process Instance Creation.\nOrder Process Instance exhibits Process Instance Creation.\nProcess Instance Creation affects Bike Order.\nProcess Instance Creation yields Order Process Instance.\nProcess Instance Creation precedes Order Acceptance.\nProcess Instance Creation precedes Order Rejection.\n\nOrder Acceptance is performed by Sales Employee.\nBike Order exhibits Order Acceptance.\nCompany Storehouse exhibits Order Acceptance.\nCompany Engineering Department exhibits Order Acceptance.\nOrder Acceptance affects Bike Order.\nOrder Acceptance affects Company Storehouse.\nOrder Acceptance affects Company Engineering Department.\nOrder Acceptance is an alternative to Order Rejection.\nOrder Acceptance precedes Part List Processing.\nOrder Acceptance precedes Bicycle Assembling Preparation.\n\nOrder Rejection is performed by Sales Employee.\nBike Order exhibits Order Rejection.\nOrder Rejection affects Bike Order.\nOrder Rejection precedes Process Instance Termination.\n\nCompany Storehouse handles Part List Processing.\nBike Order exhibits Part List Processing.\nOrder Part List exhibits Part List Processing.\nPart List Processing affects Order Part List.\nPart List Processing is a parallel sibling of Bicycle Assembling Preparation.\nPart List Processing precedes Part Quantity Checking.\n\nCompany Storehouse handles Part Quantity Checking.\nBike Part exhibits Part Quantity Checking.\nOrder Part List exhibits Part Quantity Checking.\nPart Quantity Checking affects Bike Part.\nPart Quantity Checking precedes Part Reserving.\nPart Quantity Checking precedes Part Back Ordering.\n\nCompany Storehouse handles Part Reserving.\nBike Part exhibits Part Reserving.\nPart Reserving affects Bike Part.\nPart Reserving is an alternative to Part Back Ordering.\n\nCompany Storehouse handles Part Back Ordering.\nBike Part exhibits Part Back Ordering.\nPart Back Ordering affects Bike Part.\n\nCompany Engineering Department handles Bicycle Assembling Preparation.\nBike Order exhibits Bicycle Assembling Preparation.\nOrdered Bicycle exhibits Bicycle Assembling Preparation.\nBicycle Assembling Preparation affects Ordered Bicycle.\nBicycle Assembling Preparation precedes Bicycle Assembling.\n\nCompany Engineering Department handles Bicycle Assembling.\nBike Part exhibits Bicycle Assembling.\nOrdered Bicycle exhibits Bicycle Assembling.\nOrder Part List exhibits Bicycle Assembling.\nBicycle Assembling consumes Bike Part.\nBicycle Assembling affects Order Part List.\nBicycle Assembling yields Ordered Bicycle.\nBicycle Assembling precedes Bicycle Shipping.\n\nBicycle Shipping is performed by Company Sales Department.\nOrdered Bicycle exhibits Bicycle Shipping.\nBicycle Customer exhibits Bicycle Shipping.\nBicycle Shipping affects Ordered Bicycle.\nBicycle Shipping affects Bicycle Customer.\nBicycle Shipping precedes Process Instance Termination.\n\nProcess Instance Termination is performed by Company Sales Department.\nOrder Process Instance exhibits Process Instance Termination.\nBike Order exhibits Process Instance Termination.\nProcess Instance Termination yields Order Process Instance.\nProcess Instance Termination affects Bike Order.",
+   "opl": "Company is an instance of Manufacturing Company.\nCompany Sales Department is an instance of Sales Department.\nSales Employee is an instance of Sales Department Member.\nCompany Storehouse is an instance of Storehouse.\nCompany Engineering Department is an instance of Engineering Department.\nBicycle Customer is an instance of Customer.\nBike Order is an instance of Order.\nOrder Part List is an instance of Part List.\nBike Part is an instance of Part.\nOrdered Bicycle is an instance of Bicycle.\nOrder Process Instance is an instance of Process Instance.\n\nCompany is aggregated of Company Sales Department.\nCompany is aggregated of Company Storehouse.\nCompany is aggregated of Company Engineering Department.\nBike Order is aggregated of Order Part List.\nOrder Part List is aggregated of Bike Part.\nOrdered Bicycle is aggregated of Bike Part.\n\nBike Order is in the state of New.\nBike Order is in the state of Accepted.\nBike Order is in the state of Rejected.\nBike Order is in the state of Fulfilled.\nBike Part is in the state of Available In House.\nBike Part is in the state of Not Available In House.\nBike Part is in the state of Reserved.\nBike Part is in the state of Back Ordered.\nOrdered Bicycle is in the state of Prepared.\nOrdered Bicycle is in the state of Assembled.\nOrder Process Instance is in the state of In Progress.\nOrder Process Instance is in the state of Finished.\n\nOrder Receiving is performed by Company Sales Department.\nBike Order exhibits Order Receiving.\nBicycle Customer exhibits Order Receiving.\nOrder Receiving affects Bike Order.\nOrder Receiving precedes Process Instance Creation.\n\nProcess Instance Creation is performed by Company Sales Department.\nBike Order exhibits Process Instance Creation.\nOrder Process Instance exhibits Process Instance Creation.\nProcess Instance Creation affects Bike Order.\nProcess Instance Creation yields Order Process Instance.\nProcess Instance Creation precedes Order Acceptance.\nProcess Instance Creation precedes Order Rejection.\n\nOrder Acceptance is performed by Sales Employee.\nBike Order exhibits Order Acceptance.\nCompany Storehouse exhibits Order Acceptance.\nCompany Engineering Department exhibits Order Acceptance.\nOrder Acceptance affects Bike Order.\nOrder Acceptance affects Company Storehouse.\nOrder Acceptance affects Company Engineering Department.\nOrder Acceptance is an alternative to Order Rejection.\nOrder Acceptance precedes Part List Processing.\nOrder Acceptance precedes Bicycle Assembling Preparation.\n\nOrder Rejection is performed by Sales Employee.\nBike Order exhibits Order Rejection.\nOrder Rejection affects Bike Order.\nOrder Rejection precedes Process Instance Termination.\n\nCompany Storehouse handles Part List Processing.\nBike Order exhibits Part List Processing.\nOrder Part List exhibits Part List Processing.\nPart List Processing affects Order Part List.\nPart List Processing is a parallel sibling of Bicycle Assembling Preparation.\nPart List Processing precedes Part Quantity Checking.\n\nCompany Storehouse handles Part Quantity Checking.\nBike Part exhibits Part Quantity Checking.\nOrder Part List exhibits Part Quantity Checking.\nPart Quantity Checking affects Bike Part.\nPart Quantity Checking precedes Part Reserving.\nPart Quantity Checking precedes Part Back Ordering.\n\nCompany Storehouse handles Part Reserving.\nBike Part exhibits Part Reserving.\nPart Reserving affects Bike Part.\nPart Reserving is an alternative to Part Back Ordering.\n\nCompany Storehouse handles Part Back Ordering.\nBike Part exhibits Part Back Ordering.\nPart Back Ordering affects Bike Part.\n\nCompany Engineering Department handles Bicycle Assembling Preparation.\nBike Order exhibits Bicycle Assembling Preparation.\nOrdered Bicycle exhibits Bicycle Assembling Preparation.\nBicycle Assembling Preparation affects Ordered Bicycle.\nBicycle Assembling Preparation precedes Bicycle Assembling.\n\nCompany Engineering Department handles Bicycle Assembling.\nBike Part exhibits Bicycle Assembling.\nOrdered Bicycle exhibits Bicycle Assembling.\nOrder Part List exhibits Bicycle Assembling.\nBicycle Assembling consumes Bike Part.\nBicycle Assembling affects Order Part List.\nBicycle Assembling yields Ordered Bicycle.\nBicycle Assembling precedes Bicycle Shipping.\n\nBicycle Shipping is performed by Company Sales Department.\nOrdered Bicycle exhibits Bicycle Shipping.\nBicycle Customer exhibits Bicycle Shipping.\nBicycle Shipping affects Ordered Bicycle.\nBicycle Shipping affects Bicycle Customer.\nBicycle Shipping precedes Process Instance Termination.\n\nProcess Instance Termination is performed by Company Sales Department.\nOrder Process Instance exhibits Process Instance Termination.\nBike Order exhibits Process Instance Termination.\nProcess Instance Termination yields Order Process Instance.\nProcess Instance Termination affects Bike Order.",
+   "report": {
+    "sentences": 98,
+    "unreadable": 0,
+    "E": 0,
+    "W": 5,
+    "I": 5,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 42,
+      "column": 1,
+      "sentence": "Process Instance Creation affects Bike Order",
+      "message": "Process name \"Process Instance Creation\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 51,
+      "column": 1,
+      "sentence": "Order Acceptance affects Bike Order",
+      "message": "Process name \"Order Acceptance\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 52,
+      "column": 1,
+      "sentence": "Order Acceptance affects Company Storehouse",
+      "message": "Links with AND semantics in separate sentences: \"Order Acceptance affects Company Storehouse\" and the sentence on line 51 (\"Order Acceptance affects Bike Order\") both give effect (affects) links of \"Order Acceptance\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Order Acceptance affects Bike Order and Company Storehouse.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 53,
+      "column": 1,
+      "sentence": "Order Acceptance affects Company Engineering Department",
+      "message": "Links with AND semantics in separate sentences: \"Order Acceptance affects Company Engineering Department\" and the sentence on line 51 (\"Order Acceptance affects Bike Order\") both give effect (affects) links of \"Order Acceptance\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Order Acceptance affects Bike Order and Company Engineering Department.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 60,
+      "column": 1,
+      "sentence": "Order Rejection affects Bike Order",
+      "message": "Process name \"Order Rejection\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 86,
+      "column": 1,
+      "sentence": "Company Engineering Department handles Bicycle Assembling Preparation",
+      "message": "Process name \"Bicycle Assembling Preparation\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 105,
+      "column": 1,
+      "sentence": "Bicycle Shipping affects Bicycle Customer",
+      "message": "Links with AND semantics in separate sentences: \"Bicycle Shipping affects Bicycle Customer\" and the sentence on line 104 (\"Bicycle Shipping affects Ordered Bicycle\") both give effect (affects) links of \"Bicycle Shipping\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Bicycle Shipping affects Ordered Bicycle and Bicycle Customer.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 111,
+      "column": 1,
+      "sentence": "Process Instance Termination yields Order Process Instance",
+      "message": "Process name \"Process Instance Termination\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     }
+    ]
+   }
+  }
+ ],
+ "model_file": {
+  "publisher": "unsloth",
+  "key": "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+  "format": "gguf",
+  "quantization": "UD-IQ4_XS",
+  "size_bytes": 32036540704,
+  "engine": "llama.cpp b13171-88405c1af"
+ },
+ "finished": "2026-12-16T19:43:46",
+ "calls_to_pass": 5
+}

@@ -1,0 +1,2208 @@
+{
+ "model": "qwen35-4b-think",
+ "model_id": "qwen3.5-4b",
+ "provider": "local",
+ "settings": {
+  "thinking": true
+ },
+ "quant": "Q4_K_M",
+ "load": {
+  "context_length": 32768,
+  "gpu": "auto",
+  "parallel": 1
+ },
+ "style": "bare",
+ "document": "case6",
+ "repetition": 1,
+ "prompt_sha256": "2d783b226902edd4",
+ "validator": "2.0",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "pc1",
+ "started": "2026-12-08T06:11:40",
+ "status": "failed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 83.8,
+   "usage": {
+    "input": 2273,
+    "output": 6228,
+    "cached": 0,
+    "reasoning": 5423
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "object InsuranceClaim {\n  attribute status;\n}\n\nobject InsurancePolicy {\n  attribute validity;\n}\n\nobject PaymentOrder {\n  attribute amount;\n}\n\nobject DecisionLetter {\n  attribute outcome;\n}\n\nobject ClientPortal {\n  attribute availability;\n}\n\nobject ClaimsSystem {\n  attribute auditLog;\n}\n\nobject PaymentSystem {\n  attribute paymentStatus;\n}\n\nprocess DamageReporting {\n  precondition PolicyholderExists;\n  postcondition ClaimCreated;\n  input Policyholder;\n  output InsuranceClaim;\n  state Reported;\n}\n\nprocess ClaimRegistration {\n  precondition ValidPolicy;\n  postcondition ClaimRegistered;\n  input InsuranceClaim, InsurancePolicy;\n  output InsuranceClaim;\n  state Registered;\n}\n\nprocess DamageAssessment {\n  precondition ClaimRegistered;\n  postcondition IndemnitySet;\n  input ClaimsAdjuster, InsuranceClaim;\n  output InsuranceClaim;\n  state Assessed;\n}\n\nprocess ClaimDecision {\n  precondition IndemnitySet;\n  postcondition DecisionMade;\n  input ClaimsAdjuster, InsuranceClaim;\n  output InsuranceClaim;\n  state Approved;\n  state Rejected;\n}\n\nprocess IndemnityPayment {\n  precondition ClaimApproved;\n  postcondition PaymentSent;\n  input PaymentSystem, InsuranceClaim;\n  output InsuranceClaim;\n  state Paid;\n}\n\nprocess PolicyholderNotification {\n  precondition ClaimPaid or ClaimRejected;\n  postcondition NotificationSent;\n  input ClaimsSystem, ClientPortal, InsuranceClaim;\n  output DecisionLetter;\n}\n\nstate Reported {\n  condition ClaimStatus = 'Reported';\n}\n\nstate Registered {\n  condition ClaimStatus = 'Registered';\n}\n\nstate Assessed {\n  condition ClaimStatus = 'Assessed';\n}\n\nstate Approved {\n  condition ClaimStatus = 'Approved';\n}\n\nstate Rejected {\n  condition ClaimStatus = 'Rejected';\n}\n\nstate Paid {\n  condition ClaimStatus = 'Paid';\n}",
+   "opl": "object InsuranceClaim {\n  attribute status;\n}\n\nobject InsurancePolicy {\n  attribute validity;\n}\n\nobject PaymentOrder {\n  attribute amount;\n}\n\nobject DecisionLetter {\n  attribute outcome;\n}\n\nobject ClientPortal {\n  attribute availability;\n}\n\nobject ClaimsSystem {\n  attribute auditLog;\n}\n\nobject PaymentSystem {\n  attribute paymentStatus;\n}\n\nprocess DamageReporting {\n  precondition PolicyholderExists;\n  postcondition ClaimCreated;\n  input Policyholder;\n  output InsuranceClaim;\n  state Reported;\n}\n\nprocess ClaimRegistration {\n  precondition ValidPolicy;\n  postcondition ClaimRegistered;\n  input InsuranceClaim, InsurancePolicy;\n  output InsuranceClaim;\n  state Registered;\n}\n\nprocess DamageAssessment {\n  precondition ClaimRegistered;\n  postcondition IndemnitySet;\n  input ClaimsAdjuster, InsuranceClaim;\n  output InsuranceClaim;\n  state Assessed;\n}\n\nprocess ClaimDecision {\n  precondition IndemnitySet;\n  postcondition DecisionMade;\n  input ClaimsAdjuster, InsuranceClaim;\n  output InsuranceClaim;\n  state Approved;\n  state Rejected;\n}\n\nprocess IndemnityPayment {\n  precondition ClaimApproved;\n  postcondition PaymentSent;\n  input PaymentSystem, InsuranceClaim;\n  output InsuranceClaim;\n  state Paid;\n}\n\nprocess PolicyholderNotification {\n  precondition ClaimPaid or ClaimRejected;\n  postcondition NotificationSent;\n  input ClaimsSystem, ClientPortal, InsuranceClaim;\n  output DecisionLetter;\n}\n\nstate Reported {\n  condition ClaimStatus = 'Reported';\n}\n\nstate Registered {\n  condition ClaimStatus = 'Registered';\n}\n\nstate Assessed {\n  condition ClaimStatus = 'Assessed';\n}\n\nstate Approved {\n  condition ClaimStatus = 'Approved';\n}\n\nstate Rejected {\n  condition ClaimStatus = 'Rejected';\n}\n\nstate Paid {\n  condition ClaimStatus = 'Paid';\n}",
+   "report": {
+    "sentences": 81,
+    "unreadable": 81,
+    "E": 81,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 23,
+      "sentence": "object InsuranceClaim {",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 19,
+      "sentence": "attribute status;",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 24,
+      "sentence": "object InsurancePolicy {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 21,
+      "sentence": "attribute validity;",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 21,
+      "sentence": "object PaymentOrder {",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 19,
+      "sentence": "attribute amount;",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 23,
+      "sentence": "object DecisionLetter {",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 20,
+      "sentence": "attribute outcome;",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 21,
+      "sentence": "object ClientPortal {",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 25,
+      "sentence": "attribute availability;",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 21,
+      "sentence": "object ClaimsSystem {",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 21,
+      "sentence": "attribute auditLog;",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 22,
+      "sentence": "object PaymentSystem {",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 26,
+      "sentence": "attribute paymentStatus;",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 25,
+      "sentence": "process DamageReporting {",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 34,
+      "sentence": "precondition PolicyholderExists;",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 29,
+      "sentence": "postcondition ClaimCreated;",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 21,
+      "sentence": "input Policyholder;",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 24,
+      "sentence": "output InsuranceClaim;",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 17,
+      "sentence": "state Reported;",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 27,
+      "sentence": "process ClaimRegistration {",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 27,
+      "sentence": "precondition ValidPolicy;",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 32,
+      "sentence": "postcondition ClaimRegistered;",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 40,
+      "sentence": "input InsuranceClaim, InsurancePolicy;",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, near \";\"; expected ,, and, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 24,
+      "sentence": "output InsuranceClaim;",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 19,
+      "sentence": "state Registered;",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 26,
+      "sentence": "process DamageAssessment {",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 31,
+      "sentence": "precondition ClaimRegistered;",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 29,
+      "sentence": "postcondition IndemnitySet;",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 39,
+      "sentence": "input ClaimsAdjuster, InsuranceClaim;",
+      "message": "Not a valid OPL sentence: reading stopped at column 39, near \";\"; expected ,, and, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 24,
+      "sentence": "output InsuranceClaim;",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 17,
+      "sentence": "state Assessed;",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 23,
+      "sentence": "process ClaimDecision {",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 28,
+      "sentence": "precondition IndemnitySet;",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 29,
+      "sentence": "postcondition DecisionMade;",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 39,
+      "sentence": "input ClaimsAdjuster, InsuranceClaim;",
+      "message": "Not a valid OPL sentence: reading stopped at column 39, near \";\"; expected ,, and, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 24,
+      "sentence": "output InsuranceClaim;",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 17,
+      "sentence": "state Approved;",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 17,
+      "sentence": "state Rejected;",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 26,
+      "sentence": "process IndemnityPayment {",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 29,
+      "sentence": "precondition ClaimApproved;",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 64,
+      "column": 28,
+      "sentence": "postcondition PaymentSent;",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 65,
+      "column": 38,
+      "sentence": "input PaymentSystem, InsuranceClaim;",
+      "message": "Not a valid OPL sentence: reading stopped at column 38, near \";\"; expected ,, and, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 66,
+      "column": 24,
+      "sentence": "output InsuranceClaim;",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 67,
+      "column": 13,
+      "sentence": "state Paid;",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 68,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 70,
+      "column": 34,
+      "sentence": "process PolicyholderNotification {",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 71,
+      "column": 42,
+      "sentence": "precondition ClaimPaid or ClaimRejected;",
+      "message": "Not a valid OPL sentence: reading stopped at column 42, near \";\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 72,
+      "column": 33,
+      "sentence": "postcondition NotificationSent;",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 73,
+      "column": 51,
+      "sentence": "input ClaimsSystem, ClientPortal, InsuranceClaim;",
+      "message": "Not a valid OPL sentence: reading stopped at column 51, near \";\"; expected ,, and, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 74,
+      "column": 24,
+      "sentence": "output DecisionLetter;",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 75,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 77,
+      "column": 16,
+      "sentence": "state Reported {",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 78,
+      "column": 25,
+      "sentence": "condition ClaimStatus = 'Reported';",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"= 'Reported';\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 79,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 81,
+      "column": 18,
+      "sentence": "state Registered {",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 82,
+      "column": 25,
+      "sentence": "condition ClaimStatus = 'Registered';",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"= 'Registered';\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 83,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 85,
+      "column": 16,
+      "sentence": "state Assessed {",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 86,
+      "column": 25,
+      "sentence": "condition ClaimStatus = 'Assessed';",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"= 'Assessed';\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 87,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 89,
+      "column": 16,
+      "sentence": "state Approved {",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 90,
+      "column": 25,
+      "sentence": "condition ClaimStatus = 'Approved';",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"= 'Approved';\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 91,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 93,
+      "column": 16,
+      "sentence": "state Rejected {",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 94,
+      "column": 25,
+      "sentence": "condition ClaimStatus = 'Rejected';",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"= 'Rejected';\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 95,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 97,
+      "column": 12,
+      "sentence": "state Paid {",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 98,
+      "column": 25,
+      "sentence": "condition ClaimStatus = 'Paid';",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"= 'Paid';\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 99,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 138.9,
+   "usage": {
+    "input": 7591,
+    "output": 8121,
+    "cached": 0,
+    "reasoning": 7436
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Object InsuranceClaim {\n  Attribute Status;\n}\n\nObject InsurancePolicy {\n  Attribute Validity;\n}\n\nObject PaymentOrder {\n  Attribute Amount;\n}\n\nObject DecisionLetter {\n  Attribute Outcome;\n}\n\nProcess DamageReporting {\n  Precondition PolicyholderExists;\n  Postcondition ClaimCreated;\n  Input Policyholder;\n  Output InsuranceClaim;\n  State Reported;\n}\n\nProcess ClaimRegistration {\n  Precondition ValidPolicy;\n  Postcondition ClaimRegistered;\n  Input InsuranceClaim, InsurancePolicy;\n  Output InsuranceClaim;\n  State Registered;\n}\n\nProcess DamageAssessment {\n  Precondition ClaimRegistered;\n  Postcondition IndemnitySet;\n  Input ClaimsAdjuster, InsuranceClaim;\n  Output InsuranceClaim;\n  State Assessed;\n}\n\nProcess ClaimDecision {\n  Precondition IndemnitySet;\n  Postcondition DecisionMade;\n  Input ClaimsAdjuster, InsuranceClaim;\n  Output InsuranceClaim;\n  State Approved;\n  State Rejected;\n}\n\nProcess IndemnityPayment {\n  Precondition ClaimApproved;\n  Postcondition PaymentSent;\n  Input PaymentSystem, InsuranceClaim;\n  Output InsuranceClaim;\n  State Paid;\n}\n\nProcess PolicyholderNotification {\n  Precondition ClaimPaid or ClaimRejected;\n  Postcondition NotificationSent;\n  Input ClaimsSystem, ClientPortal, InsuranceClaim;\n  Output DecisionLetter;\n}\n\nState Reported {\n  Condition ClaimStatus = 'Reported';\n}\n\nState Registered {\n  Condition ClaimStatus = 'Registered';\n}\n\nState Assessed {\n  Condition ClaimStatus = 'Assessed';\n}\n\nState Approved {\n  Condition ClaimStatus = 'Approved';\n}\n\nState Rejected {\n  Condition ClaimStatus = 'Rejected';\n}\n\nState Paid {\n  Condition ClaimStatus = 'Paid';\n}",
+   "opl": "Object InsuranceClaim {\n  Attribute Status;\n}\n\nObject InsurancePolicy {\n  Attribute Validity;\n}\n\nObject PaymentOrder {\n  Attribute Amount;\n}\n\nObject DecisionLetter {\n  Attribute Outcome;\n}\n\nProcess DamageReporting {\n  Precondition PolicyholderExists;\n  Postcondition ClaimCreated;\n  Input Policyholder;\n  Output InsuranceClaim;\n  State Reported;\n}\n\nProcess ClaimRegistration {\n  Precondition ValidPolicy;\n  Postcondition ClaimRegistered;\n  Input InsuranceClaim, InsurancePolicy;\n  Output InsuranceClaim;\n  State Registered;\n}\n\nProcess DamageAssessment {\n  Precondition ClaimRegistered;\n  Postcondition IndemnitySet;\n  Input ClaimsAdjuster, InsuranceClaim;\n  Output InsuranceClaim;\n  State Assessed;\n}\n\nProcess ClaimDecision {\n  Precondition IndemnitySet;\n  Postcondition DecisionMade;\n  Input ClaimsAdjuster, InsuranceClaim;\n  Output InsuranceClaim;\n  State Approved;\n  State Rejected;\n}\n\nProcess IndemnityPayment {\n  Precondition ClaimApproved;\n  Postcondition PaymentSent;\n  Input PaymentSystem, InsuranceClaim;\n  Output InsuranceClaim;\n  State Paid;\n}\n\nProcess PolicyholderNotification {\n  Precondition ClaimPaid or ClaimRejected;\n  Postcondition NotificationSent;\n  Input ClaimsSystem, ClientPortal, InsuranceClaim;\n  Output DecisionLetter;\n}\n\nState Reported {\n  Condition ClaimStatus = 'Reported';\n}\n\nState Registered {\n  Condition ClaimStatus = 'Registered';\n}\n\nState Assessed {\n  Condition ClaimStatus = 'Assessed';\n}\n\nState Approved {\n  Condition ClaimStatus = 'Approved';\n}\n\nState Rejected {\n  Condition ClaimStatus = 'Rejected';\n}\n\nState Paid {\n  Condition ClaimStatus = 'Paid';\n}",
+   "report": {
+    "sentences": 72,
+    "unreadable": 72,
+    "E": 72,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 23,
+      "sentence": "Object InsuranceClaim {",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 19,
+      "sentence": "Attribute Status;",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \";\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 24,
+      "sentence": "Object InsurancePolicy {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 21,
+      "sentence": "Attribute Validity;",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \";\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 21,
+      "sentence": "Object PaymentOrder {",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 19,
+      "sentence": "Attribute Amount;",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \";\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 23,
+      "sentence": "Object DecisionLetter {",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 20,
+      "sentence": "Attribute Outcome;",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \";\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 25,
+      "sentence": "Process DamageReporting {",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 34,
+      "sentence": "Precondition PolicyholderExists;",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \";\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 29,
+      "sentence": "Postcondition ClaimCreated;",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \";\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 21,
+      "sentence": "Input Policyholder;",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \";\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 24,
+      "sentence": "Output InsuranceClaim;",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \";\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 9,
+      "sentence": "State Reported;",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"Reported;\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 27,
+      "sentence": "Process ClaimRegistration {",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 27,
+      "sentence": "Precondition ValidPolicy;",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \";\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 32,
+      "sentence": "Postcondition ClaimRegistered;",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \";\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 40,
+      "sentence": "Input InsuranceClaim, InsurancePolicy;",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, near \";\"; expected ,, and, at, in, of, or, with.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 24,
+      "sentence": "Output InsuranceClaim;",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \";\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 9,
+      "sentence": "State Registered;",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"Registered;\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 26,
+      "sentence": "Process DamageAssessment {",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 31,
+      "sentence": "Precondition ClaimRegistered;",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \";\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 29,
+      "sentence": "Postcondition IndemnitySet;",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \";\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 39,
+      "sentence": "Input ClaimsAdjuster, InsuranceClaim;",
+      "message": "Not a valid OPL sentence: reading stopped at column 39, near \";\"; expected ,, and, at, in, of, or, with.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 24,
+      "sentence": "Output InsuranceClaim;",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \";\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 9,
+      "sentence": "State Assessed;",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"Assessed;\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 23,
+      "sentence": "Process ClaimDecision {",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 28,
+      "sentence": "Precondition IndemnitySet;",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \";\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 29,
+      "sentence": "Postcondition DecisionMade;",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \";\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 39,
+      "sentence": "Input ClaimsAdjuster, InsuranceClaim;",
+      "message": "Not a valid OPL sentence: reading stopped at column 39, near \";\"; expected ,, and, at, in, of, or, with.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 24,
+      "sentence": "Output InsuranceClaim;",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \";\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 9,
+      "sentence": "State Approved;",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"Approved;\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 9,
+      "sentence": "State Rejected;",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"Rejected;\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 26,
+      "sentence": "Process IndemnityPayment {",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 29,
+      "sentence": "Precondition ClaimApproved;",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \";\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 28,
+      "sentence": "Postcondition PaymentSent;",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \";\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 38,
+      "sentence": "Input PaymentSystem, InsuranceClaim;",
+      "message": "Not a valid OPL sentence: reading stopped at column 38, near \";\"; expected ,, and, at, in, of, or, with.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 24,
+      "sentence": "Output InsuranceClaim;",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \";\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 9,
+      "sentence": "State Paid;",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"Paid;\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 34,
+      "sentence": "Process PolicyholderNotification {",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 42,
+      "sentence": "Precondition ClaimPaid or ClaimRejected;",
+      "message": "Not a valid OPL sentence: reading stopped at column 42, near \";\"; expected ,, at, in, of, with.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 33,
+      "sentence": "Postcondition NotificationSent;",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, near \";\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 51,
+      "sentence": "Input ClaimsSystem, ClientPortal, InsuranceClaim;",
+      "message": "Not a valid OPL sentence: reading stopped at column 51, near \";\"; expected ,, and, at, in, of, or, with.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 24,
+      "sentence": "Output DecisionLetter;",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \";\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 65,
+      "column": 7,
+      "sentence": "State Reported {",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"Reported {\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 66,
+      "column": 25,
+      "sentence": "Condition ClaimStatus = 'Reported';",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"= 'Reported';\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 67,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 69,
+      "column": 7,
+      "sentence": "State Registered {",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"Registered {\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 70,
+      "column": 25,
+      "sentence": "Condition ClaimStatus = 'Registered';",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"= 'Registered';\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 71,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 73,
+      "column": 7,
+      "sentence": "State Assessed {",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"Assessed {\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 74,
+      "column": 25,
+      "sentence": "Condition ClaimStatus = 'Assessed';",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"= 'Assessed';\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 75,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 77,
+      "column": 7,
+      "sentence": "State Approved {",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"Approved {\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 78,
+      "column": 25,
+      "sentence": "Condition ClaimStatus = 'Approved';",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"= 'Approved';\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 79,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 81,
+      "column": 7,
+      "sentence": "State Rejected {",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"Rejected {\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 82,
+      "column": 25,
+      "sentence": "Condition ClaimStatus = 'Rejected';",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"= 'Rejected';\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 83,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 85,
+      "column": 7,
+      "sentence": "State Paid {",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"Paid {\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 86,
+      "column": 25,
+      "sentence": "Condition ClaimStatus = 'Paid';",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"= 'Paid';\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 87,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "kind": "repair",
+   "seconds": 175.0,
+   "usage": {
+    "input": 6934,
+    "output": 10891,
+    "cached": 0,
+    "reasoning": 10307
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "An Object InsuranceClaim has Attribute Status;\nAn Object InsurancePolicy has Attribute Validity;\nAn Object PaymentOrder has Attribute Amount;\nAn Object DecisionLetter has Attribute Outcome;\nAn Object Policyholder is a Role;\nAn Object ClaimsAdjuster is a Role;\nA Process DamageReporting has Input Policyholder; Output InsuranceClaim; State Reported; Precondition PolicyholderExists; Postcondition ClaimCreated;\nA Process ClaimRegistration has Input InsuranceClaim and InsurancePolicy; Output InsuranceClaim; State Registered; Precondition ValidPolicy; Postcondition ClaimRegistered;\nA Process DamageAssessment has Input ClaimsAdjuster and InsuranceClaim; Output InsuranceClaim; State Assessed; Precondition ClaimRegistered; Postcondition IndemnitySet;\nA Process ClaimDecision has Input ClaimsAdjuster and InsuranceClaim; Output InsuranceClaim; State Approved or Rejected; Precondition IndemnitySet; Postcondition DecisionMade;\nA Process IndemnityPayment has Input PaymentSystem and InsuranceClaim; Output InsuranceClaim; State Paid; Precondition ClaimApproved; Postcondition PaymentSent;\nA Process PolicyholderNotification has Input ClaimsSystem, ClientPortal and InsuranceClaim; Output DecisionLetter; Precondition ClaimPaid or ClaimRejected; Postcondition NotificationSent;\nA State Reported has Condition ClaimStatus = 'Reported';\nA State Registered has Condition ClaimStatus = 'Registered';\nA State Assessed has Condition ClaimStatus = 'Assessed';\nA State Approved has Condition ClaimStatus = 'Approved';\nA State Rejected has Condition ClaimStatus = 'Rejected';\nA State Paid has Condition ClaimStatus = 'Paid';",
+   "opl": "An Object InsuranceClaim has Attribute Status;\nAn Object InsurancePolicy has Attribute Validity;\nAn Object PaymentOrder has Attribute Amount;\nAn Object DecisionLetter has Attribute Outcome;\nAn Object Policyholder is a Role;\nAn Object ClaimsAdjuster is a Role;\nA Process DamageReporting has Input Policyholder; Output InsuranceClaim; State Reported; Precondition PolicyholderExists; Postcondition ClaimCreated;\nA Process ClaimRegistration has Input InsuranceClaim and InsurancePolicy; Output InsuranceClaim; State Registered; Precondition ValidPolicy; Postcondition ClaimRegistered;\nA Process DamageAssessment has Input ClaimsAdjuster and InsuranceClaim; Output InsuranceClaim; State Assessed; Precondition ClaimRegistered; Postcondition IndemnitySet;\nA Process ClaimDecision has Input ClaimsAdjuster and InsuranceClaim; Output InsuranceClaim; State Approved or Rejected; Precondition IndemnitySet; Postcondition DecisionMade;\nA Process IndemnityPayment has Input PaymentSystem and InsuranceClaim; Output InsuranceClaim; State Paid; Precondition ClaimApproved; Postcondition PaymentSent;\nA Process PolicyholderNotification has Input ClaimsSystem, ClientPortal and InsuranceClaim; Output DecisionLetter; Precondition ClaimPaid or ClaimRejected; Postcondition NotificationSent;\nA State Reported has Condition ClaimStatus = 'Reported';\nA State Registered has Condition ClaimStatus = 'Registered';\nA State Assessed has Condition ClaimStatus = 'Assessed';\nA State Approved has Condition ClaimStatus = 'Approved';\nA State Rejected has Condition ClaimStatus = 'Rejected';\nA State Paid has Condition ClaimStatus = 'Paid';",
+   "report": {
+    "sentences": 18,
+    "unreadable": 18,
+    "E": 18,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 46,
+      "sentence": "An Object InsuranceClaim has Attribute Status;",
+      "message": "Not a valid OPL sentence: reading stopped at column 46, near \";\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 49,
+      "sentence": "An Object InsurancePolicy has Attribute Validity;",
+      "message": "Not a valid OPL sentence: reading stopped at column 49, near \";\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 44,
+      "sentence": "An Object PaymentOrder has Attribute Amount;",
+      "message": "Not a valid OPL sentence: reading stopped at column 44, near \";\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 47,
+      "sentence": "An Object DecisionLetter has Attribute Outcome;",
+      "message": "Not a valid OPL sentence: reading stopped at column 47, near \";\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 33,
+      "sentence": "An Object Policyholder is a Role;",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, near \";\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 35,
+      "sentence": "An Object ClaimsAdjuster is a Role;",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \";\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 49,
+      "sentence": "A Process DamageReporting has Input Policyholder; Output InsuranceClaim; State Reported; Precondition PolicyholderExists; Postcondition ClaimCreated;",
+      "message": "Not a valid OPL sentence: reading stopped at column 49, near \"; Output InsuranceClaim; \"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 54,
+      "sentence": "A Process ClaimRegistration has Input InsuranceClaim and InsurancePolicy; Output InsuranceClaim; State Registered; Precondition ValidPolicy; Postcondition ClaimRegistered;",
+      "message": "Not a valid OPL sentence: reading stopped at column 54, near \"and InsurancePolicy; Outp\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 53,
+      "sentence": "A Process DamageAssessment has Input ClaimsAdjuster and InsuranceClaim; Output InsuranceClaim; State Assessed; Precondition ClaimRegistered; Postcondition IndemnitySet;",
+      "message": "Not a valid OPL sentence: reading stopped at column 53, near \"and InsuranceClaim; Outpu\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 50,
+      "sentence": "A Process ClaimDecision has Input ClaimsAdjuster and InsuranceClaim; Output InsuranceClaim; State Approved or Rejected; Precondition IndemnitySet; Postcondition DecisionMade;",
+      "message": "Not a valid OPL sentence: reading stopped at column 50, near \"and InsuranceClaim; Outpu\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 52,
+      "sentence": "A Process IndemnityPayment has Input PaymentSystem and InsuranceClaim; Output InsuranceClaim; State Paid; Precondition ClaimApproved; Postcondition PaymentSent;",
+      "message": "Not a valid OPL sentence: reading stopped at column 52, near \"and InsuranceClaim; Outpu\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 60,
+      "sentence": "A Process PolicyholderNotification has Input ClaimsSystem, ClientPortal and InsuranceClaim; Output DecisionLetter; Precondition ClaimPaid or ClaimRejected; Postcondition NotificationSent;",
+      "message": "Not a valid OPL sentence: reading stopped at column 60, near \"ClientPortal and Insuranc\"; expected where.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 44,
+      "sentence": "A State Reported has Condition ClaimStatus = 'Reported';",
+      "message": "Not a valid OPL sentence: reading stopped at column 44, near \"= 'Reported';\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 46,
+      "sentence": "A State Registered has Condition ClaimStatus = 'Registered';",
+      "message": "Not a valid OPL sentence: reading stopped at column 46, near \"= 'Registered';\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 44,
+      "sentence": "A State Assessed has Condition ClaimStatus = 'Assessed';",
+      "message": "Not a valid OPL sentence: reading stopped at column 44, near \"= 'Assessed';\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 44,
+      "sentence": "A State Approved has Condition ClaimStatus = 'Approved';",
+      "message": "Not a valid OPL sentence: reading stopped at column 44, near \"= 'Approved';\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 44,
+      "sentence": "A State Rejected has Condition ClaimStatus = 'Rejected';",
+      "message": "Not a valid OPL sentence: reading stopped at column 44, near \"= 'Rejected';\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 40,
+      "sentence": "A State Paid has Condition ClaimStatus = 'Paid';",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, near \"= 'Paid';\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "kind": "repair",
+   "seconds": 228.7,
+   "usage": {
+    "input": 3845,
+    "output": 16000,
+    "cached": 0,
+    "reasoning": 15730
+   },
+   "cost_usd": 0.0,
+   "finish": "length",
+   "error": null,
+   "attempts": 1,
+   "raw": "",
+   "opl": "",
+   "report": {
+    "sentences": 0,
+    "unreadable": 0,
+    "E": 1,
+    "W": 0,
+    "I": 0,
+    "entries": [
+     {
+      "code": "EMPTY",
+      "severity": "E",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "The input contains no OPL sentences.",
+      "iso": "Annex A",
+      "hint": "Check that the right file or text was given; an OPL specification consists of sentences."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "kind": "repair",
+   "seconds": 53.1,
+   "usage": {
+    "input": 2373,
+    "output": 4057,
+    "cached": 0,
+    "reasoning": 3440
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "object Insurance-Policy { attribute policy-number; attribute status; }\nobject Insurance-Claim { attribute damage-description; attribute indemnity-amount; attribute status; }\nobject Payment-Order { attribute amount; attribute payee-account; }\nobject Decision-Letter { attribute outcome; attribute reason-for-rejection; }\n\nprocess Damage-Reporting { actor Policyholder; system Client-Portal; precondition Report submitted; postcondition Insurance-Claim status becomes Reported; }\nprocess Claim-Registration { system Claims-System; precondition Insurance-Policy is Valid; postcondition Insurance-Claim status becomes Registered; }\nprocess Damage-Assessment { actor Claims-Adjuster; system Claims-System; precondition Insurance-Claim status is Registered; postcondition Indemnity Amount set; Insurance-Claim status becomes Assessed; }\nprocess Claim-Decision { actor Claims-Adjuster; system Claims-System; precondition Insurance-Claim status is Assessed; postcondition Decision recorded; Insurance-Claim status becomes Approved or Rejected; }\nprocess Indemnity-Payment { system Payment-System; precondition Insurance-Claim status is Approved; postcondition Payment Order created; Insurance-Claim status becomes Paid; }\nprocess Policyholder-Notification { system Claims-System, Client-Portal; precondition Insurance-Claim status is Approved or Rejected; postcondition Decision Letter generated; }\n\nstate Reported { object Insurance-Claim; }\nstate Registered { object Insurance-Claim; }\nstate Assessed { object Insurance-Claim; }\nstate Approved { object Insurance-Claim; }\nstate Rejected { object Insurance-Claim; }\nstate Paid { object Insurance-Claim; }\n\nconstraint BR-01 : Insurance-Policy status is Valid -> Claim-Registration allowed.\nconstraint BR-02 : Damage not covered OR Indemnity Amount <= Deductible -> Claim-Decision Rejected.\nconstraint BR-03 : Payment-Order created only if Insurance-Claim status is Approved.\nconstraint BR-04 : Indemnity Amount set by Claims Adjuster (not CLS).\n\ntransition Reported -- Claim-Registration --> Registered\ntransition Registered -- Damage-Assessment --> Assessed\ntransition Assessed -- Claim-Decision --> Approved\ntransition Assessed -- Claim-Decision --> Rejected\ntransition Approved -- Indemnity-Payment --> Paid",
+   "opl": "object Insurance-Policy { attribute policy-number; attribute status; }\nobject Insurance-Claim { attribute damage-description; attribute indemnity-amount; attribute status; }\nobject Payment-Order { attribute amount; attribute payee-account; }\nobject Decision-Letter { attribute outcome; attribute reason-for-rejection; }\n\nprocess Damage-Reporting { actor Policyholder; system Client-Portal; precondition Report submitted; postcondition Insurance-Claim status becomes Reported; }\nprocess Claim-Registration { system Claims-System; precondition Insurance-Policy is Valid; postcondition Insurance-Claim status becomes Registered; }\nprocess Damage-Assessment { actor Claims-Adjuster; system Claims-System; precondition Insurance-Claim status is Registered; postcondition Indemnity Amount set; Insurance-Claim status becomes Assessed; }\nprocess Claim-Decision { actor Claims-Adjuster; system Claims-System; precondition Insurance-Claim status is Assessed; postcondition Decision recorded; Insurance-Claim status becomes Approved or Rejected; }\nprocess Indemnity-Payment { system Payment-System; precondition Insurance-Claim status is Approved; postcondition Payment Order created; Insurance-Claim status becomes Paid; }\nprocess Policyholder-Notification { system Claims-System, Client-Portal; precondition Insurance-Claim status is Approved or Rejected; postcondition Decision Letter generated; }\n\nstate Reported { object Insurance-Claim; }\nstate Registered { object Insurance-Claim; }\nstate Assessed { object Insurance-Claim; }\nstate Approved { object Insurance-Claim; }\nstate Rejected { object Insurance-Claim; }\nstate Paid { object Insurance-Claim; }\n\nconstraint BR-01 : Insurance-Policy status is Valid -> Claim-Registration allowed.\nconstraint BR-02 : Damage not covered OR Indemnity Amount <= Deductible -> Claim-Decision Rejected.\nconstraint BR-03 : Payment-Order created only if Insurance-Claim status is Approved.\nconstraint BR-04 : Indemnity Amount set by Claims Adjuster (not CLS).\n\ntransition Reported -- Claim-Registration --> Registered\ntransition Registered -- Damage-Assessment --> Assessed\ntransition Assessed -- Claim-Decision --> Approved\ntransition Assessed -- Claim-Decision --> Rejected\ntransition Approved -- Indemnity-Payment --> Paid",
+   "report": {
+    "sentences": 25,
+    "unreadable": 25,
+    "E": 25,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 25,
+      "sentence": "object Insurance-Policy { attribute policy-number; attribute status; }",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"{ attribute policy-number\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 24,
+      "sentence": "object Insurance-Claim { attribute damage-description; attribute indemnity-amount; attribute status; }",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"{ attribute damage-descri\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 22,
+      "sentence": "object Payment-Order { attribute amount; attribute payee-account; }",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"{ attribute amount; attri\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 24,
+      "sentence": "object Decision-Letter { attribute outcome; attribute reason-for-rejection; }",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"{ attribute outcome; attr\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 26,
+      "sentence": "process Damage-Reporting { actor Policyholder; system Client-Portal; precondition Report submitted; postcondition Insurance-Claim status becomes Reported; }",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"{ actor Policyholder; sys\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 28,
+      "sentence": "process Claim-Registration { system Claims-System; precondition Insurance-Policy is Valid; postcondition Insurance-Claim status becomes Registered; }",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \"{ system Claims-System; p\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 27,
+      "sentence": "process Damage-Assessment { actor Claims-Adjuster; system Claims-System; precondition Insurance-Claim status is Registered; postcondition Indemnity Amount set; Insurance-Claim status becomes Assessed; }",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"{ actor Claims-Adjuster; \"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 24,
+      "sentence": "process Claim-Decision { actor Claims-Adjuster; system Claims-System; precondition Insurance-Claim status is Assessed; postcondition Decision recorded; Insurance-Claim status becomes Approved or Rejected; }",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"{ actor Claims-Adjuster; \"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 27,
+      "sentence": "process Indemnity-Payment { system Payment-System; precondition Insurance-Claim status is Approved; postcondition Payment Order created; Insurance-Claim status becomes Paid; }",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"{ system Payment-System; \"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 35,
+      "sentence": "process Policyholder-Notification { system Claims-System, Client-Portal; precondition Insurance-Claim status is Approved or Rejected; postcondition Decision Letter generated; }",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"{ system Claims-System, C\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 16,
+      "sentence": "state Reported { object Insurance-Claim; }",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"{ object Insurance-Claim;\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 18,
+      "sentence": "state Registered { object Insurance-Claim; }",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \"{ object Insurance-Claim;\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 16,
+      "sentence": "state Assessed { object Insurance-Claim; }",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"{ object Insurance-Claim;\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 16,
+      "sentence": "state Approved { object Insurance-Claim; }",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"{ object Insurance-Claim;\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 16,
+      "sentence": "state Rejected { object Insurance-Claim; }",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"{ object Insurance-Claim;\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 12,
+      "sentence": "state Paid { object Insurance-Claim; }",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \"{ object Insurance-Claim;\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 18,
+      "sentence": "constraint BR-01 : Insurance-Policy status is Valid -> Claim-Registration allowed",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \": Insurance-Policy status\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 18,
+      "sentence": "constraint BR-02 : Damage not covered OR Indemnity Amount <= Deductible -> Claim-Decision Rejected",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \": Damage not covered OR I\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 18,
+      "sentence": "constraint BR-03 : Payment-Order created only if Insurance-Claim status is Approved",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \": Payment-Order created o\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 18,
+      "sentence": "constraint BR-04 : Indemnity Amount set by Claims Adjuster (not CLS)",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \": Indemnity Amount set by\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 21,
+      "sentence": "transition Reported -- Claim-Registration --> Registered",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"-- Claim-Registration -->\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 23,
+      "sentence": "transition Registered -- Damage-Assessment --> Assessed",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"-- Damage-Assessment --> \"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 21,
+      "sentence": "transition Assessed -- Claim-Decision --> Approved",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"-- Claim-Decision --> App\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 21,
+      "sentence": "transition Assessed -- Claim-Decision --> Rejected",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"-- Claim-Decision --> Rej\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 21,
+      "sentence": "transition Approved -- Indemnity-Payment --> Paid",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"-- Indemnity-Payment --> \"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  }
+ ],
+ "finished": "2026-12-08T06:23:07",
+ "calls_to_pass": null
+}

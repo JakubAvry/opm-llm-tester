@@ -1,0 +1,987 @@
+{
+ "model": "qwen4-35b-low",
+ "model_id": "qwen4-35b-a3b-iq4xs",
+ "provider": "local",
+ "settings": {
+  "thinking": true,
+  "reasoning_effort": "low",
+  "thinking_budget": 24000
+ },
+ "quant": "UD-IQ4_XS",
+ "load": {
+  "context_length": 65536,
+  "gpu": "max",
+  "parallel": 1,
+  "mtp": 2
+ },
+ "style": "graph_rag",
+ "document": "case12",
+ "repetition": 2,
+ "prompt_sha256": "d795519f7d5d50c1",
+ "validator": "2.0.2",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "gcp1",
+ "started": "2026-12-14T23:58:56",
+ "status": "passed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 51.4,
+   "usage": {
+    "input": 4934,
+    "output": 3632,
+    "cached": 13,
+    "reasoning": 3191
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "SD\nDepartment is a physical and environmental object.\nHR Clerk is a physical and systemic object.\nVacancy Report is an informatical and environmental object.\nVacancy Report can be clear or confusing.\nJob Description is an informatical and systemic object.\nJob Description can be approved, pending, rejected or submitted.\nState pending is initial.\nJob Post is an informatical and systemic object.\nJob Vacancy Handling is an informatical and systemic process.\nDepartment and HR Clerk handle Job Vacancy Handling.\nJob Vacancy Handling yields Job Description and Job Post.\nSD1\nJob Vacancy Handling from SD zooms in SD1 into Message Clarifying, Job Description Creating, Job Description Submission, Job Description Approving, Job Description Correcting, and Job Posting, which occur in that time sequence.\nMessage Clarifying is an informatical and systemic process.\nHR Clerk handles Message Clarifying.\nMessage Clarifying occurs if Vacancy Report is at state confusing, in which case Message Clarifying changes Vacancy Report from confusing to clear, otherwise Message Clarifying is skipped.\nJob Description Creating is an informatical and systemic process.\nHR Clerk handles Job Description Creating.\nVacancy Report initiates Job Description Creating, which requires Vacancy Report.\nJob Description Creating yields Job Description.\nJob Description Submission is an informatical and systemic process.\nHR Clerk handles Job Description Submission.\nJob Description Submission changes Job Description from pending to submitted.\nJob Description Approving is an informatical and systemic process.\nDepartment handles Job Description Approving.\nJob Description Approving changes Job Description from submitted to exactly one of approved or rejected.\nJob Description Correcting is an informatical and systemic process.\nHR Clerk handles Job Description Correcting.\nJob Description Correcting occurs if Job Description is at state rejected, in which case Job Description Correcting changes Job Description from rejected to pending, otherwise Job Description Correcting is skipped.\nJob Posting is an informatical and systemic process.\nHR Clerk handles Job Posting.\nJob Posting occurs if Job Description is at state approved, otherwise Job Posting is skipped.\nJob Posting yields Job Post.",
+   "opl": "SD\nDepartment is a physical and environmental object.\nHR Clerk is a physical and systemic object.\nVacancy Report is an informatical and environmental object.\nVacancy Report can be clear or confusing.\nJob Description is an informatical and systemic object.\nJob Description can be approved, pending, rejected or submitted.\nState pending is initial.\nJob Post is an informatical and systemic object.\nJob Vacancy Handling is an informatical and systemic process.\nDepartment and HR Clerk handle Job Vacancy Handling.\nJob Vacancy Handling yields Job Description and Job Post.\nSD1\nJob Vacancy Handling from SD zooms in SD1 into Message Clarifying, Job Description Creating, Job Description Submission, Job Description Approving, Job Description Correcting, and Job Posting, which occur in that time sequence.\nMessage Clarifying is an informatical and systemic process.\nHR Clerk handles Message Clarifying.\nMessage Clarifying occurs if Vacancy Report is at state confusing, in which case Message Clarifying changes Vacancy Report from confusing to clear, otherwise Message Clarifying is skipped.\nJob Description Creating is an informatical and systemic process.\nHR Clerk handles Job Description Creating.\nVacancy Report initiates Job Description Creating, which requires Vacancy Report.\nJob Description Creating yields Job Description.\nJob Description Submission is an informatical and systemic process.\nHR Clerk handles Job Description Submission.\nJob Description Submission changes Job Description from pending to submitted.\nJob Description Approving is an informatical and systemic process.\nDepartment handles Job Description Approving.\nJob Description Approving changes Job Description from submitted to exactly one of approved or rejected.\nJob Description Correcting is an informatical and systemic process.\nHR Clerk handles Job Description Correcting.\nJob Description Correcting occurs if Job Description is at state rejected, in which case Job Description Correcting changes Job Description from rejected to pending, otherwise Job Description Correcting is skipped.\nJob Posting is an informatical and systemic process.\nHR Clerk handles Job Posting.\nJob Posting occurs if Job Description is at state approved, otherwise Job Posting is skipped.\nJob Posting yields Job Post.",
+   "report": {
+    "sentences": 32,
+    "unreadable": 0,
+    "E": 1,
+    "W": 22,
+    "I": 6,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-14-078",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "The OPL specification has no title (\"OPL specification of <System>\").",
+      "iso": "14.2.2.6.2",
+      "hint": "Start with \"OPL specification of <System>\" and end with \"End of OPL specification of <System>\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "HR Clerk is a physical and systemic object",
+      "message": "\"HR Clerk is a physical and systemic object\" states the default affiliation of \"HR Clerk\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Vacancy Report is an informatical and environmental object",
+      "message": "\"Vacancy Report is an informatical and environmental object\" states the default essence of \"Vacancy Report\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Job Description is an informatical and systemic object",
+      "message": "\"Job Description is an informatical and systemic object\" states the default essence of \"Job Description\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Job Description is an informatical and systemic object",
+      "message": "\"Job Description is an informatical and systemic object\" states the default affiliation of \"Job Description\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 8,
+      "column": 1,
+      "sentence": "State pending is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Job Post is an informatical and systemic object",
+      "message": "\"Job Post is an informatical and systemic object\" states the default essence of \"Job Post\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Job Post is an informatical and systemic object",
+      "message": "\"Job Post is an informatical and systemic object\" states the default affiliation of \"Job Post\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Job Vacancy Handling is an informatical and systemic process",
+      "message": "\"Job Vacancy Handling is an informatical and systemic process\" states the default essence of \"Job Vacancy Handling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Job Vacancy Handling is an informatical and systemic process",
+      "message": "\"Job Vacancy Handling is an informatical and systemic process\" states the default affiliation of \"Job Vacancy Handling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 14,
+      "column": 1,
+      "sentence": "Job Vacancy Handling from SD zooms in SD1 into Message Clarifying, Job Description Creating, Job Description Submission, Job Description Approving, Job Description Correcting, and Job Posting, which occur in that time sequence",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 15,
+      "column": 1,
+      "sentence": "Message Clarifying is an informatical and systemic process",
+      "message": "\"Message Clarifying is an informatical and systemic process\" states the default essence of \"Message Clarifying\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 15,
+      "column": 1,
+      "sentence": "Message Clarifying is an informatical and systemic process",
+      "message": "\"Message Clarifying is an informatical and systemic process\" states the default affiliation of \"Message Clarifying\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 17,
+      "column": 1,
+      "sentence": "Message Clarifying occurs if Vacancy Report is at state confusing, in which case Message Clarifying changes Vacancy Report from confusing to clear, otherwise Message Clarifying is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 18,
+      "column": 1,
+      "sentence": "Job Description Creating is an informatical and systemic process",
+      "message": "\"Job Description Creating is an informatical and systemic process\" states the default essence of \"Job Description Creating\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 18,
+      "column": 1,
+      "sentence": "Job Description Creating is an informatical and systemic process",
+      "message": "\"Job Description Creating is an informatical and systemic process\" states the default affiliation of \"Job Description Creating\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-14-054",
+      "severity": "E",
+      "line": 20,
+      "column": 1,
+      "sentence": "Vacancy Report initiates Job Description Creating, which requires Vacancy Report",
+      "message": "\"Vacancy Report initiates Job Description Creating, which requires Vacancy Report\": the event comes from \"Vacancy Report\" outside the in-zoomed \"Job Vacancy Handling\" and would start its subprocess \"Job Description Creating\" out of order.",
+      "iso": "14.2.2.4.2",
+      "hint": "Let the event initiate \"Job Vacancy Handling\" itself, or move \"Vacancy Report\" into its in-zoom context."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 22,
+      "column": 1,
+      "sentence": "Job Description Submission is an informatical and systemic process",
+      "message": "\"Job Description Submission is an informatical and systemic process\" states the default essence of \"Job Description Submission\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 22,
+      "column": 1,
+      "sentence": "Job Description Submission is an informatical and systemic process",
+      "message": "\"Job Description Submission is an informatical and systemic process\" states the default affiliation of \"Job Description Submission\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 22,
+      "column": 1,
+      "sentence": "Job Description Submission is an informatical and systemic process",
+      "message": "Process name \"Job Description Submission\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 25,
+      "column": 1,
+      "sentence": "Job Description Approving is an informatical and systemic process",
+      "message": "\"Job Description Approving is an informatical and systemic process\" states the default essence of \"Job Description Approving\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 25,
+      "column": 1,
+      "sentence": "Job Description Approving is an informatical and systemic process",
+      "message": "\"Job Description Approving is an informatical and systemic process\" states the default affiliation of \"Job Description Approving\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 28,
+      "column": 1,
+      "sentence": "Job Description Correcting is an informatical and systemic process",
+      "message": "\"Job Description Correcting is an informatical and systemic process\" states the default essence of \"Job Description Correcting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 28,
+      "column": 1,
+      "sentence": "Job Description Correcting is an informatical and systemic process",
+      "message": "\"Job Description Correcting is an informatical and systemic process\" states the default affiliation of \"Job Description Correcting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 30,
+      "column": 1,
+      "sentence": "Job Description Correcting occurs if Job Description is at state rejected, in which case Job Description Correcting changes Job Description from rejected to pending, otherwise Job Description Correcting is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 31,
+      "column": 1,
+      "sentence": "Job Posting is an informatical and systemic process",
+      "message": "\"Job Posting is an informatical and systemic process\" states the default essence of \"Job Posting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 31,
+      "column": 1,
+      "sentence": "Job Posting is an informatical and systemic process",
+      "message": "\"Job Posting is an informatical and systemic process\" states the default affiliation of \"Job Posting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 33,
+      "column": 1,
+      "sentence": "Job Posting occurs if Job Description is at state approved, otherwise Job Posting is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 13.1,
+   "usage": {
+    "input": 5567,
+    "output": 981,
+    "cached": 4418,
+    "reasoning": 531
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nSD\nDepartment is a physical and environmental object.\nHR Clerk is a physical and systemic object.\nVacancy Report is an informatical and environmental object.\nVacancy Report can be clear or confusing.\nJob Description is an informatical and systemic object.\nJob Description can be approved, pending, rejected or submitted.\nState pending is initial.\nJob Post is an informatical and systemic object.\nJob Vacancy Handling is an informatical and systemic process.\nDepartment and HR Clerk handle Job Vacancy Handling.\nVacancy Report initiates Job Vacancy Handling, which requires Vacancy Report.\nJob Vacancy Handling yields Job Description and Job Post.\nSD1\nJob Vacancy Handling from SD zooms in SD1 into Message Clarifying, Job Description Creating, Job Description Submission, Job Description Approving, Job Description Correcting, and Job Posting, which occur in that time sequence.\nMessage Clarifying is an informatical and systemic process.\nHR Clerk handles Message Clarifying.\nMessage Clarifying occurs if Vacancy Report is at state confusing, in which case Message Clarifying changes Vacancy Report from confusing to clear, otherwise Message Clarifying is skipped.\nJob Description Creating is an informatical and systemic process.\nHR Clerk handles Job Description Creating.\nJob Description Creating yields Job Description.\nJob Description Submission is an informatical and systemic process.\nHR Clerk handles Job Description Submission.\nJob Description Submission changes Job Description from pending to submitted.\nJob Description Approving is an informatical and systemic process.\nDepartment handles Job Description Approving.\nJob Description Approving changes Job Description from submitted to exactly one of approved or rejected.\nJob Description Correcting is an informatical and systemic process.\nHR Clerk handles Job Description Correcting.\nJob Description Correcting occurs if Job Description is at state rejected, in which case Job Description Correcting changes Job Description from rejected to pending, otherwise Job Description Correcting is skipped.\nJob Posting is an informatical and systemic process.\nHR Clerk handles Job Posting.\nJob Posting occurs if Job Description is at state approved, otherwise Job Posting is skipped.\nJob Posting yields Job Post.\n</opl>",
+   "opl": "<opl>\nSD\nDepartment is a physical and environmental object.\nHR Clerk is a physical and systemic object.\nVacancy Report is an informatical and environmental object.\nVacancy Report can be clear or confusing.\nJob Description is an informatical and systemic object.\nJob Description can be approved, pending, rejected or submitted.\nState pending is initial.\nJob Post is an informatical and systemic object.\nJob Vacancy Handling is an informatical and systemic process.\nDepartment and HR Clerk handle Job Vacancy Handling.\nVacancy Report initiates Job Vacancy Handling, which requires Vacancy Report.\nJob Vacancy Handling yields Job Description and Job Post.\nSD1\nJob Vacancy Handling from SD zooms in SD1 into Message Clarifying, Job Description Creating, Job Description Submission, Job Description Approving, Job Description Correcting, and Job Posting, which occur in that time sequence.\nMessage Clarifying is an informatical and systemic process.\nHR Clerk handles Message Clarifying.\nMessage Clarifying occurs if Vacancy Report is at state confusing, in which case Message Clarifying changes Vacancy Report from confusing to clear, otherwise Message Clarifying is skipped.\nJob Description Creating is an informatical and systemic process.\nHR Clerk handles Job Description Creating.\nJob Description Creating yields Job Description.\nJob Description Submission is an informatical and systemic process.\nHR Clerk handles Job Description Submission.\nJob Description Submission changes Job Description from pending to submitted.\nJob Description Approving is an informatical and systemic process.\nDepartment handles Job Description Approving.\nJob Description Approving changes Job Description from submitted to exactly one of approved or rejected.\nJob Description Correcting is an informatical and systemic process.\nHR Clerk handles Job Description Correcting.\nJob Description Correcting occurs if Job Description is at state rejected, in which case Job Description Correcting changes Job Description from rejected to pending, otherwise Job Description Correcting is skipped.\nJob Posting is an informatical and systemic process.\nHR Clerk handles Job Posting.\nJob Posting occurs if Job Description is at state approved, otherwise Job Posting is skipped.\nJob Posting yields Job Post.\n</opl>",
+   "report": {
+    "sentences": 34,
+    "unreadable": 2,
+    "E": 2,
+    "W": 22,
+    "I": 6,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-14-078",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "SD",
+      "message": "The OPL specification has no title (\"OPL specification of <System>\").",
+      "iso": "14.2.2.6.2",
+      "hint": "Start with \"OPL specification of <System>\" and end with \"End of OPL specification of <System>\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "HR Clerk is a physical and systemic object",
+      "message": "\"HR Clerk is a physical and systemic object\" states the default affiliation of \"HR Clerk\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 5,
+      "column": 1,
+      "sentence": "Vacancy Report is an informatical and environmental object",
+      "message": "\"Vacancy Report is an informatical and environmental object\" states the default essence of \"Vacancy Report\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Job Description is an informatical and systemic object",
+      "message": "\"Job Description is an informatical and systemic object\" states the default essence of \"Job Description\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Job Description is an informatical and systemic object",
+      "message": "\"Job Description is an informatical and systemic object\" states the default affiliation of \"Job Description\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 9,
+      "column": 1,
+      "sentence": "State pending is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Job Post is an informatical and systemic object",
+      "message": "\"Job Post is an informatical and systemic object\" states the default essence of \"Job Post\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Job Post is an informatical and systemic object",
+      "message": "\"Job Post is an informatical and systemic object\" states the default affiliation of \"Job Post\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Job Vacancy Handling is an informatical and systemic process",
+      "message": "\"Job Vacancy Handling is an informatical and systemic process\" states the default essence of \"Job Vacancy Handling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Job Vacancy Handling is an informatical and systemic process",
+      "message": "\"Job Vacancy Handling is an informatical and systemic process\" states the default affiliation of \"Job Vacancy Handling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 16,
+      "column": 1,
+      "sentence": "Job Vacancy Handling from SD zooms in SD1 into Message Clarifying, Job Description Creating, Job Description Submission, Job Description Approving, Job Description Correcting, and Job Posting, which occur in that time sequence",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 17,
+      "column": 1,
+      "sentence": "Message Clarifying is an informatical and systemic process",
+      "message": "\"Message Clarifying is an informatical and systemic process\" states the default essence of \"Message Clarifying\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 17,
+      "column": 1,
+      "sentence": "Message Clarifying is an informatical and systemic process",
+      "message": "\"Message Clarifying is an informatical and systemic process\" states the default affiliation of \"Message Clarifying\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 19,
+      "column": 1,
+      "sentence": "Message Clarifying occurs if Vacancy Report is at state confusing, in which case Message Clarifying changes Vacancy Report from confusing to clear, otherwise Message Clarifying is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 20,
+      "column": 1,
+      "sentence": "Job Description Creating is an informatical and systemic process",
+      "message": "\"Job Description Creating is an informatical and systemic process\" states the default essence of \"Job Description Creating\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 20,
+      "column": 1,
+      "sentence": "Job Description Creating is an informatical and systemic process",
+      "message": "\"Job Description Creating is an informatical and systemic process\" states the default affiliation of \"Job Description Creating\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 23,
+      "column": 1,
+      "sentence": "Job Description Submission is an informatical and systemic process",
+      "message": "\"Job Description Submission is an informatical and systemic process\" states the default essence of \"Job Description Submission\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 23,
+      "column": 1,
+      "sentence": "Job Description Submission is an informatical and systemic process",
+      "message": "\"Job Description Submission is an informatical and systemic process\" states the default affiliation of \"Job Description Submission\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 23,
+      "column": 1,
+      "sentence": "Job Description Submission is an informatical and systemic process",
+      "message": "Process name \"Job Description Submission\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 26,
+      "column": 1,
+      "sentence": "Job Description Approving is an informatical and systemic process",
+      "message": "\"Job Description Approving is an informatical and systemic process\" states the default essence of \"Job Description Approving\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 26,
+      "column": 1,
+      "sentence": "Job Description Approving is an informatical and systemic process",
+      "message": "\"Job Description Approving is an informatical and systemic process\" states the default affiliation of \"Job Description Approving\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 29,
+      "column": 1,
+      "sentence": "Job Description Correcting is an informatical and systemic process",
+      "message": "\"Job Description Correcting is an informatical and systemic process\" states the default essence of \"Job Description Correcting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 29,
+      "column": 1,
+      "sentence": "Job Description Correcting is an informatical and systemic process",
+      "message": "\"Job Description Correcting is an informatical and systemic process\" states the default affiliation of \"Job Description Correcting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 31,
+      "column": 1,
+      "sentence": "Job Description Correcting occurs if Job Description is at state rejected, in which case Job Description Correcting changes Job Description from rejected to pending, otherwise Job Description Correcting is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 32,
+      "column": 1,
+      "sentence": "Job Posting is an informatical and systemic process",
+      "message": "\"Job Posting is an informatical and systemic process\" states the default essence of \"Job Posting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 32,
+      "column": 1,
+      "sentence": "Job Posting is an informatical and systemic process",
+      "message": "\"Job Posting is an informatical and systemic process\" states the default affiliation of \"Job Posting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 34,
+      "column": 1,
+      "sentence": "Job Posting occurs if Job Description is at state approved, otherwise Job Posting is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "kind": "repair",
+   "seconds": 5.4,
+   "usage": {
+    "input": 5574,
+    "output": 461,
+    "cached": 4418,
+    "reasoning": 19
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "SD\nDepartment is a physical and environmental object.\nHR Clerk is a physical and systemic object.\nVacancy Report is an informatical and environmental object.\nVacancy Report can be clear or confusing.\nJob Description is an informatical and systemic object.\nJob Description can be approved, pending, rejected or submitted.\nState pending is initial.\nJob Post is an informatical and systemic object.\nJob Vacancy Handling is an informatical and systemic process.\nDepartment and HR Clerk handle Job Vacancy Handling.\nVacancy Report initiates Job Vacancy Handling, which requires Vacancy Report.\nJob Vacancy Handling yields Job Description and Job Post.\nSD1\nJob Vacancy Handling from SD zooms in SD1 into Message Clarifying, Job Description Creating, Job Description Submission, Job Description Approving, Job Description Correcting, and Job Posting, which occur in that time sequence.\nMessage Clarifying is an informatical and systemic process.\nHR Clerk handles Message Clarifying.\nMessage Clarifying occurs if Vacancy Report is at state confusing, in which case Message Clarifying changes Vacancy Report from confusing to clear, otherwise Message Clarifying is skipped.\nJob Description Creating is an informatical and systemic process.\nHR Clerk handles Job Description Creating.\nJob Description Creating yields Job Description.\nJob Description Submission is an informatical and systemic process.\nHR Clerk handles Job Description Submission.\nJob Description Submission changes Job Description from pending to submitted.\nJob Description Approving is an informatical and systemic process.\nDepartment handles Job Description Approving.\nJob Description Approving changes Job Description from submitted to exactly one of approved or rejected.\nJob Description Correcting is an informatical and systemic process.\nHR Clerk handles Job Description Correcting.\nJob Description Correcting occurs if Job Description is at state rejected, in which case Job Description Correcting changes Job Description from rejected to pending, otherwise Job Description Correcting is skipped.\nJob Posting is an informatical and systemic process.\nHR Clerk handles Job Posting.\nJob Posting occurs if Job Description is at state approved, otherwise Job Posting is skipped.\nJob Posting yields Job Post.",
+   "opl": "SD\nDepartment is a physical and environmental object.\nHR Clerk is a physical and systemic object.\nVacancy Report is an informatical and environmental object.\nVacancy Report can be clear or confusing.\nJob Description is an informatical and systemic object.\nJob Description can be approved, pending, rejected or submitted.\nState pending is initial.\nJob Post is an informatical and systemic object.\nJob Vacancy Handling is an informatical and systemic process.\nDepartment and HR Clerk handle Job Vacancy Handling.\nVacancy Report initiates Job Vacancy Handling, which requires Vacancy Report.\nJob Vacancy Handling yields Job Description and Job Post.\nSD1\nJob Vacancy Handling from SD zooms in SD1 into Message Clarifying, Job Description Creating, Job Description Submission, Job Description Approving, Job Description Correcting, and Job Posting, which occur in that time sequence.\nMessage Clarifying is an informatical and systemic process.\nHR Clerk handles Message Clarifying.\nMessage Clarifying occurs if Vacancy Report is at state confusing, in which case Message Clarifying changes Vacancy Report from confusing to clear, otherwise Message Clarifying is skipped.\nJob Description Creating is an informatical and systemic process.\nHR Clerk handles Job Description Creating.\nJob Description Creating yields Job Description.\nJob Description Submission is an informatical and systemic process.\nHR Clerk handles Job Description Submission.\nJob Description Submission changes Job Description from pending to submitted.\nJob Description Approving is an informatical and systemic process.\nDepartment handles Job Description Approving.\nJob Description Approving changes Job Description from submitted to exactly one of approved or rejected.\nJob Description Correcting is an informatical and systemic process.\nHR Clerk handles Job Description Correcting.\nJob Description Correcting occurs if Job Description is at state rejected, in which case Job Description Correcting changes Job Description from rejected to pending, otherwise Job Description Correcting is skipped.\nJob Posting is an informatical and systemic process.\nHR Clerk handles Job Posting.\nJob Posting occurs if Job Description is at state approved, otherwise Job Posting is skipped.\nJob Posting yields Job Post.",
+   "report": {
+    "sentences": 32,
+    "unreadable": 0,
+    "E": 0,
+    "W": 22,
+    "I": 6,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-14-078",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "The OPL specification has no title (\"OPL specification of <System>\").",
+      "iso": "14.2.2.6.2",
+      "hint": "Start with \"OPL specification of <System>\" and end with \"End of OPL specification of <System>\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "HR Clerk is a physical and systemic object",
+      "message": "\"HR Clerk is a physical and systemic object\" states the default affiliation of \"HR Clerk\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Vacancy Report is an informatical and environmental object",
+      "message": "\"Vacancy Report is an informatical and environmental object\" states the default essence of \"Vacancy Report\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Job Description is an informatical and systemic object",
+      "message": "\"Job Description is an informatical and systemic object\" states the default essence of \"Job Description\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Job Description is an informatical and systemic object",
+      "message": "\"Job Description is an informatical and systemic object\" states the default affiliation of \"Job Description\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 8,
+      "column": 1,
+      "sentence": "State pending is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Job Post is an informatical and systemic object",
+      "message": "\"Job Post is an informatical and systemic object\" states the default essence of \"Job Post\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Job Post is an informatical and systemic object",
+      "message": "\"Job Post is an informatical and systemic object\" states the default affiliation of \"Job Post\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Job Vacancy Handling is an informatical and systemic process",
+      "message": "\"Job Vacancy Handling is an informatical and systemic process\" states the default essence of \"Job Vacancy Handling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Job Vacancy Handling is an informatical and systemic process",
+      "message": "\"Job Vacancy Handling is an informatical and systemic process\" states the default affiliation of \"Job Vacancy Handling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 15,
+      "column": 1,
+      "sentence": "Job Vacancy Handling from SD zooms in SD1 into Message Clarifying, Job Description Creating, Job Description Submission, Job Description Approving, Job Description Correcting, and Job Posting, which occur in that time sequence",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 16,
+      "column": 1,
+      "sentence": "Message Clarifying is an informatical and systemic process",
+      "message": "\"Message Clarifying is an informatical and systemic process\" states the default essence of \"Message Clarifying\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 16,
+      "column": 1,
+      "sentence": "Message Clarifying is an informatical and systemic process",
+      "message": "\"Message Clarifying is an informatical and systemic process\" states the default affiliation of \"Message Clarifying\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 18,
+      "column": 1,
+      "sentence": "Message Clarifying occurs if Vacancy Report is at state confusing, in which case Message Clarifying changes Vacancy Report from confusing to clear, otherwise Message Clarifying is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 19,
+      "column": 1,
+      "sentence": "Job Description Creating is an informatical and systemic process",
+      "message": "\"Job Description Creating is an informatical and systemic process\" states the default essence of \"Job Description Creating\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 19,
+      "column": 1,
+      "sentence": "Job Description Creating is an informatical and systemic process",
+      "message": "\"Job Description Creating is an informatical and systemic process\" states the default affiliation of \"Job Description Creating\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 22,
+      "column": 1,
+      "sentence": "Job Description Submission is an informatical and systemic process",
+      "message": "\"Job Description Submission is an informatical and systemic process\" states the default essence of \"Job Description Submission\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 22,
+      "column": 1,
+      "sentence": "Job Description Submission is an informatical and systemic process",
+      "message": "\"Job Description Submission is an informatical and systemic process\" states the default affiliation of \"Job Description Submission\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 22,
+      "column": 1,
+      "sentence": "Job Description Submission is an informatical and systemic process",
+      "message": "Process name \"Job Description Submission\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 25,
+      "column": 1,
+      "sentence": "Job Description Approving is an informatical and systemic process",
+      "message": "\"Job Description Approving is an informatical and systemic process\" states the default essence of \"Job Description Approving\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 25,
+      "column": 1,
+      "sentence": "Job Description Approving is an informatical and systemic process",
+      "message": "\"Job Description Approving is an informatical and systemic process\" states the default affiliation of \"Job Description Approving\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 28,
+      "column": 1,
+      "sentence": "Job Description Correcting is an informatical and systemic process",
+      "message": "\"Job Description Correcting is an informatical and systemic process\" states the default essence of \"Job Description Correcting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 28,
+      "column": 1,
+      "sentence": "Job Description Correcting is an informatical and systemic process",
+      "message": "\"Job Description Correcting is an informatical and systemic process\" states the default affiliation of \"Job Description Correcting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 30,
+      "column": 1,
+      "sentence": "Job Description Correcting occurs if Job Description is at state rejected, in which case Job Description Correcting changes Job Description from rejected to pending, otherwise Job Description Correcting is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 31,
+      "column": 1,
+      "sentence": "Job Posting is an informatical and systemic process",
+      "message": "\"Job Posting is an informatical and systemic process\" states the default essence of \"Job Posting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 31,
+      "column": 1,
+      "sentence": "Job Posting is an informatical and systemic process",
+      "message": "\"Job Posting is an informatical and systemic process\" states the default affiliation of \"Job Posting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 33,
+      "column": 1,
+      "sentence": "Job Posting occurs if Job Description is at state approved, otherwise Job Posting is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  }
+ ],
+ "model_file": {
+  "publisher": "unsloth",
+  "key": "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+  "format": "gguf",
+  "quantization": "UD-IQ4_XS",
+  "size_bytes": 32036540704,
+  "engine": "llama.cpp b13171-88405c1af"
+ },
+ "finished": "2026-12-15T00:00:19",
+ "calls_to_pass": 3
+}

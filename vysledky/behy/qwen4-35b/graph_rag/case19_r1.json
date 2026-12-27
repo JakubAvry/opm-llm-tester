@@ -1,0 +1,1583 @@
+{
+ "model": "qwen4-35b",
+ "model_id": "qwen4-35b-a3b",
+ "provider": "local",
+ "settings": {},
+ "quant": "Q4_K_M",
+ "load": {
+  "context_length": 32768,
+  "gpu": 0.95,
+  "parallel": 1
+ },
+ "style": "graph_rag",
+ "document": "case19",
+ "repetition": 1,
+ "prompt_sha256": "0ffb262f57f5a2bf",
+ "validator": "2.0.2",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "gcp1",
+ "started": "2026-12-13T23:14:20",
+ "status": "failed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 15.1,
+   "usage": {
+    "input": 5082,
+    "output": 330,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "```opl\nSD\nManager is a physical and systemic object.\nSales Assistant is a physical and systemic object.\nLead is an informatical and systemic object.\nLead can be closed or open.\nState open is initial.\nNote is an informatical and systemic object.\nCustomer is a physical and environmental object.\nContact Person is a physical and environmental object.\nLead Checking is an informatical and systemic process.\nManager handles Lead Checking.\nLead Checking changes Lead from open to exactly one of closed or selected.\nTop Five Selecting is an informatical and systemic process.\nManager handles Top Five Selecting.\nTop Five Selecting requires at least five Selected Leads.\nSales Assistant Notifying is an informatical and systemic process.\nManager handles Sales Assistant Notifying.\nContact Person Call Placing is a physical and systemic process.\nSales Assistant handles Contact Person Call Placing.\nCustomer Calling is a physical and systemic process.\nSales Assistant handles Customer Calling.\nLead Processing is an informatical and systemic process.\nManager handles Lead Processing.\nNext Customer Calling is a physical and systemic process.\nSales Assistant handles Next Customer Calling.\nSD1\nContact Person Call Placing from SD zooms in SD1 into Sales Assistant Notifying, Customer Calling, Note Sending, Lead Processing, and Next Customer Calling, which occur in that time sequence.\nSales Assistant Notifying is an informatical and systemic process.\nNote Sending is an informatical and systemic process.\nLead Processing is an informatical and systemic process.\nNext Customer Calling is a physical and systemic process.\n```",
+   "opl": "SD\nManager is a physical and systemic object.\nSales Assistant is a physical and systemic object.\nLead is an informatical and systemic object.\nLead can be closed or open.\nState open is initial.\nNote is an informatical and systemic object.\nCustomer is a physical and environmental object.\nContact Person is a physical and environmental object.\nLead Checking is an informatical and systemic process.\nManager handles Lead Checking.\nLead Checking changes Lead from open to exactly one of closed or selected.\nTop Five Selecting is an informatical and systemic process.\nManager handles Top Five Selecting.\nTop Five Selecting requires at least five Selected Leads.\nSales Assistant Notifying is an informatical and systemic process.\nManager handles Sales Assistant Notifying.\nContact Person Call Placing is a physical and systemic process.\nSales Assistant handles Contact Person Call Placing.\nCustomer Calling is a physical and systemic process.\nSales Assistant handles Customer Calling.\nLead Processing is an informatical and systemic process.\nManager handles Lead Processing.\nNext Customer Calling is a physical and systemic process.\nSales Assistant handles Next Customer Calling.\nSD1\nContact Person Call Placing from SD zooms in SD1 into Sales Assistant Notifying, Customer Calling, Note Sending, Lead Processing, and Next Customer Calling, which occur in that time sequence.\nSales Assistant Notifying is an informatical and systemic process.\nNote Sending is an informatical and systemic process.\nLead Processing is an informatical and systemic process.\nNext Customer Calling is a physical and systemic process.",
+   "report": {
+    "sentences": 29,
+    "unreadable": 0,
+    "E": 8,
+    "W": 17,
+    "I": 3,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-14-068",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "SD contains 7 systemic processes (Contact Person Call Placing, Customer Calling, Lead Checking, Lead Processing, Next Customer Calling, Sales Assistant Notifying, Top Five Selecting); it must contain exactly one, the system function.",
+      "iso": "14.2.2.6.1.3",
+      "hint": "Keep the main function in SD and move the others into its refinement, or declare them environmental (\"<Process> is environmental.\")."
+     },
+     {
+      "code": "OPM-14-078",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "The OPL specification has no title (\"OPL specification of <System>\").",
+      "iso": "14.2.2.6.2",
+      "hint": "Start with \"OPL specification of <System>\" and end with \"End of OPL specification of <System>\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Manager is a physical and systemic object",
+      "message": "\"Manager is a physical and systemic object\" states the default affiliation of \"Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Sales Assistant is a physical and systemic object",
+      "message": "\"Sales Assistant is a physical and systemic object\" states the default affiliation of \"Sales Assistant\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Lead is an informatical and systemic object",
+      "message": "\"Lead is an informatical and systemic object\" states the default essence of \"Lead\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Lead is an informatical and systemic object",
+      "message": "\"Lead is an informatical and systemic object\" states the default affiliation of \"Lead\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 6,
+      "column": 1,
+      "sentence": "State open is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Lead Checking is an informatical and systemic process",
+      "message": "\"Lead Checking is an informatical and systemic process\" states the default essence of \"Lead Checking\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Lead Checking is an informatical and systemic process",
+      "message": "\"Lead Checking is an informatical and systemic process\" states the default affiliation of \"Lead Checking\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 12,
+      "column": 1,
+      "sentence": "Lead Checking changes Lead from open to exactly one of closed or selected",
+      "message": "State not possible: \"Lead Checking changes Lead from open to exactly one of closed or selected\" uses the state \"selected\", which is not a declared state of \"Lead\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"Lead can be ... or selected.\") or use one of the declared states of \"Lead\": closed, open."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 13,
+      "column": 1,
+      "sentence": "Top Five Selecting is an informatical and systemic process",
+      "message": "\"Top Five Selecting is an informatical and systemic process\" states the default essence of \"Top Five Selecting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 13,
+      "column": 1,
+      "sentence": "Top Five Selecting is an informatical and systemic process",
+      "message": "\"Top Five Selecting is an informatical and systemic process\" states the default affiliation of \"Top Five Selecting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 14,
+      "column": 1,
+      "sentence": "Manager handles Top Five Selecting",
+      "message": "\"Top Five Selecting\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Top Five Selecting\" creates, uses up or changes, e.g. \"Top Five Selecting yields <Object>.\""
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 16,
+      "column": 1,
+      "sentence": "Sales Assistant Notifying is an informatical and systemic process",
+      "message": "\"Sales Assistant Notifying is an informatical and systemic process\" states the default essence of \"Sales Assistant Notifying\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 16,
+      "column": 1,
+      "sentence": "Sales Assistant Notifying is an informatical and systemic process",
+      "message": "\"Sales Assistant Notifying is an informatical and systemic process\" states the default affiliation of \"Sales Assistant Notifying\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 17,
+      "column": 1,
+      "sentence": "Manager handles Sales Assistant Notifying",
+      "message": "\"Sales Assistant Notifying\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Sales Assistant Notifying\" creates, uses up or changes, e.g. \"Sales Assistant Notifying yields <Object>.\""
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 18,
+      "column": 1,
+      "sentence": "Contact Person Call Placing is a physical and systemic process",
+      "message": "\"Contact Person Call Placing is a physical and systemic process\" states the default affiliation of \"Contact Person Call Placing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-14-050",
+      "severity": "W",
+      "line": 19,
+      "column": 1,
+      "sentence": "Sales Assistant handles Contact Person Call Placing",
+      "message": "In SD \"Sales Assistant\" is linked to \"Contact Person Call Placing\" (\"Sales Assistant handles Contact Person Call Placing\"), but in SD1, where \"Contact Person Call Placing\" is in-zoomed, \"Sales Assistant\" is linked neither to its contour nor to a subprocess.",
+      "iso": "14.2.2.4.1",
+      "hint": "In SD1 attach \"Sales Assistant\" to the subprocess that uses it (or to \"Contact Person Call Placing\" itself, for an enabler or an effect)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 20,
+      "column": 1,
+      "sentence": "Customer Calling is a physical and systemic process",
+      "message": "\"Customer Calling is a physical and systemic process\" states the default affiliation of \"Customer Calling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 21,
+      "column": 1,
+      "sentence": "Sales Assistant handles Customer Calling",
+      "message": "\"Customer Calling\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Customer Calling\" creates, uses up or changes, e.g. \"Customer Calling yields <Object>.\""
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 22,
+      "column": 1,
+      "sentence": "Lead Processing is an informatical and systemic process",
+      "message": "\"Lead Processing is an informatical and systemic process\" states the default essence of \"Lead Processing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 22,
+      "column": 1,
+      "sentence": "Lead Processing is an informatical and systemic process",
+      "message": "\"Lead Processing is an informatical and systemic process\" states the default affiliation of \"Lead Processing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 23,
+      "column": 1,
+      "sentence": "Manager handles Lead Processing",
+      "message": "\"Lead Processing\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Lead Processing\" creates, uses up or changes, e.g. \"Lead Processing yields <Object>.\""
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 24,
+      "column": 1,
+      "sentence": "Next Customer Calling is a physical and systemic process",
+      "message": "\"Next Customer Calling is a physical and systemic process\" states the default affiliation of \"Next Customer Calling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 25,
+      "column": 1,
+      "sentence": "Sales Assistant handles Next Customer Calling",
+      "message": "\"Next Customer Calling\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Next Customer Calling\" creates, uses up or changes, e.g. \"Next Customer Calling yields <Object>.\""
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 27,
+      "column": 1,
+      "sentence": "Contact Person Call Placing from SD zooms in SD1 into Sales Assistant Notifying, Customer Calling, Note Sending, Lead Processing, and Next Customer Calling, which occur in that time sequence",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 29,
+      "column": 1,
+      "sentence": "Note Sending is an informatical and systemic process",
+      "message": "\"Note Sending\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Note Sending\" creates, uses up or changes, e.g. \"Note Sending yields <Object>.\""
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 10.3,
+   "usage": {
+    "input": 6185,
+    "output": 272,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "SD\nCustomer is a physical and environmental object.\nContact Person is a physical and environmental object.\nLead is an informatical and systemic object.\nLead can be closed or open.\nState open is initial.\nManager is a physical and systemic object.\nSales Assistant is a physical and systemic object.\nNote is an informatical and systemic object.\nCall Placing is a physical and systemic process.\nCustomer Calling from SD zooms in SD1 into Contact Person Notifying, Customer Call Placing, Interest Checking, Note Sending, Lead Processing, and Next Customer Call Placing, which occur in that time sequence.\nSD1\nContact Person Notifying is an informatical and systemic process.\nManager handles Contact Person Notifying.\nCustomer Call Placing is a physical and systemic process.\nSales Assistant handles Customer Call Placing.\nInterest Checking is an informatical and systemic process.\nSales Assistant handles Interest Checking.\nNote Sending is a physical and systemic process.\nSales Assistant handles Note Sending.\nNote Sending requires Contact Person.\nNote Sending yields Note.\nLead Processing is an informatical and systemic process.\nManager handles Lead Processing.\nLead Processing changes Lead from open to closed.\nNext Customer Call Placing is a physical and systemic process.\nSales Assistant handles Next Customer Call Placing.",
+   "opl": "SD\nCustomer is a physical and environmental object.\nContact Person is a physical and environmental object.\nLead is an informatical and systemic object.\nLead can be closed or open.\nState open is initial.\nManager is a physical and systemic object.\nSales Assistant is a physical and systemic object.\nNote is an informatical and systemic object.\nCall Placing is a physical and systemic process.\nCustomer Calling from SD zooms in SD1 into Contact Person Notifying, Customer Call Placing, Interest Checking, Note Sending, Lead Processing, and Next Customer Call Placing, which occur in that time sequence.\nSD1\nContact Person Notifying is an informatical and systemic process.\nManager handles Contact Person Notifying.\nCustomer Call Placing is a physical and systemic process.\nSales Assistant handles Customer Call Placing.\nInterest Checking is an informatical and systemic process.\nSales Assistant handles Interest Checking.\nNote Sending is a physical and systemic process.\nSales Assistant handles Note Sending.\nNote Sending requires Contact Person.\nNote Sending yields Note.\nLead Processing is an informatical and systemic process.\nManager handles Lead Processing.\nLead Processing changes Lead from open to closed.\nNext Customer Call Placing is a physical and systemic process.\nSales Assistant handles Next Customer Call Placing.",
+   "report": {
+    "sentences": 25,
+    "unreadable": 0,
+    "E": 6,
+    "W": 17,
+    "I": 3,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-14-068",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "SD contains 2 systemic processes (Call Placing, Customer Calling); it must contain exactly one, the system function.",
+      "iso": "14.2.2.6.1.3",
+      "hint": "Keep the main function in SD and move the others into its refinement, or declare them environmental (\"<Process> is environmental.\")."
+     },
+     {
+      "code": "OPM-14-078",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "The OPL specification has no title (\"OPL specification of <System>\").",
+      "iso": "14.2.2.6.2",
+      "hint": "Start with \"OPL specification of <System>\" and end with \"End of OPL specification of <System>\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Contact Person is a physical and environmental object",
+      "message": "\"Contact Person is a physical and environmental object\" states the default essence of \"Contact Person\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Lead is an informatical and systemic object",
+      "message": "\"Lead is an informatical and systemic object\" states the default affiliation of \"Lead\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 6,
+      "column": 1,
+      "sentence": "State open is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Manager is a physical and systemic object",
+      "message": "\"Manager is a physical and systemic object\" states the default essence of \"Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Manager is a physical and systemic object",
+      "message": "\"Manager is a physical and systemic object\" states the default affiliation of \"Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Sales Assistant is a physical and systemic object",
+      "message": "\"Sales Assistant is a physical and systemic object\" states the default essence of \"Sales Assistant\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Sales Assistant is a physical and systemic object",
+      "message": "\"Sales Assistant is a physical and systemic object\" states the default affiliation of \"Sales Assistant\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Note is an informatical and systemic object",
+      "message": "\"Note is an informatical and systemic object\" states the default affiliation of \"Note\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 10,
+      "column": 1,
+      "sentence": "Call Placing is a physical and systemic process",
+      "message": "\"Call Placing\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Call Placing\" creates, uses up or changes, e.g. \"Call Placing yields <Object>.\""
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 11,
+      "column": 1,
+      "sentence": "Customer Calling from SD zooms in SD1 into Contact Person Notifying, Customer Call Placing, Interest Checking, Note Sending, Lead Processing, and Next Customer Call Placing, which occur in that time sequence",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 13,
+      "column": 1,
+      "sentence": "Contact Person Notifying is an informatical and systemic process",
+      "message": "\"Contact Person Notifying is an informatical and systemic process\" states the default affiliation of \"Contact Person Notifying\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 14,
+      "column": 1,
+      "sentence": "Manager handles Contact Person Notifying",
+      "message": "\"Contact Person Notifying\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Contact Person Notifying\" creates, uses up or changes, e.g. \"Contact Person Notifying yields <Object>.\""
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 15,
+      "column": 1,
+      "sentence": "Customer Call Placing is a physical and systemic process",
+      "message": "\"Customer Call Placing is a physical and systemic process\" states the default essence of \"Customer Call Placing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 15,
+      "column": 1,
+      "sentence": "Customer Call Placing is a physical and systemic process",
+      "message": "\"Customer Call Placing is a physical and systemic process\" states the default affiliation of \"Customer Call Placing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 16,
+      "column": 1,
+      "sentence": "Sales Assistant handles Customer Call Placing",
+      "message": "\"Customer Call Placing\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Customer Call Placing\" creates, uses up or changes, e.g. \"Customer Call Placing yields <Object>.\""
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 17,
+      "column": 1,
+      "sentence": "Interest Checking is an informatical and systemic process",
+      "message": "\"Interest Checking is an informatical and systemic process\" states the default affiliation of \"Interest Checking\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 18,
+      "column": 1,
+      "sentence": "Sales Assistant handles Interest Checking",
+      "message": "\"Interest Checking\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Interest Checking\" creates, uses up or changes, e.g. \"Interest Checking yields <Object>.\""
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 19,
+      "column": 1,
+      "sentence": "Note Sending is a physical and systemic process",
+      "message": "\"Note Sending is a physical and systemic process\" states the default essence of \"Note Sending\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 19,
+      "column": 1,
+      "sentence": "Note Sending is a physical and systemic process",
+      "message": "\"Note Sending is a physical and systemic process\" states the default affiliation of \"Note Sending\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 23,
+      "column": 1,
+      "sentence": "Lead Processing is an informatical and systemic process",
+      "message": "\"Lead Processing is an informatical and systemic process\" states the default affiliation of \"Lead Processing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 26,
+      "column": 1,
+      "sentence": "Next Customer Call Placing is a physical and systemic process",
+      "message": "\"Next Customer Call Placing is a physical and systemic process\" states the default essence of \"Next Customer Call Placing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 26,
+      "column": 1,
+      "sentence": "Next Customer Call Placing is a physical and systemic process",
+      "message": "\"Next Customer Call Placing is a physical and systemic process\" states the default affiliation of \"Next Customer Call Placing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 27,
+      "column": 1,
+      "sentence": "Sales Assistant handles Next Customer Call Placing",
+      "message": "\"Next Customer Call Placing\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Next Customer Call Placing\" creates, uses up or changes, e.g. \"Next Customer Call Placing yields <Object>.\""
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "kind": "repair",
+   "seconds": 11.1,
+   "usage": {
+    "input": 5938,
+    "output": 308,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "SD\nCustomer is a physical and environmental object.\nLead is an informatical and systemic object.\nLead can be closed or open.\nState open is initial.\nManager is a physical and systemic object.\nSales Assistant is a physical and systemic object.\nNote is an informatical and systemic object.\nLead Checking is an informatical and systemic process.\nLead Checking from SD zooms in SD1 into Lead Checking, Lead Selecting, Telling, Customer Calling, Interest Notifying, Lead Processing, and Next Customer Calling, which occur in that time sequence.\nSD1\nLead Checking is an informatical and systemic process.\nManager handles Lead Checking.\nLead Checking affects Lead.\nLead Selecting is an informatical and systemic process.\nManager handles Lead Selecting.\nTelling is a physical and systemic process.\nManager handles Telling.\nSales Assistant handles Telling.\nCustomer Calling is a physical and systemic process.\nSales Assistant handles Customer Calling.\nInterest Notifying is an informatical and systemic process.\nInterest Notifying occurs if Customer is interested, otherwise Interest Notifying is skipped.\nInterest Notifying yields Note.\nNote Sending is a physical and systemic process.\nNote Sending affects Manager.\nLead Processing is an informatical and systemic process.\nManager handles Lead Processing.\nLead Processing changes Lead from open to exactly one of closed or any other state.\nNext Customer Calling is a physical and systemic process.\nSales Assistant handles Next Customer Calling.",
+   "opl": "SD\nCustomer is a physical and environmental object.\nLead is an informatical and systemic object.\nLead can be closed or open.\nState open is initial.\nManager is a physical and systemic object.\nSales Assistant is a physical and systemic object.\nNote is an informatical and systemic object.\nLead Checking is an informatical and systemic process.\nLead Checking from SD zooms in SD1 into Lead Checking, Lead Selecting, Telling, Customer Calling, Interest Notifying, Lead Processing, and Next Customer Calling, which occur in that time sequence.\nSD1\nLead Checking is an informatical and systemic process.\nManager handles Lead Checking.\nLead Checking affects Lead.\nLead Selecting is an informatical and systemic process.\nManager handles Lead Selecting.\nTelling is a physical and systemic process.\nManager handles Telling.\nSales Assistant handles Telling.\nCustomer Calling is a physical and systemic process.\nSales Assistant handles Customer Calling.\nInterest Notifying is an informatical and systemic process.\nInterest Notifying occurs if Customer is interested, otherwise Interest Notifying is skipped.\nInterest Notifying yields Note.\nNote Sending is a physical and systemic process.\nNote Sending affects Manager.\nLead Processing is an informatical and systemic process.\nManager handles Lead Processing.\nLead Processing changes Lead from open to exactly one of closed or any other state.\nNext Customer Calling is a physical and systemic process.\nSales Assistant handles Next Customer Calling.",
+   "report": {
+    "sentences": 29,
+    "unreadable": 0,
+    "E": 3,
+    "W": 20,
+    "I": 4,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-14-078",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "The OPL specification has no title (\"OPL specification of <System>\").",
+      "iso": "14.2.2.6.2",
+      "hint": "Start with \"OPL specification of <System>\" and end with \"End of OPL specification of <System>\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Customer is a physical and environmental object",
+      "message": "\"Customer is a physical and environmental object\" states the default essence of \"Customer\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Lead is an informatical and systemic object",
+      "message": "\"Lead is an informatical and systemic object\" states the default affiliation of \"Lead\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 5,
+      "column": 1,
+      "sentence": "State open is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Manager is a physical and systemic object",
+      "message": "\"Manager is a physical and systemic object\" states the default essence of \"Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Manager is a physical and systemic object",
+      "message": "\"Manager is a physical and systemic object\" states the default affiliation of \"Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Sales Assistant is a physical and systemic object",
+      "message": "\"Sales Assistant is a physical and systemic object\" states the default essence of \"Sales Assistant\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Sales Assistant is a physical and systemic object",
+      "message": "\"Sales Assistant is a physical and systemic object\" states the default affiliation of \"Sales Assistant\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Note is an informatical and systemic object",
+      "message": "\"Note is an informatical and systemic object\" states the default affiliation of \"Note\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Lead Checking is an informatical and systemic process",
+      "message": "\"Lead Checking is an informatical and systemic process\" states the default affiliation of \"Lead Checking\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 10,
+      "column": 1,
+      "sentence": "Lead Checking from SD zooms in SD1 into Lead Checking, Lead Selecting, Telling, Customer Calling, Interest Notifying, Lead Processing, and Next Customer Calling, which occur in that time sequence",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-14-020",
+      "severity": "E",
+      "line": 13,
+      "column": 1,
+      "sentence": "Manager handles Lead Checking",
+      "message": "Refinement cycle: \"Lead Checking\" is, through itself, its own refinee.",
+      "iso": "14.2.1.2",
+      "hint": "A refinement hierarchy is a tree; remove or reverse one of the links of the cycle."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 15,
+      "column": 1,
+      "sentence": "Lead Selecting is an informatical and systemic process",
+      "message": "\"Lead Selecting is an informatical and systemic process\" states the default affiliation of \"Lead Selecting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 17,
+      "column": 1,
+      "sentence": "Telling is a physical and systemic process",
+      "message": "\"Telling is a physical and systemic process\" states the default essence of \"Telling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 17,
+      "column": 1,
+      "sentence": "Telling is a physical and systemic process",
+      "message": "\"Telling is a physical and systemic process\" states the default affiliation of \"Telling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 19,
+      "column": 1,
+      "sentence": "Sales Assistant handles Telling",
+      "message": "Links with AND semantics in separate sentences: \"Sales Assistant handles Telling\" and the sentence on line 18 (\"Manager handles Telling\") both give agent (handles) links of \"Telling\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Manager and Sales Assistant handle Telling.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 20,
+      "column": 1,
+      "sentence": "Customer Calling is a physical and systemic process",
+      "message": "\"Customer Calling is a physical and systemic process\" states the default essence of \"Customer Calling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 20,
+      "column": 1,
+      "sentence": "Customer Calling is a physical and systemic process",
+      "message": "\"Customer Calling is a physical and systemic process\" states the default affiliation of \"Customer Calling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 22,
+      "column": 1,
+      "sentence": "Interest Notifying is an informatical and systemic process",
+      "message": "\"Interest Notifying is an informatical and systemic process\" states the default affiliation of \"Interest Notifying\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 23,
+      "column": 1,
+      "sentence": "Interest Notifying occurs if Customer is interested, otherwise Interest Notifying is skipped",
+      "message": "State not possible: \"Interest Notifying occurs if Customer is interested, otherwise Interest Notifying is skipped\" uses the state \"interested\", which is not a declared state of \"Customer\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"Customer can be ... or interested.\") or use one of the declared states of \"Customer\": none declared."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 25,
+      "column": 1,
+      "sentence": "Note Sending is a physical and systemic process",
+      "message": "\"Note Sending is a physical and systemic process\" states the default essence of \"Note Sending\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 25,
+      "column": 1,
+      "sentence": "Note Sending is a physical and systemic process",
+      "message": "\"Note Sending is a physical and systemic process\" states the default affiliation of \"Note Sending\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 27,
+      "column": 1,
+      "sentence": "Lead Processing is an informatical and systemic process",
+      "message": "\"Lead Processing is an informatical and systemic process\" states the default affiliation of \"Lead Processing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 29,
+      "column": 1,
+      "sentence": "Lead Processing changes Lead from open to exactly one of closed or any other state",
+      "message": "State not possible: \"Lead Processing changes Lead from open to exactly one of closed or any other state\" uses the state \"open to exactly one of closed or any other state\", which is not a declared state of \"Lead\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"Lead can be ... or open to exactly one of closed or any other state.\") or use one of the declared states of \"Lead\": closed, open."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 30,
+      "column": 1,
+      "sentence": "Next Customer Calling is a physical and systemic process",
+      "message": "\"Next Customer Calling is a physical and systemic process\" states the default essence of \"Next Customer Calling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 30,
+      "column": 1,
+      "sentence": "Next Customer Calling is a physical and systemic process",
+      "message": "\"Next Customer Calling is a physical and systemic process\" states the default affiliation of \"Next Customer Calling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "kind": "repair",
+   "seconds": 13.7,
+   "usage": {
+    "input": 5763,
+    "output": 394,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "SD\nCustomer is a physical and environmental object.\nLead is an informatical and systemic object.\nLead can be processed or open.\nState open is initial.\nManager is a physical and systemic object.\nSales Assistant is a physical and systemic object.\nNote is an informatical and systemic object.\nLead Handling is an informatical and systemic process.\nLead Checking is an informatical and systemic process.\nLead Selecting is an informatical and systemic process.\nInstruction Telling is an informatical and systemic process.\nCustomer Calling is a physical and systemic process.\nInterest Notifying is an informatical and systemic process.\nLead Processing is an informatical and systemic process.\nNext Customer Calling is a physical and systemic process.\nManager handles Lead Handling.\nSD1\nLead Handling from SD zooms in SD1 into Lead Checking, Lead Selecting, Instruction Telling, Customer Calling, Interest Notifying, Lead Processing, and Next Customer Calling, which occur in that time sequence.\nLead Checking is an informatical and systemic process.\nManager handles Lead Checking.\nLead Checking affects Lead.\nLead Selecting is an informatical and systemic process.\nManager handles Lead Selecting.\nInstruction Telling is an informatical and systemic process.\nManager handles Instruction Telling.\nSales Assistant handles Instruction Telling.\nCustomer Calling is a physical and systemic process.\nSales Assistant handles Customer Calling.\nInterest Notifying is an informatical and systemic process.\nSales Assistant handles Interest Notifying.\nInterest Notifying occurs if Customer is at state interested, otherwise Interest Notifying is skipped.\nInterest Notifying yields Note.\nLead Processing is an informatical and systemic process.\nManager handles Lead Processing.\nLead Processing changes Lead from open to processed.\nNext Customer Calling is a physical and systemic process.\nSales Assistant handles Next Customer Calling.\n\nCustomer can be interested or not interested.",
+   "opl": "SD\nCustomer is a physical and environmental object.\nLead is an informatical and systemic object.\nLead can be processed or open.\nState open is initial.\nManager is a physical and systemic object.\nSales Assistant is a physical and systemic object.\nNote is an informatical and systemic object.\nLead Handling is an informatical and systemic process.\nLead Checking is an informatical and systemic process.\nLead Selecting is an informatical and systemic process.\nInstruction Telling is an informatical and systemic process.\nCustomer Calling is a physical and systemic process.\nInterest Notifying is an informatical and systemic process.\nLead Processing is an informatical and systemic process.\nNext Customer Calling is a physical and systemic process.\nManager handles Lead Handling.\nSD1\nLead Handling from SD zooms in SD1 into Lead Checking, Lead Selecting, Instruction Telling, Customer Calling, Interest Notifying, Lead Processing, and Next Customer Calling, which occur in that time sequence.\nLead Checking is an informatical and systemic process.\nManager handles Lead Checking.\nLead Checking affects Lead.\nLead Selecting is an informatical and systemic process.\nManager handles Lead Selecting.\nInstruction Telling is an informatical and systemic process.\nManager handles Instruction Telling.\nSales Assistant handles Instruction Telling.\nCustomer Calling is a physical and systemic process.\nSales Assistant handles Customer Calling.\nInterest Notifying is an informatical and systemic process.\nSales Assistant handles Interest Notifying.\nInterest Notifying occurs if Customer is at state interested, otherwise Interest Notifying is skipped.\nInterest Notifying yields Note.\nLead Processing is an informatical and systemic process.\nManager handles Lead Processing.\nLead Processing changes Lead from open to processed.\nNext Customer Calling is a physical and systemic process.\nSales Assistant handles Next Customer Calling.\n\nCustomer can be interested or not interested.",
+   "report": {
+    "sentences": 37,
+    "unreadable": 0,
+    "E": 5,
+    "W": 21,
+    "I": 5,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-14-068",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "SD contains 8 systemic processes (Customer Calling, Instruction Telling, Interest Notifying, Lead Checking, Lead Handling, Lead Processing, Lead Selecting, Next Customer Calling); it must contain exactly one, the system function.",
+      "iso": "14.2.2.6.1.3",
+      "hint": "Keep the main function in SD and move the others into its refinement, or declare them environmental (\"<Process> is environmental.\")."
+     },
+     {
+      "code": "OPM-14-078",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "The OPL specification has no title (\"OPL specification of <System>\").",
+      "iso": "14.2.2.6.2",
+      "hint": "Start with \"OPL specification of <System>\" and end with \"End of OPL specification of <System>\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Lead is an informatical and systemic object",
+      "message": "\"Lead is an informatical and systemic object\" states the default essence of \"Lead\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Lead is an informatical and systemic object",
+      "message": "\"Lead is an informatical and systemic object\" states the default affiliation of \"Lead\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 5,
+      "column": 1,
+      "sentence": "State open is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Manager is a physical and systemic object",
+      "message": "\"Manager is a physical and systemic object\" states the default affiliation of \"Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Sales Assistant is a physical and systemic object",
+      "message": "\"Sales Assistant is a physical and systemic object\" states the default affiliation of \"Sales Assistant\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Note is an informatical and systemic object",
+      "message": "\"Note is an informatical and systemic object\" states the default essence of \"Note\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Note is an informatical and systemic object",
+      "message": "\"Note is an informatical and systemic object\" states the default affiliation of \"Note\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Lead Handling is an informatical and systemic process",
+      "message": "\"Lead Handling is an informatical and systemic process\" states the default essence of \"Lead Handling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Lead Handling is an informatical and systemic process",
+      "message": "\"Lead Handling is an informatical and systemic process\" states the default affiliation of \"Lead Handling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Lead Checking is an informatical and systemic process",
+      "message": "\"Lead Checking is an informatical and systemic process\" states the default essence of \"Lead Checking\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Lead Checking is an informatical and systemic process",
+      "message": "\"Lead Checking is an informatical and systemic process\" states the default affiliation of \"Lead Checking\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Lead Selecting is an informatical and systemic process",
+      "message": "\"Lead Selecting is an informatical and systemic process\" states the default essence of \"Lead Selecting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Lead Selecting is an informatical and systemic process",
+      "message": "\"Lead Selecting is an informatical and systemic process\" states the default affiliation of \"Lead Selecting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 12,
+      "column": 1,
+      "sentence": "Instruction Telling is an informatical and systemic process",
+      "message": "\"Instruction Telling is an informatical and systemic process\" states the default essence of \"Instruction Telling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 12,
+      "column": 1,
+      "sentence": "Instruction Telling is an informatical and systemic process",
+      "message": "\"Instruction Telling is an informatical and systemic process\" states the default affiliation of \"Instruction Telling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 13,
+      "column": 1,
+      "sentence": "Customer Calling is a physical and systemic process",
+      "message": "\"Customer Calling is a physical and systemic process\" states the default affiliation of \"Customer Calling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 14,
+      "column": 1,
+      "sentence": "Interest Notifying is an informatical and systemic process",
+      "message": "\"Interest Notifying is an informatical and systemic process\" states the default essence of \"Interest Notifying\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 14,
+      "column": 1,
+      "sentence": "Interest Notifying is an informatical and systemic process",
+      "message": "\"Interest Notifying is an informatical and systemic process\" states the default affiliation of \"Interest Notifying\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 15,
+      "column": 1,
+      "sentence": "Lead Processing is an informatical and systemic process",
+      "message": "\"Lead Processing is an informatical and systemic process\" states the default essence of \"Lead Processing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 15,
+      "column": 1,
+      "sentence": "Lead Processing is an informatical and systemic process",
+      "message": "\"Lead Processing is an informatical and systemic process\" states the default affiliation of \"Lead Processing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 16,
+      "column": 1,
+      "sentence": "Next Customer Calling is a physical and systemic process",
+      "message": "\"Next Customer Calling is a physical and systemic process\" states the default affiliation of \"Next Customer Calling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 19,
+      "column": 1,
+      "sentence": "Lead Handling from SD zooms in SD1 into Lead Checking, Lead Selecting, Instruction Telling, Customer Calling, Interest Notifying, Lead Processing, and Next Customer Calling, which occur in that time sequence",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 24,
+      "column": 1,
+      "sentence": "Manager handles Lead Selecting",
+      "message": "\"Lead Selecting\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Lead Selecting\" creates, uses up or changes, e.g. \"Lead Selecting yields <Object>.\""
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 26,
+      "column": 1,
+      "sentence": "Manager handles Instruction Telling",
+      "message": "\"Instruction Telling\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Instruction Telling\" creates, uses up or changes, e.g. \"Instruction Telling yields <Object>.\""
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 27,
+      "column": 1,
+      "sentence": "Sales Assistant handles Instruction Telling",
+      "message": "Links with AND semantics in separate sentences: \"Sales Assistant handles Instruction Telling\" and the sentence on line 26 (\"Manager handles Instruction Telling\") both give agent (handles) links of \"Instruction Telling\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Manager and Sales Assistant handle Instruction Telling.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 29,
+      "column": 1,
+      "sentence": "Sales Assistant handles Customer Calling",
+      "message": "\"Customer Calling\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Customer Calling\" creates, uses up or changes, e.g. \"Customer Calling yields <Object>.\""
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 32,
+      "column": 1,
+      "sentence": "Interest Notifying occurs if Customer is at state interested, otherwise Interest Notifying is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 38,
+      "column": 1,
+      "sentence": "Sales Assistant handles Next Customer Calling",
+      "message": "\"Next Customer Calling\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Next Customer Calling\" creates, uses up or changes, e.g. \"Next Customer Calling yields <Object>.\""
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "kind": "repair",
+   "seconds": 12.1,
+   "usage": {
+    "input": 5977,
+    "output": 342,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "SD\nCustomer is a physical and environmental object.\nLead is an informatical and systemic object.\nLead can be processed or open.\nState open is initial.\nManager is a physical and systemic object.\nSales Assistant is a physical and systemic object.\nNote is an informatical and systemic object.\nSelected Lead Set is an informatical and systemic object.\nLead Handling is an informatical and systemic process.\nManager handles Lead Handling.\nSD1\nLead Handling from SD zooms in SD1 into Lead Checking, Lead Selecting, Instruction Telling, Customer Calling, Interest Notifying, Lead Processing, and Next Customer Calling, which occur in that time sequence.\nLead Checking is an informatical and systemic process.\nManager handles Lead Checking.\nLead Checking affects Lead.\nLead Selecting is an informatical and systemic process.\nManager handles Lead Selecting.\nLead Selecting yields Selected Lead Set.\nInstruction Telling is an informatical and systemic process.\nManager handles Instruction Telling.\nSales Assistant handles Instruction Telling.\nCustomer Calling is a physical and systemic process.\nSales Assistant handles Customer Calling.\nCustomer Calling affects Customer.\nInterest Notifying is an informatical and systemic process.\nSales Assistant handles Interest Notifying.\nInterest Notifying occurs if Customer is at state interested, otherwise Interest Notifying is skipped.\nInterest Notifying yields Note.\nLead Processing is an informatical and systemic process.\nManager handles Lead Processing.\nLead Processing changes Lead from open to processed.\nNext Customer Calling is a physical and systemic process.\nSales Assistant handles Next Customer Calling.\nCustomer can be interested or not interested.",
+   "opl": "SD\nCustomer is a physical and environmental object.\nLead is an informatical and systemic object.\nLead can be processed or open.\nState open is initial.\nManager is a physical and systemic object.\nSales Assistant is a physical and systemic object.\nNote is an informatical and systemic object.\nSelected Lead Set is an informatical and systemic object.\nLead Handling is an informatical and systemic process.\nManager handles Lead Handling.\nSD1\nLead Handling from SD zooms in SD1 into Lead Checking, Lead Selecting, Instruction Telling, Customer Calling, Interest Notifying, Lead Processing, and Next Customer Calling, which occur in that time sequence.\nLead Checking is an informatical and systemic process.\nManager handles Lead Checking.\nLead Checking affects Lead.\nLead Selecting is an informatical and systemic process.\nManager handles Lead Selecting.\nLead Selecting yields Selected Lead Set.\nInstruction Telling is an informatical and systemic process.\nManager handles Instruction Telling.\nSales Assistant handles Instruction Telling.\nCustomer Calling is a physical and systemic process.\nSales Assistant handles Customer Calling.\nCustomer Calling affects Customer.\nInterest Notifying is an informatical and systemic process.\nSales Assistant handles Interest Notifying.\nInterest Notifying occurs if Customer is at state interested, otherwise Interest Notifying is skipped.\nInterest Notifying yields Note.\nLead Processing is an informatical and systemic process.\nManager handles Lead Processing.\nLead Processing changes Lead from open to processed.\nNext Customer Calling is a physical and systemic process.\nSales Assistant handles Next Customer Calling.\nCustomer can be interested or not interested.",
+   "report": {
+    "sentences": 33,
+    "unreadable": 0,
+    "E": 2,
+    "W": 23,
+    "I": 5,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-14-078",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "The OPL specification has no title (\"OPL specification of <System>\").",
+      "iso": "14.2.2.6.2",
+      "hint": "Start with \"OPL specification of <System>\" and end with \"End of OPL specification of <System>\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Lead is an informatical and systemic object",
+      "message": "\"Lead is an informatical and systemic object\" states the default essence of \"Lead\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Lead is an informatical and systemic object",
+      "message": "\"Lead is an informatical and systemic object\" states the default affiliation of \"Lead\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 5,
+      "column": 1,
+      "sentence": "State open is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Manager is a physical and systemic object",
+      "message": "\"Manager is a physical and systemic object\" states the default affiliation of \"Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Sales Assistant is a physical and systemic object",
+      "message": "\"Sales Assistant is a physical and systemic object\" states the default affiliation of \"Sales Assistant\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Note is an informatical and systemic object",
+      "message": "\"Note is an informatical and systemic object\" states the default essence of \"Note\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Note is an informatical and systemic object",
+      "message": "\"Note is an informatical and systemic object\" states the default affiliation of \"Note\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Selected Lead Set is an informatical and systemic object",
+      "message": "\"Selected Lead Set is an informatical and systemic object\" states the default essence of \"Selected Lead Set\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Selected Lead Set is an informatical and systemic object",
+      "message": "\"Selected Lead Set is an informatical and systemic object\" states the default affiliation of \"Selected Lead Set\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Lead Handling is an informatical and systemic process",
+      "message": "\"Lead Handling is an informatical and systemic process\" states the default essence of \"Lead Handling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Lead Handling is an informatical and systemic process",
+      "message": "\"Lead Handling is an informatical and systemic process\" states the default affiliation of \"Lead Handling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 13,
+      "column": 1,
+      "sentence": "Lead Handling from SD zooms in SD1 into Lead Checking, Lead Selecting, Instruction Telling, Customer Calling, Interest Notifying, Lead Processing, and Next Customer Calling, which occur in that time sequence",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 14,
+      "column": 1,
+      "sentence": "Lead Checking is an informatical and systemic process",
+      "message": "\"Lead Checking is an informatical and systemic process\" states the default essence of \"Lead Checking\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 14,
+      "column": 1,
+      "sentence": "Lead Checking is an informatical and systemic process",
+      "message": "\"Lead Checking is an informatical and systemic process\" states the default affiliation of \"Lead Checking\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 17,
+      "column": 1,
+      "sentence": "Lead Selecting is an informatical and systemic process",
+      "message": "\"Lead Selecting is an informatical and systemic process\" states the default essence of \"Lead Selecting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 17,
+      "column": 1,
+      "sentence": "Lead Selecting is an informatical and systemic process",
+      "message": "\"Lead Selecting is an informatical and systemic process\" states the default affiliation of \"Lead Selecting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 20,
+      "column": 1,
+      "sentence": "Instruction Telling is an informatical and systemic process",
+      "message": "\"Instruction Telling is an informatical and systemic process\" states the default essence of \"Instruction Telling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 20,
+      "column": 1,
+      "sentence": "Instruction Telling is an informatical and systemic process",
+      "message": "\"Instruction Telling is an informatical and systemic process\" states the default affiliation of \"Instruction Telling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 21,
+      "column": 1,
+      "sentence": "Manager handles Instruction Telling",
+      "message": "\"Instruction Telling\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Instruction Telling\" creates, uses up or changes, e.g. \"Instruction Telling yields <Object>.\""
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 22,
+      "column": 1,
+      "sentence": "Sales Assistant handles Instruction Telling",
+      "message": "Links with AND semantics in separate sentences: \"Sales Assistant handles Instruction Telling\" and the sentence on line 21 (\"Manager handles Instruction Telling\") both give agent (handles) links of \"Instruction Telling\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Manager and Sales Assistant handle Instruction Telling.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 23,
+      "column": 1,
+      "sentence": "Customer Calling is a physical and systemic process",
+      "message": "\"Customer Calling is a physical and systemic process\" states the default affiliation of \"Customer Calling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 26,
+      "column": 1,
+      "sentence": "Interest Notifying is an informatical and systemic process",
+      "message": "\"Interest Notifying is an informatical and systemic process\" states the default essence of \"Interest Notifying\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 26,
+      "column": 1,
+      "sentence": "Interest Notifying is an informatical and systemic process",
+      "message": "\"Interest Notifying is an informatical and systemic process\" states the default affiliation of \"Interest Notifying\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 28,
+      "column": 1,
+      "sentence": "Interest Notifying occurs if Customer is at state interested, otherwise Interest Notifying is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 30,
+      "column": 1,
+      "sentence": "Lead Processing is an informatical and systemic process",
+      "message": "\"Lead Processing is an informatical and systemic process\" states the default essence of \"Lead Processing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 30,
+      "column": 1,
+      "sentence": "Lead Processing is an informatical and systemic process",
+      "message": "\"Lead Processing is an informatical and systemic process\" states the default affiliation of \"Lead Processing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 33,
+      "column": 1,
+      "sentence": "Next Customer Calling is a physical and systemic process",
+      "message": "\"Next Customer Calling is a physical and systemic process\" states the default affiliation of \"Next Customer Calling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 34,
+      "column": 1,
+      "sentence": "Sales Assistant handles Next Customer Calling",
+      "message": "\"Next Customer Calling\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Next Customer Calling\" creates, uses up or changes, e.g. \"Next Customer Calling yields <Object>.\""
+     }
+    ]
+   }
+  }
+ ],
+ "model_file": {
+  "publisher": "unsloth",
+  "key": "qwen4-35b-a3b",
+  "format": "gguf",
+  "quantization": "Q4_K_M",
+  "size_bytes": 35184587040
+ },
+ "finished": "2026-12-13T23:15:33",
+ "calls_to_pass": null
+}

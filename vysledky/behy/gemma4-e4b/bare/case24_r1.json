@@ -1,0 +1,2031 @@
+{
+ "model": "gemma4-e4b",
+ "model_id": "google/gemma-4-e4b",
+ "provider": "local",
+ "settings": {},
+ "quant": "Q4_K_M",
+ "style": "bare",
+ "document": "case24",
+ "repetition": 1,
+ "prompt_sha256": "6a7049478ea32c0d",
+ "validator": "2.0",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "pc1",
+ "started": "2026-12-08T01:35:44",
+ "status": "failed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 10.3,
+   "usage": {
+    "input": 231,
+    "output": 383,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "```opl\nobject GoodsShipment {\n    state NotDetermined;\n    state RequiresSpecialShippingOffers;\n    state SelectsLogisticsProvider;\n    state WritesLabelAndArrangesInsurance;\n    state AwaitsPickupPreparation;\n}\n\nprocess ClarifyShipper {\n    input: GoodsShipment.NotDetermined;\n    output: GoodsShipment.RequiresSpecialShippingOffers or GoodsShipment.WritesLabelAndArrangesInsurance;\n    action: secretary clarifies who will do the shipping;\n}\n\nprocess HandleLargeAmounts {\n    input: GoodsShipment.RequiresSpecialShippingOffers;\n    output: GoodsShipment.SelectsLogisticsProvider;\n    action: secretary invites three logistic companies to make offers;\n    choice: select one of them;\n}\n\nprocess HandleSmallAmounts {\n    input: GoodsShipment.NotDetermined;\n    output: GoodsShipment.WritesLabelAndArrangesInsurance;\n    action: normal post shipment is used;\n}\n\nprocess WriteLabelAndArrangeInsurance {\n    input: GoodsShipment.RequiresSpecialShippingOffers;\n    action: secretary writes a package label;\n    optionally: logistics department head takes parcel insurance if necessary;\n    transition to state AwaitsPickupPreparation;\n}\n\nprocess PackageGoods {\n    input: goods are ready for pickup;\n    action: warehousemen package the goods in the meantime;\n    trigger_on_completion: transition GoodsShipment from NotDetermined or RequiresSpecialShippingOffers or WritesLabelAndArrangesInsurance to AwaitsPickupPreparation;\n}\n\nprocess PrepareForPickup {\n    input: all steps complete and ready for pickup;\n    output: ReadyForPickup;\n    action: packaged goods are prepared for being picked up by the logistic company;\n}\n```",
+   "opl": "object GoodsShipment {\n    state NotDetermined;\n    state RequiresSpecialShippingOffers;\n    state SelectsLogisticsProvider;\n    state WritesLabelAndArrangesInsurance;\n    state AwaitsPickupPreparation;\n}\n\nprocess ClarifyShipper {\n    input: GoodsShipment.NotDetermined;\n    output: GoodsShipment.RequiresSpecialShippingOffers or GoodsShipment.WritesLabelAndArrangesInsurance;\n    action: secretary clarifies who will do the shipping;\n}\n\nprocess HandleLargeAmounts {\n    input: GoodsShipment.RequiresSpecialShippingOffers;\n    output: GoodsShipment.SelectsLogisticsProvider;\n    action: secretary invites three logistic companies to make offers;\n    choice: select one of them;\n}\n\nprocess HandleSmallAmounts {\n    input: GoodsShipment.NotDetermined;\n    output: GoodsShipment.WritesLabelAndArrangesInsurance;\n    action: normal post shipment is used;\n}\n\nprocess WriteLabelAndArrangeInsurance {\n    input: GoodsShipment.RequiresSpecialShippingOffers;\n    action: secretary writes a package label;\n    optionally: logistics department head takes parcel insurance if necessary;\n    transition to state AwaitsPickupPreparation;\n}\n\nprocess PackageGoods {\n    input: goods are ready for pickup;\n    action: warehousemen package the goods in the meantime;\n    trigger_on_completion: transition GoodsShipment from NotDetermined or RequiresSpecialShippingOffers or WritesLabelAndArrangesInsurance to AwaitsPickupPreparation;\n}\n\nprocess PrepareForPickup {\n    input: all steps complete and ready for pickup;\n    output: ReadyForPickup;\n    action: packaged goods are prepared for being picked up by the logistic company;\n}",
+   "report": {
+    "sentences": 39,
+    "unreadable": 39,
+    "E": 39,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 22,
+      "sentence": "object GoodsShipment {",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 24,
+      "sentence": "state NotDetermined;",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 40,
+      "sentence": "state RequiresSpecialShippingOffers;",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 35,
+      "sentence": "state SelectsLogisticsProvider;",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 42,
+      "sentence": "state WritesLabelAndArrangesInsurance;",
+      "message": "Not a valid OPL sentence: reading stopped at column 42, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 34,
+      "sentence": "state AwaitsPickupPreparation;",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 24,
+      "sentence": "process ClarifyShipper {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 10,
+      "sentence": "input: GoodsShipment.NotDetermined;",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \": GoodsShipment.NotDeterm\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 11,
+      "sentence": "output: GoodsShipment.RequiresSpecialShippingOffers or GoodsShipment.WritesLabelAndArrangesInsurance;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": GoodsShipment.RequiresS\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 11,
+      "sentence": "action: secretary clarifies who will do the shipping;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": secretary clarifies who\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 28,
+      "sentence": "process HandleLargeAmounts {",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 10,
+      "sentence": "input: GoodsShipment.RequiresSpecialShippingOffers;",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \": GoodsShipment.RequiresS\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 11,
+      "sentence": "output: GoodsShipment.SelectsLogisticsProvider;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": GoodsShipment.SelectsLo\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 11,
+      "sentence": "action: secretary invites three logistic companies to make offers;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": secretary invites three\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 11,
+      "sentence": "choice: select one of them;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": select one of them;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 28,
+      "sentence": "process HandleSmallAmounts {",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 10,
+      "sentence": "input: GoodsShipment.NotDetermined;",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \": GoodsShipment.NotDeterm\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 11,
+      "sentence": "output: GoodsShipment.WritesLabelAndArrangesInsurance;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": GoodsShipment.WritesLab\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 11,
+      "sentence": "action: normal post shipment is used;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": normal post shipment is\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 39,
+      "sentence": "process WriteLabelAndArrangeInsurance {",
+      "message": "Not a valid OPL sentence: reading stopped at column 39, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 10,
+      "sentence": "input: GoodsShipment.RequiresSpecialShippingOffers;",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \": GoodsShipment.RequiresS\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 11,
+      "sentence": "action: secretary writes a package label;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": secretary writes a pack\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 15,
+      "sentence": "optionally: logistics department head takes parcel insurance if necessary;",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": logistics department he\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 48,
+      "sentence": "transition to state AwaitsPickupPreparation;",
+      "message": "Not a valid OPL sentence: reading stopped at column 48, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 22,
+      "sentence": "process PackageGoods {",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 10,
+      "sentence": "input: goods are ready for pickup;",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \": goods are ready for pic\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 11,
+      "sentence": "action: warehousemen package the goods in the meantime;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": warehousemen package th\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 26,
+      "sentence": "trigger_on_completion: transition GoodsShipment from NotDetermined or RequiresSpecialShippingOffers or WritesLabelAndArrangesInsurance to AwaitsPickupPreparation;",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \": transition GoodsShipmen\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 26,
+      "sentence": "process PrepareForPickup {",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 10,
+      "sentence": "input: all steps complete and ready for pickup;",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \": all steps complete and \"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 11,
+      "sentence": "output: ReadyForPickup;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": ReadyForPickup;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 11,
+      "sentence": "action: packaged goods are prepared for being picked up by the logistic company;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": packaged goods are prep\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 15.0,
+   "usage": {
+    "input": 3005,
+    "output": 385,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nobject GoodsShipment {\n    state NotDetermined;\n    state RequiresSpecialShippingOffers;\n    state SelectsLogisticsProvider;\n    state WritesLabelAndArrangesInsurance;\n    state AwaitsPickupPreparation;\n}\n\nprocess ClarifyShipper {\n    input: GoodsShipment.NotDetermined;\n    output: GoodsShipment.RequiresSpecialShippingOffers | GoodsShipment.WritesLabelAndArrangesInsurance;\n    action: secretary clarifies who will do the shipping;\n}\n\nprocess HandleLargeAmounts {\n    input: GoodsShipment.RequiresSpecialShippingOffers;\n    output: GoodsShipment.SelectsLogisticsProvider;\n    action: secretary invites three logistic companies to make offers;\n    choice: select one of them;\n}\n\nprocess HandleSmallAmounts {\n    input: GoodsShipment.NotDetermined;\n    output: GoodsShipment.WritesLabelAndArrangesInsurance;\n    action: normal post shipment is used;\n}\n\nprocess WriteLabelAndArrangeInsurance {\n    input: GoodsShipment.RequiresSpecialShippingOffers;\n    action: secretary writes a package label;\n    optionally: logistics department head takes parcel insurance if necessary;\n    transition to state AwaitsPickupPreparation;\n}\n\nprocess PackageGoods {\n    input: goods are ready for pickup;\n    action: warehousemen package the goods in the meantime;\n    trigger_on_completion: GoodsShipment from NotDetermined | RequiresSpecialShippingOffers | WritesLabelAndArrangesInsurance to AwaitsPickupPreparation;\n}\n\nprocess PrepareForPickup {\n    input: all steps complete and ready for pickup;\n    output: ReadyForPickup;\n    action: packaged goods are prepared for being picked up by the logistic company;\n}\n</opl>",
+   "opl": "<opl>\nobject GoodsShipment {\n    state NotDetermined;\n    state RequiresSpecialShippingOffers;\n    state SelectsLogisticsProvider;\n    state WritesLabelAndArrangesInsurance;\n    state AwaitsPickupPreparation;\n}\n\nprocess ClarifyShipper {\n    input: GoodsShipment.NotDetermined;\n    output: GoodsShipment.RequiresSpecialShippingOffers | GoodsShipment.WritesLabelAndArrangesInsurance;\n    action: secretary clarifies who will do the shipping;\n}\n\nprocess HandleLargeAmounts {\n    input: GoodsShipment.RequiresSpecialShippingOffers;\n    output: GoodsShipment.SelectsLogisticsProvider;\n    action: secretary invites three logistic companies to make offers;\n    choice: select one of them;\n}\n\nprocess HandleSmallAmounts {\n    input: GoodsShipment.NotDetermined;\n    output: GoodsShipment.WritesLabelAndArrangesInsurance;\n    action: normal post shipment is used;\n}\n\nprocess WriteLabelAndArrangeInsurance {\n    input: GoodsShipment.RequiresSpecialShippingOffers;\n    action: secretary writes a package label;\n    optionally: logistics department head takes parcel insurance if necessary;\n    transition to state AwaitsPickupPreparation;\n}\n\nprocess PackageGoods {\n    input: goods are ready for pickup;\n    action: warehousemen package the goods in the meantime;\n    trigger_on_completion: GoodsShipment from NotDetermined | RequiresSpecialShippingOffers | WritesLabelAndArrangesInsurance to AwaitsPickupPreparation;\n}\n\nprocess PrepareForPickup {\n    input: all steps complete and ready for pickup;\n    output: ReadyForPickup;\n    action: packaged goods are prepared for being picked up by the logistic company;\n}\n</opl>",
+   "report": {
+    "sentences": 41,
+    "unreadable": 41,
+    "E": 41,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 22,
+      "sentence": "object GoodsShipment {",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 24,
+      "sentence": "state NotDetermined;",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 40,
+      "sentence": "state RequiresSpecialShippingOffers;",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 35,
+      "sentence": "state SelectsLogisticsProvider;",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 42,
+      "sentence": "state WritesLabelAndArrangesInsurance;",
+      "message": "Not a valid OPL sentence: reading stopped at column 42, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 34,
+      "sentence": "state AwaitsPickupPreparation;",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 24,
+      "sentence": "process ClarifyShipper {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 10,
+      "sentence": "input: GoodsShipment.NotDetermined;",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \": GoodsShipment.NotDeterm\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 11,
+      "sentence": "output: GoodsShipment.RequiresSpecialShippingOffers | GoodsShipment.WritesLabelAndArrangesInsurance;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": GoodsShipment.RequiresS\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 11,
+      "sentence": "action: secretary clarifies who will do the shipping;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": secretary clarifies who\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 28,
+      "sentence": "process HandleLargeAmounts {",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 10,
+      "sentence": "input: GoodsShipment.RequiresSpecialShippingOffers;",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \": GoodsShipment.RequiresS\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 11,
+      "sentence": "output: GoodsShipment.SelectsLogisticsProvider;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": GoodsShipment.SelectsLo\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 11,
+      "sentence": "action: secretary invites three logistic companies to make offers;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": secretary invites three\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 11,
+      "sentence": "choice: select one of them;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": select one of them;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 28,
+      "sentence": "process HandleSmallAmounts {",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 10,
+      "sentence": "input: GoodsShipment.NotDetermined;",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \": GoodsShipment.NotDeterm\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 11,
+      "sentence": "output: GoodsShipment.WritesLabelAndArrangesInsurance;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": GoodsShipment.WritesLab\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 11,
+      "sentence": "action: normal post shipment is used;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": normal post shipment is\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 39,
+      "sentence": "process WriteLabelAndArrangeInsurance {",
+      "message": "Not a valid OPL sentence: reading stopped at column 39, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 10,
+      "sentence": "input: GoodsShipment.RequiresSpecialShippingOffers;",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \": GoodsShipment.RequiresS\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 11,
+      "sentence": "action: secretary writes a package label;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": secretary writes a pack\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 15,
+      "sentence": "optionally: logistics department head takes parcel insurance if necessary;",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": logistics department he\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 48,
+      "sentence": "transition to state AwaitsPickupPreparation;",
+      "message": "Not a valid OPL sentence: reading stopped at column 48, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 22,
+      "sentence": "process PackageGoods {",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 10,
+      "sentence": "input: goods are ready for pickup;",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \": goods are ready for pic\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 11,
+      "sentence": "action: warehousemen package the goods in the meantime;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": warehousemen package th\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 26,
+      "sentence": "trigger_on_completion: GoodsShipment from NotDetermined | RequiresSpecialShippingOffers | WritesLabelAndArrangesInsurance to AwaitsPickupPreparation;",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \": GoodsShipment from NotD\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 26,
+      "sentence": "process PrepareForPickup {",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 10,
+      "sentence": "input: all steps complete and ready for pickup;",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \": all steps complete and \"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 11,
+      "sentence": "output: ReadyForPickup;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": ReadyForPickup;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 11,
+      "sentence": "action: packaged goods are prepared for being picked up by the logistic company;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": packaged goods are prep\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "kind": "repair",
+   "seconds": 14.1,
+   "usage": {
+    "input": 3141,
+    "output": 326,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "process ClarifyShipper {\n    input: GoodsShipment.NotDetermined;\n    output: GoodsShipment.RequiresSpecialShippingOffers | GoodsShipment.WritesLabelAndArrangesInsurance;\n    action: secretary clarifies who will do the shipping;\n}\n\nprocess HandleLargeAmounts {\n    input: GoodsShipment.RequiresSpecialShippingOffers;\n    output: GoodsShipment.SelectsLogisticsProvider;\n    action: secretary invites three logistic companies to make offers;\n    choice: select one of them;\n}\n\nprocess HandleSmallAmounts {\n    input: GoodsShipment.NotDetermined;\n    output: GoodsShipment.WritesLabelAndArrangesInsurance;\n    action: normal post shipment is used;\n}\n\nprocess WriteLabelAndArrangeInsurance {\n    input: GoodsShipment.RequiresSpecialShippingOffers;\n    action: secretary writes a package label;\n    optionally: logistics department head takes parcel insurance if necessary;\n    transition to state AwaitsPickupPreparation;\n}\n\nprocess PackageGoods {\n    input: goods are ready for pickup;\n    action: warehousemen package the goods in the meantime;\n    trigger_on_completion: GoodsShipment from NotDetermined | RequiresSpecialShippingOffers | WritesLabelAndArrangesInsurance to AwaitsPickupPreparation;\n}\n\nprocess PrepareForPickup {\n    input: all steps complete and ready for pickup;\n    output: ReadyForPickup;\n    action: packaged goods are prepared for being picked up by the logistic company;\n}",
+   "opl": "process ClarifyShipper {\n    input: GoodsShipment.NotDetermined;\n    output: GoodsShipment.RequiresSpecialShippingOffers | GoodsShipment.WritesLabelAndArrangesInsurance;\n    action: secretary clarifies who will do the shipping;\n}\n\nprocess HandleLargeAmounts {\n    input: GoodsShipment.RequiresSpecialShippingOffers;\n    output: GoodsShipment.SelectsLogisticsProvider;\n    action: secretary invites three logistic companies to make offers;\n    choice: select one of them;\n}\n\nprocess HandleSmallAmounts {\n    input: GoodsShipment.NotDetermined;\n    output: GoodsShipment.WritesLabelAndArrangesInsurance;\n    action: normal post shipment is used;\n}\n\nprocess WriteLabelAndArrangeInsurance {\n    input: GoodsShipment.RequiresSpecialShippingOffers;\n    action: secretary writes a package label;\n    optionally: logistics department head takes parcel insurance if necessary;\n    transition to state AwaitsPickupPreparation;\n}\n\nprocess PackageGoods {\n    input: goods are ready for pickup;\n    action: warehousemen package the goods in the meantime;\n    trigger_on_completion: GoodsShipment from NotDetermined | RequiresSpecialShippingOffers | WritesLabelAndArrangesInsurance to AwaitsPickupPreparation;\n}\n\nprocess PrepareForPickup {\n    input: all steps complete and ready for pickup;\n    output: ReadyForPickup;\n    action: packaged goods are prepared for being picked up by the logistic company;\n}",
+   "report": {
+    "sentences": 32,
+    "unreadable": 32,
+    "E": 32,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 24,
+      "sentence": "process ClarifyShipper {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 10,
+      "sentence": "input: GoodsShipment.NotDetermined;",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \": GoodsShipment.NotDeterm\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 11,
+      "sentence": "output: GoodsShipment.RequiresSpecialShippingOffers | GoodsShipment.WritesLabelAndArrangesInsurance;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": GoodsShipment.RequiresS\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 11,
+      "sentence": "action: secretary clarifies who will do the shipping;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": secretary clarifies who\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 28,
+      "sentence": "process HandleLargeAmounts {",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 10,
+      "sentence": "input: GoodsShipment.RequiresSpecialShippingOffers;",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \": GoodsShipment.RequiresS\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 11,
+      "sentence": "output: GoodsShipment.SelectsLogisticsProvider;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": GoodsShipment.SelectsLo\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 11,
+      "sentence": "action: secretary invites three logistic companies to make offers;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": secretary invites three\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 11,
+      "sentence": "choice: select one of them;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": select one of them;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 28,
+      "sentence": "process HandleSmallAmounts {",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 10,
+      "sentence": "input: GoodsShipment.NotDetermined;",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \": GoodsShipment.NotDeterm\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 11,
+      "sentence": "output: GoodsShipment.WritesLabelAndArrangesInsurance;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": GoodsShipment.WritesLab\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 11,
+      "sentence": "action: normal post shipment is used;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": normal post shipment is\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 39,
+      "sentence": "process WriteLabelAndArrangeInsurance {",
+      "message": "Not a valid OPL sentence: reading stopped at column 39, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 10,
+      "sentence": "input: GoodsShipment.RequiresSpecialShippingOffers;",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \": GoodsShipment.RequiresS\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 11,
+      "sentence": "action: secretary writes a package label;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": secretary writes a pack\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 15,
+      "sentence": "optionally: logistics department head takes parcel insurance if necessary;",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": logistics department he\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 48,
+      "sentence": "transition to state AwaitsPickupPreparation;",
+      "message": "Not a valid OPL sentence: reading stopped at column 48, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 22,
+      "sentence": "process PackageGoods {",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 10,
+      "sentence": "input: goods are ready for pickup;",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \": goods are ready for pic\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 11,
+      "sentence": "action: warehousemen package the goods in the meantime;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": warehousemen package th\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 26,
+      "sentence": "trigger_on_completion: GoodsShipment from NotDetermined | RequiresSpecialShippingOffers | WritesLabelAndArrangesInsurance to AwaitsPickupPreparation;",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \": GoodsShipment from NotD\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 26,
+      "sentence": "process PrepareForPickup {",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 10,
+      "sentence": "input: all steps complete and ready for pickup;",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \": all steps complete and \"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 11,
+      "sentence": "output: ReadyForPickup;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": ReadyForPickup;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 11,
+      "sentence": "action: packaged goods are prepared for being picked up by the logistic company;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": packaged goods are prep\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "kind": "repair",
+   "seconds": 13.1,
+   "usage": {
+    "input": 2524,
+    "output": 345,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nprocess ClarifyShipper {\n    input: goods_shipment;\n    output: goods_shipment_status;\n    action: secretary clarifies who will do the shipping;\n}\n\nprocess HandleLargeAmounts {\n    input: goods_shipment_status.RequiresSpecialShippingOffers;\n    output: goods_shipment_status.SelectsLogisticsProvider;\n    action: secretary invites three logistic companies to make offers;\n    choice: select one of them;\n}\n\nprocess HandleSmallAmounts {\n    input: goods_shipment_status.NotDetermined;\n    output: goods_shipment_status.WritesLabelAndArrangesInsurance;\n    action: normal post shipment is used;\n}\n\nprocess WriteLabelAndArrangeInsurance {\n    input: goods_shipment_status.RequiresSpecialShippingOffers | goods_shipment_status.NotDetermined;\n    action: secretary writes a package label;\n    optionally: logistics department head takes parcel insurance if necessary;\n    transition to state AwaitsPickupPreparation;\n}\n\nprocess PackageGoods {\n    input: packaging_required;\n    action: warehousemen package the goods in the meantime;\n    trigger_on_completion: goods_shipment_status from NotDetermined | RequiresSpecialShippingOffers | WritesLabelAndArrangesInsurance to AwaitsPickupPreparation;\n}\n\nprocess PrepareForPickup {\n    input: all_steps_complete;\n    output: ready_for_pickup;\n    action: packaged goods are prepared for being picked up by the logistic company;\n}\n</opl>",
+   "opl": "<opl>\nprocess ClarifyShipper {\n    input: goods_shipment;\n    output: goods_shipment_status;\n    action: secretary clarifies who will do the shipping;\n}\n\nprocess HandleLargeAmounts {\n    input: goods_shipment_status.RequiresSpecialShippingOffers;\n    output: goods_shipment_status.SelectsLogisticsProvider;\n    action: secretary invites three logistic companies to make offers;\n    choice: select one of them;\n}\n\nprocess HandleSmallAmounts {\n    input: goods_shipment_status.NotDetermined;\n    output: goods_shipment_status.WritesLabelAndArrangesInsurance;\n    action: normal post shipment is used;\n}\n\nprocess WriteLabelAndArrangeInsurance {\n    input: goods_shipment_status.RequiresSpecialShippingOffers | goods_shipment_status.NotDetermined;\n    action: secretary writes a package label;\n    optionally: logistics department head takes parcel insurance if necessary;\n    transition to state AwaitsPickupPreparation;\n}\n\nprocess PackageGoods {\n    input: packaging_required;\n    action: warehousemen package the goods in the meantime;\n    trigger_on_completion: goods_shipment_status from NotDetermined | RequiresSpecialShippingOffers | WritesLabelAndArrangesInsurance to AwaitsPickupPreparation;\n}\n\nprocess PrepareForPickup {\n    input: all_steps_complete;\n    output: ready_for_pickup;\n    action: packaged goods are prepared for being picked up by the logistic company;\n}\n</opl>",
+   "report": {
+    "sentences": 34,
+    "unreadable": 34,
+    "E": 34,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 24,
+      "sentence": "process ClarifyShipper {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 10,
+      "sentence": "input: goods_shipment;",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \": goods_shipment;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 11,
+      "sentence": "output: goods_shipment_status;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": goods_shipment_status;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 11,
+      "sentence": "action: secretary clarifies who will do the shipping;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": secretary clarifies who\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 28,
+      "sentence": "process HandleLargeAmounts {",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 10,
+      "sentence": "input: goods_shipment_status.RequiresSpecialShippingOffers;",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \": goods_shipment_status.R\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 11,
+      "sentence": "output: goods_shipment_status.SelectsLogisticsProvider;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": goods_shipment_status.S\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 11,
+      "sentence": "action: secretary invites three logistic companies to make offers;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": secretary invites three\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 11,
+      "sentence": "choice: select one of them;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": select one of them;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 28,
+      "sentence": "process HandleSmallAmounts {",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 10,
+      "sentence": "input: goods_shipment_status.NotDetermined;",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \": goods_shipment_status.N\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 11,
+      "sentence": "output: goods_shipment_status.WritesLabelAndArrangesInsurance;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": goods_shipment_status.W\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 11,
+      "sentence": "action: normal post shipment is used;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": normal post shipment is\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 39,
+      "sentence": "process WriteLabelAndArrangeInsurance {",
+      "message": "Not a valid OPL sentence: reading stopped at column 39, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 10,
+      "sentence": "input: goods_shipment_status.RequiresSpecialShippingOffers | goods_shipment_status.NotDetermined;",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \": goods_shipment_status.R\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 11,
+      "sentence": "action: secretary writes a package label;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": secretary writes a pack\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 15,
+      "sentence": "optionally: logistics department head takes parcel insurance if necessary;",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": logistics department he\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 48,
+      "sentence": "transition to state AwaitsPickupPreparation;",
+      "message": "Not a valid OPL sentence: reading stopped at column 48, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 22,
+      "sentence": "process PackageGoods {",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 10,
+      "sentence": "input: packaging_required;",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \": packaging_required;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 11,
+      "sentence": "action: warehousemen package the goods in the meantime;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": warehousemen package th\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 26,
+      "sentence": "trigger_on_completion: goods_shipment_status from NotDetermined | RequiresSpecialShippingOffers | WritesLabelAndArrangesInsurance to AwaitsPickupPreparation;",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \": goods_shipment_status f\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 26,
+      "sentence": "process PrepareForPickup {",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 10,
+      "sentence": "input: all_steps_complete;",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \": all_steps_complete;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 11,
+      "sentence": "output: ready_for_pickup;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": ready_for_pickup;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 11,
+      "sentence": "action: packaged goods are prepared for being picked up by the logistic company;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": packaged goods are prep\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "kind": "repair",
+   "seconds": 13.2,
+   "usage": {
+    "input": 2691,
+    "output": 336,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "process ClarifyShipper {\n    input: goods_shipment;\n    output: goods_shipment_status;\n    action: secretary clarifies who will do the shipping;\n}\n\nprocess HandleLargeAmounts {\n    input: goods_shipment_status.RequiresSpecialShippingOffers;\n    output: goods_shipment_status.SelectsLogisticsProvider;\n    action: secretary invites three logistic companies to make offers;\n    choice: select one of them;\n}\n\nprocess HandleSmallAmounts {\n    input: goods_shipment_status.NotDetermined;\n    output: goods_shipment_status.WritesLabelAndArrangesInsurance;\n    action: normal post shipment is used;\n}\n\nprocess WriteLabelAndArrangeInsurance {\n    input: goods_shipment_status.RequiresSpecialShippingOffers | goods_shipment_status.NotDetermined;\n    action: secretary writes a package label;\n    optionally: logistics department head takes parcel insurance if necessary;\n    transition to state AwaitsPickupPreparation;\n}\n\nprocess PackageGoods {\n    input: packaging_required;\n    action: warehousemen package the goods in the meantime;\n    trigger_on_completion: goods_shipment_status from NotDetermined | RequiresSpecialShippingOffers | WritesLabelAndArrangeInsurance to AwaitsPickupPreparation;\n}\n\nprocess PrepareForPickup {\n    input: all_steps_complete;\n    output: ready_for_pickup;\n    action: packaged goods are prepared for being picked up by the logistic company;\n}",
+   "opl": "process ClarifyShipper {\n    input: goods_shipment;\n    output: goods_shipment_status;\n    action: secretary clarifies who will do the shipping;\n}\n\nprocess HandleLargeAmounts {\n    input: goods_shipment_status.RequiresSpecialShippingOffers;\n    output: goods_shipment_status.SelectsLogisticsProvider;\n    action: secretary invites three logistic companies to make offers;\n    choice: select one of them;\n}\n\nprocess HandleSmallAmounts {\n    input: goods_shipment_status.NotDetermined;\n    output: goods_shipment_status.WritesLabelAndArrangesInsurance;\n    action: normal post shipment is used;\n}\n\nprocess WriteLabelAndArrangeInsurance {\n    input: goods_shipment_status.RequiresSpecialShippingOffers | goods_shipment_status.NotDetermined;\n    action: secretary writes a package label;\n    optionally: logistics department head takes parcel insurance if necessary;\n    transition to state AwaitsPickupPreparation;\n}\n\nprocess PackageGoods {\n    input: packaging_required;\n    action: warehousemen package the goods in the meantime;\n    trigger_on_completion: goods_shipment_status from NotDetermined | RequiresSpecialShippingOffers | WritesLabelAndArrangeInsurance to AwaitsPickupPreparation;\n}\n\nprocess PrepareForPickup {\n    input: all_steps_complete;\n    output: ready_for_pickup;\n    action: packaged goods are prepared for being picked up by the logistic company;\n}",
+   "report": {
+    "sentences": 32,
+    "unreadable": 32,
+    "E": 32,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 24,
+      "sentence": "process ClarifyShipper {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 10,
+      "sentence": "input: goods_shipment;",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \": goods_shipment;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 11,
+      "sentence": "output: goods_shipment_status;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": goods_shipment_status;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 11,
+      "sentence": "action: secretary clarifies who will do the shipping;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": secretary clarifies who\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 28,
+      "sentence": "process HandleLargeAmounts {",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 10,
+      "sentence": "input: goods_shipment_status.RequiresSpecialShippingOffers;",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \": goods_shipment_status.R\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 11,
+      "sentence": "output: goods_shipment_status.SelectsLogisticsProvider;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": goods_shipment_status.S\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 11,
+      "sentence": "action: secretary invites three logistic companies to make offers;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": secretary invites three\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 11,
+      "sentence": "choice: select one of them;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": select one of them;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 28,
+      "sentence": "process HandleSmallAmounts {",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 10,
+      "sentence": "input: goods_shipment_status.NotDetermined;",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \": goods_shipment_status.N\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 11,
+      "sentence": "output: goods_shipment_status.WritesLabelAndArrangesInsurance;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": goods_shipment_status.W\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 11,
+      "sentence": "action: normal post shipment is used;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": normal post shipment is\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 39,
+      "sentence": "process WriteLabelAndArrangeInsurance {",
+      "message": "Not a valid OPL sentence: reading stopped at column 39, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 10,
+      "sentence": "input: goods_shipment_status.RequiresSpecialShippingOffers | goods_shipment_status.NotDetermined;",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \": goods_shipment_status.R\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 11,
+      "sentence": "action: secretary writes a package label;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": secretary writes a pack\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 15,
+      "sentence": "optionally: logistics department head takes parcel insurance if necessary;",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": logistics department he\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 48,
+      "sentence": "transition to state AwaitsPickupPreparation;",
+      "message": "Not a valid OPL sentence: reading stopped at column 48, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 22,
+      "sentence": "process PackageGoods {",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 10,
+      "sentence": "input: packaging_required;",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \": packaging_required;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 11,
+      "sentence": "action: warehousemen package the goods in the meantime;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": warehousemen package th\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 26,
+      "sentence": "trigger_on_completion: goods_shipment_status from NotDetermined | RequiresSpecialShippingOffers | WritesLabelAndArrangeInsurance to AwaitsPickupPreparation;",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \": goods_shipment_status f\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 26,
+      "sentence": "process PrepareForPickup {",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 10,
+      "sentence": "input: all_steps_complete;",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \": all_steps_complete;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 11,
+      "sentence": "output: ready_for_pickup;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": ready_for_pickup;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 11,
+      "sentence": "action: packaged goods are prepared for being picked up by the logistic company;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": packaged goods are prep\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  }
+ ],
+ "finished": "2026-12-08T01:36:51",
+ "calls_to_pass": null
+}

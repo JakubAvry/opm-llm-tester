@@ -1,0 +1,1313 @@
+{
+ "model": "gemma4-31b",
+ "model_id": "gemma-4-31b-it",
+ "provider": "local",
+ "settings": {},
+ "quant": "Q4_K_M",
+ "load": {
+  "context_length": 32768,
+  "gpu": "max",
+  "parallel": 1
+ },
+ "style": "bare",
+ "document": "case6",
+ "repetition": 1,
+ "prompt_sha256": "2d783b226902edd4",
+ "validator": "2.0.2",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "gcp1",
+ "started": "2026-12-13T20:14:49",
+ "status": "failed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 33.3,
+   "usage": {
+    "input": 2203,
+    "output": 334,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Object: Policyholder\nObject: ClaimsAdjuster\nObject: InsurancePolicy\nObject: DamagedVehicle\nObject: InsuranceClaim\nObject: PaymentOrder\nObject: DecisionLetter\n\nInsurancePolicy state: Valid\nInsurancePolicy state: Invalid\n\nInsuranceClaim state: Reported\nInsuranceClaim state: Registered\nInsuranceClaim state: Assessed\nInsuranceClaim state: Approved\nInsuranceClaim state: Rejected\nInsuranceClaim state: Paid\n\nProcess: DamageReporting\nPolicyholder performs DamageReporting\nDamagedVehicle consumes DamageReporting\nDamageReporting creates InsuranceClaim\nInsuranceClaim state: Reported\n\nProcess: ClaimRegistration\nInsurancePolicy consumes ClaimRegistration\nInsuranceClaim consumes ClaimRegistration\nClaimRegistration requires InsurancePolicy state: Valid\nClaimRegistration changes InsuranceClaim to Registered\n\nProcess: DamageAssessment\nClaimsAdjuster performs DamageAssessment\nDamagedVehicle consumes DamageAssessment\nInsuranceClaim consumes DamageAssessment\nDamageAssessment changes InsuranceClaim to Assessed\n\nProcess: ClaimDecision\nClaimsAdjuster performs ClaimDecision\nInsurancePolicy consumes ClaimDecision\nInsuranceClaim consumes ClaimDecision\nClaimDecision changes InsuranceClaim to Approved\nClaimDecision changes InsuranceClaim to Rejected\n\nProcess: IndemnityPayment\nInsuranceClaim consumes IndemnityPayment\nIndemnityPayment requires InsuranceClaim state: Approved\nIndemnityPayment creates PaymentOrder\nIndemnityPayment changes InsuranceClaim to Paid\n\nProcess: PolicyholderNotification\nInsuranceClaim consumes PolicyholderNotification\nPolicyholder consumes PolicyholderNotification\nPolicyholderNotification creates DecisionLetter\n\nDamageReporting -> ClaimRegistration\nClaimRegistration -> DamageAssessment\nDamageAssessment -> ClaimDecision\nClaimDecision -> IndemnityPayment\nIndemnityPayment -> PolicyholderNotification\nClaimDecision -> PolicyholderNotification",
+   "opl": "Object: Policyholder\nObject: ClaimsAdjuster\nObject: InsurancePolicy\nObject: DamagedVehicle\nObject: InsuranceClaim\nObject: PaymentOrder\nObject: DecisionLetter\n\nInsurancePolicy state: Valid\nInsurancePolicy state: Invalid\n\nInsuranceClaim state: Reported\nInsuranceClaim state: Registered\nInsuranceClaim state: Assessed\nInsuranceClaim state: Approved\nInsuranceClaim state: Rejected\nInsuranceClaim state: Paid\n\nProcess: DamageReporting\nPolicyholder performs DamageReporting\nDamagedVehicle consumes DamageReporting\nDamageReporting creates InsuranceClaim\nInsuranceClaim state: Reported\n\nProcess: ClaimRegistration\nInsurancePolicy consumes ClaimRegistration\nInsuranceClaim consumes ClaimRegistration\nClaimRegistration requires InsurancePolicy state: Valid\nClaimRegistration changes InsuranceClaim to Registered\n\nProcess: DamageAssessment\nClaimsAdjuster performs DamageAssessment\nDamagedVehicle consumes DamageAssessment\nInsuranceClaim consumes DamageAssessment\nDamageAssessment changes InsuranceClaim to Assessed\n\nProcess: ClaimDecision\nClaimsAdjuster performs ClaimDecision\nInsurancePolicy consumes ClaimDecision\nInsuranceClaim consumes ClaimDecision\nClaimDecision changes InsuranceClaim to Approved\nClaimDecision changes InsuranceClaim to Rejected\n\nProcess: IndemnityPayment\nInsuranceClaim consumes IndemnityPayment\nIndemnityPayment requires InsuranceClaim state: Approved\nIndemnityPayment creates PaymentOrder\nIndemnityPayment changes InsuranceClaim to Paid\n\nProcess: PolicyholderNotification\nInsuranceClaim consumes PolicyholderNotification\nPolicyholder consumes PolicyholderNotification\nPolicyholderNotification creates DecisionLetter\n\nDamageReporting -> ClaimRegistration\nClaimRegistration -> DamageAssessment\nDamageAssessment -> ClaimDecision\nClaimDecision -> IndemnityPayment\nIndemnityPayment -> PolicyholderNotification\nClaimDecision -> PolicyholderNotification",
+   "report": {
+    "sentences": 51,
+    "unreadable": 35,
+    "E": 37,
+    "W": 4,
+    "I": 9,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-8-010) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 7,
+      "sentence": "Object: Policyholder",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Policyholder\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 7,
+      "sentence": "Object: ClaimsAdjuster",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": ClaimsAdjuster\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 7,
+      "sentence": "Object: InsurancePolicy",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": InsurancePolicy\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 7,
+      "sentence": "Object: DamagedVehicle",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": DamagedVehicle\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 7,
+      "sentence": "Object: InsuranceClaim",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": InsuranceClaim\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 7,
+      "sentence": "Object: PaymentOrder",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": PaymentOrder\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 7,
+      "sentence": "Object: DecisionLetter",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": DecisionLetter\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 22,
+      "sentence": "InsurancePolicy state: Valid",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": Valid\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 22,
+      "sentence": "InsurancePolicy state: Invalid",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": Invalid\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 21,
+      "sentence": "InsuranceClaim state: Reported",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \": Reported\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 21,
+      "sentence": "InsuranceClaim state: Registered",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \": Registered\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 21,
+      "sentence": "InsuranceClaim state: Assessed",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \": Assessed\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 21,
+      "sentence": "InsuranceClaim state: Approved",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \": Approved\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 21,
+      "sentence": "InsuranceClaim state: Rejected",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \": Rejected\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 21,
+      "sentence": "InsuranceClaim state: Paid",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \": Paid\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 8,
+      "sentence": "Process: DamageReporting",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": DamageReporting\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 20,
+      "column": 1,
+      "sentence": "Policyholder performs DamageReporting",
+      "message": "Link not possible: \"Policyholder performs DamageReporting\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 21,
+      "column": 1,
+      "sentence": "DamagedVehicle consumes DamageReporting",
+      "message": "Process name \"DamagedVehicle\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 22,
+      "column": 1,
+      "sentence": "DamageReporting creates InsuranceClaim",
+      "message": "Link not possible: \"DamageReporting creates InsuranceClaim\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "A process that creates an object is a result link, not a structural one: \"InsuranceClaim yields DamageReporting.\""
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 21,
+      "sentence": "InsuranceClaim state: Reported",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \": Reported\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 8,
+      "sentence": "Process: ClaimRegistration",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": ClaimRegistration\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 26,
+      "column": 1,
+      "sentence": "InsurancePolicy consumes ClaimRegistration",
+      "message": "Process name \"InsurancePolicy\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 27,
+      "column": 1,
+      "sentence": "InsuranceClaim consumes ClaimRegistration",
+      "message": "Process name \"InsuranceClaim\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-9-035",
+      "severity": "E",
+      "line": 28,
+      "column": 44,
+      "sentence": "ClaimRegistration requires InsurancePolicy state: Valid",
+      "message": "Not a valid instrument sentence: \"ClaimRegistration requires InsurancePolicy state: Valid\". Expected \"<Process> requires <Instrument>.\" (reading stopped at column 44, near \"state: Valid\"; expected ,, and, at, in, of).",
+      "iso": "9.2.3",
+      "hint": "The process is the subject; the instrument follows \"requires\"."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 29,
+      "column": 45,
+      "sentence": "ClaimRegistration changes InsuranceClaim to Registered",
+      "message": "State \"Registered\" in \"ClaimRegistration changes InsuranceClaim to Registered\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"ClaimRegistration changes InsuranceClaim to registered\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 8,
+      "sentence": "Process: DamageAssessment",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": DamageAssessment\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 33,
+      "column": 1,
+      "sentence": "DamagedVehicle consumes DamageAssessment",
+      "message": "Links with AND semantics in separate sentences: \"DamagedVehicle consumes DamageAssessment\" and the sentence on line 21 (\"DamagedVehicle consumes DamageReporting\") both give consumption (consumes) links of \"DamagedVehicle\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"DamagedVehicle consumes DamageReporting and DamageAssessment.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 34,
+      "column": 1,
+      "sentence": "InsuranceClaim consumes DamageAssessment",
+      "message": "Links with AND semantics in separate sentences: \"InsuranceClaim consumes DamageAssessment\" and the sentence on line 27 (\"InsuranceClaim consumes ClaimRegistration\") both give consumption (consumes) links of \"InsuranceClaim\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"InsuranceClaim consumes ClaimRegistration and DamageAssessment.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 35,
+      "column": 44,
+      "sentence": "DamageAssessment changes InsuranceClaim to Assessed",
+      "message": "State \"Assessed\" in \"DamageAssessment changes InsuranceClaim to Assessed\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"DamageAssessment changes InsuranceClaim to assessed\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 8,
+      "sentence": "Process: ClaimDecision",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": ClaimDecision\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 39,
+      "column": 1,
+      "sentence": "InsurancePolicy consumes ClaimDecision",
+      "message": "Links with AND semantics in separate sentences: \"InsurancePolicy consumes ClaimDecision\" and the sentence on line 26 (\"InsurancePolicy consumes ClaimRegistration\") both give consumption (consumes) links of \"InsurancePolicy\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"InsurancePolicy consumes ClaimRegistration and ClaimDecision.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 40,
+      "column": 1,
+      "sentence": "InsuranceClaim consumes ClaimDecision",
+      "message": "Links with AND semantics in separate sentences: \"InsuranceClaim consumes ClaimDecision\" and the sentence on line 27 (\"InsuranceClaim consumes ClaimRegistration\") both give consumption (consumes) links of \"InsuranceClaim\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"InsuranceClaim consumes ClaimRegistration and ClaimDecision.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 41,
+      "column": 41,
+      "sentence": "ClaimDecision changes InsuranceClaim to Approved",
+      "message": "State \"Approved\" in \"ClaimDecision changes InsuranceClaim to Approved\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"ClaimDecision changes InsuranceClaim to approved\"."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 42,
+      "column": 41,
+      "sentence": "ClaimDecision changes InsuranceClaim to Rejected",
+      "message": "State \"Rejected\" in \"ClaimDecision changes InsuranceClaim to Rejected\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"ClaimDecision changes InsuranceClaim to rejected\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 8,
+      "sentence": "Process: IndemnityPayment",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": IndemnityPayment\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 45,
+      "column": 1,
+      "sentence": "InsuranceClaim consumes IndemnityPayment",
+      "message": "Links with AND semantics in separate sentences: \"InsuranceClaim consumes IndemnityPayment\" and the sentence on line 27 (\"InsuranceClaim consumes ClaimRegistration\") both give consumption (consumes) links of \"InsuranceClaim\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"InsuranceClaim consumes ClaimRegistration and IndemnityPayment.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-9-035",
+      "severity": "E",
+      "line": 46,
+      "column": 42,
+      "sentence": "IndemnityPayment requires InsuranceClaim state: Approved",
+      "message": "Not a valid instrument sentence: \"IndemnityPayment requires InsuranceClaim state: Approved\". Expected \"<Process> requires <Instrument>.\" (reading stopped at column 42, near \"state: Approved\"; expected ,, and, at, in, of).",
+      "iso": "9.2.3",
+      "hint": "The process is the subject; the instrument follows \"requires\"."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 48,
+      "column": 44,
+      "sentence": "IndemnityPayment changes InsuranceClaim to Paid",
+      "message": "State \"Paid\" in \"IndemnityPayment changes InsuranceClaim to Paid\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"IndemnityPayment changes InsuranceClaim to paid\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 8,
+      "sentence": "Process: PolicyholderNotification",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": PolicyholderNotificatio\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 51,
+      "column": 1,
+      "sentence": "InsuranceClaim consumes PolicyholderNotification",
+      "message": "Links with AND semantics in separate sentences: \"InsuranceClaim consumes PolicyholderNotification\" and the sentence on line 27 (\"InsuranceClaim consumes ClaimRegistration\") both give consumption (consumes) links of \"InsuranceClaim\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"InsuranceClaim consumes ClaimRegistration and PolicyholderNotification.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 52,
+      "column": 1,
+      "sentence": "Policyholder consumes PolicyholderNotification",
+      "message": "Process name \"Policyholder\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 17,
+      "sentence": "DamageReporting -> ClaimRegistration",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \"-> ClaimRegistration\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 19,
+      "sentence": "ClaimRegistration -> DamageAssessment",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"-> DamageAssessment\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 18,
+      "sentence": "DamageAssessment -> ClaimDecision",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \"-> ClaimDecision\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 15,
+      "sentence": "ClaimDecision -> IndemnityPayment",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \"-> IndemnityPayment\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 18,
+      "sentence": "IndemnityPayment -> PolicyholderNotification",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \"-> PolicyholderNotificati\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 15,
+      "sentence": "ClaimDecision -> PolicyholderNotification",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \"-> PolicyholderNotificati\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 33.8,
+   "usage": {
+    "input": 5166,
+    "output": 331,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Policyholder is object\nClaimsAdjuster is object\nInsurancePolicy is object\nDamagedVehicle is object\nInsuranceClaim is object\nPaymentOrder is object\nDecisionLetter is object\n\nInsurancePolicy can be valid\nInsurancePolicy can be invalid\n\nInsuranceClaim can be reported\nInsuranceClaim can be registered\nInsuranceClaim can be assessed\nInsuranceClaim can be approved\nInsuranceClaim can be rejected\nInsuranceClaim can be paid\n\nDamageReporting is process\nPolicyholder performs DamageReporting\nDamagedVehicle consumes DamageReporting\nDamageReporting yields InsuranceClaim\nInsuranceClaim changes to reported\n\nClaimRegistration is process\nInsurancePolicy consumes ClaimRegistration\nInsuranceClaim consumes ClaimRegistration\nClaimRegistration requires InsurancePolicy in valid\nClaimRegistration changes InsuranceClaim to registered\n\nDamageAssessment is process\nClaimsAdjuster performs DamageAssessment\nDamagedVehicle consumes DamageAssessment\nInsuranceClaim consumes DamageAssessment\nDamageAssessment changes InsuranceClaim to assessed\n\nClaimDecision is process\nClaimsAdjuster performs ClaimDecision\nInsurancePolicy consumes ClaimDecision\nInsuranceClaim consumes ClaimDecision\nClaimDecision changes InsuranceClaim to approved\nClaimDecision changes InsuranceClaim to rejected\n\nIndemnityPayment is process\nInsuranceClaim consumes IndemnityPayment\nIndemnityPayment requires InsuranceClaim in approved\nIndemnityPayment yields PaymentOrder\nIndemnityPayment changes InsuranceClaim to paid\n\nPolicyholderNotification is process\nInsuranceClaim consumes PolicyholderNotification\nPolicyholder consumes PolicyholderNotification\nPolicyholderNotification yields DecisionLetter\n\nDamageReporting triggers ClaimRegistration\nClaimRegistration triggers DamageAssessment\nDamageAssessment triggers ClaimDecision\nClaimDecision triggers IndemnityPayment\nIndemnityPayment triggers PolicyholderNotification\nClaimDecision triggers PolicyholderNotification",
+   "opl": "Policyholder is object\nClaimsAdjuster is object\nInsurancePolicy is object\nDamagedVehicle is object\nInsuranceClaim is object\nPaymentOrder is object\nDecisionLetter is object\n\nInsurancePolicy can be valid\nInsurancePolicy can be invalid\n\nInsuranceClaim can be reported\nInsuranceClaim can be registered\nInsuranceClaim can be assessed\nInsuranceClaim can be approved\nInsuranceClaim can be rejected\nInsuranceClaim can be paid\n\nDamageReporting is process\nPolicyholder performs DamageReporting\nDamagedVehicle consumes DamageReporting\nDamageReporting yields InsuranceClaim\nInsuranceClaim changes to reported\n\nClaimRegistration is process\nInsurancePolicy consumes ClaimRegistration\nInsuranceClaim consumes ClaimRegistration\nClaimRegistration requires InsurancePolicy in valid\nClaimRegistration changes InsuranceClaim to registered\n\nDamageAssessment is process\nClaimsAdjuster performs DamageAssessment\nDamagedVehicle consumes DamageAssessment\nInsuranceClaim consumes DamageAssessment\nDamageAssessment changes InsuranceClaim to assessed\n\nClaimDecision is process\nClaimsAdjuster performs ClaimDecision\nInsurancePolicy consumes ClaimDecision\nInsuranceClaim consumes ClaimDecision\nClaimDecision changes InsuranceClaim to approved\nClaimDecision changes InsuranceClaim to rejected\n\nIndemnityPayment is process\nInsuranceClaim consumes IndemnityPayment\nIndemnityPayment requires InsuranceClaim in approved\nIndemnityPayment yields PaymentOrder\nIndemnityPayment changes InsuranceClaim to paid\n\nPolicyholderNotification is process\nInsuranceClaim consumes PolicyholderNotification\nPolicyholder consumes PolicyholderNotification\nPolicyholderNotification yields DecisionLetter\n\nDamageReporting triggers ClaimRegistration\nClaimRegistration triggers DamageAssessment\nDamageAssessment triggers ClaimDecision\nClaimDecision triggers IndemnityPayment\nIndemnityPayment triggers PolicyholderNotification\nClaimDecision triggers PolicyholderNotification",
+   "report": {
+    "sentences": 51,
+    "unreadable": 1,
+    "E": 11,
+    "W": 0,
+    "I": 9,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 21,
+      "column": 1,
+      "sentence": "DamagedVehicle consumes DamageReporting",
+      "message": "\"DamagedVehicle\" is used as an object in \"DamagedVehicle is object\" (line 4) and as a process in \"DamagedVehicle consumes DamageReporting\" (line 21); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 22,
+      "column": 1,
+      "sentence": "DamageReporting yields InsuranceClaim",
+      "message": "\"DamageReporting\" is used as an object in \"DamageReporting is process\" (line 19) and as a process in \"DamageReporting yields InsuranceClaim\" (line 22); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 23,
+      "column": 35,
+      "sentence": "InsuranceClaim changes to reported",
+      "message": "Not a valid change sentence: \"InsuranceClaim changes to reported\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 35, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 26,
+      "column": 1,
+      "sentence": "InsurancePolicy consumes ClaimRegistration",
+      "message": "\"InsurancePolicy\" is used as an object in \"InsurancePolicy is object\" (line 3) and as a process in \"InsurancePolicy consumes ClaimRegistration\" (line 26); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 27,
+      "column": 1,
+      "sentence": "InsuranceClaim consumes ClaimRegistration",
+      "message": "\"InsuranceClaim\" is used as an object in \"InsuranceClaim is object\" (line 5) and as a process in \"InsuranceClaim consumes ClaimRegistration\" (line 27); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 28,
+      "column": 1,
+      "sentence": "ClaimRegistration requires InsurancePolicy in valid",
+      "message": "\"ClaimRegistration\" is used as an object in \"ClaimRegistration is process\" (line 25) and as a process in \"ClaimRegistration requires InsurancePolicy in valid\" (line 28); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 33,
+      "column": 1,
+      "sentence": "DamagedVehicle consumes DamageAssessment",
+      "message": "Links with AND semantics in separate sentences: \"DamagedVehicle consumes DamageAssessment\" and the sentence on line 21 (\"DamagedVehicle consumes DamageReporting\") both give consumption (consumes) links of \"DamagedVehicle\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"DamagedVehicle consumes DamageReporting and DamageAssessment.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 34,
+      "column": 1,
+      "sentence": "InsuranceClaim consumes DamageAssessment",
+      "message": "Links with AND semantics in separate sentences: \"InsuranceClaim consumes DamageAssessment\" and the sentence on line 27 (\"InsuranceClaim consumes ClaimRegistration\") both give consumption (consumes) links of \"InsuranceClaim\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"InsuranceClaim consumes ClaimRegistration and DamageAssessment.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 35,
+      "column": 1,
+      "sentence": "DamageAssessment changes InsuranceClaim to assessed",
+      "message": "\"DamageAssessment\" is used as an object in \"DamageAssessment is process\" (line 31) and as a process in \"DamageAssessment changes InsuranceClaim to assessed\" (line 35); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 39,
+      "column": 1,
+      "sentence": "InsurancePolicy consumes ClaimDecision",
+      "message": "Links with AND semantics in separate sentences: \"InsurancePolicy consumes ClaimDecision\" and the sentence on line 26 (\"InsurancePolicy consumes ClaimRegistration\") both give consumption (consumes) links of \"InsurancePolicy\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"InsurancePolicy consumes ClaimRegistration and ClaimDecision.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 40,
+      "column": 1,
+      "sentence": "InsuranceClaim consumes ClaimDecision",
+      "message": "Links with AND semantics in separate sentences: \"InsuranceClaim consumes ClaimDecision\" and the sentence on line 27 (\"InsuranceClaim consumes ClaimRegistration\") both give consumption (consumes) links of \"InsuranceClaim\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"InsuranceClaim consumes ClaimRegistration and ClaimDecision.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 41,
+      "column": 1,
+      "sentence": "ClaimDecision changes InsuranceClaim to approved",
+      "message": "\"ClaimDecision\" is used as an object in \"ClaimDecision is process\" (line 37) and as a process in \"ClaimDecision changes InsuranceClaim to approved\" (line 41); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 42,
+      "column": 1,
+      "sentence": "ClaimDecision changes InsuranceClaim to rejected",
+      "message": "Links with AND semantics in separate sentences: \"ClaimDecision changes InsuranceClaim to rejected\" and the sentence on line 41 (\"ClaimDecision changes InsuranceClaim to approved\") both give change (changes) links of \"ClaimDecision\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ClaimDecision changes InsuranceClaim to approved and InsuranceClaim to rejected.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 45,
+      "column": 1,
+      "sentence": "InsuranceClaim consumes IndemnityPayment",
+      "message": "Links with AND semantics in separate sentences: \"InsuranceClaim consumes IndemnityPayment\" and the sentence on line 27 (\"InsuranceClaim consumes ClaimRegistration\") both give consumption (consumes) links of \"InsuranceClaim\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"InsuranceClaim consumes ClaimRegistration and IndemnityPayment.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 46,
+      "column": 1,
+      "sentence": "IndemnityPayment requires InsuranceClaim in approved",
+      "message": "\"IndemnityPayment\" is used as an object in \"IndemnityPayment is process\" (line 44) and as a process in \"IndemnityPayment requires InsuranceClaim in approved\" (line 46); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 51,
+      "column": 1,
+      "sentence": "InsuranceClaim consumes PolicyholderNotification",
+      "message": "Links with AND semantics in separate sentences: \"InsuranceClaim consumes PolicyholderNotification\" and the sentence on line 27 (\"InsuranceClaim consumes ClaimRegistration\") both give consumption (consumes) links of \"InsuranceClaim\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"InsuranceClaim consumes ClaimRegistration and PolicyholderNotification.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 52,
+      "column": 1,
+      "sentence": "Policyholder consumes PolicyholderNotification",
+      "message": "\"Policyholder\" is used as an object in \"Policyholder is object\" (line 1) and as a process in \"Policyholder consumes PolicyholderNotification\" (line 52); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 53,
+      "column": 1,
+      "sentence": "PolicyholderNotification yields DecisionLetter",
+      "message": "\"PolicyholderNotification\" is used as an object in \"PolicyholderNotification is process\" (line 50) and as a process in \"PolicyholderNotification yields DecisionLetter\" (line 53); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "kind": "repair",
+   "seconds": 34.4,
+   "usage": {
+    "input": 3843,
+    "output": 343,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Policyholder is object\nClaimsAdjuster is object\nInsurancePolicy is object\nDamagedVehicle is object\nInsuranceClaim is object\nPaymentOrder is object\nDecisionLetter is object\n\nInsurancePolicy can be valid\nInsurancePolicy can be invalid\n\nInsuranceClaim can be reported\nInsuranceClaim can be registered\nInsuranceClaim can be assessed\nInsuranceClaim can be approved\nInsuranceClaim can be rejected\nInsuranceClaim can be paid\n\nDamageReporting is process\nPolicyholder performs DamageReporting\nDamagedVehicle consumes DamageReporting\nDamageReporting yields InsuranceClaim\nDamageReporting changes InsuranceClaim to reported\n\nClaimRegistration is process\nInsurancePolicy consumes ClaimRegistration\nInsuranceClaim consumes ClaimRegistration\nClaimRegistration requires InsurancePolicy in valid\nClaimRegistration changes InsuranceClaim from reported to registered\n\nDamageAssessment is process\nClaimsAdjuster performs DamageAssessment\nDamagedVehicle consumes DamageAssessment\nInsuranceClaim consumes DamageAssessment\nDamageAssessment changes InsuranceClaim from registered to assessed\n\nClaimDecision is process\nClaimsAdjuster performs ClaimDecision\nInsurancePolicy consumes ClaimDecision\nInsuranceClaim consumes ClaimDecision\nClaimDecision changes InsuranceClaim from assessed to approved\nClaimDecision changes InsuranceClaim from assessed to rejected\n\nIndemnityPayment is process\nInsuranceClaim consumes IndemnityPayment\nIndemnityPayment requires InsuranceClaim in approved\nIndemnityPayment yields PaymentOrder\nIndemnityPayment changes InsuranceClaim from approved to paid\n\nPolicyholderNotification is process\nInsuranceClaim consumes PolicyholderNotification\nPolicyholder consumes PolicyholderNotification\nPolicyholderNotification yields DecisionLetter\n\nDamageReporting triggers ClaimRegistration\nClaimRegistration triggers DamageAssessment\nDamageAssessment triggers ClaimDecision\nClaimDecision triggers IndemnityPayment\nIndemnityPayment triggers PolicyholderNotification\nClaimDecision triggers PolicyholderNotification",
+   "opl": "Policyholder is object\nClaimsAdjuster is object\nInsurancePolicy is object\nDamagedVehicle is object\nInsuranceClaim is object\nPaymentOrder is object\nDecisionLetter is object\n\nInsurancePolicy can be valid\nInsurancePolicy can be invalid\n\nInsuranceClaim can be reported\nInsuranceClaim can be registered\nInsuranceClaim can be assessed\nInsuranceClaim can be approved\nInsuranceClaim can be rejected\nInsuranceClaim can be paid\n\nDamageReporting is process\nPolicyholder performs DamageReporting\nDamagedVehicle consumes DamageReporting\nDamageReporting yields InsuranceClaim\nDamageReporting changes InsuranceClaim to reported\n\nClaimRegistration is process\nInsurancePolicy consumes ClaimRegistration\nInsuranceClaim consumes ClaimRegistration\nClaimRegistration requires InsurancePolicy in valid\nClaimRegistration changes InsuranceClaim from reported to registered\n\nDamageAssessment is process\nClaimsAdjuster performs DamageAssessment\nDamagedVehicle consumes DamageAssessment\nInsuranceClaim consumes DamageAssessment\nDamageAssessment changes InsuranceClaim from registered to assessed\n\nClaimDecision is process\nClaimsAdjuster performs ClaimDecision\nInsurancePolicy consumes ClaimDecision\nInsuranceClaim consumes ClaimDecision\nClaimDecision changes InsuranceClaim from assessed to approved\nClaimDecision changes InsuranceClaim from assessed to rejected\n\nIndemnityPayment is process\nInsuranceClaim consumes IndemnityPayment\nIndemnityPayment requires InsuranceClaim in approved\nIndemnityPayment yields PaymentOrder\nIndemnityPayment changes InsuranceClaim from approved to paid\n\nPolicyholderNotification is process\nInsuranceClaim consumes PolicyholderNotification\nPolicyholder consumes PolicyholderNotification\nPolicyholderNotification yields DecisionLetter\n\nDamageReporting triggers ClaimRegistration\nClaimRegistration triggers DamageAssessment\nDamageAssessment triggers ClaimDecision\nClaimDecision triggers IndemnityPayment\nIndemnityPayment triggers PolicyholderNotification\nClaimDecision triggers PolicyholderNotification",
+   "report": {
+    "sentences": 51,
+    "unreadable": 0,
+    "E": 12,
+    "W": 0,
+    "I": 9,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 21,
+      "column": 1,
+      "sentence": "DamagedVehicle consumes DamageReporting",
+      "message": "\"DamagedVehicle\" is used as an object in \"DamagedVehicle is object\" (line 4) and as a process in \"DamagedVehicle consumes DamageReporting\" (line 21); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 22,
+      "column": 1,
+      "sentence": "DamageReporting yields InsuranceClaim",
+      "message": "\"DamageReporting\" is used as an object in \"DamageReporting is process\" (line 19) and as a process in \"DamageReporting yields InsuranceClaim\" (line 22); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 23,
+      "column": 1,
+      "sentence": "DamageReporting changes InsuranceClaim to reported",
+      "message": "\"InsuranceClaim\" is linked to \"DamageReporting\" twice (result in line 22, effect in line 23); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only affects it: \"DamageReporting affects InsuranceClaim.\" (with \"changes ... from ... to ...\" only between declared states of the object)."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 26,
+      "column": 1,
+      "sentence": "InsurancePolicy consumes ClaimRegistration",
+      "message": "\"InsurancePolicy\" is used as an object in \"InsurancePolicy is object\" (line 3) and as a process in \"InsurancePolicy consumes ClaimRegistration\" (line 26); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 27,
+      "column": 1,
+      "sentence": "InsuranceClaim consumes ClaimRegistration",
+      "message": "\"InsuranceClaim\" is used as an object in \"InsuranceClaim is object\" (line 5) and as a process in \"InsuranceClaim consumes ClaimRegistration\" (line 27); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 28,
+      "column": 1,
+      "sentence": "ClaimRegistration requires InsurancePolicy in valid",
+      "message": "\"ClaimRegistration\" is used as an object in \"ClaimRegistration is process\" (line 25) and as a process in \"ClaimRegistration requires InsurancePolicy in valid\" (line 28); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 33,
+      "column": 1,
+      "sentence": "DamagedVehicle consumes DamageAssessment",
+      "message": "Links with AND semantics in separate sentences: \"DamagedVehicle consumes DamageAssessment\" and the sentence on line 21 (\"DamagedVehicle consumes DamageReporting\") both give consumption (consumes) links of \"DamagedVehicle\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"DamagedVehicle consumes DamageReporting and DamageAssessment.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 34,
+      "column": 1,
+      "sentence": "InsuranceClaim consumes DamageAssessment",
+      "message": "Links with AND semantics in separate sentences: \"InsuranceClaim consumes DamageAssessment\" and the sentence on line 27 (\"InsuranceClaim consumes ClaimRegistration\") both give consumption (consumes) links of \"InsuranceClaim\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"InsuranceClaim consumes ClaimRegistration and DamageAssessment.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 35,
+      "column": 1,
+      "sentence": "DamageAssessment changes InsuranceClaim from registered to assessed",
+      "message": "\"DamageAssessment\" is used as an object in \"DamageAssessment is process\" (line 31) and as a process in \"DamageAssessment changes InsuranceClaim from registered to assessed\" (line 35); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 39,
+      "column": 1,
+      "sentence": "InsurancePolicy consumes ClaimDecision",
+      "message": "Links with AND semantics in separate sentences: \"InsurancePolicy consumes ClaimDecision\" and the sentence on line 26 (\"InsurancePolicy consumes ClaimRegistration\") both give consumption (consumes) links of \"InsurancePolicy\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"InsurancePolicy consumes ClaimRegistration and ClaimDecision.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 40,
+      "column": 1,
+      "sentence": "InsuranceClaim consumes ClaimDecision",
+      "message": "Links with AND semantics in separate sentences: \"InsuranceClaim consumes ClaimDecision\" and the sentence on line 27 (\"InsuranceClaim consumes ClaimRegistration\") both give consumption (consumes) links of \"InsuranceClaim\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"InsuranceClaim consumes ClaimRegistration and ClaimDecision.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 41,
+      "column": 1,
+      "sentence": "ClaimDecision changes InsuranceClaim from assessed to approved",
+      "message": "\"ClaimDecision\" is used as an object in \"ClaimDecision is process\" (line 37) and as a process in \"ClaimDecision changes InsuranceClaim from assessed to approved\" (line 41); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 42,
+      "column": 1,
+      "sentence": "ClaimDecision changes InsuranceClaim from assessed to rejected",
+      "message": "Links with AND semantics in separate sentences: \"ClaimDecision changes InsuranceClaim from assessed to rejected\" and the sentence on line 41 (\"ClaimDecision changes InsuranceClaim from assessed to approved\") both give change (changes) links of \"ClaimDecision\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ClaimDecision changes InsuranceClaim from assessed to approved and InsuranceClaim from assessed to rejected.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 42,
+      "column": 1,
+      "sentence": "ClaimDecision changes InsuranceClaim from assessed to rejected",
+      "message": "\"InsuranceClaim\" is linked to \"ClaimDecision\" twice (effect in line 41, effect in line 42); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only affects it: \"ClaimDecision affects InsuranceClaim.\" (with \"changes ... from ... to ...\" only between declared states of the object)."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 45,
+      "column": 1,
+      "sentence": "InsuranceClaim consumes IndemnityPayment",
+      "message": "Links with AND semantics in separate sentences: \"InsuranceClaim consumes IndemnityPayment\" and the sentence on line 27 (\"InsuranceClaim consumes ClaimRegistration\") both give consumption (consumes) links of \"InsuranceClaim\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"InsuranceClaim consumes ClaimRegistration and IndemnityPayment.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 46,
+      "column": 1,
+      "sentence": "IndemnityPayment requires InsuranceClaim in approved",
+      "message": "\"IndemnityPayment\" is used as an object in \"IndemnityPayment is process\" (line 44) and as a process in \"IndemnityPayment requires InsuranceClaim in approved\" (line 46); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 51,
+      "column": 1,
+      "sentence": "InsuranceClaim consumes PolicyholderNotification",
+      "message": "Links with AND semantics in separate sentences: \"InsuranceClaim consumes PolicyholderNotification\" and the sentence on line 27 (\"InsuranceClaim consumes ClaimRegistration\") both give consumption (consumes) links of \"InsuranceClaim\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"InsuranceClaim consumes ClaimRegistration and PolicyholderNotification.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 52,
+      "column": 1,
+      "sentence": "Policyholder consumes PolicyholderNotification",
+      "message": "\"Policyholder\" is used as an object in \"Policyholder is object\" (line 1) and as a process in \"Policyholder consumes PolicyholderNotification\" (line 52); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 53,
+      "column": 1,
+      "sentence": "PolicyholderNotification yields DecisionLetter",
+      "message": "\"PolicyholderNotification\" is used as an object in \"PolicyholderNotification is process\" (line 50) and as a process in \"PolicyholderNotification yields DecisionLetter\" (line 53); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "kind": "repair",
+   "seconds": 31.4,
+   "usage": {
+    "input": 4028,
+    "output": 312,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Policyholder is object\nClaimsAdjuster is object\nInsurancePolicy is object\nDamagedVehicle is object\nInsuranceClaim is object\nPaymentOrder is object\nDecisionLetter is object\n\nInsurancePolicy can be valid\nInsurancePolicy can be invalid\n\nInsuranceClaim can be reported\nInsuranceClaim can be registered\nInsuranceClaim can be assessed\nInsuranceClaim can be approved\nInsuranceClaim can be rejected\nInsuranceClaim can be paid\n\nDamageReporting is process\nPolicyholder performs DamageReporting\nDamagedVehicle consumes DamageReporting\nDamageReporting yields InsuranceClaim in reported\n\nClaimRegistration is process\nClaimRegistration consumes InsurancePolicy\nClaimRegistration requires InsurancePolicy in valid\nClaimRegistration changes InsuranceClaim from reported to registered\n\nDamageAssessment is process\nClaimsAdjuster performs DamageAssessment\nDamagedVehicle consumes DamageAssessment\nDamageAssessment changes InsuranceClaim from registered to assessed\n\nClaimDecision is process\nClaimsAdjuster performs ClaimDecision\nClaimDecision consumes InsurancePolicy\nClaimDecision changes InsuranceClaim from assessed to approved\nClaimDecision changes InsuranceClaim from assessed to rejected\n\nIndemnityPayment is process\nIndemnityPayment requires InsuranceClaim in approved\nIndemnityPayment yields PaymentOrder\nIndemnityPayment changes InsuranceClaim from approved to paid\n\nPolicyholderNotification is process\nPolicyholderNotification consumes InsuranceClaim\nPolicyholderNotification yields DecisionLetter\nPolicyholder performs PolicyholderNotification\n\nDamageReporting triggers ClaimRegistration\nClaimRegistration triggers DamageAssessment\nDamageAssessment triggers ClaimDecision\nClaimDecision triggers IndemnityPayment\nIndemnityPayment triggers PolicyholderNotification\nClaimDecision triggers PolicyholderNotification",
+   "opl": "Policyholder is object\nClaimsAdjuster is object\nInsurancePolicy is object\nDamagedVehicle is object\nInsuranceClaim is object\nPaymentOrder is object\nDecisionLetter is object\n\nInsurancePolicy can be valid\nInsurancePolicy can be invalid\n\nInsuranceClaim can be reported\nInsuranceClaim can be registered\nInsuranceClaim can be assessed\nInsuranceClaim can be approved\nInsuranceClaim can be rejected\nInsuranceClaim can be paid\n\nDamageReporting is process\nPolicyholder performs DamageReporting\nDamagedVehicle consumes DamageReporting\nDamageReporting yields InsuranceClaim in reported\n\nClaimRegistration is process\nClaimRegistration consumes InsurancePolicy\nClaimRegistration requires InsurancePolicy in valid\nClaimRegistration changes InsuranceClaim from reported to registered\n\nDamageAssessment is process\nClaimsAdjuster performs DamageAssessment\nDamagedVehicle consumes DamageAssessment\nDamageAssessment changes InsuranceClaim from registered to assessed\n\nClaimDecision is process\nClaimsAdjuster performs ClaimDecision\nClaimDecision consumes InsurancePolicy\nClaimDecision changes InsuranceClaim from assessed to approved\nClaimDecision changes InsuranceClaim from assessed to rejected\n\nIndemnityPayment is process\nIndemnityPayment requires InsuranceClaim in approved\nIndemnityPayment yields PaymentOrder\nIndemnityPayment changes InsuranceClaim from approved to paid\n\nPolicyholderNotification is process\nPolicyholderNotification consumes InsuranceClaim\nPolicyholderNotification yields DecisionLetter\nPolicyholder performs PolicyholderNotification\n\nDamageReporting triggers ClaimRegistration\nClaimRegistration triggers DamageAssessment\nDamageAssessment triggers ClaimDecision\nClaimDecision triggers IndemnityPayment\nIndemnityPayment triggers PolicyholderNotification\nClaimDecision triggers PolicyholderNotification",
+   "report": {
+    "sentences": 46,
+    "unreadable": 0,
+    "E": 8,
+    "W": 0,
+    "I": 4,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 21,
+      "column": 1,
+      "sentence": "DamagedVehicle consumes DamageReporting",
+      "message": "\"DamagedVehicle\" is used as an object in \"DamagedVehicle is object\" (line 4) and as a process in \"DamagedVehicle consumes DamageReporting\" (line 21); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 22,
+      "column": 1,
+      "sentence": "DamageReporting yields InsuranceClaim in reported",
+      "message": "\"DamageReporting\" is used as an object in \"DamageReporting is process\" (line 19) and as a process in \"DamageReporting yields InsuranceClaim in reported\" (line 22); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 25,
+      "column": 1,
+      "sentence": "ClaimRegistration consumes InsurancePolicy",
+      "message": "\"ClaimRegistration\" is used as an object in \"ClaimRegistration is process\" (line 24) and as a process in \"ClaimRegistration consumes InsurancePolicy\" (line 25); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 31,
+      "column": 1,
+      "sentence": "DamagedVehicle consumes DamageAssessment",
+      "message": "Links with AND semantics in separate sentences: \"DamagedVehicle consumes DamageAssessment\" and the sentence on line 21 (\"DamagedVehicle consumes DamageReporting\") both give consumption (consumes) links of \"DamagedVehicle\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"DamagedVehicle consumes DamageReporting and DamageAssessment.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 32,
+      "column": 1,
+      "sentence": "DamageAssessment changes InsuranceClaim from registered to assessed",
+      "message": "\"DamageAssessment\" is used as an object in \"DamageAssessment is process\" (line 29) and as a process in \"DamageAssessment changes InsuranceClaim from registered to assessed\" (line 32); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 36,
+      "column": 1,
+      "sentence": "ClaimDecision consumes InsurancePolicy",
+      "message": "\"ClaimDecision\" is used as an object in \"ClaimDecision is process\" (line 34) and as a process in \"ClaimDecision consumes InsurancePolicy\" (line 36); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 38,
+      "column": 1,
+      "sentence": "ClaimDecision changes InsuranceClaim from assessed to rejected",
+      "message": "Links with AND semantics in separate sentences: \"ClaimDecision changes InsuranceClaim from assessed to rejected\" and the sentence on line 37 (\"ClaimDecision changes InsuranceClaim from assessed to approved\") both give change (changes) links of \"ClaimDecision\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ClaimDecision changes InsuranceClaim from assessed to approved and InsuranceClaim from assessed to rejected.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 38,
+      "column": 1,
+      "sentence": "ClaimDecision changes InsuranceClaim from assessed to rejected",
+      "message": "\"InsuranceClaim\" is linked to \"ClaimDecision\" twice (effect in line 37, effect in line 38); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only affects it: \"ClaimDecision affects InsuranceClaim.\" (with \"changes ... from ... to ...\" only between declared states of the object)."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 41,
+      "column": 1,
+      "sentence": "IndemnityPayment requires InsuranceClaim in approved",
+      "message": "\"IndemnityPayment\" is used as an object in \"IndemnityPayment is process\" (line 40) and as a process in \"IndemnityPayment requires InsuranceClaim in approved\" (line 41); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 46,
+      "column": 1,
+      "sentence": "PolicyholderNotification consumes InsuranceClaim",
+      "message": "\"PolicyholderNotification\" is used as an object in \"PolicyholderNotification is process\" (line 45) and as a process in \"PolicyholderNotification consumes InsuranceClaim\" (line 46); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "kind": "repair",
+   "seconds": 30.6,
+   "usage": {
+    "input": 3518,
+    "output": 312,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Policyholder is object\nClaimsAdjuster is object\nInsurancePolicy is object\nDamagedVehicle is object\nInsuranceClaim is object\nPaymentOrder is object\nDecisionLetter is object\n\nInsurancePolicy can be valid\nInsurancePolicy can be invalid\n\nInsuranceClaim can be reported\nInsuranceClaim can be registered\nInsuranceClaim can be assessed\nInsuranceClaim can be approved\nInsuranceClaim can be rejected\nInsuranceClaim can be paid\n\nDamageReporting is process\nPolicyholder performs DamageReporting\nDamagedVehicle affects DamageReporting\nDamageReporting yields InsuranceClaim in reported\n\nClaimRegistration is process\nClaimRegistration consumes InsurancePolicy\nClaimRegistration requires InsurancePolicy in valid\nClaimRegistration changes InsuranceClaim from reported to registered\n\nDamageAssessment is process\nClaimsAdjuster performs DamageAssessment\nDamagedVehicle affects DamageAssessment\nDamageAssessment changes InsuranceClaim from registered to assessed\n\nClaimDecision is process\nClaimsAdjuster performs ClaimDecision\nClaimDecision consumes InsurancePolicy\nClaimDecision changes InsuranceClaim from assessed to approved\nClaimDecision changes InsuranceClaim from assessed to rejected\n\nIndemnityPayment is process\nIndemnityPayment requires InsuranceClaim in approved\nIndemnityPayment yields PaymentOrder\nIndemnityPayment changes InsuranceClaim from approved to paid\n\nPolicyholderNotification is process\nPolicyholderNotification consumes InsuranceClaim\nPolicyholderNotification yields DecisionLetter\nPolicyholder performs PolicyholderNotification\n\nDamageReporting triggers ClaimRegistration\nClaimRegistration triggers DamageAssessment\nDamageAssessment triggers ClaimDecision\nClaimDecision triggers IndemnityPayment\nIndemnityPayment triggers PolicyholderNotification\nClaimDecision triggers PolicyholderNotification",
+   "opl": "Policyholder is object\nClaimsAdjuster is object\nInsurancePolicy is object\nDamagedVehicle is object\nInsuranceClaim is object\nPaymentOrder is object\nDecisionLetter is object\n\nInsurancePolicy can be valid\nInsurancePolicy can be invalid\n\nInsuranceClaim can be reported\nInsuranceClaim can be registered\nInsuranceClaim can be assessed\nInsuranceClaim can be approved\nInsuranceClaim can be rejected\nInsuranceClaim can be paid\n\nDamageReporting is process\nPolicyholder performs DamageReporting\nDamagedVehicle affects DamageReporting\nDamageReporting yields InsuranceClaim in reported\n\nClaimRegistration is process\nClaimRegistration consumes InsurancePolicy\nClaimRegistration requires InsurancePolicy in valid\nClaimRegistration changes InsuranceClaim from reported to registered\n\nDamageAssessment is process\nClaimsAdjuster performs DamageAssessment\nDamagedVehicle affects DamageAssessment\nDamageAssessment changes InsuranceClaim from registered to assessed\n\nClaimDecision is process\nClaimsAdjuster performs ClaimDecision\nClaimDecision consumes InsurancePolicy\nClaimDecision changes InsuranceClaim from assessed to approved\nClaimDecision changes InsuranceClaim from assessed to rejected\n\nIndemnityPayment is process\nIndemnityPayment requires InsuranceClaim in approved\nIndemnityPayment yields PaymentOrder\nIndemnityPayment changes InsuranceClaim from approved to paid\n\nPolicyholderNotification is process\nPolicyholderNotification consumes InsuranceClaim\nPolicyholderNotification yields DecisionLetter\nPolicyholder performs PolicyholderNotification\n\nDamageReporting triggers ClaimRegistration\nClaimRegistration triggers DamageAssessment\nDamageAssessment triggers ClaimDecision\nClaimDecision triggers IndemnityPayment\nIndemnityPayment triggers PolicyholderNotification\nClaimDecision triggers PolicyholderNotification",
+   "report": {
+    "sentences": 46,
+    "unreadable": 0,
+    "E": 8,
+    "W": 0,
+    "I": 4,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 21,
+      "column": 1,
+      "sentence": "DamagedVehicle affects DamageReporting",
+      "message": "\"DamagedVehicle\" is used as an object in \"DamagedVehicle is object\" (line 4) and as a process in \"DamagedVehicle affects DamageReporting\" (line 21); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 22,
+      "column": 1,
+      "sentence": "DamageReporting yields InsuranceClaim in reported",
+      "message": "\"DamageReporting\" is used as an object in \"DamageReporting is process\" (line 19) and as a process in \"DamageReporting yields InsuranceClaim in reported\" (line 22); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 25,
+      "column": 1,
+      "sentence": "ClaimRegistration consumes InsurancePolicy",
+      "message": "\"ClaimRegistration\" is used as an object in \"ClaimRegistration is process\" (line 24) and as a process in \"ClaimRegistration consumes InsurancePolicy\" (line 25); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 31,
+      "column": 1,
+      "sentence": "DamagedVehicle affects DamageAssessment",
+      "message": "Links with AND semantics in separate sentences: \"DamagedVehicle affects DamageAssessment\" and the sentence on line 21 (\"DamagedVehicle affects DamageReporting\") both give effect (affects) links of \"DamagedVehicle\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"DamagedVehicle affects DamageReporting and DamageAssessment.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 32,
+      "column": 1,
+      "sentence": "DamageAssessment changes InsuranceClaim from registered to assessed",
+      "message": "\"DamageAssessment\" is used as an object in \"DamageAssessment is process\" (line 29) and as a process in \"DamageAssessment changes InsuranceClaim from registered to assessed\" (line 32); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 36,
+      "column": 1,
+      "sentence": "ClaimDecision consumes InsurancePolicy",
+      "message": "\"ClaimDecision\" is used as an object in \"ClaimDecision is process\" (line 34) and as a process in \"ClaimDecision consumes InsurancePolicy\" (line 36); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 38,
+      "column": 1,
+      "sentence": "ClaimDecision changes InsuranceClaim from assessed to rejected",
+      "message": "Links with AND semantics in separate sentences: \"ClaimDecision changes InsuranceClaim from assessed to rejected\" and the sentence on line 37 (\"ClaimDecision changes InsuranceClaim from assessed to approved\") both give change (changes) links of \"ClaimDecision\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"ClaimDecision changes InsuranceClaim from assessed to approved and InsuranceClaim from assessed to rejected.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 38,
+      "column": 1,
+      "sentence": "ClaimDecision changes InsuranceClaim from assessed to rejected",
+      "message": "\"InsuranceClaim\" is linked to \"ClaimDecision\" twice (effect in line 37, effect in line 38); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only affects it: \"ClaimDecision affects InsuranceClaim.\" (with \"changes ... from ... to ...\" only between declared states of the object)."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 41,
+      "column": 1,
+      "sentence": "IndemnityPayment requires InsuranceClaim in approved",
+      "message": "\"IndemnityPayment\" is used as an object in \"IndemnityPayment is process\" (line 40) and as a process in \"IndemnityPayment requires InsuranceClaim in approved\" (line 41); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 46,
+      "column": 1,
+      "sentence": "PolicyholderNotification consumes InsuranceClaim",
+      "message": "\"PolicyholderNotification\" is used as an object in \"PolicyholderNotification is process\" (line 45) and as a process in \"PolicyholderNotification consumes InsuranceClaim\" (line 46); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     }
+    ]
+   }
+  }
+ ],
+ "model_file": {
+  "publisher": "unsloth",
+  "key": "gemma-4-31b-it",
+  "format": "gguf",
+  "quantization": "Q4_K_M",
+  "size_bytes": 18323733440
+ },
+ "finished": "2026-12-13T20:17:52",
+ "calls_to_pass": null
+}

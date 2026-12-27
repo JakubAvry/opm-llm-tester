@@ -1,0 +1,2736 @@
+{
+ "model": "gemma4-e4b",
+ "model_id": "google/gemma-4-e4b",
+ "provider": "local",
+ "settings": {},
+ "quant": "Q4_K_M",
+ "load": {
+  "context_length": 32768,
+  "gpu": "auto",
+  "parallel": 1
+ },
+ "style": "examples",
+ "document": "case8",
+ "repetition": 1,
+ "prompt_sha256": "c12703db50f5ab2a",
+ "validator": "2.0",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "pc1",
+ "started": "2026-12-09T08:20:46",
+ "status": "failed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 12.7,
+   "usage": {
+    "input": 1024,
+    "output": 463,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Sales Department is a physical and systemic object.\nStorehouse is a physical and systemic object.\nEngineering Department is a physical and systemic object.\nOrder is an informatical and systemic object.\nProcess Instance is an informatical and systemic object.\nPart List is an informatical and systemic object.\nBicycle is a physical and systemic object.\nBike can be customized or assembled.\nState customized is initial.\nCustomer is a physical and environmental object.\nOrder Receiving is a physical and systemic process.\nSales Department handles Order Receiving.\nOrder Receiving creates Process Instance.\nProcess Instance is triggered by Order Receiving.\nChecking Order is a physical and systemic process.\nSales Department handles Checking Order.\nChecking Order changes Process Instance from initial to finished (Rejected).\nChecking Order can reject or accept the order.\nIf Rejected: Process Instance finishes.\nIf Accepted: Notifies Storehouse and Engineering Department.\nStorehouse Processes Part List is a physical and systemic process.\nStorehouse handles Storehouse Processes Part List.\nStorehouse Processes Part List requires Part List.\nPart is a physical and systemic object.\nPart has required quantity.\nPart Availability Check is a sub-process within Storehouse Processes Part List.\nPart Availability Check checks if the part is available in-house.\nIf available: Reserve Part is a physical and systemic process.\nReserve Part requires Part.\nReserve Part changes Part to reserved.\nIf not available: Backorder Part is a physical and systemic process.\nBackorder Part requires Part.\nBackorder Part changes status of Part to back-ordered.\nPart Availability Check iterates for each item on the part list.\nEngineering Department Prepares Bicycle Assembly is a physical and systemic process.\nEngineering Department handles Engineering Department Prepares Bicycle Assembly.\nEngineering Department Prepares Bicycle Assembly prepares everything for assembling.\nAssemble Bicycle is a physical and systemic process.\nEngineering Department handles Assemble Bicycle.\nAssemble Bicycle requires all parts to be reserved or back-ordered, and preparation must finish.\nAssemble Bicycle changes Bike from customized to assembled.\nShip Bicycle is a physical and systemic process.\nSales Department handles Ship Bicycle.\nShip Bicycle requires the bicycle.\nShip Bicycle sends the bicycle to the customer and finishes the Process Instance.",
+   "opl": "Sales Department is a physical and systemic object.\nStorehouse is a physical and systemic object.\nEngineering Department is a physical and systemic object.\nOrder is an informatical and systemic object.\nProcess Instance is an informatical and systemic object.\nPart List is an informatical and systemic object.\nBicycle is a physical and systemic object.\nBike can be customized or assembled.\nState customized is initial.\nCustomer is a physical and environmental object.\nOrder Receiving is a physical and systemic process.\nSales Department handles Order Receiving.\nOrder Receiving creates Process Instance.\nProcess Instance is triggered by Order Receiving.\nChecking Order is a physical and systemic process.\nSales Department handles Checking Order.\nChecking Order changes Process Instance from initial to finished (Rejected).\nChecking Order can reject or accept the order.\nIf Rejected: Process Instance finishes.\nIf Accepted: Notifies Storehouse and Engineering Department.\nStorehouse Processes Part List is a physical and systemic process.\nStorehouse handles Storehouse Processes Part List.\nStorehouse Processes Part List requires Part List.\nPart is a physical and systemic object.\nPart has required quantity.\nPart Availability Check is a sub-process within Storehouse Processes Part List.\nPart Availability Check checks if the part is available in-house.\nIf available: Reserve Part is a physical and systemic process.\nReserve Part requires Part.\nReserve Part changes Part to reserved.\nIf not available: Backorder Part is a physical and systemic process.\nBackorder Part requires Part.\nBackorder Part changes status of Part to back-ordered.\nPart Availability Check iterates for each item on the part list.\nEngineering Department Prepares Bicycle Assembly is a physical and systemic process.\nEngineering Department handles Engineering Department Prepares Bicycle Assembly.\nEngineering Department Prepares Bicycle Assembly prepares everything for assembling.\nAssemble Bicycle is a physical and systemic process.\nEngineering Department handles Assemble Bicycle.\nAssemble Bicycle requires all parts to be reserved or back-ordered, and preparation must finish.\nAssemble Bicycle changes Bike from customized to assembled.\nShip Bicycle is a physical and systemic process.\nSales Department handles Ship Bicycle.\nShip Bicycle requires the bicycle.\nShip Bicycle sends the bicycle to the customer and finishes the Process Instance.",
+   "report": {
+    "sentences": 45,
+    "unreadable": 13,
+    "E": 16,
+    "W": 29,
+    "I": 4,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-8-002, OPM-9-036) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "Sales Department is a physical and systemic object",
+      "message": "\"Sales Department is a physical and systemic object\" states the default affiliation of \"Sales Department\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "Sales Department is a physical and systemic object",
+      "message": "\"Sales Department is a physical and systemic object\" states the default essence of \"Sales Department\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Storehouse is a physical and systemic object",
+      "message": "\"Storehouse is a physical and systemic object\" states the default affiliation of \"Storehouse\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Storehouse is a physical and systemic object",
+      "message": "\"Storehouse is a physical and systemic object\" states the default essence of \"Storehouse\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Engineering Department is a physical and systemic object",
+      "message": "\"Engineering Department is a physical and systemic object\" states the default affiliation of \"Engineering Department\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Engineering Department is a physical and systemic object",
+      "message": "\"Engineering Department is a physical and systemic object\" states the default essence of \"Engineering Department\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 5,
+      "column": 1,
+      "sentence": "Process Instance is an informatical and systemic object",
+      "message": "\"Process Instance is an informatical and systemic object\" states the default affiliation of \"Process Instance\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Part List is an informatical and systemic object",
+      "message": "\"Part List is an informatical and systemic object\" states the default affiliation of \"Part List\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 9,
+      "column": 1,
+      "sentence": "State customized is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Order Receiving is a physical and systemic process",
+      "message": "\"Order Receiving is a physical and systemic process\" states the default affiliation of \"Order Receiving\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Order Receiving is a physical and systemic process",
+      "message": "\"Order Receiving is a physical and systemic process\" states the default essence of \"Order Receiving\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 12,
+      "column": 1,
+      "sentence": "Sales Department handles Order Receiving",
+      "message": "\"Order Receiving\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Order Receiving\" creates, uses up or changes, e.g. \"Order Receiving yields <Object>.\""
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 15,
+      "column": 1,
+      "sentence": "Checking Order is a physical and systemic process",
+      "message": "\"Checking Order is a physical and systemic process\" states the default affiliation of \"Checking Order\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 15,
+      "column": 1,
+      "sentence": "Checking Order is a physical and systemic process",
+      "message": "\"Checking Order is a physical and systemic process\" states the default essence of \"Checking Order\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 16,
+      "column": 1,
+      "sentence": "Sales Department handles Checking Order",
+      "message": "Process name \"Checking Order\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 17,
+      "column": 66,
+      "sentence": "Checking Order changes Process Instance from initial to finished (Rejected)",
+      "message": "Not a valid change sentence: \"Checking Order changes Process Instance from initial to finished (Rejected)\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 66, near \"(Rejected)\"; expected ,, and, or, to).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 18,
+      "column": 46,
+      "sentence": "Checking Order can reject or accept the order",
+      "message": "Name \"order\" in \"Checking Order can reject or accept the order\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Checking Order can reject or accept the Order\"."
+     },
+     {
+      "code": "OPM-9-141",
+      "severity": "E",
+      "line": 19,
+      "column": 12,
+      "sentence": "If Rejected: Process Instance finishes",
+      "message": "Not a valid condition instrument sentence: \"If Rejected: Process Instance finishes\". Expected \"<Process> occurs if <Instrument> exists, else <Process> is skipped.\" (reading stopped at column 12, near \": Process Instance finish\"; expected ,, at, does, exists, in, is, of, then).",
+      "iso": "9.5.3.2.2",
+      "hint": "Use one of the two forms of 9.5.3.2.2."
+     },
+     {
+      "code": "OPM-9-141",
+      "severity": "E",
+      "line": 20,
+      "column": 12,
+      "sentence": "If Accepted: Notifies Storehouse and Engineering Department",
+      "message": "Not a valid condition instrument sentence: \"If Accepted: Notifies Storehouse and Engineering Department\". Expected \"<Process> occurs if <Instrument> exists, else <Process> is skipped.\" (reading stopped at column 12, near \": Notifies Storehouse and\"; expected ,, at, does, exists, in, is, of, then).",
+      "iso": "9.5.3.2.2",
+      "hint": "Use one of the two forms of 9.5.3.2.2."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 21,
+      "column": 1,
+      "sentence": "Storehouse Processes Part List is a physical and systemic process",
+      "message": "\"Storehouse Processes Part List is a physical and systemic process\" states the default affiliation of \"Storehouse Processes Part List\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 21,
+      "column": 1,
+      "sentence": "Storehouse Processes Part List is a physical and systemic process",
+      "message": "\"Storehouse Processes Part List is a physical and systemic process\" states the default essence of \"Storehouse Processes Part List\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 22,
+      "column": 1,
+      "sentence": "Storehouse handles Storehouse Processes Part List",
+      "message": "\"Storehouse Processes Part List\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Storehouse Processes Part List\" creates, uses up or changes, e.g. \"Storehouse Processes Part List yields <Object>.\""
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 22,
+      "column": 1,
+      "sentence": "Storehouse handles Storehouse Processes Part List",
+      "message": "Process name \"Storehouse Processes Part List\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 24,
+      "column": 1,
+      "sentence": "Part is a physical and systemic object",
+      "message": "\"Part is a physical and systemic object\" states the default affiliation of \"Part\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 24,
+      "column": 1,
+      "sentence": "Part is a physical and systemic object",
+      "message": "\"Part is a physical and systemic object\" states the default essence of \"Part\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 27,
+      "sentence": "Part has required quantity",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 27,
+      "column": 65,
+      "sentence": "Part Availability Check checks if the part is available in-house",
+      "message": "Name \"checks if the part is available in-house\" in \"Part Availability Check checks if the part is available in-house\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Part Availability Check Checks if the part is Available In-house\"."
+     },
+     {
+      "code": "OPM-9-141",
+      "severity": "E",
+      "line": 28,
+      "column": 13,
+      "sentence": "If available: Reserve Part is a physical and systemic process",
+      "message": "Not a valid condition instrument sentence: \"If available: Reserve Part is a physical and systemic process\". Expected \"<Process> occurs if <Instrument> exists, else <Process> is skipped.\" (reading stopped at column 13, near \": Reserve Part is a physi\"; expected <Name>).",
+      "iso": "9.5.3.2.2",
+      "hint": "Use one of the two forms of 9.5.3.2.2."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 29,
+      "column": 1,
+      "sentence": "Reserve Part requires Part",
+      "message": "Process name \"Reserve Part\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 30,
+      "column": 1,
+      "sentence": "Reserve Part changes Part to reserved",
+      "message": "\"Part\" is linked to \"Reserve Part\" twice (instrument in line 29, effect in line 30); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only \"changes\" it."
+     },
+     {
+      "code": "OPM-9-141",
+      "severity": "E",
+      "line": 31,
+      "column": 17,
+      "sentence": "If not available: Backorder Part is a physical and systemic process",
+      "message": "Not a valid condition instrument sentence: \"If not available: Backorder Part is a physical and systemic process\". Expected \"<Process> occurs if <Instrument> exists, else <Process> is skipped.\" (reading stopped at column 17, near \": Backorder Part is a phy\"; expected <Name>).",
+      "iso": "9.5.3.2.2",
+      "hint": "Use one of the two forms of 9.5.3.2.2."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 32,
+      "column": 1,
+      "sentence": "Backorder Part requires Part",
+      "message": "Process name \"Backorder Part\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 33,
+      "column": 39,
+      "sentence": "Backorder Part changes status of Part to back-ordered",
+      "message": "Name \"status\" in \"Backorder Part changes status of Part to back-ordered\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Backorder Part changes Status of Part to back-ordered\"."
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 34,
+      "column": 64,
+      "sentence": "Part Availability Check iterates for each item on the part list",
+      "message": "Name \"iterates for each item on the part list\" in \"Part Availability Check iterates for each item on the part list\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Part Availability Check Iterates For Each Item On the part List\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 35,
+      "column": 1,
+      "sentence": "Engineering Department Prepares Bicycle Assembly is a physical and systemic process",
+      "message": "\"Engineering Department Prepares Bicycle Assembly is a physical and systemic process\" states the default affiliation of \"Engineering Department Prepares Bicycle Assembly\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 35,
+      "column": 1,
+      "sentence": "Engineering Department Prepares Bicycle Assembly is a physical and systemic process",
+      "message": "\"Engineering Department Prepares Bicycle Assembly is a physical and systemic process\" states the default essence of \"Engineering Department Prepares Bicycle Assembly\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 36,
+      "column": 1,
+      "sentence": "Engineering Department handles Engineering Department Prepares Bicycle Assembly",
+      "message": "Process name \"Engineering Department Prepares Bicycle Assembly\" does not end in -ing and has 5 words; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 84,
+      "sentence": "Engineering Department Prepares Bicycle Assembly prepares everything for assembling",
+      "message": "Not a valid OPL sentence: reading stopped at column 84, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 38,
+      "column": 1,
+      "sentence": "Assemble Bicycle is a physical and systemic process",
+      "message": "\"Assemble Bicycle is a physical and systemic process\" states the default affiliation of \"Assemble Bicycle\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 38,
+      "column": 1,
+      "sentence": "Assemble Bicycle is a physical and systemic process",
+      "message": "\"Assemble Bicycle is a physical and systemic process\" states the default essence of \"Assemble Bicycle\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 39,
+      "column": 1,
+      "sentence": "Engineering Department handles Assemble Bicycle",
+      "message": "Process name \"Assemble Bicycle\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-9-035",
+      "severity": "E",
+      "line": 40,
+      "column": 67,
+      "sentence": "Assemble Bicycle requires all parts to be reserved or back-ordered, and preparation must finish",
+      "message": "Not a valid instrument sentence: \"Assemble Bicycle requires all parts to be reserved or back-ordered, and preparation must finish\". Expected \"<Process> requires <Instrument>.\" (reading stopped at column 67, near \", and preparation must fi\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many).",
+      "iso": "9.2.3",
+      "hint": "The process is the subject; the instrument follows \"requires\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 42,
+      "column": 1,
+      "sentence": "Ship Bicycle is a physical and systemic process",
+      "message": "\"Ship Bicycle is a physical and systemic process\" states the default affiliation of \"Ship Bicycle\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 42,
+      "column": 1,
+      "sentence": "Ship Bicycle is a physical and systemic process",
+      "message": "\"Ship Bicycle is a physical and systemic process\" states the default essence of \"Ship Bicycle\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 43,
+      "column": 1,
+      "sentence": "Sales Department handles Ship Bicycle",
+      "message": "Process name \"Ship Bicycle\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 44,
+      "column": 34,
+      "sentence": "Ship Bicycle requires the bicycle",
+      "message": "Name \"bicycle\" in \"Ship Bicycle requires the bicycle\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Ship Bicycle requires the Bicycle\"."
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 16.0,
+   "usage": {
+    "input": 3191,
+    "output": 442,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Sales Department is a physical and systemic object.\nStorehouse is a physical and systemic object.\nEngineering Department is a physical and systemic object.\nOrder is an informatical and systemic object.\nProcess Instance is an informatical and systemic object.\nPart List is an informatical and systemic object.\nBicycle is a physical and systemic object.\nBike can be customized or assembled.\nState customized is initial.\nCustomer is a physical and environmental object.\n\nOrder Receiving is a physical and systemic process.\nSales Department handles Order Receiving.\nOrder Receiving yields Process Instance.\nProcess Instance is triggered by Order Receiving.\n\nChecking Order is a physical and systemic process.\nSales Department handles Checking Order.\nChecking Order changes Process Instance from initial to finished (Rejected).\nChecking Order can reject or accept the Order.\n\nStorehouse Processes Part List is a physical and systemic process.\nStorehouse handles Storehouse Processes Part List.\nStorehouse Processes Part List requires Part List.\n\nPart is a physical and systemic object.\nPart has required quantity.\n\nPart Availability Check is a sub-process within Storehouse Processes Part List.\nPart Availability Check Checks if the Part is Available In-house.\n\nReserve Part is a physical and systemic process.\nReserve Part requires Part.\nReserve Part changes Part to reserved.\n\nBackorder Part is a physical and systemic process.\nBackorder Part requires Part.\nBackorder Part changes Status of Part from any to back-ordered.\n\nPart Availability Check Iterates For Each Item On the part List is a loop structure within Storehouse Processes Part List.\n\nEngineering Department Prepares Bicycle Assembly is a physical and systemic process.\nEngineering Department handles Engineering Department Prepares Bicycle Assembly.\nEngineering Department Prepares Bicycle Assembly prepares everything for assembling.\n\nAssemble Bicycle is a physical and systemic process.\nEngineering Department handles Assemble Bicycle.\nAssemble Bicycle requires all Parts to be reserved or back-ordered, and preparation must finish.\nAssemble Bicycle changes Bike from customized to assembled.\n\nShip Bicycle is a physical and systemic process.\nSales Department handles Ship Bicycle.\nShip Bicycle requires the Bicycle.\nShip Bicycle yields Process Instance finished.",
+   "opl": "Sales Department is a physical and systemic object.\nStorehouse is a physical and systemic object.\nEngineering Department is a physical and systemic object.\nOrder is an informatical and systemic object.\nProcess Instance is an informatical and systemic object.\nPart List is an informatical and systemic object.\nBicycle is a physical and systemic object.\nBike can be customized or assembled.\nState customized is initial.\nCustomer is a physical and environmental object.\n\nOrder Receiving is a physical and systemic process.\nSales Department handles Order Receiving.\nOrder Receiving yields Process Instance.\nProcess Instance is triggered by Order Receiving.\n\nChecking Order is a physical and systemic process.\nSales Department handles Checking Order.\nChecking Order changes Process Instance from initial to finished (Rejected).\nChecking Order can reject or accept the Order.\n\nStorehouse Processes Part List is a physical and systemic process.\nStorehouse handles Storehouse Processes Part List.\nStorehouse Processes Part List requires Part List.\n\nPart is a physical and systemic object.\nPart has required quantity.\n\nPart Availability Check is a sub-process within Storehouse Processes Part List.\nPart Availability Check Checks if the Part is Available In-house.\n\nReserve Part is a physical and systemic process.\nReserve Part requires Part.\nReserve Part changes Part to reserved.\n\nBackorder Part is a physical and systemic process.\nBackorder Part requires Part.\nBackorder Part changes Status of Part from any to back-ordered.\n\nPart Availability Check Iterates For Each Item On the part List is a loop structure within Storehouse Processes Part List.\n\nEngineering Department Prepares Bicycle Assembly is a physical and systemic process.\nEngineering Department handles Engineering Department Prepares Bicycle Assembly.\nEngineering Department Prepares Bicycle Assembly prepares everything for assembling.\n\nAssemble Bicycle is a physical and systemic process.\nEngineering Department handles Assemble Bicycle.\nAssemble Bicycle requires all Parts to be reserved or back-ordered, and preparation must finish.\nAssemble Bicycle changes Bike from customized to assembled.\n\nShip Bicycle is a physical and systemic process.\nSales Department handles Ship Bicycle.\nShip Bicycle requires the Bicycle.\nShip Bicycle yields Process Instance finished.",
+   "report": {
+    "sentences": 43,
+    "unreadable": 7,
+    "E": 11,
+    "W": 36,
+    "I": 4,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-8-002, OPM-9-036) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "Sales Department is a physical and systemic object",
+      "message": "\"Sales Department is a physical and systemic object\" states the default affiliation of \"Sales Department\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "Sales Department is a physical and systemic object",
+      "message": "\"Sales Department is a physical and systemic object\" states the default essence of \"Sales Department\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Storehouse is a physical and systemic object",
+      "message": "\"Storehouse is a physical and systemic object\" states the default affiliation of \"Storehouse\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Storehouse is a physical and systemic object",
+      "message": "\"Storehouse is a physical and systemic object\" states the default essence of \"Storehouse\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Engineering Department is a physical and systemic object",
+      "message": "\"Engineering Department is a physical and systemic object\" states the default affiliation of \"Engineering Department\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Engineering Department is a physical and systemic object",
+      "message": "\"Engineering Department is a physical and systemic object\" states the default essence of \"Engineering Department\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Order is an informatical and systemic object",
+      "message": "\"Order is an informatical and systemic object\" states the default affiliation of \"Order\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 5,
+      "column": 1,
+      "sentence": "Process Instance is an informatical and systemic object",
+      "message": "\"Process Instance is an informatical and systemic object\" states the default affiliation of \"Process Instance\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Part List is an informatical and systemic object",
+      "message": "\"Part List is an informatical and systemic object\" states the default affiliation of \"Part List\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Bicycle is a physical and systemic object",
+      "message": "\"Bicycle is a physical and systemic object\" states the default affiliation of \"Bicycle\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Bicycle is a physical and systemic object",
+      "message": "\"Bicycle is a physical and systemic object\" states the default essence of \"Bicycle\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 9,
+      "column": 1,
+      "sentence": "State customized is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 12,
+      "column": 1,
+      "sentence": "Order Receiving is a physical and systemic process",
+      "message": "\"Order Receiving is a physical and systemic process\" states the default affiliation of \"Order Receiving\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 12,
+      "column": 1,
+      "sentence": "Order Receiving is a physical and systemic process",
+      "message": "\"Order Receiving is a physical and systemic process\" states the default essence of \"Order Receiving\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 15,
+      "column": 1,
+      "sentence": "Process Instance is triggered by Order Receiving",
+      "message": "Link not possible: \"Process Instance is triggered by Order Receiving\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 17,
+      "column": 1,
+      "sentence": "Checking Order is a physical and systemic process",
+      "message": "\"Checking Order is a physical and systemic process\" states the default affiliation of \"Checking Order\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 17,
+      "column": 1,
+      "sentence": "Checking Order is a physical and systemic process",
+      "message": "\"Checking Order is a physical and systemic process\" states the default essence of \"Checking Order\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 18,
+      "column": 1,
+      "sentence": "Sales Department handles Checking Order",
+      "message": "Process name \"Checking Order\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 19,
+      "column": 66,
+      "sentence": "Checking Order changes Process Instance from initial to finished (Rejected)",
+      "message": "Not a valid change sentence: \"Checking Order changes Process Instance from initial to finished (Rejected)\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 66, near \"(Rejected)\"; expected ,, and, or, to).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 22,
+      "column": 1,
+      "sentence": "Storehouse Processes Part List is a physical and systemic process",
+      "message": "\"Storehouse Processes Part List is a physical and systemic process\" states the default affiliation of \"Storehouse Processes Part List\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 22,
+      "column": 1,
+      "sentence": "Storehouse Processes Part List is a physical and systemic process",
+      "message": "\"Storehouse Processes Part List is a physical and systemic process\" states the default essence of \"Storehouse Processes Part List\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 23,
+      "column": 1,
+      "sentence": "Storehouse handles Storehouse Processes Part List",
+      "message": "Process name \"Storehouse Processes Part List\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 26,
+      "column": 1,
+      "sentence": "Part is a physical and systemic object",
+      "message": "\"Part is a physical and systemic object\" states the default affiliation of \"Part\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 26,
+      "column": 1,
+      "sentence": "Part is a physical and systemic object",
+      "message": "\"Part is a physical and systemic object\" states the default essence of \"Part\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 27,
+      "sentence": "Part has required quantity",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 44,
+      "sentence": "Part Availability Check Checks if the Part is Available In-house",
+      "message": "Not a valid OPL sentence: reading stopped at column 44, near \"is Available In-house\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 32,
+      "column": 1,
+      "sentence": "Reserve Part is a physical and systemic process",
+      "message": "\"Reserve Part is a physical and systemic process\" states the default affiliation of \"Reserve Part\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 32,
+      "column": 1,
+      "sentence": "Reserve Part is a physical and systemic process",
+      "message": "\"Reserve Part is a physical and systemic process\" states the default essence of \"Reserve Part\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 33,
+      "column": 1,
+      "sentence": "Reserve Part requires Part",
+      "message": "Process name \"Reserve Part\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 34,
+      "column": 1,
+      "sentence": "Reserve Part changes Part to reserved",
+      "message": "\"Part\" is linked to \"Reserve Part\" twice (instrument in line 33, effect in line 34); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only \"changes\" it."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 36,
+      "column": 1,
+      "sentence": "Backorder Part is a physical and systemic process",
+      "message": "\"Backorder Part is a physical and systemic process\" states the default affiliation of \"Backorder Part\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 36,
+      "column": 1,
+      "sentence": "Backorder Part is a physical and systemic process",
+      "message": "\"Backorder Part is a physical and systemic process\" states the default essence of \"Backorder Part\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 37,
+      "column": 1,
+      "sentence": "Backorder Part requires Part",
+      "message": "Process name \"Backorder Part\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 38,
+      "column": 1,
+      "sentence": "Backorder Part changes Status of Part from any to back-ordered",
+      "message": "\"Status\" is used as a feature of \"Part\", but \"Part\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Part exhibits Status.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 38,
+      "column": 1,
+      "sentence": "Backorder Part changes Status of Part from any to back-ordered",
+      "message": "State not possible: \"Backorder Part changes Status of Part from any to back-ordered\" uses the state \"any\", which is not a declared state of \"Status of Part\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"Status of Part can be ... or any.\") or use one of the declared states of \"Status of Part\": none declared."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 65,
+      "sentence": "Part Availability Check Iterates For Each Item On the part List is a loop structure within Storehouse Processes Part List",
+      "message": "Not a valid OPL sentence: reading stopped at column 65, near \"is a loop structure withi\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 42,
+      "column": 1,
+      "sentence": "Engineering Department Prepares Bicycle Assembly is a physical and systemic process",
+      "message": "\"Engineering Department Prepares Bicycle Assembly is a physical and systemic process\" states the default affiliation of \"Engineering Department Prepares Bicycle Assembly\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 42,
+      "column": 1,
+      "sentence": "Engineering Department Prepares Bicycle Assembly is a physical and systemic process",
+      "message": "\"Engineering Department Prepares Bicycle Assembly is a physical and systemic process\" states the default essence of \"Engineering Department Prepares Bicycle Assembly\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 43,
+      "column": 1,
+      "sentence": "Engineering Department handles Engineering Department Prepares Bicycle Assembly",
+      "message": "Process name \"Engineering Department Prepares Bicycle Assembly\" does not end in -ing and has 5 words; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 84,
+      "sentence": "Engineering Department Prepares Bicycle Assembly prepares everything for assembling",
+      "message": "Not a valid OPL sentence: reading stopped at column 84, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 46,
+      "column": 1,
+      "sentence": "Assemble Bicycle is a physical and systemic process",
+      "message": "\"Assemble Bicycle is a physical and systemic process\" states the default affiliation of \"Assemble Bicycle\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 46,
+      "column": 1,
+      "sentence": "Assemble Bicycle is a physical and systemic process",
+      "message": "\"Assemble Bicycle is a physical and systemic process\" states the default essence of \"Assemble Bicycle\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 47,
+      "column": 1,
+      "sentence": "Engineering Department handles Assemble Bicycle",
+      "message": "Process name \"Assemble Bicycle\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-9-035",
+      "severity": "E",
+      "line": 48,
+      "column": 37,
+      "sentence": "Assemble Bicycle requires all Parts to be reserved or back-ordered, and preparation must finish",
+      "message": "Not a valid instrument sentence: \"Assemble Bicycle requires all Parts to be reserved or back-ordered, and preparation must finish\". Expected \"<Process> requires <Instrument>.\" (reading stopped at column 37, near \"to be reserved or back-or\"; expected ,, and, at, in, of).",
+      "iso": "9.2.3",
+      "hint": "The process is the subject; the instrument follows \"requires\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 51,
+      "column": 1,
+      "sentence": "Ship Bicycle is a physical and systemic process",
+      "message": "\"Ship Bicycle is a physical and systemic process\" states the default affiliation of \"Ship Bicycle\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 51,
+      "column": 1,
+      "sentence": "Ship Bicycle is a physical and systemic process",
+      "message": "\"Ship Bicycle is a physical and systemic process\" states the default essence of \"Ship Bicycle\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 52,
+      "column": 1,
+      "sentence": "Sales Department handles Ship Bicycle",
+      "message": "Process name \"Ship Bicycle\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 54,
+      "column": 38,
+      "sentence": "Ship Bicycle yields Process Instance finished",
+      "message": "Name \"finished\" in \"Ship Bicycle yields Process Instance finished\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Ship Bicycle yields Process Instance Finished\"."
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "kind": "repair",
+   "seconds": 15.2,
+   "usage": {
+    "input": 2542,
+    "output": 441,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Sales Department is a physical and systemic object.\nStorehouse is a physical and systemic object.\nEngineering Department is a physical and systemic object.\nOrder is an informatical and systemic object.\nProcess Instance is an informatical and systemic object.\nPart List is an informatical and systemic object.\nBicycle is a physical and systemic object.\nBike can be customized or assembled.\nState customized is initial.\nCustomer is a physical and environmental object.\nPart has quantity required for the Part List item.\n\nOrder Receiving is a physical and systemic process.\nSales Department handles Order Receiving.\nProcess Instance exhibits Order Receiving.\n\nChecking Order is a physical and systemic process.\nSales Department handles Checking Order.\nChecking Order changes Process Instance from initial to rejected.\nChecking Order can reject or accept the Order.\n\nStorehouse Processes Part List is a physical and systemic process.\nStorehouse handles Storehouse Processes Part List.\nStorehouse Processes Part List requires Part List.\n\nPart is a physical and systemic object.\nPart has an availability status, which can be available, reserved, or back-ordered.\nState available is initial.\n\nPart Availability Check is a physical and systemic process.\nPart Availability Check checks the availability of a Part.\n\nReserve Part is a physical and systemic process.\nReserve Part requires Part.\nReserve Part changes Part to reserved.\n\nBackorder Part is a physical and systemic process.\nBackorder Part requires Part.\nBackorder Part changes Part status to back-ordered.\n\nPart Availability Check iterates for each item on the Part List.\n\nEngineering Department Prepares Bicycle Assembly is a physical and systemic process.\nEngineering Department handles Engineering Department Prepares Bicycle Assembly.\nEngineering Department Prepares Bicycle Assembly prepares everything necessary for assembling.\n\nAssemble Bicycle is a physical and systemic process.\nEngineering Department handles Assemble Bicycle.\nAssemble Bicycle requires all Parts to be reserved or back-ordered, and preparation must be finished.\nAssemble Bicycle changes Bicycle from customized to assembled.\n\nShip Bicycle is a physical and systemic process.\nSales Department handles Ship Bicycle.\nShip Bicycle requires the Bicycle.\nShip Bicycle yields Process Instance Finished.",
+   "opl": "Sales Department is a physical and systemic object.\nStorehouse is a physical and systemic object.\nEngineering Department is a physical and systemic object.\nOrder is an informatical and systemic object.\nProcess Instance is an informatical and systemic object.\nPart List is an informatical and systemic object.\nBicycle is a physical and systemic object.\nBike can be customized or assembled.\nState customized is initial.\nCustomer is a physical and environmental object.\nPart has quantity required for the Part List item.\n\nOrder Receiving is a physical and systemic process.\nSales Department handles Order Receiving.\nProcess Instance exhibits Order Receiving.\n\nChecking Order is a physical and systemic process.\nSales Department handles Checking Order.\nChecking Order changes Process Instance from initial to rejected.\nChecking Order can reject or accept the Order.\n\nStorehouse Processes Part List is a physical and systemic process.\nStorehouse handles Storehouse Processes Part List.\nStorehouse Processes Part List requires Part List.\n\nPart is a physical and systemic object.\nPart has an availability status, which can be available, reserved, or back-ordered.\nState available is initial.\n\nPart Availability Check is a physical and systemic process.\nPart Availability Check checks the availability of a Part.\n\nReserve Part is a physical and systemic process.\nReserve Part requires Part.\nReserve Part changes Part to reserved.\n\nBackorder Part is a physical and systemic process.\nBackorder Part requires Part.\nBackorder Part changes Part status to back-ordered.\n\nPart Availability Check iterates for each item on the Part List.\n\nEngineering Department Prepares Bicycle Assembly is a physical and systemic process.\nEngineering Department handles Engineering Department Prepares Bicycle Assembly.\nEngineering Department Prepares Bicycle Assembly prepares everything necessary for assembling.\n\nAssemble Bicycle is a physical and systemic process.\nEngineering Department handles Assemble Bicycle.\nAssemble Bicycle requires all Parts to be reserved or back-ordered, and preparation must be finished.\nAssemble Bicycle changes Bicycle from customized to assembled.\n\nShip Bicycle is a physical and systemic process.\nSales Department handles Ship Bicycle.\nShip Bicycle requires the Bicycle.\nShip Bicycle yields Process Instance Finished.",
+   "report": {
+    "sentences": 44,
+    "unreadable": 5,
+    "E": 10,
+    "W": 38,
+    "I": 5,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-8-002, OPM-9-036) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "Sales Department is a physical and systemic object",
+      "message": "\"Sales Department is a physical and systemic object\" states the default affiliation of \"Sales Department\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "Sales Department is a physical and systemic object",
+      "message": "\"Sales Department is a physical and systemic object\" states the default essence of \"Sales Department\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Storehouse is a physical and systemic object",
+      "message": "\"Storehouse is a physical and systemic object\" states the default affiliation of \"Storehouse\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Storehouse is a physical and systemic object",
+      "message": "\"Storehouse is a physical and systemic object\" states the default essence of \"Storehouse\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Engineering Department is a physical and systemic object",
+      "message": "\"Engineering Department is a physical and systemic object\" states the default affiliation of \"Engineering Department\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Engineering Department is a physical and systemic object",
+      "message": "\"Engineering Department is a physical and systemic object\" states the default essence of \"Engineering Department\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Order is an informatical and systemic object",
+      "message": "\"Order is an informatical and systemic object\" states the default affiliation of \"Order\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 5,
+      "column": 1,
+      "sentence": "Process Instance is an informatical and systemic object",
+      "message": "\"Process Instance is an informatical and systemic object\" states the default affiliation of \"Process Instance\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Part List is an informatical and systemic object",
+      "message": "\"Part List is an informatical and systemic object\" states the default affiliation of \"Part List\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Bicycle is a physical and systemic object",
+      "message": "\"Bicycle is a physical and systemic object\" states the default affiliation of \"Bicycle\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Bicycle is a physical and systemic object",
+      "message": "\"Bicycle is a physical and systemic object\" states the default essence of \"Bicycle\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 9,
+      "column": 1,
+      "sentence": "State customized is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 11,
+      "column": 46,
+      "sentence": "Part has quantity required for the Part List item",
+      "message": "Name \"has quantity required for the Part List item\" in \"Part has quantity required for the Part List item\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Part Has Quantity Required For the Part List Item\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 13,
+      "column": 1,
+      "sentence": "Order Receiving is a physical and systemic process",
+      "message": "\"Order Receiving is a physical and systemic process\" states the default affiliation of \"Order Receiving\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 13,
+      "column": 1,
+      "sentence": "Order Receiving is a physical and systemic process",
+      "message": "\"Order Receiving is a physical and systemic process\" states the default essence of \"Order Receiving\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 14,
+      "column": 1,
+      "sentence": "Sales Department handles Order Receiving",
+      "message": "\"Order Receiving\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Order Receiving\" creates, uses up or changes, e.g. \"Order Receiving yields <Object>.\""
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 17,
+      "column": 1,
+      "sentence": "Checking Order is a physical and systemic process",
+      "message": "\"Checking Order is a physical and systemic process\" states the default affiliation of \"Checking Order\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 17,
+      "column": 1,
+      "sentence": "Checking Order is a physical and systemic process",
+      "message": "\"Checking Order is a physical and systemic process\" states the default essence of \"Checking Order\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 18,
+      "column": 1,
+      "sentence": "Sales Department handles Checking Order",
+      "message": "Process name \"Checking Order\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 19,
+      "column": 1,
+      "sentence": "Checking Order changes Process Instance from initial to rejected",
+      "message": "State not possible: \"Checking Order changes Process Instance from initial to rejected\" uses the state \"rejected\", which is not a declared state of \"Process Instance\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"Process Instance can be ... or rejected.\") or use one of the declared states of \"Process Instance\": none declared."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 19,
+      "column": 1,
+      "sentence": "Checking Order changes Process Instance from initial to rejected",
+      "message": "State not possible: \"Checking Order changes Process Instance from initial to rejected\" uses the state \"initial\", which is not a declared state of \"Process Instance\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"Process Instance can be ... or initial.\") or use one of the declared states of \"Process Instance\": none declared."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 22,
+      "column": 1,
+      "sentence": "Storehouse Processes Part List is a physical and systemic process",
+      "message": "\"Storehouse Processes Part List is a physical and systemic process\" states the default affiliation of \"Storehouse Processes Part List\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 22,
+      "column": 1,
+      "sentence": "Storehouse Processes Part List is a physical and systemic process",
+      "message": "\"Storehouse Processes Part List is a physical and systemic process\" states the default essence of \"Storehouse Processes Part List\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 23,
+      "column": 1,
+      "sentence": "Storehouse handles Storehouse Processes Part List",
+      "message": "\"Storehouse Processes Part List\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Storehouse Processes Part List\" creates, uses up or changes, e.g. \"Storehouse Processes Part List yields <Object>.\""
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 23,
+      "column": 1,
+      "sentence": "Storehouse handles Storehouse Processes Part List",
+      "message": "Process name \"Storehouse Processes Part List\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 26,
+      "column": 1,
+      "sentence": "Part is a physical and systemic object",
+      "message": "\"Part is a physical and systemic object\" states the default affiliation of \"Part\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 26,
+      "column": 1,
+      "sentence": "Part is a physical and systemic object",
+      "message": "\"Part is a physical and systemic object\" states the default essence of \"Part\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 32,
+      "sentence": "Part has an availability status, which can be available, reserved, or back-ordered",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \", which can be available,\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 28,
+      "column": 1,
+      "sentence": "State available is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 30,
+      "column": 1,
+      "sentence": "Part Availability Check is a physical and systemic process",
+      "message": "\"Part Availability Check is a physical and systemic process\" states the default affiliation of \"Part Availability Check\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 30,
+      "column": 1,
+      "sentence": "Part Availability Check is a physical and systemic process",
+      "message": "\"Part Availability Check is a physical and systemic process\" states the default essence of \"Part Availability Check\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 33,
+      "column": 1,
+      "sentence": "Reserve Part is a physical and systemic process",
+      "message": "\"Reserve Part is a physical and systemic process\" states the default affiliation of \"Reserve Part\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 33,
+      "column": 1,
+      "sentence": "Reserve Part is a physical and systemic process",
+      "message": "\"Reserve Part is a physical and systemic process\" states the default essence of \"Reserve Part\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 34,
+      "column": 1,
+      "sentence": "Reserve Part requires Part",
+      "message": "Process name \"Reserve Part\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 35,
+      "column": 1,
+      "sentence": "Reserve Part changes Part to reserved",
+      "message": "\"Part\" is linked to \"Reserve Part\" twice (instrument in line 34, effect in line 35); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only \"changes\" it."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 37,
+      "column": 1,
+      "sentence": "Backorder Part is a physical and systemic process",
+      "message": "\"Backorder Part is a physical and systemic process\" states the default affiliation of \"Backorder Part\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 37,
+      "column": 1,
+      "sentence": "Backorder Part is a physical and systemic process",
+      "message": "\"Backorder Part is a physical and systemic process\" states the default essence of \"Backorder Part\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 38,
+      "column": 1,
+      "sentence": "Backorder Part requires Part",
+      "message": "Process name \"Backorder Part\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 39,
+      "column": 29,
+      "sentence": "Backorder Part changes Part status to back-ordered",
+      "message": "Name \"status\" in \"Backorder Part changes Part status to back-ordered\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Backorder Part changes Part Status to back-ordered\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 43,
+      "column": 1,
+      "sentence": "Engineering Department Prepares Bicycle Assembly is a physical and systemic process",
+      "message": "\"Engineering Department Prepares Bicycle Assembly is a physical and systemic process\" states the default affiliation of \"Engineering Department Prepares Bicycle Assembly\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 43,
+      "column": 1,
+      "sentence": "Engineering Department Prepares Bicycle Assembly is a physical and systemic process",
+      "message": "\"Engineering Department Prepares Bicycle Assembly is a physical and systemic process\" states the default essence of \"Engineering Department Prepares Bicycle Assembly\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 44,
+      "column": 1,
+      "sentence": "Engineering Department handles Engineering Department Prepares Bicycle Assembly",
+      "message": "Process name \"Engineering Department Prepares Bicycle Assembly\" does not end in -ing and has 5 words; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 94,
+      "sentence": "Engineering Department Prepares Bicycle Assembly prepares everything necessary for assembling",
+      "message": "Not a valid OPL sentence: reading stopped at column 94, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 47,
+      "column": 1,
+      "sentence": "Assemble Bicycle is a physical and systemic process",
+      "message": "\"Assemble Bicycle is a physical and systemic process\" states the default affiliation of \"Assemble Bicycle\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 47,
+      "column": 1,
+      "sentence": "Assemble Bicycle is a physical and systemic process",
+      "message": "\"Assemble Bicycle is a physical and systemic process\" states the default essence of \"Assemble Bicycle\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 48,
+      "column": 1,
+      "sentence": "Engineering Department handles Assemble Bicycle",
+      "message": "Process name \"Assemble Bicycle\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-9-035",
+      "severity": "E",
+      "line": 49,
+      "column": 37,
+      "sentence": "Assemble Bicycle requires all Parts to be reserved or back-ordered, and preparation must be finished",
+      "message": "Not a valid instrument sentence: \"Assemble Bicycle requires all Parts to be reserved or back-ordered, and preparation must be finished\". Expected \"<Process> requires <Instrument>.\" (reading stopped at column 37, near \"to be reserved or back-or\"; expected ,, and, at, in, of).",
+      "iso": "9.2.3",
+      "hint": "The process is the subject; the instrument follows \"requires\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 52,
+      "column": 1,
+      "sentence": "Ship Bicycle is a physical and systemic process",
+      "message": "\"Ship Bicycle is a physical and systemic process\" states the default affiliation of \"Ship Bicycle\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 52,
+      "column": 1,
+      "sentence": "Ship Bicycle is a physical and systemic process",
+      "message": "\"Ship Bicycle is a physical and systemic process\" states the default essence of \"Ship Bicycle\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 53,
+      "column": 1,
+      "sentence": "Sales Department handles Ship Bicycle",
+      "message": "Process name \"Ship Bicycle\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "kind": "repair",
+   "seconds": 16.0,
+   "usage": {
+    "input": 2477,
+    "output": 478,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Sales Department is a physical and systemic object.\nStorehouse is a physical and systemic object.\nEngineering Department is a physical and systemic object.\nOrder is an informatical and systemic object.\nProcess Instance is an informatical and systemic object.\nPart List is an informatical and systemic object.\nBicycle is a physical and systemic object.\nBicycle can be customized or assembled.\nState customized is initial.\nCustomer is a physical and environmental object.\nPart is a physical and systemic object.\nPart has Part List Item Quantity Required For the Part List Item.\n\nOrder Receiving is a physical and systemic process.\nSales Department handles Order Receiving.\nOrder Receiving yields Process Instance.\nProcess Instance exhibits Order Receiving.\n\nChecking Order is a physical and systemic process.\nSales Department handles Checking Order.\nChecking Order changes Process Instance from initial to rejected or accepted.\n\nStorehouse Processes Part List is a physical and systemic process.\nStorehouse handles Storehouse Processes Part List.\nStorehouse Processes Part List requires Part List.\nStorehouse Processes Part List yields Inventory Check Result.\nInventory Check Result is an informatical and systemic object.\nPart has Availability Status, which can be available or reserved or back-ordered.\n\nPart Availability Check is a physical and systemic process.\nPart Availability Check checks the availability of a Part.\nPart Availability Check requires Part.\nIf Part is available in-house: Reserve Part changes Part to reserved.\nIf Part is not available: Backorder Part changes Part Status to back-ordered.\n\nReserve Part is a physical and systemic process.\nReserve Part requires Part.\nReserve Part changes Part to reserved.\n\nBackorder Part is a physical and systemic process.\nBackorder Part requires Part.\nBackorder Part changes Part Status to back-ordered.\n\nEngineering Department Prepares Bicycle Assembly is a physical and systemic process.\nEngineering Department handles Engineering Department Prepares Bicycle Assembly.\nEngineering Department Prepares Bicycle Assembly prepares necessary items for assembling.\n\nAssemble Bicycle is a physical and systemic process.\nEngineering Department handles Assemble Bicycle.\nAssemble Bicycle requires Inventory Check Result AND Preparation Finished.\nAssemble Bicycle changes Bicycle from customized to assembled.\n\nShip Bicycle is a physical and systemic process.\nSales Department handles Ship Bicycle.\nShip Bicycle requires the Bicycle.\nShip Bicycle yields Process Instance Finished.",
+   "opl": "Sales Department is a physical and systemic object.\nStorehouse is a physical and systemic object.\nEngineering Department is a physical and systemic object.\nOrder is an informatical and systemic object.\nProcess Instance is an informatical and systemic object.\nPart List is an informatical and systemic object.\nBicycle is a physical and systemic object.\nBicycle can be customized or assembled.\nState customized is initial.\nCustomer is a physical and environmental object.\nPart is a physical and systemic object.\nPart has Part List Item Quantity Required For the Part List Item.\n\nOrder Receiving is a physical and systemic process.\nSales Department handles Order Receiving.\nOrder Receiving yields Process Instance.\nProcess Instance exhibits Order Receiving.\n\nChecking Order is a physical and systemic process.\nSales Department handles Checking Order.\nChecking Order changes Process Instance from initial to rejected or accepted.\n\nStorehouse Processes Part List is a physical and systemic process.\nStorehouse handles Storehouse Processes Part List.\nStorehouse Processes Part List requires Part List.\nStorehouse Processes Part List yields Inventory Check Result.\nInventory Check Result is an informatical and systemic object.\nPart has Availability Status, which can be available or reserved or back-ordered.\n\nPart Availability Check is a physical and systemic process.\nPart Availability Check checks the availability of a Part.\nPart Availability Check requires Part.\nIf Part is available in-house: Reserve Part changes Part to reserved.\nIf Part is not available: Backorder Part changes Part Status to back-ordered.\n\nReserve Part is a physical and systemic process.\nReserve Part requires Part.\nReserve Part changes Part to reserved.\n\nBackorder Part is a physical and systemic process.\nBackorder Part requires Part.\nBackorder Part changes Part Status to back-ordered.\n\nEngineering Department Prepares Bicycle Assembly is a physical and systemic process.\nEngineering Department handles Engineering Department Prepares Bicycle Assembly.\nEngineering Department Prepares Bicycle Assembly prepares necessary items for assembling.\n\nAssemble Bicycle is a physical and systemic process.\nEngineering Department handles Assemble Bicycle.\nAssemble Bicycle requires Inventory Check Result AND Preparation Finished.\nAssemble Bicycle changes Bicycle from customized to assembled.\n\nShip Bicycle is a physical and systemic process.\nSales Department handles Ship Bicycle.\nShip Bicycle requires the Bicycle.\nShip Bicycle yields Process Instance Finished.",
+   "report": {
+    "sentences": 47,
+    "unreadable": 5,
+    "E": 10,
+    "W": 39,
+    "I": 4,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-8-002, OPM-9-036) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "Sales Department is a physical and systemic object",
+      "message": "\"Sales Department is a physical and systemic object\" states the default affiliation of \"Sales Department\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "Sales Department is a physical and systemic object",
+      "message": "\"Sales Department is a physical and systemic object\" states the default essence of \"Sales Department\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Storehouse is a physical and systemic object",
+      "message": "\"Storehouse is a physical and systemic object\" states the default affiliation of \"Storehouse\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Storehouse is a physical and systemic object",
+      "message": "\"Storehouse is a physical and systemic object\" states the default essence of \"Storehouse\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Engineering Department is a physical and systemic object",
+      "message": "\"Engineering Department is a physical and systemic object\" states the default affiliation of \"Engineering Department\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Engineering Department is a physical and systemic object",
+      "message": "\"Engineering Department is a physical and systemic object\" states the default essence of \"Engineering Department\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 5,
+      "column": 1,
+      "sentence": "Process Instance is an informatical and systemic object",
+      "message": "\"Process Instance is an informatical and systemic object\" states the default affiliation of \"Process Instance\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Part List is an informatical and systemic object",
+      "message": "\"Part List is an informatical and systemic object\" states the default affiliation of \"Part List\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Bicycle is a physical and systemic object",
+      "message": "\"Bicycle is a physical and systemic object\" states the default affiliation of \"Bicycle\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Bicycle is a physical and systemic object",
+      "message": "\"Bicycle is a physical and systemic object\" states the default essence of \"Bicycle\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 9,
+      "column": 1,
+      "sentence": "State customized is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Part is a physical and systemic object",
+      "message": "\"Part is a physical and systemic object\" states the default affiliation of \"Part\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Part is a physical and systemic object",
+      "message": "\"Part is a physical and systemic object\" states the default essence of \"Part\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 12,
+      "column": 47,
+      "sentence": "Part has Part List Item Quantity Required For the Part List Item",
+      "message": "Name \"has\" in \"Part has Part List Item Quantity Required For the Part List Item\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Part Has Part List Item Quantity Required For the Part List Item\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 14,
+      "column": 1,
+      "sentence": "Order Receiving is a physical and systemic process",
+      "message": "\"Order Receiving is a physical and systemic process\" states the default affiliation of \"Order Receiving\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 14,
+      "column": 1,
+      "sentence": "Order Receiving is a physical and systemic process",
+      "message": "\"Order Receiving is a physical and systemic process\" states the default essence of \"Order Receiving\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 19,
+      "column": 1,
+      "sentence": "Checking Order is a physical and systemic process",
+      "message": "\"Checking Order is a physical and systemic process\" states the default affiliation of \"Checking Order\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 19,
+      "column": 1,
+      "sentence": "Checking Order is a physical and systemic process",
+      "message": "\"Checking Order is a physical and systemic process\" states the default essence of \"Checking Order\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 20,
+      "column": 1,
+      "sentence": "Sales Department handles Checking Order",
+      "message": "Process name \"Checking Order\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 21,
+      "column": 1,
+      "sentence": "Checking Order changes Process Instance from initial to rejected or accepted",
+      "message": "State not possible: \"Checking Order changes Process Instance from initial to rejected or accepted\" uses the state \"initial\", which is not a declared state of \"Process Instance\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"Process Instance can be ... or initial.\") or use one of the declared states of \"Process Instance\": none declared."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 21,
+      "column": 1,
+      "sentence": "Checking Order changes Process Instance from initial to rejected or accepted",
+      "message": "State not possible: \"Checking Order changes Process Instance from initial to rejected or accepted\" uses the state \"rejected or accepted\", which is not a declared state of \"Process Instance\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"Process Instance can be ... or rejected or accepted.\") or use one of the declared states of \"Process Instance\": none declared."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 23,
+      "column": 1,
+      "sentence": "Storehouse Processes Part List is a physical and systemic process",
+      "message": "\"Storehouse Processes Part List is a physical and systemic process\" states the default affiliation of \"Storehouse Processes Part List\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 23,
+      "column": 1,
+      "sentence": "Storehouse Processes Part List is a physical and systemic process",
+      "message": "\"Storehouse Processes Part List is a physical and systemic process\" states the default essence of \"Storehouse Processes Part List\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 24,
+      "column": 1,
+      "sentence": "Storehouse handles Storehouse Processes Part List",
+      "message": "Process name \"Storehouse Processes Part List\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 27,
+      "column": 1,
+      "sentence": "Inventory Check Result is an informatical and systemic object",
+      "message": "\"Inventory Check Result is an informatical and systemic object\" states the default affiliation of \"Inventory Check Result\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 31,
+      "sentence": "Part has Availability Status, which can be available or reserved or back-ordered",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \"which can be available or\"; expected where.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 30,
+      "column": 1,
+      "sentence": "Part Availability Check is a physical and systemic process",
+      "message": "\"Part Availability Check is a physical and systemic process\" states the default affiliation of \"Part Availability Check\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 30,
+      "column": 1,
+      "sentence": "Part Availability Check is a physical and systemic process",
+      "message": "\"Part Availability Check is a physical and systemic process\" states the default essence of \"Part Availability Check\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 31,
+      "column": 1,
+      "sentence": "Part Availability Check checks the availability of a Part",
+      "message": "Link not possible: \"Part Availability Check checks the availability of a Part\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 31,
+      "column": 1,
+      "sentence": "Part Availability Check checks the availability of a Part",
+      "message": "\"Part Availability Check\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Part Availability Check\" creates, uses up or changes, e.g. \"Part Availability Check yields <Object>.\""
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 32,
+      "column": 1,
+      "sentence": "Part Availability Check requires Part",
+      "message": "Process name \"Part Availability Check\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-9-147",
+      "severity": "E",
+      "line": 33,
+      "column": 30,
+      "sentence": "If Part is available in-house: Reserve Part changes Part to reserved",
+      "message": "Not a valid condition change sentence: \"If Part is available in-house: Reserve Part changes Part to reserved\". Expected \"<Process> occurs if <Object> is <state>, in which case <Process> changes <Object> from <state> to <state>, otherwise <Process> is skipped.\" (reading stopped at column 30, near \": Reserve Part changes Pa\"; expected then).",
+      "iso": "9.5.3.3.2",
+      "hint": "Use one of the two forms of 9.5.3.3.2; the condition state is the \"from\" state."
+     },
+     {
+      "code": "OPM-9-147",
+      "severity": "E",
+      "line": 34,
+      "column": 25,
+      "sentence": "If Part is not available: Backorder Part changes Part Status to back-ordered",
+      "message": "Not a valid condition change sentence: \"If Part is not available: Backorder Part changes Part Status to back-ordered\". Expected \"<Process> occurs if <Object> is <state>, in which case <Process> changes <Object> from <state> to <state>, otherwise <Process> is skipped.\" (reading stopped at column 25, near \": Backorder Part changes \"; expected then).",
+      "iso": "9.5.3.3.2",
+      "hint": "Use one of the two forms of 9.5.3.3.2; the condition state is the \"from\" state."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 36,
+      "column": 1,
+      "sentence": "Reserve Part is a physical and systemic process",
+      "message": "\"Reserve Part is a physical and systemic process\" states the default affiliation of \"Reserve Part\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 36,
+      "column": 1,
+      "sentence": "Reserve Part is a physical and systemic process",
+      "message": "\"Reserve Part is a physical and systemic process\" states the default essence of \"Reserve Part\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 37,
+      "column": 1,
+      "sentence": "Reserve Part requires Part",
+      "message": "Process name \"Reserve Part\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 38,
+      "column": 1,
+      "sentence": "Reserve Part changes Part to reserved",
+      "message": "\"Part\" is linked to \"Reserve Part\" twice (instrument in line 37, effect in line 38); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only \"changes\" it."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 40,
+      "column": 1,
+      "sentence": "Backorder Part is a physical and systemic process",
+      "message": "\"Backorder Part is a physical and systemic process\" states the default affiliation of \"Backorder Part\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 40,
+      "column": 1,
+      "sentence": "Backorder Part is a physical and systemic process",
+      "message": "\"Backorder Part is a physical and systemic process\" states the default essence of \"Backorder Part\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 41,
+      "column": 1,
+      "sentence": "Backorder Part requires Part",
+      "message": "Process name \"Backorder Part\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 44,
+      "column": 1,
+      "sentence": "Engineering Department Prepares Bicycle Assembly is a physical and systemic process",
+      "message": "\"Engineering Department Prepares Bicycle Assembly is a physical and systemic process\" states the default affiliation of \"Engineering Department Prepares Bicycle Assembly\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 44,
+      "column": 1,
+      "sentence": "Engineering Department Prepares Bicycle Assembly is a physical and systemic process",
+      "message": "\"Engineering Department Prepares Bicycle Assembly is a physical and systemic process\" states the default essence of \"Engineering Department Prepares Bicycle Assembly\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 45,
+      "column": 1,
+      "sentence": "Engineering Department handles Engineering Department Prepares Bicycle Assembly",
+      "message": "Process name \"Engineering Department Prepares Bicycle Assembly\" does not end in -ing and has 5 words; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 89,
+      "sentence": "Engineering Department Prepares Bicycle Assembly prepares necessary items for assembling",
+      "message": "Not a valid OPL sentence: reading stopped at column 89, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 48,
+      "column": 1,
+      "sentence": "Assemble Bicycle is a physical and systemic process",
+      "message": "\"Assemble Bicycle is a physical and systemic process\" states the default affiliation of \"Assemble Bicycle\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 48,
+      "column": 1,
+      "sentence": "Assemble Bicycle is a physical and systemic process",
+      "message": "\"Assemble Bicycle is a physical and systemic process\" states the default essence of \"Assemble Bicycle\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 49,
+      "column": 1,
+      "sentence": "Engineering Department handles Assemble Bicycle",
+      "message": "Process name \"Assemble Bicycle\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 53,
+      "column": 1,
+      "sentence": "Ship Bicycle is a physical and systemic process",
+      "message": "\"Ship Bicycle is a physical and systemic process\" states the default affiliation of \"Ship Bicycle\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 53,
+      "column": 1,
+      "sentence": "Ship Bicycle is a physical and systemic process",
+      "message": "\"Ship Bicycle is a physical and systemic process\" states the default essence of \"Ship Bicycle\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 54,
+      "column": 1,
+      "sentence": "Sales Department handles Ship Bicycle",
+      "message": "Process name \"Ship Bicycle\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "kind": "repair",
+   "seconds": 18.5,
+   "usage": {
+    "input": 2630,
+    "output": 562,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "```opl\nSales Department is a physical and systemic object.\nStorehouse is a physical and systemic object.\nEngineering Department is a physical and systemic object.\nOrder is an informatical and systemic object.\nProcess Instance is an informatical and systemic object.\nPart List is an informatical and systemic object.\nBicycle is a physical and systemic object.\nCustomized Bicycle is a physical and systemic object.\nAssembled Bicycle is a physical and systemic object.\nCustomer is a physical and environmental object.\nPart is a physical and systemic object.\nPart can be available, reserved, or back-ordered.\n\nState initial is the initial state of Process Instance.\nState rejected is a possible state for Process Instance.\nState accepted is a possible state for Process Instance.\nState customized is the initial state of Bicycle.\n\nPart List Item is an informatical and systemic object.\nPart List has Part List Item Quantity Required For The Part List Item.\nPart is part of a Part List Item.\nPart can exhibit Availability Status, which can be available or reserved or back-ordered.\n\nOrder Receiving is a physical and systemic process.\nSales Department handles Order Receiving.\nOrder Receiving yields Process Instance.\nProcess Instance exhibits Order Receiving.\n\nChecking Order is a physical and systemic process.\nSales Department handles Checking Order.\nChecking Order changes Process Instance from initial to rejected or accepted.\n\nStorehouse Processes Part List is a physical and systemic process.\nStorehouse handles Storehouse Processes Part List.\nStorehouse Processes Part List requires Part List.\nStorehouse Processes Part List yields Inventory Check Result.\nInventory Check Result is an informatical and systemic object.\n\nPart Availability Check is a physical and systemic process.\nPart Availability Check checks the availability of a Part, yielding Inventory Check Result.\nPart Availability Check requires Part.\n\nReserve Part is a physical and systemic process.\nReserve Part requires Part.\nIf Part is available in-house: Reserve Part changes Part from available to reserved.\n\nBackorder Part is a physical and systemic process.\nBackorder Part requires Part.\nIf Part is not available: Backorder Part changes Part from available to back-ordered.\n\nEngineering Department Prepares Bicycle Assembly is a physical and systemic process.\nEngineering Department handles Engineering Department Prepares Bicycle Assembly.\nEngineering Department Prepares Bicycle Assembly prepares necessary items for assembling, yielding Preparation Finished.\n\nAssemble Bicycle is a physical and systemic process.\nEngineering Department handles Assemble Bicycle.\nAssemble Bicycle requires Inventory Check Result and Preparation Finished.\nAssemble Bicycle changes Bicycle from customized to assembled.\n\nShip Bicycle is a physical and systemic process.\nSales Department handles Ship Bicycle.\nShip Bicycle requires the Bicycle.\nShip Bicycle yields Process Instance Finished.\n```",
+   "opl": "Sales Department is a physical and systemic object.\nStorehouse is a physical and systemic object.\nEngineering Department is a physical and systemic object.\nOrder is an informatical and systemic object.\nProcess Instance is an informatical and systemic object.\nPart List is an informatical and systemic object.\nBicycle is a physical and systemic object.\nCustomized Bicycle is a physical and systemic object.\nAssembled Bicycle is a physical and systemic object.\nCustomer is a physical and environmental object.\nPart is a physical and systemic object.\nPart can be available, reserved, or back-ordered.\n\nState initial is the initial state of Process Instance.\nState rejected is a possible state for Process Instance.\nState accepted is a possible state for Process Instance.\nState customized is the initial state of Bicycle.\n\nPart List Item is an informatical and systemic object.\nPart List has Part List Item Quantity Required For The Part List Item.\nPart is part of a Part List Item.\nPart can exhibit Availability Status, which can be available or reserved or back-ordered.\n\nOrder Receiving is a physical and systemic process.\nSales Department handles Order Receiving.\nOrder Receiving yields Process Instance.\nProcess Instance exhibits Order Receiving.\n\nChecking Order is a physical and systemic process.\nSales Department handles Checking Order.\nChecking Order changes Process Instance from initial to rejected or accepted.\n\nStorehouse Processes Part List is a physical and systemic process.\nStorehouse handles Storehouse Processes Part List.\nStorehouse Processes Part List requires Part List.\nStorehouse Processes Part List yields Inventory Check Result.\nInventory Check Result is an informatical and systemic object.\n\nPart Availability Check is a physical and systemic process.\nPart Availability Check checks the availability of a Part, yielding Inventory Check Result.\nPart Availability Check requires Part.\n\nReserve Part is a physical and systemic process.\nReserve Part requires Part.\nIf Part is available in-house: Reserve Part changes Part from available to reserved.\n\nBackorder Part is a physical and systemic process.\nBackorder Part requires Part.\nIf Part is not available: Backorder Part changes Part from available to back-ordered.\n\nEngineering Department Prepares Bicycle Assembly is a physical and systemic process.\nEngineering Department handles Engineering Department Prepares Bicycle Assembly.\nEngineering Department Prepares Bicycle Assembly prepares necessary items for assembling, yielding Preparation Finished.\n\nAssemble Bicycle is a physical and systemic process.\nEngineering Department handles Assemble Bicycle.\nAssemble Bicycle requires Inventory Check Result and Preparation Finished.\nAssemble Bicycle changes Bicycle from customized to assembled.\n\nShip Bicycle is a physical and systemic process.\nSales Department handles Ship Bicycle.\nShip Bicycle requires the Bicycle.\nShip Bicycle yields Process Instance Finished.",
+   "report": {
+    "sentences": 52,
+    "unreadable": 9,
+    "E": 9,
+    "W": 40,
+    "I": 3,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-8-002, OPM-9-036) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "Sales Department is a physical and systemic object",
+      "message": "\"Sales Department is a physical and systemic object\" states the default affiliation of \"Sales Department\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "Sales Department is a physical and systemic object",
+      "message": "\"Sales Department is a physical and systemic object\" states the default essence of \"Sales Department\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Storehouse is a physical and systemic object",
+      "message": "\"Storehouse is a physical and systemic object\" states the default affiliation of \"Storehouse\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Storehouse is a physical and systemic object",
+      "message": "\"Storehouse is a physical and systemic object\" states the default essence of \"Storehouse\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Engineering Department is a physical and systemic object",
+      "message": "\"Engineering Department is a physical and systemic object\" states the default affiliation of \"Engineering Department\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Engineering Department is a physical and systemic object",
+      "message": "\"Engineering Department is a physical and systemic object\" states the default essence of \"Engineering Department\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 5,
+      "column": 1,
+      "sentence": "Process Instance is an informatical and systemic object",
+      "message": "\"Process Instance is an informatical and systemic object\" states the default affiliation of \"Process Instance\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Part List is an informatical and systemic object",
+      "message": "\"Part List is an informatical and systemic object\" states the default affiliation of \"Part List\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Bicycle is a physical and systemic object",
+      "message": "\"Bicycle is a physical and systemic object\" states the default affiliation of \"Bicycle\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Bicycle is a physical and systemic object",
+      "message": "\"Bicycle is a physical and systemic object\" states the default essence of \"Bicycle\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Part is a physical and systemic object",
+      "message": "\"Part is a physical and systemic object\" states the default affiliation of \"Part\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Part is a physical and systemic object",
+      "message": "\"Part is a physical and systemic object\" states the default essence of \"Part\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 55,
+      "sentence": "State initial is the initial state of Process Instance",
+      "message": "Not a valid OPL sentence: reading stopped at column 55, at the end; expected in, is, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 40,
+      "sentence": "State rejected is a possible state for Process Instance",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, near \"Process Instance\"; expected is, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 40,
+      "sentence": "State accepted is a possible state for Process Instance",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, near \"Process Instance\"; expected is, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 49,
+      "sentence": "State customized is the initial state of Bicycle",
+      "message": "Not a valid OPL sentence: reading stopped at column 49, at the end; expected in, is, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 19,
+      "column": 1,
+      "sentence": "Part List Item is an informatical and systemic object",
+      "message": "\"Part List Item is an informatical and systemic object\" states the default affiliation of \"Part List Item\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 39,
+      "sentence": "Part can exhibit Availability Status, which can be available or reserved or back-ordered",
+      "message": "Not a valid OPL sentence: reading stopped at column 39, near \"which can be available or\"; expected where.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 24,
+      "column": 1,
+      "sentence": "Order Receiving is a physical and systemic process",
+      "message": "\"Order Receiving is a physical and systemic process\" states the default affiliation of \"Order Receiving\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 24,
+      "column": 1,
+      "sentence": "Order Receiving is a physical and systemic process",
+      "message": "\"Order Receiving is a physical and systemic process\" states the default essence of \"Order Receiving\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 29,
+      "column": 1,
+      "sentence": "Checking Order is a physical and systemic process",
+      "message": "\"Checking Order is a physical and systemic process\" states the default affiliation of \"Checking Order\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 29,
+      "column": 1,
+      "sentence": "Checking Order is a physical and systemic process",
+      "message": "\"Checking Order is a physical and systemic process\" states the default essence of \"Checking Order\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 30,
+      "column": 1,
+      "sentence": "Sales Department handles Checking Order",
+      "message": "Process name \"Checking Order\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 33,
+      "column": 1,
+      "sentence": "Storehouse Processes Part List is a physical and systemic process",
+      "message": "\"Storehouse Processes Part List is a physical and systemic process\" states the default affiliation of \"Storehouse Processes Part List\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 33,
+      "column": 1,
+      "sentence": "Storehouse Processes Part List is a physical and systemic process",
+      "message": "\"Storehouse Processes Part List is a physical and systemic process\" states the default essence of \"Storehouse Processes Part List\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 34,
+      "column": 1,
+      "sentence": "Storehouse handles Storehouse Processes Part List",
+      "message": "Process name \"Storehouse Processes Part List\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 37,
+      "column": 1,
+      "sentence": "Inventory Check Result is an informatical and systemic object",
+      "message": "\"Inventory Check Result is an informatical and systemic object\" states the default affiliation of \"Inventory Check Result\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 39,
+      "column": 1,
+      "sentence": "Part Availability Check is a physical and systemic process",
+      "message": "\"Part Availability Check is a physical and systemic process\" states the default affiliation of \"Part Availability Check\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 39,
+      "column": 1,
+      "sentence": "Part Availability Check is a physical and systemic process",
+      "message": "\"Part Availability Check is a physical and systemic process\" states the default essence of \"Part Availability Check\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 60,
+      "sentence": "Part Availability Check checks the availability of a Part, yielding Inventory Check Result",
+      "message": "Not a valid OPL sentence: reading stopped at column 60, near \"yielding Inventory Check \"; expected where.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 41,
+      "column": 1,
+      "sentence": "Part Availability Check requires Part",
+      "message": "Process name \"Part Availability Check\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 43,
+      "column": 1,
+      "sentence": "Reserve Part is a physical and systemic process",
+      "message": "\"Reserve Part is a physical and systemic process\" states the default affiliation of \"Reserve Part\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 43,
+      "column": 1,
+      "sentence": "Reserve Part is a physical and systemic process",
+      "message": "\"Reserve Part is a physical and systemic process\" states the default essence of \"Reserve Part\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 44,
+      "column": 1,
+      "sentence": "Reserve Part requires Part",
+      "message": "Process name \"Reserve Part\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-9-147",
+      "severity": "E",
+      "line": 45,
+      "column": 30,
+      "sentence": "If Part is available in-house: Reserve Part changes Part from available to reserved",
+      "message": "Not a valid condition change sentence: \"If Part is available in-house: Reserve Part changes Part from available to reserved\". Expected \"<Process> occurs if <Object> is <state>, in which case <Process> changes <Object> from <state> to <state>, otherwise <Process> is skipped.\" (reading stopped at column 30, near \": Reserve Part changes Pa\"; expected then).",
+      "iso": "9.5.3.3.2",
+      "hint": "Use one of the two forms of 9.5.3.3.2; the condition state is the \"from\" state."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 47,
+      "column": 1,
+      "sentence": "Backorder Part is a physical and systemic process",
+      "message": "\"Backorder Part is a physical and systemic process\" states the default affiliation of \"Backorder Part\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 47,
+      "column": 1,
+      "sentence": "Backorder Part is a physical and systemic process",
+      "message": "\"Backorder Part is a physical and systemic process\" states the default essence of \"Backorder Part\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 48,
+      "column": 1,
+      "sentence": "Backorder Part requires Part",
+      "message": "Process name \"Backorder Part\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-9-147",
+      "severity": "E",
+      "line": 49,
+      "column": 25,
+      "sentence": "If Part is not available: Backorder Part changes Part from available to back-ordered",
+      "message": "Not a valid condition change sentence: \"If Part is not available: Backorder Part changes Part from available to back-ordered\". Expected \"<Process> occurs if <Object> is <state>, in which case <Process> changes <Object> from <state> to <state>, otherwise <Process> is skipped.\" (reading stopped at column 25, near \": Backorder Part changes \"; expected then).",
+      "iso": "9.5.3.3.2",
+      "hint": "Use one of the two forms of 9.5.3.3.2; the condition state is the \"from\" state."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 51,
+      "column": 1,
+      "sentence": "Engineering Department Prepares Bicycle Assembly is a physical and systemic process",
+      "message": "\"Engineering Department Prepares Bicycle Assembly is a physical and systemic process\" states the default affiliation of \"Engineering Department Prepares Bicycle Assembly\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 51,
+      "column": 1,
+      "sentence": "Engineering Department Prepares Bicycle Assembly is a physical and systemic process",
+      "message": "\"Engineering Department Prepares Bicycle Assembly is a physical and systemic process\" states the default essence of \"Engineering Department Prepares Bicycle Assembly\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 52,
+      "column": 1,
+      "sentence": "Engineering Department handles Engineering Department Prepares Bicycle Assembly",
+      "message": "Process name \"Engineering Department Prepares Bicycle Assembly\" does not end in -ing and has 5 words; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 89,
+      "sentence": "Engineering Department Prepares Bicycle Assembly prepares necessary items for assembling, yielding Preparation Finished",
+      "message": "Not a valid OPL sentence: reading stopped at column 89, near \", yielding Preparation Fi\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 55,
+      "column": 1,
+      "sentence": "Assemble Bicycle is a physical and systemic process",
+      "message": "\"Assemble Bicycle is a physical and systemic process\" states the default affiliation of \"Assemble Bicycle\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 55,
+      "column": 1,
+      "sentence": "Assemble Bicycle is a physical and systemic process",
+      "message": "\"Assemble Bicycle is a physical and systemic process\" states the default essence of \"Assemble Bicycle\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 56,
+      "column": 1,
+      "sentence": "Engineering Department handles Assemble Bicycle",
+      "message": "Process name \"Assemble Bicycle\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 60,
+      "column": 1,
+      "sentence": "Ship Bicycle is a physical and systemic process",
+      "message": "\"Ship Bicycle is a physical and systemic process\" states the default affiliation of \"Ship Bicycle\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 60,
+      "column": 1,
+      "sentence": "Ship Bicycle is a physical and systemic process",
+      "message": "\"Ship Bicycle is a physical and systemic process\" states the default essence of \"Ship Bicycle\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 61,
+      "column": 1,
+      "sentence": "Sales Department handles Ship Bicycle",
+      "message": "Process name \"Ship Bicycle\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     }
+    ]
+   }
+  }
+ ],
+ "finished": "2026-12-09T08:22:17",
+ "calls_to_pass": null
+}

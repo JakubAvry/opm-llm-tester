@@ -1,0 +1,588 @@
+{
+ "model": "sol62",
+ "model_id": "gpt-6.2-sol",
+ "provider": "openai",
+ "settings": {
+  "reasoning_effort": "medium"
+ },
+ "quant": null,
+ "load": null,
+ "style": "bare",
+ "document": "case19",
+ "repetition": 1,
+ "prompt_sha256": "4801b78653a8fb8f",
+ "validator": "2.0.2",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "pc1",
+ "started": "2026-12-11T21:21:50",
+ "status": "failed",
+ "calls": [
+  {
+   "seconds": 18.9,
+   "usage": {
+    "input": 169,
+    "output": 1046,
+    "cached": 0,
+    "reasoning": 802
+   },
+   "finish": "stop",
+   "attempts": 1,
+   "raw": "Lead can be open, selected, or processed.\nCustomer can be interested or not interested.\nTop Five Lead Set consists of 5 Leads.\nCustomer is the contact person for Lead.\nLead Handling zooms into Open Lead Checking, Top Five Lead Selecting, Calling Instruction Giving, and Customer Calling, in that time sequence.\nManager handles Open Lead Checking, Top Five Lead Selecting, Calling Instruction Giving, and Lead Processing.\nSales Assistant handles Customer Calling, Note Sending, and Next Lead Selecting.\nOpen Lead Checking requires open Lead.\nTop Five Lead Selecting changes Lead from open to selected.\nTop Five Lead Selecting yields Top Five Lead Set.\nCalling Instruction Giving requires Top Five Lead Set and Sales Assistant.\nCalling Instruction Giving yields Calling Instruction.\nCustomer Calling requires Calling Instruction, selected Lead, and Customer.\nCustomer Calling invokes Note Sending and Next Lead Selecting.\nNote Sending occurs if Customer is interested.\nNote Sending requires Manager.\nNote Sending yields Note.\nNote Sending invokes Lead Processing.\nLead Processing requires Note.\nLead Processing changes Lead from selected to processed.\nNext Lead Selecting occurs if Customer is not interested.\nNext Lead Selecting requires Top Five Lead Set.\nNext Lead Selecting invokes Customer Calling.",
+   "opl": "Lead can be open, selected, or processed.\nCustomer can be interested or not interested.\nTop Five Lead Set consists of 5 Leads.\nCustomer is the contact person for Lead.\nLead Handling zooms into Open Lead Checking, Top Five Lead Selecting, Calling Instruction Giving, and Customer Calling, in that time sequence.\nManager handles Open Lead Checking, Top Five Lead Selecting, Calling Instruction Giving, and Lead Processing.\nSales Assistant handles Customer Calling, Note Sending, and Next Lead Selecting.\nOpen Lead Checking requires open Lead.\nTop Five Lead Selecting changes Lead from open to selected.\nTop Five Lead Selecting yields Top Five Lead Set.\nCalling Instruction Giving requires Top Five Lead Set and Sales Assistant.\nCalling Instruction Giving yields Calling Instruction.\nCustomer Calling requires Calling Instruction, selected Lead, and Customer.\nCustomer Calling invokes Note Sending and Next Lead Selecting.\nNote Sending occurs if Customer is interested.\nNote Sending requires Manager.\nNote Sending yields Note.\nNote Sending invokes Lead Processing.\nLead Processing requires Note.\nLead Processing changes Lead from selected to processed.\nNext Lead Selecting occurs if Customer is not interested.\nNext Lead Selecting requires Top Five Lead Set.\nNext Lead Selecting invokes Customer Calling.",
+   "n": 1,
+   "kind": "generate",
+   "cost_usd": 0.0,
+   "error": null,
+   "reused_from": "vysledky/behy/sol62/bare/case19_r1.json",
+   "cost_usd_original": 0.010798,
+   "validator_original": "2.0",
+   "report": {
+    "sentences": 23,
+    "unreadable": 3,
+    "E": 3,
+    "W": 0,
+    "I": 5,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-8-002) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-14-035",
+      "severity": "E",
+      "line": 5,
+      "column": 129,
+      "sentence": "Lead Handling zooms into Open Lead Checking, Top Five Lead Selecting, Calling Instruction Giving, and Customer Calling, in that time sequence",
+      "message": "Not a valid in-zoom sentence: \"Lead Handling zooms into Open Lead Checking, Top Five Lead Selecting, Calling Instruction Giving, and Customer Calling, in that time sequence\" (reading stopped at column 129, near \"time sequence\"; expected sequence).",
+      "iso": "14.2.1.3",
+      "hint": "List the subprocesses in their order and end with \", in that sequence\"."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 6,
+      "column": 1,
+      "sentence": "Manager handles Open Lead Checking, Top Five Lead Selecting, Calling Instruction Giving, and Lead Processing",
+      "message": "Form found only in an example of the norm (Figure 47: one agent sentence for several processes); 9.2.2 and Annex A give one process per agent sentence.",
+      "iso": "9.2.2",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 7,
+      "column": 1,
+      "sentence": "Sales Assistant handles Customer Calling, Note Sending, and Next Lead Selecting",
+      "message": "Form found only in an example of the norm (Figure 47: one agent sentence for several processes); 9.2.2 and Annex A give one process per agent sentence.",
+      "iso": "9.2.2",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-160",
+      "severity": "E",
+      "line": 15,
+      "column": 46,
+      "sentence": "Note Sending occurs if Customer is interested",
+      "message": "Not a valid condition instrument sentence: \"Note Sending occurs if Customer is interested\". Expected \"<Process> occurs if <Instrument> is <state>, otherwise <Process> is skipped.\" (reading stopped at column 46, at the end; expected ,).",
+      "iso": "9.5.3.4.2",
+      "hint": "Use one of the two forms of 9.5.3.4.2."
+     },
+     {
+      "code": "OPM-9-160",
+      "severity": "E",
+      "line": 21,
+      "column": 57,
+      "sentence": "Next Lead Selecting occurs if Customer is not interested",
+      "message": "Not a valid condition instrument sentence: \"Next Lead Selecting occurs if Customer is not interested\". Expected \"<Process> occurs if <Instrument> is <state>, otherwise <Process> is skipped.\" (reading stopped at column 57, at the end; expected ,).",
+      "iso": "9.5.3.4.2",
+      "hint": "Use one of the two forms of 9.5.3.4.2."
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 22.9,
+   "usage": {
+    "input": 441,
+    "output": 1135,
+    "cached": 0,
+    "reasoning": 822
+   },
+   "cost_usd": 0.012232,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Lead can be open, selected, contacted, or processed.\nCustomer can be interested or not interested.\nTop Five Lead Set consists of 5 Leads.\nCustomer is the contact person for Lead.\nLead Handling zooms into Open Lead Checking, Top Five Lead Selecting, Calling Instruction Giving, and Customer Follow-Up, in that time sequence.\nCustomer Follow-Up zooms into Customer Calling, Note Sending, Lead Processing, and Next Customer Selecting, in that time sequence.\nManager handles Open Lead Checking, Top Five Lead Selecting, Calling Instruction Giving, and Lead Processing.\nSales Assistant handles Customer Calling, Note Sending, and Next Customer Selecting.\nOpen Lead Checking requires open Lead.\nTop Five Lead Selecting changes Lead from open to selected.\nTop Five Lead Selecting yields Top Five Lead Set.\nCalling Instruction Giving requires Top Five Lead Set and Sales Assistant.\nCalling Instruction Giving yields Calling Instruction.\nCustomer Calling requires Calling Instruction, Top Five Lead Set, and Customer.\nCustomer Calling changes Lead from selected to contacted.\nCustomer Calling affects Customer.\nCustomer Calling invokes Note Sending and Next Customer Selecting.\nNote Sending occurs if Customer is interested, otherwise Note Sending is skipped.\nNote Sending requires contacted Lead and Manager.\nNote Sending yields Note.\nNote Sending invokes Lead Processing.\nLead Processing requires Note.\nLead Processing changes Lead from contacted to processed.\nLead Processing invokes Customer Calling.\nNext Customer Selecting occurs if Customer is not interested, otherwise Next Customer Selecting is skipped.\nNext Customer Selecting requires Top Five Lead Set and selected Lead.\nNext Customer Selecting invokes Customer Calling.",
+   "opl": "Lead can be open, selected, contacted, or processed.\nCustomer can be interested or not interested.\nTop Five Lead Set consists of 5 Leads.\nCustomer is the contact person for Lead.\nLead Handling zooms into Open Lead Checking, Top Five Lead Selecting, Calling Instruction Giving, and Customer Follow-Up, in that time sequence.\nCustomer Follow-Up zooms into Customer Calling, Note Sending, Lead Processing, and Next Customer Selecting, in that time sequence.\nManager handles Open Lead Checking, Top Five Lead Selecting, Calling Instruction Giving, and Lead Processing.\nSales Assistant handles Customer Calling, Note Sending, and Next Customer Selecting.\nOpen Lead Checking requires open Lead.\nTop Five Lead Selecting changes Lead from open to selected.\nTop Five Lead Selecting yields Top Five Lead Set.\nCalling Instruction Giving requires Top Five Lead Set and Sales Assistant.\nCalling Instruction Giving yields Calling Instruction.\nCustomer Calling requires Calling Instruction, Top Five Lead Set, and Customer.\nCustomer Calling changes Lead from selected to contacted.\nCustomer Calling affects Customer.\nCustomer Calling invokes Note Sending and Next Customer Selecting.\nNote Sending occurs if Customer is interested, otherwise Note Sending is skipped.\nNote Sending requires contacted Lead and Manager.\nNote Sending yields Note.\nNote Sending invokes Lead Processing.\nLead Processing requires Note.\nLead Processing changes Lead from contacted to processed.\nLead Processing invokes Customer Calling.\nNext Customer Selecting occurs if Customer is not interested, otherwise Next Customer Selecting is skipped.\nNext Customer Selecting requires Top Five Lead Set and selected Lead.\nNext Customer Selecting invokes Customer Calling.",
+   "report": {
+    "sentences": 27,
+    "unreadable": 2,
+    "E": 3,
+    "W": 0,
+    "I": 5,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-8-002) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-14-035",
+      "severity": "E",
+      "line": 5,
+      "column": 131,
+      "sentence": "Lead Handling zooms into Open Lead Checking, Top Five Lead Selecting, Calling Instruction Giving, and Customer Follow-Up, in that time sequence",
+      "message": "Not a valid in-zoom sentence: \"Lead Handling zooms into Open Lead Checking, Top Five Lead Selecting, Calling Instruction Giving, and Customer Follow-Up, in that time sequence\" (reading stopped at column 131, near \"time sequence\"; expected sequence).",
+      "iso": "14.2.1.3",
+      "hint": "List the subprocesses in their order and end with \", in that sequence\"."
+     },
+     {
+      "code": "OPM-14-035",
+      "severity": "E",
+      "line": 6,
+      "column": 117,
+      "sentence": "Customer Follow-Up zooms into Customer Calling, Note Sending, Lead Processing, and Next Customer Selecting, in that time sequence",
+      "message": "Not a valid in-zoom sentence: \"Customer Follow-Up zooms into Customer Calling, Note Sending, Lead Processing, and Next Customer Selecting, in that time sequence\" (reading stopped at column 117, near \"time sequence\"; expected sequence).",
+      "iso": "14.2.1.3",
+      "hint": "List the subprocesses in their order and end with \", in that sequence\"."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 7,
+      "column": 1,
+      "sentence": "Manager handles Open Lead Checking, Top Five Lead Selecting, Calling Instruction Giving, and Lead Processing",
+      "message": "Form found only in an example of the norm (Figure 47: one agent sentence for several processes); 9.2.2 and Annex A give one process per agent sentence.",
+      "iso": "9.2.2",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 8,
+      "column": 1,
+      "sentence": "Sales Assistant handles Customer Calling, Note Sending, and Next Customer Selecting",
+      "message": "Form found only in an example of the norm (Figure 47: one agent sentence for several processes); 9.2.2 and Annex A give one process per agent sentence.",
+      "iso": "9.2.2",
+      "hint": null
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 16,
+      "column": 1,
+      "sentence": "Customer Calling affects Customer",
+      "message": "\"Customer\" is linked to \"Customer Calling\" twice (instrument in line 14, effect in line 16); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only affects it: \"Customer Calling affects Customer.\" (with \"changes ... from ... to ...\" only between declared states of the object)."
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "kind": "repair",
+   "seconds": 19.8,
+   "usage": {
+    "input": 510,
+    "output": 1131,
+    "cached": 0,
+    "reasoning": 822
+   },
+   "cost_usd": 0.01233,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Lead can be open, selected, contacted, or processed.\nCustomer can be interested or not interested.\nTop Five Lead Set consists of 5 Leads.\nCustomer is the contact person for Lead.\nLead Handling zooms into Open Lead Checking, Top Five Lead Selecting, Calling Instruction Giving, and Customer Follow-Up, in that time sequence.\nCustomer Follow-Up zooms into Customer Calling, Interested Lead Handling, and Next Customer Selecting, in that time sequence.\nInterested Lead Handling zooms into Note Sending and Lead Processing, in that time sequence.\nManager handles Open Lead Checking, Top Five Lead Selecting, Calling Instruction Giving, and Lead Processing.\nSales Assistant handles Customer Calling, Note Sending, and Next Customer Selecting.\nOpen Lead Checking requires open Lead.\nTop Five Lead Selecting changes Lead from open to selected.\nTop Five Lead Selecting yields Top Five Lead Set.\nCalling Instruction Giving requires Top Five Lead Set.\nCalling Instruction Giving yields Calling Instruction.\nCustomer Calling requires Calling Instruction, Top Five Lead Set, and Customer.\nCustomer Calling changes Lead from selected to contacted.\nCustomer Calling affects Customer.\nInterested Lead Handling occurs if Customer is interested, otherwise Interested Lead Handling is skipped.\nNote Sending requires contacted Lead.\nNote Sending yields Note.\nLead Processing requires Note.\nLead Processing changes Lead from contacted to processed.\nNext Customer Selecting occurs if Customer is not interested, otherwise Next Customer Selecting is skipped.\nNext Customer Selecting requires Top Five Lead Set and selected Lead.\nNext Customer Selecting invokes Customer Calling.",
+   "opl": "Lead can be open, selected, contacted, or processed.\nCustomer can be interested or not interested.\nTop Five Lead Set consists of 5 Leads.\nCustomer is the contact person for Lead.\nLead Handling zooms into Open Lead Checking, Top Five Lead Selecting, Calling Instruction Giving, and Customer Follow-Up, in that time sequence.\nCustomer Follow-Up zooms into Customer Calling, Interested Lead Handling, and Next Customer Selecting, in that time sequence.\nInterested Lead Handling zooms into Note Sending and Lead Processing, in that time sequence.\nManager handles Open Lead Checking, Top Five Lead Selecting, Calling Instruction Giving, and Lead Processing.\nSales Assistant handles Customer Calling, Note Sending, and Next Customer Selecting.\nOpen Lead Checking requires open Lead.\nTop Five Lead Selecting changes Lead from open to selected.\nTop Five Lead Selecting yields Top Five Lead Set.\nCalling Instruction Giving requires Top Five Lead Set.\nCalling Instruction Giving yields Calling Instruction.\nCustomer Calling requires Calling Instruction, Top Five Lead Set, and Customer.\nCustomer Calling changes Lead from selected to contacted.\nCustomer Calling affects Customer.\nInterested Lead Handling occurs if Customer is interested, otherwise Interested Lead Handling is skipped.\nNote Sending requires contacted Lead.\nNote Sending yields Note.\nLead Processing requires Note.\nLead Processing changes Lead from contacted to processed.\nNext Customer Selecting occurs if Customer is not interested, otherwise Next Customer Selecting is skipped.\nNext Customer Selecting requires Top Five Lead Set and selected Lead.\nNext Customer Selecting invokes Customer Calling.",
+   "report": {
+    "sentences": 25,
+    "unreadable": 3,
+    "E": 4,
+    "W": 0,
+    "I": 5,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-8-002) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-14-035",
+      "severity": "E",
+      "line": 5,
+      "column": 131,
+      "sentence": "Lead Handling zooms into Open Lead Checking, Top Five Lead Selecting, Calling Instruction Giving, and Customer Follow-Up, in that time sequence",
+      "message": "Not a valid in-zoom sentence: \"Lead Handling zooms into Open Lead Checking, Top Five Lead Selecting, Calling Instruction Giving, and Customer Follow-Up, in that time sequence\" (reading stopped at column 131, near \"time sequence\"; expected sequence).",
+      "iso": "14.2.1.3",
+      "hint": "List the subprocesses in their order and end with \", in that sequence\"."
+     },
+     {
+      "code": "OPM-14-035",
+      "severity": "E",
+      "line": 6,
+      "column": 112,
+      "sentence": "Customer Follow-Up zooms into Customer Calling, Interested Lead Handling, and Next Customer Selecting, in that time sequence",
+      "message": "Not a valid in-zoom sentence: \"Customer Follow-Up zooms into Customer Calling, Interested Lead Handling, and Next Customer Selecting, in that time sequence\" (reading stopped at column 112, near \"time sequence\"; expected sequence).",
+      "iso": "14.2.1.3",
+      "hint": "List the subprocesses in their order and end with \", in that sequence\"."
+     },
+     {
+      "code": "OPM-14-035",
+      "severity": "E",
+      "line": 7,
+      "column": 79,
+      "sentence": "Interested Lead Handling zooms into Note Sending and Lead Processing, in that time sequence",
+      "message": "Not a valid in-zoom sentence: \"Interested Lead Handling zooms into Note Sending and Lead Processing, in that time sequence\" (reading stopped at column 79, near \"time sequence\"; expected sequence).",
+      "iso": "14.2.1.3",
+      "hint": "List the subprocesses in their order and end with \", in that sequence\"."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 8,
+      "column": 1,
+      "sentence": "Manager handles Open Lead Checking, Top Five Lead Selecting, Calling Instruction Giving, and Lead Processing",
+      "message": "Form found only in an example of the norm (Figure 47: one agent sentence for several processes); 9.2.2 and Annex A give one process per agent sentence.",
+      "iso": "9.2.2",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 9,
+      "column": 1,
+      "sentence": "Sales Assistant handles Customer Calling, Note Sending, and Next Customer Selecting",
+      "message": "Form found only in an example of the norm (Figure 47: one agent sentence for several processes); 9.2.2 and Annex A give one process per agent sentence.",
+      "iso": "9.2.2",
+      "hint": null
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 17,
+      "column": 1,
+      "sentence": "Customer Calling affects Customer",
+      "message": "\"Customer\" is linked to \"Customer Calling\" twice (instrument in line 15, effect in line 17); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only affects it: \"Customer Calling affects Customer.\" (with \"changes ... from ... to ...\" only between declared states of the object)."
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "kind": "repair",
+   "seconds": 18.5,
+   "usage": {
+    "input": 500,
+    "output": 1009,
+    "cached": 0,
+    "reasoning": 715
+   },
+   "cost_usd": 0.01109,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Lead can be open, selected, contacted, or processed.\nLead Contact Person can be interested or not interested.\nTop Five Lead Set consists of 5 Leads.\nLead Handling zooms into Open Lead Checking, Top Five Lead Selecting, Calling Instruction Giving, and Customer Follow-Up, in that time sequence.\nCustomer Follow-Up zooms into Customer Calling, Interested Lead Handling, and Next Customer Selecting, in that time sequence.\nInterested Lead Handling zooms into Note Sending and Lead Processing, in that time sequence.\nManager handles Open Lead Checking, Top Five Lead Selecting, Calling Instruction Giving, and Lead Processing.\nSales Assistant handles Customer Calling, Note Sending, and Next Customer Selecting.\nOpen Lead Checking requires open Lead.\nTop Five Lead Selecting changes Lead from open to selected.\nTop Five Lead Selecting yields Top Five Lead Set.\nCalling Instruction Giving requires Top Five Lead Set.\nCalling Instruction Giving yields Calling Instruction.\nCustomer Calling requires Calling Instruction and Top Five Lead Set.\nCustomer Calling affects Lead Contact Person.\nCustomer Calling changes Lead from selected to contacted.\nInterested Lead Handling occurs if Lead Contact Person is interested, otherwise Interested Lead Handling is skipped.\nNote Sending requires contacted Lead.\nNote Sending yields Note.\nLead Processing requires Note.\nLead Processing changes Lead from contacted to processed.\nNext Customer Selecting occurs if Lead is selected, otherwise Next Customer Selecting is skipped.\nNext Customer Selecting requires Top Five Lead Set.\nNext Customer Selecting invokes Customer Calling.",
+   "opl": "Lead can be open, selected, contacted, or processed.\nLead Contact Person can be interested or not interested.\nTop Five Lead Set consists of 5 Leads.\nLead Handling zooms into Open Lead Checking, Top Five Lead Selecting, Calling Instruction Giving, and Customer Follow-Up, in that time sequence.\nCustomer Follow-Up zooms into Customer Calling, Interested Lead Handling, and Next Customer Selecting, in that time sequence.\nInterested Lead Handling zooms into Note Sending and Lead Processing, in that time sequence.\nManager handles Open Lead Checking, Top Five Lead Selecting, Calling Instruction Giving, and Lead Processing.\nSales Assistant handles Customer Calling, Note Sending, and Next Customer Selecting.\nOpen Lead Checking requires open Lead.\nTop Five Lead Selecting changes Lead from open to selected.\nTop Five Lead Selecting yields Top Five Lead Set.\nCalling Instruction Giving requires Top Five Lead Set.\nCalling Instruction Giving yields Calling Instruction.\nCustomer Calling requires Calling Instruction and Top Five Lead Set.\nCustomer Calling affects Lead Contact Person.\nCustomer Calling changes Lead from selected to contacted.\nInterested Lead Handling occurs if Lead Contact Person is interested, otherwise Interested Lead Handling is skipped.\nNote Sending requires contacted Lead.\nNote Sending yields Note.\nLead Processing requires Note.\nLead Processing changes Lead from contacted to processed.\nNext Customer Selecting occurs if Lead is selected, otherwise Next Customer Selecting is skipped.\nNext Customer Selecting requires Top Five Lead Set.\nNext Customer Selecting invokes Customer Calling.",
+   "report": {
+    "sentences": 24,
+    "unreadable": 3,
+    "E": 3,
+    "W": 0,
+    "I": 5,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-8-002) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-14-035",
+      "severity": "E",
+      "line": 4,
+      "column": 131,
+      "sentence": "Lead Handling zooms into Open Lead Checking, Top Five Lead Selecting, Calling Instruction Giving, and Customer Follow-Up, in that time sequence",
+      "message": "Not a valid in-zoom sentence: \"Lead Handling zooms into Open Lead Checking, Top Five Lead Selecting, Calling Instruction Giving, and Customer Follow-Up, in that time sequence\" (reading stopped at column 131, near \"time sequence\"; expected sequence).",
+      "iso": "14.2.1.3",
+      "hint": "List the subprocesses in their order and end with \", in that sequence\"."
+     },
+     {
+      "code": "OPM-14-035",
+      "severity": "E",
+      "line": 5,
+      "column": 112,
+      "sentence": "Customer Follow-Up zooms into Customer Calling, Interested Lead Handling, and Next Customer Selecting, in that time sequence",
+      "message": "Not a valid in-zoom sentence: \"Customer Follow-Up zooms into Customer Calling, Interested Lead Handling, and Next Customer Selecting, in that time sequence\" (reading stopped at column 112, near \"time sequence\"; expected sequence).",
+      "iso": "14.2.1.3",
+      "hint": "List the subprocesses in their order and end with \", in that sequence\"."
+     },
+     {
+      "code": "OPM-14-035",
+      "severity": "E",
+      "line": 6,
+      "column": 79,
+      "sentence": "Interested Lead Handling zooms into Note Sending and Lead Processing, in that time sequence",
+      "message": "Not a valid in-zoom sentence: \"Interested Lead Handling zooms into Note Sending and Lead Processing, in that time sequence\" (reading stopped at column 79, near \"time sequence\"; expected sequence).",
+      "iso": "14.2.1.3",
+      "hint": "List the subprocesses in their order and end with \", in that sequence\"."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 7,
+      "column": 1,
+      "sentence": "Manager handles Open Lead Checking, Top Five Lead Selecting, Calling Instruction Giving, and Lead Processing",
+      "message": "Form found only in an example of the norm (Figure 47: one agent sentence for several processes); 9.2.2 and Annex A give one process per agent sentence.",
+      "iso": "9.2.2",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 8,
+      "column": 1,
+      "sentence": "Sales Assistant handles Customer Calling, Note Sending, and Next Customer Selecting",
+      "message": "Form found only in an example of the norm (Figure 47: one agent sentence for several processes); 9.2.2 and Annex A give one process per agent sentence.",
+      "iso": "9.2.2",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "kind": "repair",
+   "seconds": 22.1,
+   "usage": {
+    "input": 491,
+    "output": 1052,
+    "cached": 0,
+    "reasoning": 751
+   },
+   "cost_usd": 0.011502,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Lead can be open, selected, contacted, or processed.\nLead Contact Person can be interested or not interested.\nTop Five Lead Set consists of 5 Leads.\nLead Handling zooms into Open Lead Checking, Top Five Lead Selecting, Calling Instruction Giving, and Customer Follow-Up, in that time sequence.\nCustomer Follow-Up zooms into Customer Calling, Interested Lead Handling, and Next Customer Selecting, in that time sequence.\nInterested Lead Handling zooms into Note Sending and Lead Processing, in that time sequence.\nManager handles Open Lead Checking, Top Five Lead Selecting, Calling Instruction Giving, and Lead Processing.\nSales Assistant handles Customer Calling, Note Sending, and Next Customer Selecting.\nOpen Lead Checking requires open Lead.\nTop Five Lead Selecting changes Lead from open to selected.\nTop Five Lead Selecting yields Top Five Lead Set.\nCalling Instruction Giving requires Top Five Lead Set and Sales Assistant.\nCalling Instruction Giving yields Calling Instruction.\nCustomer Calling requires Calling Instruction and Top Five Lead Set.\nCustomer Calling affects Lead Contact Person.\nCustomer Calling changes Lead from selected to contacted.\nIf Lead Contact Person is interested, Interested Lead Handling occurs; otherwise, Interested Lead Handling is skipped.\nNote Sending requires contacted Lead.\nNote Sending yields Note.\nLead Processing requires Note.\nLead Processing changes Lead from contacted to processed.\nIf Lead is selected, Next Customer Selecting occurs; otherwise, Next Customer Selecting is skipped.\nNext Customer Selecting requires Top Five Lead Set.\nNext Customer Selecting invokes Customer Calling.",
+   "opl": "Lead can be open, selected, contacted, or processed.\nLead Contact Person can be interested or not interested.\nTop Five Lead Set consists of 5 Leads.\nLead Handling zooms into Open Lead Checking, Top Five Lead Selecting, Calling Instruction Giving, and Customer Follow-Up, in that time sequence.\nCustomer Follow-Up zooms into Customer Calling, Interested Lead Handling, and Next Customer Selecting, in that time sequence.\nInterested Lead Handling zooms into Note Sending and Lead Processing, in that time sequence.\nManager handles Open Lead Checking, Top Five Lead Selecting, Calling Instruction Giving, and Lead Processing.\nSales Assistant handles Customer Calling, Note Sending, and Next Customer Selecting.\nOpen Lead Checking requires open Lead.\nTop Five Lead Selecting changes Lead from open to selected.\nTop Five Lead Selecting yields Top Five Lead Set.\nCalling Instruction Giving requires Top Five Lead Set and Sales Assistant.\nCalling Instruction Giving yields Calling Instruction.\nCustomer Calling requires Calling Instruction and Top Five Lead Set.\nCustomer Calling affects Lead Contact Person.\nCustomer Calling changes Lead from selected to contacted.\nIf Lead Contact Person is interested, Interested Lead Handling occurs; otherwise, Interested Lead Handling is skipped.\nNote Sending requires contacted Lead.\nNote Sending yields Note.\nLead Processing requires Note.\nLead Processing changes Lead from contacted to processed.\nIf Lead is selected, Next Customer Selecting occurs; otherwise, Next Customer Selecting is skipped.\nNext Customer Selecting requires Top Five Lead Set.\nNext Customer Selecting invokes Customer Calling.",
+   "report": {
+    "sentences": 24,
+    "unreadable": 5,
+    "E": 5,
+    "W": 0,
+    "I": 5,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-8-002) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-14-035",
+      "severity": "E",
+      "line": 4,
+      "column": 131,
+      "sentence": "Lead Handling zooms into Open Lead Checking, Top Five Lead Selecting, Calling Instruction Giving, and Customer Follow-Up, in that time sequence",
+      "message": "Not a valid in-zoom sentence: \"Lead Handling zooms into Open Lead Checking, Top Five Lead Selecting, Calling Instruction Giving, and Customer Follow-Up, in that time sequence\" (reading stopped at column 131, near \"time sequence\"; expected sequence).",
+      "iso": "14.2.1.3",
+      "hint": "List the subprocesses in their order and end with \", in that sequence\"."
+     },
+     {
+      "code": "OPM-14-035",
+      "severity": "E",
+      "line": 5,
+      "column": 112,
+      "sentence": "Customer Follow-Up zooms into Customer Calling, Interested Lead Handling, and Next Customer Selecting, in that time sequence",
+      "message": "Not a valid in-zoom sentence: \"Customer Follow-Up zooms into Customer Calling, Interested Lead Handling, and Next Customer Selecting, in that time sequence\" (reading stopped at column 112, near \"time sequence\"; expected sequence).",
+      "iso": "14.2.1.3",
+      "hint": "List the subprocesses in their order and end with \", in that sequence\"."
+     },
+     {
+      "code": "OPM-14-035",
+      "severity": "E",
+      "line": 6,
+      "column": 79,
+      "sentence": "Interested Lead Handling zooms into Note Sending and Lead Processing, in that time sequence",
+      "message": "Not a valid in-zoom sentence: \"Interested Lead Handling zooms into Note Sending and Lead Processing, in that time sequence\" (reading stopped at column 79, near \"time sequence\"; expected sequence).",
+      "iso": "14.2.1.3",
+      "hint": "List the subprocesses in their order and end with \", in that sequence\"."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 7,
+      "column": 1,
+      "sentence": "Manager handles Open Lead Checking, Top Five Lead Selecting, Calling Instruction Giving, and Lead Processing",
+      "message": "Form found only in an example of the norm (Figure 47: one agent sentence for several processes); 9.2.2 and Annex A give one process per agent sentence.",
+      "iso": "9.2.2",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 8,
+      "column": 1,
+      "sentence": "Sales Assistant handles Customer Calling, Note Sending, and Next Customer Selecting",
+      "message": "Form found only in an example of the norm (Figure 47: one agent sentence for several processes); 9.2.2 and Annex A give one process per agent sentence.",
+      "iso": "9.2.2",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-160",
+      "severity": "E",
+      "line": 17,
+      "column": 37,
+      "sentence": "If Lead Contact Person is interested, Interested Lead Handling occurs; otherwise, Interested Lead Handling is skipped",
+      "message": "Not a valid condition instrument sentence: \"If Lead Contact Person is interested, Interested Lead Handling occurs; otherwise, Interested Lead Handling is skipped\". Expected \"<Process> occurs if <Instrument> is <state>, otherwise <Process> is skipped.\" (reading stopped at column 37, near \", Interested Lead Handlin\"; expected then).",
+      "iso": "9.5.3.4.2",
+      "hint": "Use one of the two forms of 9.5.3.4.2."
+     },
+     {
+      "code": "OPM-9-160",
+      "severity": "E",
+      "line": 22,
+      "column": 20,
+      "sentence": "If Lead is selected, Next Customer Selecting occurs; otherwise, Next Customer Selecting is skipped",
+      "message": "Not a valid condition instrument sentence: \"If Lead is selected, Next Customer Selecting occurs; otherwise, Next Customer Selecting is skipped\". Expected \"<Process> occurs if <Instrument> is <state>, otherwise <Process> is skipped.\" (reading stopped at column 20, near \", Next Customer Selecting\"; expected then).",
+      "iso": "9.5.3.4.2",
+      "hint": "Use one of the two forms of 9.5.3.4.2."
+     }
+    ]
+   }
+  }
+ ],
+ "feedback": "none",
+ "finished": "2026-12-11T21:23:29",
+ "calls_to_pass": null
+}

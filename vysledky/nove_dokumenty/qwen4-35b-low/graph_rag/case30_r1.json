@@ -1,0 +1,701 @@
+{
+ "model": "qwen4-35b-low",
+ "model_id": "qwen4-35b-a3b-iq4xs",
+ "provider": "local",
+ "settings": {
+  "thinking": true,
+  "reasoning_effort": "low",
+  "thinking_budget": 24000
+ },
+ "quant": "UD-IQ4_XS",
+ "load": {
+  "context_length": 65536,
+  "gpu": "max",
+  "parallel": 1,
+  "mtp": 2
+ },
+ "style": "graph_rag",
+ "document": "case30",
+ "repetition": 1,
+ "prompt_sha256": "a79bd07bc815ae43",
+ "validator": "2.0.2",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "gcp1",
+ "started": "2026-12-20T14:16:08",
+ "status": "passed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 130.2,
+   "usage": {
+    "input": 5011,
+    "output": 9601,
+    "cached": 13,
+    "reasoning": 9148
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "SD\nCustomer is a physical and environmental object.\nCustomer can be further review, high risk, low risk or unassessed.\nState unassessed is initial.\nCustomer Request is an informatical and environmental object.\nCustomer Request can be approved, denied, received or under further review.\nState received is initial.\nLoan Amount is an informatical and environmental object.\nLoan Amount can be large or small.\nRisk Assessment Web Service is an informatical and systemic object.\nApprover Web Service is an informatical and systemic object.\nFeedback is an informatical and environmental object.\nLoan Approval is an informatical and systemic process.\nLoan Approval yields Feedback.\nSD1\nLoan Approval from SD zooms in SD1 into Risk Assessing, Loan Approving, Loan Denying, Request Sending, and Feedback Sending, which occur in that time sequence.\nRisk Assessing is an informatical and systemic process.\nCustomer Request initiates Risk Assessing, which requires Customer Request.\nRisk Assessing requires Risk Assessment Web Service.\nRisk Assessing changes Customer from unassessed to exactly one of further review, high risk or low risk.\nLoan Approving is an informatical and systemic process.\nLoan Approving occurs if Customer is at state low risk, otherwise Loan Approving is skipped.\nLoan Approving occurs if Loan Amount is at state small, otherwise Loan Approving is skipped.\nLoan Approving changes Customer Request from received to approved.\nLoan Denying is an informatical and systemic process.\nLoan Denying occurs if Customer is at state high risk, otherwise Loan Denying is skipped.\nLoan Denying changes Customer Request from received to denied.\nRequest Sending is an informatical and systemic process.\nRequest Sending occurs if Customer is at state further review, otherwise Request Sending is skipped.\nRequest Sending occurs if Loan Amount is at state large, otherwise Request Sending is skipped.\nRequest Sending requires Approver Web Service.\nRequest Sending changes Customer Request from received to under further review.\nFeedback Sending is an informatical and systemic process.\nFeedback Sending requires Risk Assessment Web Service and Approver Web Service.\nFeedback Sending yields Feedback.\nFeedback Sending affects Customer.",
+   "opl": "SD\nCustomer is a physical and environmental object.\nCustomer can be further review, high risk, low risk or unassessed.\nState unassessed is initial.\nCustomer Request is an informatical and environmental object.\nCustomer Request can be approved, denied, received or under further review.\nState received is initial.\nLoan Amount is an informatical and environmental object.\nLoan Amount can be large or small.\nRisk Assessment Web Service is an informatical and systemic object.\nApprover Web Service is an informatical and systemic object.\nFeedback is an informatical and environmental object.\nLoan Approval is an informatical and systemic process.\nLoan Approval yields Feedback.\nSD1\nLoan Approval from SD zooms in SD1 into Risk Assessing, Loan Approving, Loan Denying, Request Sending, and Feedback Sending, which occur in that time sequence.\nRisk Assessing is an informatical and systemic process.\nCustomer Request initiates Risk Assessing, which requires Customer Request.\nRisk Assessing requires Risk Assessment Web Service.\nRisk Assessing changes Customer from unassessed to exactly one of further review, high risk or low risk.\nLoan Approving is an informatical and systemic process.\nLoan Approving occurs if Customer is at state low risk, otherwise Loan Approving is skipped.\nLoan Approving occurs if Loan Amount is at state small, otherwise Loan Approving is skipped.\nLoan Approving changes Customer Request from received to approved.\nLoan Denying is an informatical and systemic process.\nLoan Denying occurs if Customer is at state high risk, otherwise Loan Denying is skipped.\nLoan Denying changes Customer Request from received to denied.\nRequest Sending is an informatical and systemic process.\nRequest Sending occurs if Customer is at state further review, otherwise Request Sending is skipped.\nRequest Sending occurs if Loan Amount is at state large, otherwise Request Sending is skipped.\nRequest Sending requires Approver Web Service.\nRequest Sending changes Customer Request from received to under further review.\nFeedback Sending is an informatical and systemic process.\nFeedback Sending requires Risk Assessment Web Service and Approver Web Service.\nFeedback Sending yields Feedback.\nFeedback Sending affects Customer.",
+   "report": {
+    "sentences": 34,
+    "unreadable": 0,
+    "E": 1,
+    "W": 21,
+    "I": 9,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-14-078",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "The OPL specification has no title (\"OPL specification of <System>\").",
+      "iso": "14.2.2.6.2",
+      "hint": "Start with \"OPL specification of <System>\" and end with \"End of OPL specification of <System>\"."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 4,
+      "column": 1,
+      "sentence": "State unassessed is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 5,
+      "column": 1,
+      "sentence": "Customer Request is an informatical and environmental object",
+      "message": "\"Customer Request is an informatical and environmental object\" states the default essence of \"Customer Request\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 7,
+      "column": 1,
+      "sentence": "State received is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Loan Amount is an informatical and environmental object",
+      "message": "\"Loan Amount is an informatical and environmental object\" states the default essence of \"Loan Amount\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Risk Assessment Web Service is an informatical and systemic object",
+      "message": "\"Risk Assessment Web Service is an informatical and systemic object\" states the default essence of \"Risk Assessment Web Service\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Risk Assessment Web Service is an informatical and systemic object",
+      "message": "\"Risk Assessment Web Service is an informatical and systemic object\" states the default affiliation of \"Risk Assessment Web Service\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Approver Web Service is an informatical and systemic object",
+      "message": "\"Approver Web Service is an informatical and systemic object\" states the default essence of \"Approver Web Service\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Approver Web Service is an informatical and systemic object",
+      "message": "\"Approver Web Service is an informatical and systemic object\" states the default affiliation of \"Approver Web Service\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 12,
+      "column": 1,
+      "sentence": "Feedback is an informatical and environmental object",
+      "message": "\"Feedback is an informatical and environmental object\" states the default essence of \"Feedback\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 13,
+      "column": 1,
+      "sentence": "Loan Approval is an informatical and systemic process",
+      "message": "\"Loan Approval is an informatical and systemic process\" states the default essence of \"Loan Approval\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 13,
+      "column": 1,
+      "sentence": "Loan Approval is an informatical and systemic process",
+      "message": "\"Loan Approval is an informatical and systemic process\" states the default affiliation of \"Loan Approval\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 13,
+      "column": 1,
+      "sentence": "Loan Approval is an informatical and systemic process",
+      "message": "Process name \"Loan Approval\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 16,
+      "column": 1,
+      "sentence": "Loan Approval from SD zooms in SD1 into Risk Assessing, Loan Approving, Loan Denying, Request Sending, and Feedback Sending, which occur in that time sequence",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 17,
+      "column": 1,
+      "sentence": "Risk Assessing is an informatical and systemic process",
+      "message": "\"Risk Assessing is an informatical and systemic process\" states the default essence of \"Risk Assessing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 17,
+      "column": 1,
+      "sentence": "Risk Assessing is an informatical and systemic process",
+      "message": "\"Risk Assessing is an informatical and systemic process\" states the default affiliation of \"Risk Assessing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-14-054",
+      "severity": "E",
+      "line": 18,
+      "column": 1,
+      "sentence": "Customer Request initiates Risk Assessing, which requires Customer Request",
+      "message": "\"Customer Request initiates Risk Assessing, which requires Customer Request\": the event comes from \"Customer Request\" outside the in-zoomed \"Loan Approval\" and would start its subprocess \"Risk Assessing\" out of order.",
+      "iso": "14.2.2.4.2",
+      "hint": "Let the event initiate \"Loan Approval\" itself, or move \"Customer Request\" into its in-zoom context."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 21,
+      "column": 1,
+      "sentence": "Loan Approving is an informatical and systemic process",
+      "message": "\"Loan Approving is an informatical and systemic process\" states the default essence of \"Loan Approving\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 21,
+      "column": 1,
+      "sentence": "Loan Approving is an informatical and systemic process",
+      "message": "\"Loan Approving is an informatical and systemic process\" states the default affiliation of \"Loan Approving\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 22,
+      "column": 1,
+      "sentence": "Loan Approving occurs if Customer is at state low risk, otherwise Loan Approving is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 23,
+      "column": 1,
+      "sentence": "Loan Approving occurs if Loan Amount is at state small, otherwise Loan Approving is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 25,
+      "column": 1,
+      "sentence": "Loan Denying is an informatical and systemic process",
+      "message": "\"Loan Denying is an informatical and systemic process\" states the default essence of \"Loan Denying\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 25,
+      "column": 1,
+      "sentence": "Loan Denying is an informatical and systemic process",
+      "message": "\"Loan Denying is an informatical and systemic process\" states the default affiliation of \"Loan Denying\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 26,
+      "column": 1,
+      "sentence": "Loan Denying occurs if Customer is at state high risk, otherwise Loan Denying is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 28,
+      "column": 1,
+      "sentence": "Request Sending is an informatical and systemic process",
+      "message": "\"Request Sending is an informatical and systemic process\" states the default essence of \"Request Sending\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 28,
+      "column": 1,
+      "sentence": "Request Sending is an informatical and systemic process",
+      "message": "\"Request Sending is an informatical and systemic process\" states the default affiliation of \"Request Sending\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 29,
+      "column": 1,
+      "sentence": "Request Sending occurs if Customer is at state further review, otherwise Request Sending is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 30,
+      "column": 1,
+      "sentence": "Request Sending occurs if Loan Amount is at state large, otherwise Request Sending is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 33,
+      "column": 1,
+      "sentence": "Feedback Sending is an informatical and systemic process",
+      "message": "\"Feedback Sending is an informatical and systemic process\" states the default essence of \"Feedback Sending\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 33,
+      "column": 1,
+      "sentence": "Feedback Sending is an informatical and systemic process",
+      "message": "\"Feedback Sending is an informatical and systemic process\" states the default affiliation of \"Feedback Sending\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 7.3,
+   "usage": {
+    "input": 5646,
+    "output": 579,
+    "cached": 4495,
+    "reasoning": 124
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "SD\nCustomer is a physical and environmental object.\nCustomer can be further review, high risk, low risk or unassessed.\nState unassessed is initial.\nCustomer Request is an informatical and environmental object.\nCustomer Request can be approved, denied, received or under further review.\nState received is initial.\nLoan Amount is an informatical and environmental object.\nLoan Amount can be large or small.\nRisk Assessment Web Service is an informatical and systemic object.\nApprover Web Service is an informatical and systemic object.\nFeedback is an informatical and environmental object.\nLoan Approval is an informatical and systemic process.\nCustomer Request initiates Loan Approval, which requires Customer Request.\nLoan Approval yields Feedback.\nSD1\nLoan Approval from SD zooms in SD1 into Risk Assessing, Loan Approving, Loan Denying, Request Sending, and Feedback Sending, which occur in that time sequence.\nRisk Assessing is an informatical and systemic process.\nRisk Assessing requires Customer Request and Risk Assessment Web Service.\nRisk Assessing changes Customer from unassessed to exactly one of further review, high risk or low risk.\nLoan Approving is an informatical and systemic process.\nLoan Approving occurs if Customer is at state low risk, otherwise Loan Approving is skipped.\nLoan Approving occurs if Loan Amount is at state small, otherwise Loan Approving is skipped.\nLoan Approving changes Customer Request from received to approved.\nLoan Denying is an informatical and systemic process.\nLoan Denying occurs if Customer is at state high risk, otherwise Loan Denying is skipped.\nLoan Denying changes Customer Request from received to denied.\nRequest Sending is an informatical and systemic process.\nRequest Sending occurs if Customer is at state further review, otherwise Request Sending is skipped.\nRequest Sending occurs if Loan Amount is at state large, otherwise Request Sending is skipped.\nRequest Sending requires Approver Web Service.\nRequest Sending changes Customer Request from received to under further review.\nFeedback Sending is an informatical and systemic process.\nFeedback Sending requires Risk Assessment Web Service and Approver Web Service.\nFeedback Sending yields Feedback.\nFeedback Sending affects Customer.",
+   "opl": "SD\nCustomer is a physical and environmental object.\nCustomer can be further review, high risk, low risk or unassessed.\nState unassessed is initial.\nCustomer Request is an informatical and environmental object.\nCustomer Request can be approved, denied, received or under further review.\nState received is initial.\nLoan Amount is an informatical and environmental object.\nLoan Amount can be large or small.\nRisk Assessment Web Service is an informatical and systemic object.\nApprover Web Service is an informatical and systemic object.\nFeedback is an informatical and environmental object.\nLoan Approval is an informatical and systemic process.\nCustomer Request initiates Loan Approval, which requires Customer Request.\nLoan Approval yields Feedback.\nSD1\nLoan Approval from SD zooms in SD1 into Risk Assessing, Loan Approving, Loan Denying, Request Sending, and Feedback Sending, which occur in that time sequence.\nRisk Assessing is an informatical and systemic process.\nRisk Assessing requires Customer Request and Risk Assessment Web Service.\nRisk Assessing changes Customer from unassessed to exactly one of further review, high risk or low risk.\nLoan Approving is an informatical and systemic process.\nLoan Approving occurs if Customer is at state low risk, otherwise Loan Approving is skipped.\nLoan Approving occurs if Loan Amount is at state small, otherwise Loan Approving is skipped.\nLoan Approving changes Customer Request from received to approved.\nLoan Denying is an informatical and systemic process.\nLoan Denying occurs if Customer is at state high risk, otherwise Loan Denying is skipped.\nLoan Denying changes Customer Request from received to denied.\nRequest Sending is an informatical and systemic process.\nRequest Sending occurs if Customer is at state further review, otherwise Request Sending is skipped.\nRequest Sending occurs if Loan Amount is at state large, otherwise Request Sending is skipped.\nRequest Sending requires Approver Web Service.\nRequest Sending changes Customer Request from received to under further review.\nFeedback Sending is an informatical and systemic process.\nFeedback Sending requires Risk Assessment Web Service and Approver Web Service.\nFeedback Sending yields Feedback.\nFeedback Sending affects Customer.",
+   "report": {
+    "sentences": 34,
+    "unreadable": 0,
+    "E": 0,
+    "W": 21,
+    "I": 9,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-14-078",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "The OPL specification has no title (\"OPL specification of <System>\").",
+      "iso": "14.2.2.6.2",
+      "hint": "Start with \"OPL specification of <System>\" and end with \"End of OPL specification of <System>\"."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 4,
+      "column": 1,
+      "sentence": "State unassessed is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 5,
+      "column": 1,
+      "sentence": "Customer Request is an informatical and environmental object",
+      "message": "\"Customer Request is an informatical and environmental object\" states the default essence of \"Customer Request\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 7,
+      "column": 1,
+      "sentence": "State received is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Loan Amount is an informatical and environmental object",
+      "message": "\"Loan Amount is an informatical and environmental object\" states the default essence of \"Loan Amount\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Risk Assessment Web Service is an informatical and systemic object",
+      "message": "\"Risk Assessment Web Service is an informatical and systemic object\" states the default essence of \"Risk Assessment Web Service\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Risk Assessment Web Service is an informatical and systemic object",
+      "message": "\"Risk Assessment Web Service is an informatical and systemic object\" states the default affiliation of \"Risk Assessment Web Service\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Approver Web Service is an informatical and systemic object",
+      "message": "\"Approver Web Service is an informatical and systemic object\" states the default essence of \"Approver Web Service\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Approver Web Service is an informatical and systemic object",
+      "message": "\"Approver Web Service is an informatical and systemic object\" states the default affiliation of \"Approver Web Service\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 12,
+      "column": 1,
+      "sentence": "Feedback is an informatical and environmental object",
+      "message": "\"Feedback is an informatical and environmental object\" states the default essence of \"Feedback\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 13,
+      "column": 1,
+      "sentence": "Loan Approval is an informatical and systemic process",
+      "message": "\"Loan Approval is an informatical and systemic process\" states the default essence of \"Loan Approval\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 13,
+      "column": 1,
+      "sentence": "Loan Approval is an informatical and systemic process",
+      "message": "\"Loan Approval is an informatical and systemic process\" states the default affiliation of \"Loan Approval\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 13,
+      "column": 1,
+      "sentence": "Loan Approval is an informatical and systemic process",
+      "message": "Process name \"Loan Approval\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 17,
+      "column": 1,
+      "sentence": "Loan Approval from SD zooms in SD1 into Risk Assessing, Loan Approving, Loan Denying, Request Sending, and Feedback Sending, which occur in that time sequence",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 18,
+      "column": 1,
+      "sentence": "Risk Assessing is an informatical and systemic process",
+      "message": "\"Risk Assessing is an informatical and systemic process\" states the default essence of \"Risk Assessing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 18,
+      "column": 1,
+      "sentence": "Risk Assessing is an informatical and systemic process",
+      "message": "\"Risk Assessing is an informatical and systemic process\" states the default affiliation of \"Risk Assessing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 21,
+      "column": 1,
+      "sentence": "Loan Approving is an informatical and systemic process",
+      "message": "\"Loan Approving is an informatical and systemic process\" states the default essence of \"Loan Approving\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 21,
+      "column": 1,
+      "sentence": "Loan Approving is an informatical and systemic process",
+      "message": "\"Loan Approving is an informatical and systemic process\" states the default affiliation of \"Loan Approving\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 22,
+      "column": 1,
+      "sentence": "Loan Approving occurs if Customer is at state low risk, otherwise Loan Approving is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 23,
+      "column": 1,
+      "sentence": "Loan Approving occurs if Loan Amount is at state small, otherwise Loan Approving is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 25,
+      "column": 1,
+      "sentence": "Loan Denying is an informatical and systemic process",
+      "message": "\"Loan Denying is an informatical and systemic process\" states the default essence of \"Loan Denying\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 25,
+      "column": 1,
+      "sentence": "Loan Denying is an informatical and systemic process",
+      "message": "\"Loan Denying is an informatical and systemic process\" states the default affiliation of \"Loan Denying\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 26,
+      "column": 1,
+      "sentence": "Loan Denying occurs if Customer is at state high risk, otherwise Loan Denying is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 28,
+      "column": 1,
+      "sentence": "Request Sending is an informatical and systemic process",
+      "message": "\"Request Sending is an informatical and systemic process\" states the default essence of \"Request Sending\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 28,
+      "column": 1,
+      "sentence": "Request Sending is an informatical and systemic process",
+      "message": "\"Request Sending is an informatical and systemic process\" states the default affiliation of \"Request Sending\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 29,
+      "column": 1,
+      "sentence": "Request Sending occurs if Customer is at state further review, otherwise Request Sending is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 30,
+      "column": 1,
+      "sentence": "Request Sending occurs if Loan Amount is at state large, otherwise Request Sending is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 33,
+      "column": 1,
+      "sentence": "Feedback Sending is an informatical and systemic process",
+      "message": "\"Feedback Sending is an informatical and systemic process\" states the default essence of \"Feedback Sending\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 33,
+      "column": 1,
+      "sentence": "Feedback Sending is an informatical and systemic process",
+      "message": "\"Feedback Sending is an informatical and systemic process\" states the default affiliation of \"Feedback Sending\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     }
+    ]
+   }
+  }
+ ],
+ "model_file": {
+  "publisher": "unsloth",
+  "key": "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+  "format": "gguf",
+  "quantization": "UD-IQ4_XS",
+  "size_bytes": 32036540704,
+  "engine": "llama.cpp b13171-88405c1af"
+ },
+ "finished": "2026-12-20T14:18:36",
+ "calls_to_pass": 2
+}

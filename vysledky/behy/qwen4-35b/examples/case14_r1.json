@@ -1,0 +1,2253 @@
+{
+ "model": "qwen4-35b",
+ "model_id": "qwen4-35b-a3b",
+ "provider": "local",
+ "settings": {},
+ "quant": "Q4_K_M",
+ "load": {
+  "context_length": 32768,
+  "gpu": 0.95,
+  "parallel": 1
+ },
+ "style": "examples",
+ "document": "case14",
+ "repetition": 1,
+ "prompt_sha256": "f0878f612cfd660d",
+ "validator": "2.0.2",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "gcp1",
+ "started": "2026-12-13T23:50:39",
+ "status": "failed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 51.7,
+   "usage": {
+    "input": 1113,
+    "output": 1615,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "**Object-Process Diagram (OPD)**\n\n```\n┌───────────────────────┐         ┌───────────────────────────┐         ┌─────────────────────┐\n│      Company          │         │       Underwriters        │         │  Registration       │\n│                       │         │                           │         │  Statement          │\n│  can be:              │         │                           │         │                     │\n│  • Private (initial)  │         │                           │         │  can be:            │\n│  • Public             │         │                           │         │  • Drafted (init.)  │\n└───────────┬───────────┘         └─────────────┬─────────────┘         │  • Filed            │\n            │                                   │                       │  • SEC-Approved     │\n            │ handles                           │ handles               └──────────┬──────────┘\n            ▼                                   ▼                                  │\n┌───────────────────────┐         ┌───────────────────────────┐                    │ consumed/yields\n│   Going Public        │         │  Selecting Underwriters   │                    │\n│   (Decision)          │         │                           │                    │\n│                       │         │  requires:                │                    │\n│  consumes Company     │         │  • Company                │         ┌──────────┴──────────┐\n│  yields Decision      │         │                           │         │        SEC          │\n│  invokes              │         └───────────────────────────┘         │                     │\n│    ├─ Advisory        │                                               │  can be:           │\n│    ├─ Buying Issue    │                                               │  • Not Yet         │\n│    ├─ Registration    │                                               │    Reviewed (init.)│\n│    ├─ Blue-Sky Check  │                                               │  • Reviewing       │\n│    ├─ Road Show       │                                               │  • Approved        │\n│    ├─ Pricing Issue   │                                               └──────────┬──────────┘\n│    ├─ Firm Commitment │                                                          │\n│    └─ Public Offering │                                               ┌──────────┴──────────┐\n└───────────────────────┘                                               │   Blue-Sky Laws     │\n                                                                        │                     │\n                                                                        │  can be:           │\n                                                                        │  • Unchecked(init.)│\n                                                                        │  • Compliant       │\n                                                                        └─────────────────────┘\n\n         ┌───────────────────────┐         ┌───────────────────────────┐         ┌─────────────────────┐\n         │      Stock Issue      │         │     Issue Price           │         │   Firm Commitment  │\n         │                       │         │                           │         │                     │\n         │  can be:              │         │  can be:                  │         │  can be:           │\n         │  • Unpriced (init.)   │         │  • Tentative (initial)    │         │  • Not Committed(init)│\n         │  • Priced             │         │  • Fixed                 │         │  • Committed       │\n         └───────────┬───────────┘         └─────────────┬─────────────┘         └──────────┬──────────┘\n                     │                                   │                                  │\n                     │ consumed/yields                   │ changes                         │ consumes/changes\n\n    ┌────────────────────────────────────────────────────────────────────────────────────────────────┐\n    │                            P R O C E S S   H I E R A R C H Y                                   │\n    ├──────────────────────┬─────────────────────────────────────────────────────────────────────────┤\n    │  Advisory            │ provides Company with procedural/financial advice                       │\n    ├──────────────────────┼─────────────────────────────────────────────────────────────────────────┤\n    │  Buying Issue        │ consumes Stock Issue; Underwriters handle                               │\n    ├──────────────────────┼─────────────────────────────────────────────────────────────────────────┤\n    │  Registration        │ requires SEC, Blue-Sky Laws;                                            │\n    │  Statement Prep      │ consumes Company; yields Registration Statement                         │\n    │                      │ changes Registration: Drafted → Filed                                   │\n    ├──────────────────────┼─────────────────────────────────────────────────────────────────────────┤\n    │  SEC Review          │ requires Registration Statement (consumes);                            │\n    │                      │ changes SEC: Not Yet Reviewed → Reviewing                               │\n    ├──────────────────────┼─────────────────────────────────────────────────────────────────────────┤\n    │  SEC Approval        │ yields approval;                                                        │\n    │                      │ changes SEC: Reviewing → Approved                                       │\n    │                      │ changes Registration Statement: Filed → SEC-Approved                    │\n    ├──────────────────────┼─────────────────────────────────────────────────────────────────────────┤\n    │  Blue-Sky Compliance │ requires Blue-Sky Laws;                                                │\n    │  Check               │ changes compliance: Unchecked → Compliant                               │\n    ├──────────────────────┼─────────────────────────────────────────────────────────────────────────┤\n    │  Firming Issue Price │ yields Tentative price                                                  │\n    ├──────────────────────┼─────────────────────────────────────────────────────────────────────────┤\n    │  Road Show           │ requires SEC Approval (precondition: approved);                         │\n    │                      │ targets Potential Investors                                             │\n    ├──────────────────────┼─────────────────────────────────────────────────────────────────────────┤\n    │  Fixing Issue Price  │ triggered by SEC Approval;                                             │\n    │                      │ changes Issue Price: Tentative → Fixed                                  │\n    ├──────────────────────┼─────────────────────────────────────────────────────────────────────────┤\n    │  Firm Commitment     │ consumes Stock Issue;                                                  │\n    │                      │ changes: Not Committed → Committed                                      │\n    ├──────────────────────┼─────────────────────────────────────────────────────────────────────────┤\n    │  Public Offering     │ requires Firm Commitment, Fixed price;                                 │\n    │                      │ yields Stock Issue to public                                            │\n    └──────────────────────┴─────────────────────────────────────────────────────────────────────────┘\n\n    Process Flow:\n    Going Public Decision\n         │\n         ▼\n    Selecting Underwriters\n         │\n    ┌────┴──────────────────────────────────┐\n    │  (parallel tracks once underwriters   │\n    │   are selected)                       │\n    ├─► Advisory                            │\n    ├─► Registration Statement Prep         │\n    │        │                              │\n    │        ▼                              │\n    │   SEC Review ──► SEC Approval         │\n    │        │              │               │\n    │        ▼              ├──────────────┐│\n    │   Blue-Sky Check      │              ││\n    │                       ▼              ▼│\n    │              Firming Issue Price  Road Show\n    │                       │              │\n    │                       └──────┬───────┘\n    │                              ▼\n    │                      Fixing Issue Price\n    │                              │\n    │                              ▼\n    │                      Buying Issue\n    │                              │\n    │                              ▼\n    │                      Firm Commitment\n    │                              │\n    │                              ▼\n    └─────────────────────► Public Offering\n```",
+   "opl": "┌───────────────────────┐         ┌───────────────────────────┐         ┌─────────────────────┐\n│      Company          │         │       Underwriters        │         │  Registration       │\n│                       │         │                           │         │  Statement          │\n│  can be:              │         │                           │         │                     │\n│  • Private (initial)  │         │                           │         │  can be:            │\n│  • Public             │         │                           │         │  • Drafted (init.)  │\n└───────────┬───────────┘         └─────────────┬─────────────┘         │  • Filed            │\n            │                                   │                       │  • SEC-Approved     │\n            │ handles                           │ handles               └──────────┬──────────┘\n            ▼                                   ▼                                  │\n┌───────────────────────┐         ┌───────────────────────────┐                    │ consumed/yields\n│   Going Public        │         │  Selecting Underwriters   │                    │\n│   (Decision)          │         │                           │                    │\n│                       │         │  requires:                │                    │\n│  consumes Company     │         │  • Company                │         ┌──────────┴──────────┐\n│  yields Decision      │         │                           │         │        SEC          │\n│  invokes              │         └───────────────────────────┘         │                     │\n│    ├─ Advisory        │                                               │  can be:           │\n│    ├─ Buying Issue    │                                               │  • Not Yet         │\n│    ├─ Registration    │                                               │    Reviewed (init.)│\n│    ├─ Blue-Sky Check  │                                               │  • Reviewing       │\n│    ├─ Road Show       │                                               │  • Approved        │\n│    ├─ Pricing Issue   │                                               └──────────┬──────────┘\n│    ├─ Firm Commitment │                                                          │\n│    └─ Public Offering │                                               ┌──────────┴──────────┐\n└───────────────────────┘                                               │   Blue-Sky Laws     │\n                                                                        │                     │\n                                                                        │  can be:           │\n                                                                        │  • Unchecked(init.)│\n                                                                        │  • Compliant       │\n                                                                        └─────────────────────┘\n\n         ┌───────────────────────┐         ┌───────────────────────────┐         ┌─────────────────────┐\n         │      Stock Issue      │         │     Issue Price           │         │   Firm Commitment  │\n         │                       │         │                           │         │                     │\n         │  can be:              │         │  can be:                  │         │  can be:           │\n         │  • Unpriced (init.)   │         │  • Tentative (initial)    │         │  • Not Committed(init)│\n         │  • Priced             │         │  • Fixed                 │         │  • Committed       │\n         └───────────┬───────────┘         └─────────────┬─────────────┘         └──────────┬──────────┘\n                     │                                   │                                  │\n                     │ consumed/yields                   │ changes                         │ consumes/changes\n\n    ┌────────────────────────────────────────────────────────────────────────────────────────────────┐\n    │                            P R O C E S S   H I E R A R C H Y                                   │\n    ├──────────────────────┬─────────────────────────────────────────────────────────────────────────┤\n    │  Advisory            │ provides Company with procedural/financial advice                       │\n    ├──────────────────────┼─────────────────────────────────────────────────────────────────────────┤\n    │  Buying Issue        │ consumes Stock Issue; Underwriters handle                               │\n    ├──────────────────────┼─────────────────────────────────────────────────────────────────────────┤\n    │  Registration        │ requires SEC, Blue-Sky Laws;                                            │\n    │  Statement Prep      │ consumes Company; yields Registration Statement                         │\n    │                      │ changes Registration: Drafted → Filed                                   │\n    ├──────────────────────┼─────────────────────────────────────────────────────────────────────────┤\n    │  SEC Review          │ requires Registration Statement (consumes);                            │\n    │                      │ changes SEC: Not Yet Reviewed → Reviewing                               │\n    ├──────────────────────┼─────────────────────────────────────────────────────────────────────────┤\n    │  SEC Approval        │ yields approval;                                                        │\n    │                      │ changes SEC: Reviewing → Approved                                       │\n    │                      │ changes Registration Statement: Filed → SEC-Approved                    │\n    ├──────────────────────┼─────────────────────────────────────────────────────────────────────────┤\n    │  Blue-Sky Compliance │ requires Blue-Sky Laws;                                                │\n    │  Check               │ changes compliance: Unchecked → Compliant                               │\n    ├──────────────────────┼─────────────────────────────────────────────────────────────────────────┤\n    │  Firming Issue Price │ yields Tentative price                                                  │\n    ├──────────────────────┼─────────────────────────────────────────────────────────────────────────┤\n    │  Road Show           │ requires SEC Approval (precondition: approved);                         │\n    │                      │ targets Potential Investors                                             │\n    ├──────────────────────┼─────────────────────────────────────────────────────────────────────────┤\n    │  Fixing Issue Price  │ triggered by SEC Approval;                                             │\n    │                      │ changes Issue Price: Tentative → Fixed                                  │\n    ├──────────────────────┼─────────────────────────────────────────────────────────────────────────┤\n    │  Firm Commitment     │ consumes Stock Issue;                                                  │\n    │                      │ changes: Not Committed → Committed                                      │\n    ├──────────────────────┼─────────────────────────────────────────────────────────────────────────┤\n    │  Public Offering     │ requires Firm Commitment, Fixed price;                                 │\n    │                      │ yields Stock Issue to public                                            │\n    └──────────────────────┴─────────────────────────────────────────────────────────────────────────┘\n\n    Process Flow:\n    Going Public Decision\n         │\n         ▼\n    Selecting Underwriters\n         │\n    ┌────┴──────────────────────────────────┐\n    │  (parallel tracks once underwriters   │\n    │   are selected)                       │\n    ├─► Advisory                            │\n    ├─► Registration Statement Prep         │\n    │        │                              │\n    │        ▼                              │\n    │   SEC Review ──► SEC Approval         │\n    │        │              │               │\n    │        ▼              ├──────────────┐│\n    │   Blue-Sky Check      │              ││\n    │                       ▼              ▼│\n    │              Firming Issue Price  Road Show\n    │                       │              │\n    │                       └──────┬───────┘\n    │                              ▼\n    │                      Fixing Issue Price\n    │                              │\n    │                              ▼\n    │                      Buying Issue\n    │                              │\n    │                              ▼\n    │                      Firm Commitment\n    │                              │\n    │                              ▼\n    └─────────────────────► Public Offering",
+   "report": {
+    "sentences": 107,
+    "unreadable": 107,
+    "E": 107,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "┌───────────────────────┐         ┌───────────────────────────┐         ┌─────────────────────┐",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"┌───────────────────────┐\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 1,
+      "sentence": "│      Company          │         │       Underwriters        │         │  Registration       │",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"│      Company          │\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 1,
+      "sentence": "│                       │         │                           │         │  Statement          │",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"│                       │\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 1,
+      "sentence": "│  can be:              │         │                           │         │                     │",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"│  can be:              │\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 1,
+      "sentence": "│  • Private (initial)  │         │                           │         │  can be:            │",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"│  • Private (initial)  │\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 1,
+      "sentence": "│  • Public             │         │                           │         │  • Drafted (init.)  │",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"│  • Public             │\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 1,
+      "sentence": "└───────────┬───────────┘         └─────────────┬─────────────┘         │  • Filed            │",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"└───────────┬───────────┘\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 13,
+      "sentence": "│                                   │                       │  • SEC-Approved     │",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"│\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-031",
+      "severity": "E",
+      "line": 9,
+      "column": 13,
+      "sentence": "│ handles                           │ handles               └──────────┬──────────┘",
+      "message": "Not a valid agent sentence: \"│ handles                           │ handles               └──────────┬──────────┘\". Expected \"<Agent> handles <Process>.\" (reading stopped at column 13, near \"│ handles\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At).",
+      "iso": "9.2.2",
+      "hint": "The agent is the subject; the process it handles follows \"handles\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 13,
+      "sentence": "▼                                   ▼                                  │",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"▼\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-014",
+      "severity": "E",
+      "line": 11,
+      "column": 1,
+      "sentence": "┌───────────────────────┐         ┌───────────────────────────┐                    │ consumed/yields",
+      "message": "Not a valid result sentence: \"┌───────────────────────┐         ┌───────────────────────────┐                    │ consumed/yields\". Expected \"<Process> yields <Object>.\" (reading stopped at column 1, near \"┌───────────────────────┐\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At).",
+      "iso": "9.1.3",
+      "hint": "The creating process is the subject; the created object follows \"yields\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 1,
+      "sentence": "│   Going Public        │         │  Selecting Underwriters   │                    │",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"│   Going Public        │\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 1,
+      "sentence": "│   (Decision)          │         │                           │                    │",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"│   (Decision)          │\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-035",
+      "severity": "E",
+      "line": 14,
+      "column": 1,
+      "sentence": "│                       │         │  requires:                │                    │",
+      "message": "Not a valid instrument sentence: \"│                       │         │  requires:                │                    │\". Expected \"<Process> requires <Instrument>.\" (reading stopped at column 1, near \"│                       │\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At).",
+      "iso": "9.2.3",
+      "hint": "The process is the subject; the instrument follows \"requires\"."
+     },
+     {
+      "code": "OPM-9-006",
+      "severity": "E",
+      "line": 15,
+      "column": 1,
+      "sentence": "│  consumes Company     │         │  • Company                │         ┌──────────┴──────────┐",
+      "message": "Not a valid consumption sentence: \"│  consumes Company     │         │  • Company                │         ┌──────────┴──────────┐\". Expected \"<Process> consumes <Object>.\" (reading stopped at column 1, near \"│  consumes Company     │\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At).",
+      "iso": "9.1.2",
+      "hint": "The consuming process is the subject; the consumed object follows \"consumes\"."
+     },
+     {
+      "code": "OPM-9-014",
+      "severity": "E",
+      "line": 16,
+      "column": 1,
+      "sentence": "│  yields Decision      │         │                           │         │        SEC          │",
+      "message": "Not a valid result sentence: \"│  yields Decision      │         │                           │         │        SEC          │\". Expected \"<Process> yields <Object>.\" (reading stopped at column 1, near \"│  yields Decision      │\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At).",
+      "iso": "9.1.3",
+      "hint": "The creating process is the subject; the created object follows \"yields\"."
+     },
+     {
+      "code": "OPM-9-125",
+      "severity": "E",
+      "line": 17,
+      "column": 1,
+      "sentence": "│  invokes              │         └───────────────────────────┘         │                     │",
+      "message": "Not a valid invocation sentence: \"│  invokes              │         └───────────────────────────┘         │                     │\". Expected \"<Process> invokes <Process>.\" (reading stopped at column 1, near \"│  invokes              │\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At).",
+      "iso": "9.5.2.5.1",
+      "hint": "The invoking process is the subject; the invoked process follows \"invokes\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 1,
+      "sentence": "│    ├─ Advisory        │                                               │  can be:           │",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"│    ├─ Advisory        │\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 1,
+      "sentence": "│    ├─ Buying Issue    │                                               │  • Not Yet         │",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"│    ├─ Buying Issue    │\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 1,
+      "sentence": "│    ├─ Registration    │                                               │    Reviewed (init.)│",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"│    ├─ Registration    │\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 1,
+      "sentence": "│    ├─ Blue-Sky Check  │                                               │  • Reviewing       │",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"│    ├─ Blue-Sky Check  │\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 1,
+      "sentence": "│    ├─ Road Show       │                                               │  • Approved        │",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"│    ├─ Road Show       │\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 1,
+      "sentence": "│    ├─ Pricing Issue   │                                               └──────────┬──────────┘",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"│    ├─ Pricing Issue   │\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 1,
+      "sentence": "│    ├─ Firm Commitment │                                                          │",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"│    ├─ Firm Commitment │\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 1,
+      "sentence": "│    └─ Public Offering │                                               ┌──────────┴──────────┐",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"│    └─ Public Offering │\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 1,
+      "sentence": "└───────────────────────┘                                               │   Blue-Sky Laws     │",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"└───────────────────────┘\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 73,
+      "sentence": "│                     │",
+      "message": "Not a valid OPL sentence: reading stopped at column 73, near \"│                     │\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 73,
+      "sentence": "│  can be:           │",
+      "message": "Not a valid OPL sentence: reading stopped at column 73, near \"│  can be:           │\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 73,
+      "sentence": "│  • Unchecked(init.)│",
+      "message": "Not a valid OPL sentence: reading stopped at column 73, near \"│  • Unchecked(init.)│\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 73,
+      "sentence": "│  • Compliant       │",
+      "message": "Not a valid OPL sentence: reading stopped at column 73, near \"│  • Compliant       │\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 73,
+      "sentence": "└─────────────────────┘",
+      "message": "Not a valid OPL sentence: reading stopped at column 73, near \"└─────────────────────┘\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 10,
+      "sentence": "┌───────────────────────┐         ┌───────────────────────────┐         ┌─────────────────────┐",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"┌───────────────────────┐\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 10,
+      "sentence": "│      Stock Issue      │         │     Issue Price           │         │   Firm Commitment  │",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"│      Stock Issue      │\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 10,
+      "sentence": "│                       │         │                           │         │                     │",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"│                       │\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 10,
+      "sentence": "│  can be:              │         │  can be:                  │         │  can be:           │",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"│  can be:              │\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 10,
+      "sentence": "│  • Unpriced (init.)   │         │  • Tentative (initial)    │         │  • Not Committed(init)│",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"│  • Unpriced (init.)   │\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 10,
+      "sentence": "│  • Priced             │         │  • Fixed                 │         │  • Committed       │",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"│  • Priced             │\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 10,
+      "sentence": "└───────────┬───────────┘         └─────────────┬─────────────┘         └──────────┬──────────┘",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"└───────────┬───────────┘\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 22,
+      "sentence": "│                                   │                                  │",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"│\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-006",
+      "severity": "E",
+      "line": 41,
+      "column": 22,
+      "sentence": "│ consumed/yields                   │ changes                         │ consumes/changes",
+      "message": "Not a valid consumption sentence: \"│ consumed/yields                   │ changes                         │ consumes/changes\". Expected \"<Process> consumes <Object>.\" (reading stopped at column 22, near \"│ consumed/yields\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At).",
+      "iso": "9.1.2",
+      "hint": "The consuming process is the subject; the consumed object follows \"consumes\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 5,
+      "sentence": "┌────────────────────────────────────────────────────────────────────────────────────────────────┐",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"┌────────────────────────\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 5,
+      "sentence": "│                            P R O C E S S   H I E R A R C H Y                                   │",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"│                        \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 5,
+      "sentence": "├──────────────────────┬─────────────────────────────────────────────────────────────────────────┤",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"├──────────────────────┬─\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 5,
+      "sentence": "│  Advisory            │ provides Company with procedural/financial advice                       │",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"│  Advisory            │ \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 5,
+      "sentence": "├──────────────────────┼─────────────────────────────────────────────────────────────────────────┤",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"├──────────────────────┼─\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-006",
+      "severity": "E",
+      "line": 48,
+      "column": 5,
+      "sentence": "│  Buying Issue        │ consumes Stock Issue; Underwriters handle                               │",
+      "message": "Not a valid consumption sentence: \"│  Buying Issue        │ consumes Stock Issue; Underwriters handle                               │\". Expected \"<Process> consumes <Object>.\" (reading stopped at column 5, near \"│  Buying Issue        │ \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At).",
+      "iso": "9.1.2",
+      "hint": "The consuming process is the subject; the consumed object follows \"consumes\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 5,
+      "sentence": "├──────────────────────┼─────────────────────────────────────────────────────────────────────────┤",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"├──────────────────────┼─\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-035",
+      "severity": "E",
+      "line": 50,
+      "column": 5,
+      "sentence": "│  Registration        │ requires SEC, Blue-Sky Laws;                                            │",
+      "message": "Not a valid instrument sentence: \"│  Registration        │ requires SEC, Blue-Sky Laws;                                            │\". Expected \"<Process> requires <Instrument>.\" (reading stopped at column 5, near \"│  Registration        │ \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At).",
+      "iso": "9.2.3",
+      "hint": "The process is the subject; the instrument follows \"requires\"."
+     },
+     {
+      "code": "OPM-9-006",
+      "severity": "E",
+      "line": 51,
+      "column": 5,
+      "sentence": "│  Statement Prep      │ consumes Company; yields Registration Statement                         │",
+      "message": "Not a valid consumption sentence: \"│  Statement Prep      │ consumes Company; yields Registration Statement                         │\". Expected \"<Process> consumes <Object>.\" (reading stopped at column 5, near \"│  Statement Prep      │ \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At).",
+      "iso": "9.1.2",
+      "hint": "The consuming process is the subject; the consumed object follows \"consumes\"."
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 52,
+      "column": 5,
+      "sentence": "│                      │ changes Registration: Drafted → Filed                                   │",
+      "message": "Not a valid change sentence: \"│                      │ changes Registration: Drafted → Filed                                   │\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 5, near \"│                      │ \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 5,
+      "sentence": "├──────────────────────┼─────────────────────────────────────────────────────────────────────────┤",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"├──────────────────────┼─\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-006",
+      "severity": "E",
+      "line": 54,
+      "column": 5,
+      "sentence": "│  SEC Review          │ requires Registration Statement (consumes);                            │",
+      "message": "Not a valid consumption sentence: \"│  SEC Review          │ requires Registration Statement (consumes);                            │\". Expected \"<Process> consumes <Object>.\" (reading stopped at column 5, near \"│  SEC Review          │ \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At).",
+      "iso": "9.1.2",
+      "hint": "The consuming process is the subject; the consumed object follows \"consumes\"."
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 55,
+      "column": 5,
+      "sentence": "│                      │ changes SEC: Not Yet Reviewed → Reviewing                               │",
+      "message": "Not a valid change sentence: \"│                      │ changes SEC: Not Yet Reviewed → Reviewing                               │\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 5, near \"│                      │ \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 5,
+      "sentence": "├──────────────────────┼─────────────────────────────────────────────────────────────────────────┤",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"├──────────────────────┼─\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-014",
+      "severity": "E",
+      "line": 57,
+      "column": 5,
+      "sentence": "│  SEC Approval        │ yields approval;                                                        │",
+      "message": "Not a valid result sentence: \"│  SEC Approval        │ yields approval;                                                        │\". Expected \"<Process> yields <Object>.\" (reading stopped at column 5, near \"│  SEC Approval        │ \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At).",
+      "iso": "9.1.3",
+      "hint": "The creating process is the subject; the created object follows \"yields\"."
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 58,
+      "column": 5,
+      "sentence": "│                      │ changes SEC: Reviewing → Approved                                       │",
+      "message": "Not a valid change sentence: \"│                      │ changes SEC: Reviewing → Approved                                       │\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 5, near \"│                      │ \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 59,
+      "column": 5,
+      "sentence": "│                      │ changes Registration Statement: Filed → SEC-Approved                    │",
+      "message": "Not a valid change sentence: \"│                      │ changes Registration Statement: Filed → SEC-Approved                    │\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 5, near \"│                      │ \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 5,
+      "sentence": "├──────────────────────┼─────────────────────────────────────────────────────────────────────────┤",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"├──────────────────────┼─\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-035",
+      "severity": "E",
+      "line": 61,
+      "column": 5,
+      "sentence": "│  Blue-Sky Compliance │ requires Blue-Sky Laws;                                                │",
+      "message": "Not a valid instrument sentence: \"│  Blue-Sky Compliance │ requires Blue-Sky Laws;                                                │\". Expected \"<Process> requires <Instrument>.\" (reading stopped at column 5, near \"│  Blue-Sky Compliance │ \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At).",
+      "iso": "9.2.3",
+      "hint": "The process is the subject; the instrument follows \"requires\"."
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 62,
+      "column": 5,
+      "sentence": "│  Check               │ changes compliance: Unchecked → Compliant                               │",
+      "message": "Not a valid change sentence: \"│  Check               │ changes compliance: Unchecked → Compliant                               │\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 5, near \"│  Check               │ \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 5,
+      "sentence": "├──────────────────────┼─────────────────────────────────────────────────────────────────────────┤",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"├──────────────────────┼─\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-014",
+      "severity": "E",
+      "line": 64,
+      "column": 5,
+      "sentence": "│  Firming Issue Price │ yields Tentative price                                                  │",
+      "message": "Not a valid result sentence: \"│  Firming Issue Price │ yields Tentative price                                                  │\". Expected \"<Process> yields <Object>.\" (reading stopped at column 5, near \"│  Firming Issue Price │ \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At).",
+      "iso": "9.1.3",
+      "hint": "The creating process is the subject; the created object follows \"yields\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 65,
+      "column": 5,
+      "sentence": "├──────────────────────┼─────────────────────────────────────────────────────────────────────────┤",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"├──────────────────────┼─\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-035",
+      "severity": "E",
+      "line": 66,
+      "column": 5,
+      "sentence": "│  Road Show           │ requires SEC Approval (precondition: approved);                         │",
+      "message": "Not a valid instrument sentence: \"│  Road Show           │ requires SEC Approval (precondition: approved);                         │\". Expected \"<Process> requires <Instrument>.\" (reading stopped at column 5, near \"│  Road Show           │ \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At).",
+      "iso": "9.2.3",
+      "hint": "The process is the subject; the instrument follows \"requires\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 67,
+      "column": 5,
+      "sentence": "│                      │ targets Potential Investors                                             │",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"│                      │ \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 68,
+      "column": 5,
+      "sentence": "├──────────────────────┼─────────────────────────────────────────────────────────────────────────┤",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"├──────────────────────┼─\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 69,
+      "column": 5,
+      "sentence": "│  Fixing Issue Price  │ triggered by SEC Approval;                                             │",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"│  Fixing Issue Price  │ \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 70,
+      "column": 5,
+      "sentence": "│                      │ changes Issue Price: Tentative → Fixed                                  │",
+      "message": "Not a valid change sentence: \"│                      │ changes Issue Price: Tentative → Fixed                                  │\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 5, near \"│                      │ \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 71,
+      "column": 5,
+      "sentence": "├──────────────────────┼─────────────────────────────────────────────────────────────────────────┤",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"├──────────────────────┼─\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-006",
+      "severity": "E",
+      "line": 72,
+      "column": 5,
+      "sentence": "│  Firm Commitment     │ consumes Stock Issue;                                                  │",
+      "message": "Not a valid consumption sentence: \"│  Firm Commitment     │ consumes Stock Issue;                                                  │\". Expected \"<Process> consumes <Object>.\" (reading stopped at column 5, near \"│  Firm Commitment     │ \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At).",
+      "iso": "9.1.2",
+      "hint": "The consuming process is the subject; the consumed object follows \"consumes\"."
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 73,
+      "column": 5,
+      "sentence": "│                      │ changes: Not Committed → Committed                                      │",
+      "message": "Not a valid change sentence: \"│                      │ changes: Not Committed → Committed                                      │\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 5, near \"│                      │ \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 74,
+      "column": 5,
+      "sentence": "├──────────────────────┼─────────────────────────────────────────────────────────────────────────┤",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"├──────────────────────┼─\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-035",
+      "severity": "E",
+      "line": 75,
+      "column": 5,
+      "sentence": "│  Public Offering     │ requires Firm Commitment, Fixed price;                                 │",
+      "message": "Not a valid instrument sentence: \"│  Public Offering     │ requires Firm Commitment, Fixed price;                                 │\". Expected \"<Process> requires <Instrument>.\" (reading stopped at column 5, near \"│  Public Offering     │ \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At).",
+      "iso": "9.2.3",
+      "hint": "The process is the subject; the instrument follows \"requires\"."
+     },
+     {
+      "code": "OPM-9-014",
+      "severity": "E",
+      "line": 76,
+      "column": 5,
+      "sentence": "│                      │ yields Stock Issue to public                                            │",
+      "message": "Not a valid result sentence: \"│                      │ yields Stock Issue to public                                            │\". Expected \"<Process> yields <Object>.\" (reading stopped at column 5, near \"│                      │ \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At).",
+      "iso": "9.1.3",
+      "hint": "The creating process is the subject; the created object follows \"yields\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 77,
+      "column": 5,
+      "sentence": "└──────────────────────┴─────────────────────────────────────────────────────────────────────────┘",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"└──────────────────────┴─\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 79,
+      "column": 17,
+      "sentence": "Process Flow:",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 80,
+      "column": 26,
+      "sentence": "Going Public Decision",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 81,
+      "column": 10,
+      "sentence": "│",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"│\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 82,
+      "column": 10,
+      "sentence": "▼",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"▼\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 83,
+      "column": 27,
+      "sentence": "Selecting Underwriters",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 84,
+      "column": 10,
+      "sentence": "│",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"│\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 85,
+      "column": 5,
+      "sentence": "┌────┴──────────────────────────────────┐",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"┌────┴───────────────────\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 86,
+      "column": 5,
+      "sentence": "│  (parallel tracks once underwriters   │",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"│  (parallel tracks once \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 87,
+      "column": 5,
+      "sentence": "│   are selected)                       │",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"│   are selected)\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 88,
+      "column": 5,
+      "sentence": "├─► Advisory                            │",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"├─► Advisory\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 89,
+      "column": 5,
+      "sentence": "├─► Registration Statement Prep         │",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"├─► Registration Statemen\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 90,
+      "column": 5,
+      "sentence": "│        │                              │",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"│        │\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 91,
+      "column": 5,
+      "sentence": "│        ▼                              │",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"│        ▼\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 92,
+      "column": 5,
+      "sentence": "│   SEC Review ──► SEC Approval         │",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"│   SEC Review ──► SEC Ap\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 93,
+      "column": 5,
+      "sentence": "│        │              │               │",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"│        │              │\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 94,
+      "column": 5,
+      "sentence": "│        ▼              ├──────────────┐│",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"│        ▼              ├\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 95,
+      "column": 5,
+      "sentence": "│   Blue-Sky Check      │              ││",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"│   Blue-Sky Check      │\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 96,
+      "column": 5,
+      "sentence": "│                       ▼              ▼│",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"│                       ▼\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 97,
+      "column": 5,
+      "sentence": "│              Firming Issue Price  Road Show",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"│              Firming Is\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 98,
+      "column": 5,
+      "sentence": "│                       │              │",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"│                       │\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 99,
+      "column": 5,
+      "sentence": "│                       └──────┬───────┘",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"│                       └\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 100,
+      "column": 5,
+      "sentence": "│                              ▼",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"│\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 101,
+      "column": 5,
+      "sentence": "│                      Fixing Issue Price",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"│                      Fi\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 102,
+      "column": 5,
+      "sentence": "│                              │",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"│\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 103,
+      "column": 5,
+      "sentence": "│                              ▼",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"│\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 104,
+      "column": 5,
+      "sentence": "│                      Buying Issue",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"│                      Bu\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 105,
+      "column": 5,
+      "sentence": "│                              │",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"│\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 106,
+      "column": 5,
+      "sentence": "│                              ▼",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"│\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 107,
+      "column": 5,
+      "sentence": "│                      Firm Commitment",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"│                      Fi\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 108,
+      "column": 5,
+      "sentence": "│                              │",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"│\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 109,
+      "column": 5,
+      "sentence": "│                              ▼",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"│\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 110,
+      "column": 5,
+      "sentence": "└─────────────────────► Public Offering",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"└─────────────────────► P\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 25.7,
+   "usage": {
+    "input": 12876,
+    "output": 475,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "## Extraction (from process description)\n\n**Objects:** Company, Underwriters, Stock Issue, Registration Statement, SEC, Blue-Sky Laws, Potential Investors, Firm Commitment Document.\n\n**Processes (with invocation hierarchy):** Selecting Underwriters → Advisory → Buying Issue → Reselling Issue; Buying Issue invokes {Registration Preparation, Blue-Sky Compliance Check, Firming Issue Price}; Registration Preparation → {SEC Review, SEC Approval}; Firming Issue Price → Road Show → Fixing Issue Price.\n\n## Corrected OPL\n\n```\nCompany is a conceptual and systemic object.\nUnderwriters are a conceptual and systemic object.\nStock Issue is a conceptual and systemic object.\nRegistration Statement is an informatical and systemic object.\nSEC is an organizational and environmental object.\nBlue-Sky Laws are a conceptual and systemic object.\nPotential Investors are a conceptual and environmental object.\nFirm Commitment Document is an informatical and systemic object.\n\nSelecting Underwriters is a conceptual and systemic process.\nCompany handles Selecting Underwriters.\nUnderwriters handle Advisory.\nUnderwriters handle Buying Issue.\nUnderwriters handle Registration Preparation.\nUnderwriters handle Blue-Sky Compliance Check.\nUnderwriters handle Firming Issue Price.\nUnderwriters handle Road Show.\nUnderwriters handle Fixing Issue Price.\nSEC handles SEC Review.\n\nSelecting Underwriters yields Underwriters.\nAdvisory consumes Company.\nBuying Issue consumes Stock Issue.\nRegistration Preparation yields Registration Statement.\nBlue-Sky Compliance Check changes Blue-Sky Laws from Unchecked to Compliant.\nState Unchecked is initial.\nFirming Issue Price changes Stock Issue from Tentative Pricing to Preliminary Pricing.\nRoad Show requires Potential Investors.\nFixing Issue Price changes Stock Issue from Preliminary Pricing to Fixed Pricing.\n\nRegistration Preparation invokes SEC Review.\nSEC Review invokes SEC Approval.\nSEC Approval changes Registration Statement from Filed for Approval to Approved by SEC.\nFirming Issue Price invokes Road Show.\nBuying Issue invokes Registration Preparation.\nBuying Issue invokes Blue-Sky Compliance Check.\nBuying Issue invokes Firming Issue Price.\n\nReselling Issue is a conceptual and systemic process.\nUnderwriters handle Reselling Issue.\nReselling Issue yields Firm Commitment Document.\nBuying Issue invokes Reselling Issue.\n```",
+   "opl": "Company is a conceptual and systemic object.\nUnderwriters are a conceptual and systemic object.\nStock Issue is a conceptual and systemic object.\nRegistration Statement is an informatical and systemic object.\nSEC is an organizational and environmental object.\nBlue-Sky Laws are a conceptual and systemic object.\nPotential Investors are a conceptual and environmental object.\nFirm Commitment Document is an informatical and systemic object.\n\nSelecting Underwriters is a conceptual and systemic process.\nCompany handles Selecting Underwriters.\nUnderwriters handle Advisory.\nUnderwriters handle Buying Issue.\nUnderwriters handle Registration Preparation.\nUnderwriters handle Blue-Sky Compliance Check.\nUnderwriters handle Firming Issue Price.\nUnderwriters handle Road Show.\nUnderwriters handle Fixing Issue Price.\nSEC handles SEC Review.\n\nSelecting Underwriters yields Underwriters.\nAdvisory consumes Company.\nBuying Issue consumes Stock Issue.\nRegistration Preparation yields Registration Statement.\nBlue-Sky Compliance Check changes Blue-Sky Laws from Unchecked to Compliant.\nState Unchecked is initial.\nFirming Issue Price changes Stock Issue from Tentative Pricing to Preliminary Pricing.\nRoad Show requires Potential Investors.\nFixing Issue Price changes Stock Issue from Preliminary Pricing to Fixed Pricing.\n\nRegistration Preparation invokes SEC Review.\nSEC Review invokes SEC Approval.\nSEC Approval changes Registration Statement from Filed for Approval to Approved by SEC.\nFirming Issue Price invokes Road Show.\nBuying Issue invokes Registration Preparation.\nBuying Issue invokes Blue-Sky Compliance Check.\nBuying Issue invokes Firming Issue Price.\n\nReselling Issue is a conceptual and systemic process.\nUnderwriters handle Reselling Issue.\nReselling Issue yields Firm Commitment Document.\nBuying Issue invokes Reselling Issue.",
+   "report": {
+    "sentences": 38,
+    "unreadable": 8,
+    "E": 12,
+    "W": 13,
+    "I": 11,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-8-002, OPM-8-010) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 50,
+      "sentence": "Underwriters are a conceptual and systemic object",
+      "message": "Not a valid OPL sentence: reading stopped at column 50, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Registration Statement is an informatical and systemic object",
+      "message": "\"Registration Statement is an informatical and systemic object\" states the default essence of \"Registration Statement\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Registration Statement is an informatical and systemic object",
+      "message": "\"Registration Statement is an informatical and systemic object\" states the default affiliation of \"Registration Statement\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 51,
+      "sentence": "Blue-Sky Laws are a conceptual and systemic object",
+      "message": "Not a valid OPL sentence: reading stopped at column 51, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 62,
+      "sentence": "Potential Investors are a conceptual and environmental object",
+      "message": "Not a valid OPL sentence: reading stopped at column 62, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Firm Commitment Document is an informatical and systemic object",
+      "message": "\"Firm Commitment Document is an informatical and systemic object\" states the default essence of \"Firm Commitment Document\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Firm Commitment Document is an informatical and systemic object",
+      "message": "\"Firm Commitment Document is an informatical and systemic object\" states the default affiliation of \"Firm Commitment Document\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 11,
+      "column": 1,
+      "sentence": "Company handles Selecting Underwriters",
+      "message": "\"Selecting Underwriters\" is used as an object in \"Selecting Underwriters is a conceptual and systemic process\" (line 10) and as a process in \"Company handles Selecting Underwriters\" (line 11); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 12,
+      "column": 1,
+      "sentence": "Underwriters handle Advisory",
+      "message": "Form found only in Annex A; the clause text of the norm writes it differently.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 12,
+      "column": 1,
+      "sentence": "Underwriters handle Advisory",
+      "message": "Process name \"Advisory\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 13,
+      "column": 1,
+      "sentence": "Underwriters handle Buying Issue",
+      "message": "Form found only in Annex A; the clause text of the norm writes it differently.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 13,
+      "column": 1,
+      "sentence": "Underwriters handle Buying Issue",
+      "message": "Process name \"Buying Issue\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 14,
+      "column": 1,
+      "sentence": "Underwriters handle Registration Preparation",
+      "message": "Form found only in Annex A; the clause text of the norm writes it differently.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 14,
+      "column": 1,
+      "sentence": "Underwriters handle Registration Preparation",
+      "message": "Process name \"Registration Preparation\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 15,
+      "column": 1,
+      "sentence": "Underwriters handle Blue-Sky Compliance Check",
+      "message": "Form found only in Annex A; the clause text of the norm writes it differently.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 15,
+      "column": 1,
+      "sentence": "Underwriters handle Blue-Sky Compliance Check",
+      "message": "Process name \"Blue-Sky Compliance Check\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 16,
+      "column": 1,
+      "sentence": "Underwriters handle Firming Issue Price",
+      "message": "Form found only in Annex A; the clause text of the norm writes it differently.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 16,
+      "column": 1,
+      "sentence": "Underwriters handle Firming Issue Price",
+      "message": "Process name \"Firming Issue Price\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 17,
+      "column": 1,
+      "sentence": "Underwriters handle Road Show",
+      "message": "Form found only in Annex A; the clause text of the norm writes it differently.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 17,
+      "column": 1,
+      "sentence": "Underwriters handle Road Show",
+      "message": "\"Road Show\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Road Show\" creates, uses up or changes, e.g. \"Road Show yields <Object>.\""
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 17,
+      "column": 1,
+      "sentence": "Underwriters handle Road Show",
+      "message": "Process name \"Road Show\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 18,
+      "column": 1,
+      "sentence": "Underwriters handle Fixing Issue Price",
+      "message": "Form found only in Annex A; the clause text of the norm writes it differently.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 18,
+      "column": 1,
+      "sentence": "Underwriters handle Fixing Issue Price",
+      "message": "Process name \"Fixing Issue Price\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 19,
+      "column": 1,
+      "sentence": "SEC handles SEC Review",
+      "message": "\"SEC Review\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"SEC Review\" creates, uses up or changes, e.g. \"SEC Review yields <Object>.\""
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 19,
+      "column": 1,
+      "sentence": "SEC handles SEC Review",
+      "message": "Process name \"SEC Review\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 25,
+      "column": 54,
+      "sentence": "Blue-Sky Compliance Check changes Blue-Sky Laws from Unchecked to Compliant",
+      "message": "State \"Unchecked, Compliant\" in \"Blue-Sky Compliance Check changes Blue-Sky Laws from Unchecked to Compliant\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"Blue-Sky Compliance Check changes Blue-Sky Laws from unchecked to compliant\"."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 26,
+      "column": 7,
+      "sentence": "State Unchecked is initial",
+      "message": "State \"Unchecked\" in \"State Unchecked is initial\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"State unchecked is initial\"."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 27,
+      "column": 46,
+      "sentence": "Firming Issue Price changes Stock Issue from Tentative Pricing to Preliminary Pricing",
+      "message": "State \"Tentative Pricing, Preliminary Pricing\" in \"Firming Issue Price changes Stock Issue from Tentative Pricing to Preliminary Pricing\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"Firming Issue Price changes Stock Issue from tentative pricing to preliminary pricing\"."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 29,
+      "column": 45,
+      "sentence": "Fixing Issue Price changes Stock Issue from Preliminary Pricing to Fixed Pricing",
+      "message": "State \"Preliminary Pricing, Fixed Pricing\" in \"Fixing Issue Price changes Stock Issue from Preliminary Pricing to Fixed Pricing\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"Fixing Issue Price changes Stock Issue from preliminary pricing to fixed pricing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 32,
+      "column": 1,
+      "sentence": "SEC Review invokes SEC Approval",
+      "message": "Process name \"SEC Approval\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 33,
+      "column": 50,
+      "sentence": "SEC Approval changes Registration Statement from Filed for Approval to Approved by SEC",
+      "message": "Not a valid change sentence: \"SEC Approval changes Registration Statement from Filed for Approval to Approved by SEC\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 50, near \"Filed for Approval to App\"; expected <state>, any).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 40,
+      "column": 1,
+      "sentence": "Underwriters handle Reselling Issue",
+      "message": "Form found only in Annex A; the clause text of the norm writes it differently.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 40,
+      "column": 1,
+      "sentence": "Underwriters handle Reselling Issue",
+      "message": "\"Reselling Issue\" is used as an object in \"Reselling Issue is a conceptual and systemic process\" (line 39) and as a process in \"Underwriters handle Reselling Issue\" (line 40); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "kind": "repair",
+   "seconds": 15.1,
+   "usage": {
+    "input": 2662,
+    "output": 412,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Company is a conceptual and systemic object.\nUnderwriter Group is a conceptual and systemic object.\nStock Issue is a conceptual and systemic object.\nRegistration Statement is an informatical and systemic object.\nSEC is an organizational and environmental object.\nState Law Set is a conceptual and systemic object.\nPotential Investor Group is a conceptual and environmental object.\n\nSelecting Underwriters is a conceptual and systemic process.\nCompany handles Selecting Underwriters.\nAdvising Company is a conceptual and systemic process.\nUnderwriter Group handles Advising Company.\nBuying Issue is a conceptual and systemic process.\nUnderwriter Group handles Buying Issue.\nPreparing Registration Statement is a conceptual and systemic process.\nUnderwriter Group handles Preparing Registration Statement.\nChecking State Law Compliance is a conceptual and systemic process.\nUnderwriter Group handles Checking State Law Compliance.\nFirming Issue Price is a conceptual and systemic process.\nUnderwriter Group handles Firming Issue Price.\nArranging Road Show is a conceptual and systemic process.\nUnderwriter Group handles Arranging Road Show.\nFixing Issue Price is a conceptual and systemic process.\nUnderwriter Group handles Fixing Issue Price.\nReviewing Registration Statement is a conceptual and systemic process.\nSEC handles Reviewing Registration Statement.\n\nSelecting Underwriters yields Underwriter Group.\nAdvising Company affects Company.\nBuying Issue consumes Stock Issue.\nPreparing Registration Statement yields Registration Statement.\nChecking State Law Compliance changes State Law Set from unchecked to compliant.\nState unchecked is initial.\nFirming Issue Price changes Stock Issue from tentative pricing to preliminary pricing.\nArranging Road Show affects Potential Investor Group.\nFixing Issue Price changes Stock Issue from preliminary pricing to fixed pricing.\n\nPreparing Registration Statement invokes Reviewing Registration Statement.\nReviewing Registration Statement changes Registration Statement from filed for approval to approved by SEC.\nBuying Issue invokes Preparing Registration Statement.\nBuying Issue invokes Checking State Law Compliance.\nFirming Issue Price invokes Arranging Road Show.",
+   "opl": "Company is a conceptual and systemic object.\nUnderwriter Group is a conceptual and systemic object.\nStock Issue is a conceptual and systemic object.\nRegistration Statement is an informatical and systemic object.\nSEC is an organizational and environmental object.\nState Law Set is a conceptual and systemic object.\nPotential Investor Group is a conceptual and environmental object.\n\nSelecting Underwriters is a conceptual and systemic process.\nCompany handles Selecting Underwriters.\nAdvising Company is a conceptual and systemic process.\nUnderwriter Group handles Advising Company.\nBuying Issue is a conceptual and systemic process.\nUnderwriter Group handles Buying Issue.\nPreparing Registration Statement is a conceptual and systemic process.\nUnderwriter Group handles Preparing Registration Statement.\nChecking State Law Compliance is a conceptual and systemic process.\nUnderwriter Group handles Checking State Law Compliance.\nFirming Issue Price is a conceptual and systemic process.\nUnderwriter Group handles Firming Issue Price.\nArranging Road Show is a conceptual and systemic process.\nUnderwriter Group handles Arranging Road Show.\nFixing Issue Price is a conceptual and systemic process.\nUnderwriter Group handles Fixing Issue Price.\nReviewing Registration Statement is a conceptual and systemic process.\nSEC handles Reviewing Registration Statement.\n\nSelecting Underwriters yields Underwriter Group.\nAdvising Company affects Company.\nBuying Issue consumes Stock Issue.\nPreparing Registration Statement yields Registration Statement.\nChecking State Law Compliance changes State Law Set from unchecked to compliant.\nState unchecked is initial.\nFirming Issue Price changes Stock Issue from tentative pricing to preliminary pricing.\nArranging Road Show affects Potential Investor Group.\nFixing Issue Price changes Stock Issue from preliminary pricing to fixed pricing.\n\nPreparing Registration Statement invokes Reviewing Registration Statement.\nReviewing Registration Statement changes Registration Statement from filed for approval to approved by SEC.\nBuying Issue invokes Preparing Registration Statement.\nBuying Issue invokes Checking State Law Compliance.\nFirming Issue Price invokes Arranging Road Show.",
+   "report": {
+    "sentences": 39,
+    "unreadable": 3,
+    "E": 15,
+    "W": 2,
+    "I": 4,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-9-036) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Registration Statement is an informatical and systemic object",
+      "message": "\"Registration Statement is an informatical and systemic object\" states the default essence of \"Registration Statement\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Registration Statement is an informatical and systemic object",
+      "message": "\"Registration Statement is an informatical and systemic object\" states the default affiliation of \"Registration Statement\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 7,
+      "sentence": "State Law Set is a conceptual and systemic object",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"Law Set is a conceptual a\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 10,
+      "column": 1,
+      "sentence": "Company handles Selecting Underwriters",
+      "message": "\"Selecting Underwriters\" is used as an object in \"Selecting Underwriters is a conceptual and systemic process\" (line 9) and as a process in \"Company handles Selecting Underwriters\" (line 10); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 12,
+      "column": 1,
+      "sentence": "Underwriter Group handles Advising Company",
+      "message": "\"Advising Company\" is used as an object in \"Advising Company is a conceptual and systemic process\" (line 11) and as a process in \"Underwriter Group handles Advising Company\" (line 12); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 14,
+      "column": 1,
+      "sentence": "Underwriter Group handles Buying Issue",
+      "message": "\"Buying Issue\" is used as an object in \"Buying Issue is a conceptual and systemic process\" (line 13) and as a process in \"Underwriter Group handles Buying Issue\" (line 14); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 16,
+      "column": 1,
+      "sentence": "Underwriter Group handles Preparing Registration Statement",
+      "message": "\"Preparing Registration Statement\" is used as an object in \"Preparing Registration Statement is a conceptual and systemic process\" (line 15) and as a process in \"Underwriter Group handles Preparing Registration Statement\" (line 16); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 18,
+      "column": 1,
+      "sentence": "Underwriter Group handles Checking State Law Compliance",
+      "message": "\"Checking State Law Compliance\" is used as an object in \"Checking State Law Compliance is a conceptual and systemic process\" (line 17) and as a process in \"Underwriter Group handles Checking State Law Compliance\" (line 18); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 20,
+      "column": 1,
+      "sentence": "Underwriter Group handles Firming Issue Price",
+      "message": "\"Firming Issue Price\" is used as an object in \"Firming Issue Price is a conceptual and systemic process\" (line 19) and as a process in \"Underwriter Group handles Firming Issue Price\" (line 20); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 22,
+      "column": 1,
+      "sentence": "Underwriter Group handles Arranging Road Show",
+      "message": "\"Arranging Road Show\" is used as an object in \"Arranging Road Show is a conceptual and systemic process\" (line 21) and as a process in \"Underwriter Group handles Arranging Road Show\" (line 22); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 24,
+      "column": 1,
+      "sentence": "Underwriter Group handles Fixing Issue Price",
+      "message": "\"Fixing Issue Price\" is used as an object in \"Fixing Issue Price is a conceptual and systemic process\" (line 23) and as a process in \"Underwriter Group handles Fixing Issue Price\" (line 24); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 26,
+      "column": 1,
+      "sentence": "SEC handles Reviewing Registration Statement",
+      "message": "\"Reviewing Registration Statement\" is used as an object in \"Reviewing Registration Statement is a conceptual and systemic process\" (line 25) and as a process in \"SEC handles Reviewing Registration Statement\" (line 26); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 32,
+      "column": 39,
+      "sentence": "Checking State Law Compliance changes State Law Set from unchecked to compliant",
+      "message": "Not a valid change sentence: \"Checking State Law Compliance changes State Law Set from unchecked to compliant\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 39, near \"State Law Set from unchec\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 33,
+      "column": 1,
+      "sentence": "State unchecked is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 34,
+      "column": 1,
+      "sentence": "Firming Issue Price changes Stock Issue from tentative pricing to preliminary pricing",
+      "message": "State not possible: \"Firming Issue Price changes Stock Issue from tentative pricing to preliminary pricing\" uses the state \"preliminary pricing\", which is not a declared state of \"Stock Issue\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"Stock Issue can be ... or preliminary pricing.\") or use one of the declared states of \"Stock Issue\": a conceptual and systemic object."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 34,
+      "column": 1,
+      "sentence": "Firming Issue Price changes Stock Issue from tentative pricing to preliminary pricing",
+      "message": "State not possible: \"Firming Issue Price changes Stock Issue from tentative pricing to preliminary pricing\" uses the state \"tentative pricing\", which is not a declared state of \"Stock Issue\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"Stock Issue can be ... or tentative pricing.\") or use one of the declared states of \"Stock Issue\": a conceptual and systemic object."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 36,
+      "column": 1,
+      "sentence": "Fixing Issue Price changes Stock Issue from preliminary pricing to fixed pricing",
+      "message": "State not possible: \"Fixing Issue Price changes Stock Issue from preliminary pricing to fixed pricing\" uses the state \"fixed pricing\", which is not a declared state of \"Stock Issue\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"Stock Issue can be ... or fixed pricing.\") or use one of the declared states of \"Stock Issue\": a conceptual and systemic object."
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 39,
+      "column": 104,
+      "sentence": "Reviewing Registration Statement changes Registration Statement from filed for approval to approved by SEC",
+      "message": "Not a valid change sentence: \"Reviewing Registration Statement changes Registration Statement from filed for approval to approved by SEC\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 104, near \"SEC\"; expected ,, and, or, to).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "kind": "repair",
+   "seconds": 16.9,
+   "usage": {
+    "input": 3364,
+    "output": 454,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Company is a conceptual and systemic object.\nUnderwriter Group is a conceptual and systemic object.\nStock Issue is a conceptual and systemic object.\nRegistration Statement is an informatical and systemic object.\nSEC is an organizational and environmental object.\nState Law Set is an informatical and systemic object.\nPotential Investor Group is a conceptual and environmental object.\nStock Issue can be unpriced or preliminary priced or fixed priced.\nState unpriced is initial.\nState Law Set can be unchecked or compliant.\nState unchecked is initial.\nRegistration Statement can be pending approval or approved.\n\nSelecting Underwriters is a conceptual and systemic process.\nCompany handles Selecting Underwriters.\nAdvising Company is a conceptual and systemic process.\nUnderwriter Group handles Advising Company.\nBuying Issue is a conceptual and systemic process.\nUnderwriter Group handles Buying Issue.\nPreparing Registration Statement is a conceptual and systemic process.\nUnderwriter Group handles Preparing Registration Statement.\nChecking State Law Compliance is a conceptual and systemic process.\nUnderwriter Group handles Checking State Law Compliance.\nFirming Issue Price is a conceptual and systemic process.\nUnderwriter Group handles Firming Issue Price.\nArranging Road Show is a conceptual and systemic process.\nUnderwriter Group handles Arranging Road Show.\nFixing Issue Price is a conceptual and systemic process.\nUnderwriter Group handles Fixing Issue Price.\nReviewing Registration Statement is a conceptual and systemic process.\nSEC handles Reviewing Registration Statement.\n\nSelecting Underwriters yields Underwriter Group.\nAdvising Company affects Company.\nBuying Issue consumes Stock Issue.\nPreparing Registration Statement yields Registration Statement.\nChecking State Law Compliance changes State Law Set from unchecked to compliant.\nFirming Issue Price changes Stock Issue from unpriced to preliminary priced.\nArranging Road Show affects Potential Investor Group.\nFixing Issue Price changes Stock Issue from preliminary priced to fixed priced.\n\nPreparing Registration Statement invokes Reviewing Registration Statement.\nReviewing Registration Statement changes Registration Statement from pending approval to approved.\nBuying Issue invokes Preparing Registration Statement.\nBuying Issue invokes Checking State Law Compliance.\nFirming Issue Price invokes Arranging Road Show.",
+   "opl": "Company is a conceptual and systemic object.\nUnderwriter Group is a conceptual and systemic object.\nStock Issue is a conceptual and systemic object.\nRegistration Statement is an informatical and systemic object.\nSEC is an organizational and environmental object.\nState Law Set is an informatical and systemic object.\nPotential Investor Group is a conceptual and environmental object.\nStock Issue can be unpriced or preliminary priced or fixed priced.\nState unpriced is initial.\nState Law Set can be unchecked or compliant.\nState unchecked is initial.\nRegistration Statement can be pending approval or approved.\n\nSelecting Underwriters is a conceptual and systemic process.\nCompany handles Selecting Underwriters.\nAdvising Company is a conceptual and systemic process.\nUnderwriter Group handles Advising Company.\nBuying Issue is a conceptual and systemic process.\nUnderwriter Group handles Buying Issue.\nPreparing Registration Statement is a conceptual and systemic process.\nUnderwriter Group handles Preparing Registration Statement.\nChecking State Law Compliance is a conceptual and systemic process.\nUnderwriter Group handles Checking State Law Compliance.\nFirming Issue Price is a conceptual and systemic process.\nUnderwriter Group handles Firming Issue Price.\nArranging Road Show is a conceptual and systemic process.\nUnderwriter Group handles Arranging Road Show.\nFixing Issue Price is a conceptual and systemic process.\nUnderwriter Group handles Fixing Issue Price.\nReviewing Registration Statement is a conceptual and systemic process.\nSEC handles Reviewing Registration Statement.\n\nSelecting Underwriters yields Underwriter Group.\nAdvising Company affects Company.\nBuying Issue consumes Stock Issue.\nPreparing Registration Statement yields Registration Statement.\nChecking State Law Compliance changes State Law Set from unchecked to compliant.\nFirming Issue Price changes Stock Issue from unpriced to preliminary priced.\nArranging Road Show affects Potential Investor Group.\nFixing Issue Price changes Stock Issue from preliminary priced to fixed priced.\n\nPreparing Registration Statement invokes Reviewing Registration Statement.\nReviewing Registration Statement changes Registration Statement from pending approval to approved.\nBuying Issue invokes Preparing Registration Statement.\nBuying Issue invokes Checking State Law Compliance.\nFirming Issue Price invokes Arranging Road Show.",
+   "report": {
+    "sentences": 43,
+    "unreadable": 3,
+    "E": 14,
+    "W": 2,
+    "I": 5,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-9-036) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Registration Statement is an informatical and systemic object",
+      "message": "\"Registration Statement is an informatical and systemic object\" states the default essence of \"Registration Statement\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Registration Statement is an informatical and systemic object",
+      "message": "\"Registration Statement is an informatical and systemic object\" states the default affiliation of \"Registration Statement\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 7,
+      "sentence": "State Law Set is an informatical and systemic object",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"Law Set is an informatica\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 9,
+      "column": 1,
+      "sentence": "State unpriced is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 7,
+      "sentence": "State Law Set can be unchecked or compliant",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"Law Set can be unchecked \"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 11,
+      "column": 1,
+      "sentence": "State unchecked is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 15,
+      "column": 1,
+      "sentence": "Company handles Selecting Underwriters",
+      "message": "\"Selecting Underwriters\" is used as an object in \"Selecting Underwriters is a conceptual and systemic process\" (line 14) and as a process in \"Company handles Selecting Underwriters\" (line 15); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 17,
+      "column": 1,
+      "sentence": "Underwriter Group handles Advising Company",
+      "message": "\"Advising Company\" is used as an object in \"Advising Company is a conceptual and systemic process\" (line 16) and as a process in \"Underwriter Group handles Advising Company\" (line 17); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 19,
+      "column": 1,
+      "sentence": "Underwriter Group handles Buying Issue",
+      "message": "\"Buying Issue\" is used as an object in \"Buying Issue is a conceptual and systemic process\" (line 18) and as a process in \"Underwriter Group handles Buying Issue\" (line 19); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 21,
+      "column": 1,
+      "sentence": "Underwriter Group handles Preparing Registration Statement",
+      "message": "\"Preparing Registration Statement\" is used as an object in \"Preparing Registration Statement is a conceptual and systemic process\" (line 20) and as a process in \"Underwriter Group handles Preparing Registration Statement\" (line 21); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 23,
+      "column": 1,
+      "sentence": "Underwriter Group handles Checking State Law Compliance",
+      "message": "\"Checking State Law Compliance\" is used as an object in \"Checking State Law Compliance is a conceptual and systemic process\" (line 22) and as a process in \"Underwriter Group handles Checking State Law Compliance\" (line 23); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 25,
+      "column": 1,
+      "sentence": "Underwriter Group handles Firming Issue Price",
+      "message": "\"Firming Issue Price\" is used as an object in \"Firming Issue Price is a conceptual and systemic process\" (line 24) and as a process in \"Underwriter Group handles Firming Issue Price\" (line 25); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 27,
+      "column": 1,
+      "sentence": "Underwriter Group handles Arranging Road Show",
+      "message": "\"Arranging Road Show\" is used as an object in \"Arranging Road Show is a conceptual and systemic process\" (line 26) and as a process in \"Underwriter Group handles Arranging Road Show\" (line 27); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 29,
+      "column": 1,
+      "sentence": "Underwriter Group handles Fixing Issue Price",
+      "message": "\"Fixing Issue Price\" is used as an object in \"Fixing Issue Price is a conceptual and systemic process\" (line 28) and as a process in \"Underwriter Group handles Fixing Issue Price\" (line 29); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 31,
+      "column": 1,
+      "sentence": "SEC handles Reviewing Registration Statement",
+      "message": "\"Reviewing Registration Statement\" is used as an object in \"Reviewing Registration Statement is a conceptual and systemic process\" (line 30) and as a process in \"SEC handles Reviewing Registration Statement\" (line 31); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 37,
+      "column": 39,
+      "sentence": "Checking State Law Compliance changes State Law Set from unchecked to compliant",
+      "message": "Not a valid change sentence: \"Checking State Law Compliance changes State Law Set from unchecked to compliant\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 39, near \"State Law Set from unchec\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 38,
+      "column": 1,
+      "sentence": "Firming Issue Price changes Stock Issue from unpriced to preliminary priced",
+      "message": "State not possible: \"Firming Issue Price changes Stock Issue from unpriced to preliminary priced\" uses the state \"preliminary priced\", which is not a declared state of \"Stock Issue\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"Stock Issue can be ... or preliminary priced.\") or use one of the declared states of \"Stock Issue\": a conceptual and systemic object, fixed priced, unpriced or preliminary priced."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 38,
+      "column": 1,
+      "sentence": "Firming Issue Price changes Stock Issue from unpriced to preliminary priced",
+      "message": "State not possible: \"Firming Issue Price changes Stock Issue from unpriced to preliminary priced\" uses the state \"unpriced\", which is not a declared state of \"Stock Issue\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"Stock Issue can be ... or unpriced.\") or use one of the declared states of \"Stock Issue\": a conceptual and systemic object, fixed priced, unpriced or preliminary priced."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "kind": "repair",
+   "seconds": 17.1,
+   "usage": {
+    "input": 3240,
+    "output": 460,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Company is a conceptual and systemic object.\nUnderwriter Group is a conceptual and systemic object.\nStock Issue is a conceptual and systemic object.\nRegistration Statement is an informatical and systemic object.\nSEC is an organizational and environmental object.\nState Law Compliance is a conceptual and systemic object.\nPotential Investor Group is a conceptual and environmental object.\nStock Issue can be unpriced or preliminary priced or fixed priced.\nState unpriced is initial.\nState Law Compliance can be unchecked or compliant.\nState unchecked is initial.\nRegistration Statement can be pending approval or approved.\nState pending approval is initial.\n\nSelecting Underwriters is a conceptual and systemic process.\nCompany handles Selecting Underwriters.\n\nAdvising Company is a conceptual and systemic process.\nUnderwriter Group handles Advising Company.\n\nBuying Issue is a conceptual and systemic process.\nUnderwriter Group handles Buying Issue.\n\nPreparing Registration Statement is a conceptual and systemic process.\nUnderwriter Group handles Preparing Registration Statement.\n\nChecking State Law Compliance is a conceptual and systemic process.\nUnderwriter Group handles Checking State Law Compliance.\n\nFirming Issue Price is a conceptual and systemic process.\nUnderwriter Group handles Firming Issue Price.\n\nArranging Road Show is a conceptual and systemic process.\nUnderwriter Group handles Arranging Road Show.\n\nFixing Issue Price is a conceptual and systemic process.\nUnderwriter Group handles Fixing Issue Price.\n\nReviewing Registration Statement is a conceptual and systemic process.\nSEC handles Reviewing Registration Statement.\n\nSelecting Underwriters yields Underwriter Group.\nAdvising Company affects Company.\nBuying Issue consumes Stock Issue.\nPreparing Registration Statement yields Registration Statement.\nChecking State Law Compliance changes State Law Compliance from unchecked to compliant.\nFirming Issue Price changes Stock Issue from unpriced to preliminary priced.\nArranging Road Show affects Potential Investor Group.\nFixing Issue Price changes Stock Issue from preliminary priced to fixed priced.\n\nPreparing Registration Statement invokes Reviewing Registration Statement.\nReviewing Registration Statement changes Registration Statement from pending approval to approved.\nBuying Issue invokes Preparing Registration Statement.\nBuying Issue invokes Checking State Law Compliance.\nFirming Issue Price invokes Arranging Road Show.",
+   "opl": "Company is a conceptual and systemic object.\nUnderwriter Group is a conceptual and systemic object.\nStock Issue is a conceptual and systemic object.\nRegistration Statement is an informatical and systemic object.\nSEC is an organizational and environmental object.\nState Law Compliance is a conceptual and systemic object.\nPotential Investor Group is a conceptual and environmental object.\nStock Issue can be unpriced or preliminary priced or fixed priced.\nState unpriced is initial.\nState Law Compliance can be unchecked or compliant.\nState unchecked is initial.\nRegistration Statement can be pending approval or approved.\nState pending approval is initial.\n\nSelecting Underwriters is a conceptual and systemic process.\nCompany handles Selecting Underwriters.\n\nAdvising Company is a conceptual and systemic process.\nUnderwriter Group handles Advising Company.\n\nBuying Issue is a conceptual and systemic process.\nUnderwriter Group handles Buying Issue.\n\nPreparing Registration Statement is a conceptual and systemic process.\nUnderwriter Group handles Preparing Registration Statement.\n\nChecking State Law Compliance is a conceptual and systemic process.\nUnderwriter Group handles Checking State Law Compliance.\n\nFirming Issue Price is a conceptual and systemic process.\nUnderwriter Group handles Firming Issue Price.\n\nArranging Road Show is a conceptual and systemic process.\nUnderwriter Group handles Arranging Road Show.\n\nFixing Issue Price is a conceptual and systemic process.\nUnderwriter Group handles Fixing Issue Price.\n\nReviewing Registration Statement is a conceptual and systemic process.\nSEC handles Reviewing Registration Statement.\n\nSelecting Underwriters yields Underwriter Group.\nAdvising Company affects Company.\nBuying Issue consumes Stock Issue.\nPreparing Registration Statement yields Registration Statement.\nChecking State Law Compliance changes State Law Compliance from unchecked to compliant.\nFirming Issue Price changes Stock Issue from unpriced to preliminary priced.\nArranging Road Show affects Potential Investor Group.\nFixing Issue Price changes Stock Issue from preliminary priced to fixed priced.\n\nPreparing Registration Statement invokes Reviewing Registration Statement.\nReviewing Registration Statement changes Registration Statement from pending approval to approved.\nBuying Issue invokes Preparing Registration Statement.\nBuying Issue invokes Checking State Law Compliance.\nFirming Issue Price invokes Arranging Road Show.",
+   "report": {
+    "sentences": 44,
+    "unreadable": 3,
+    "E": 14,
+    "W": 2,
+    "I": 6,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-9-036) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Registration Statement is an informatical and systemic object",
+      "message": "\"Registration Statement is an informatical and systemic object\" states the default essence of \"Registration Statement\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Registration Statement is an informatical and systemic object",
+      "message": "\"Registration Statement is an informatical and systemic object\" states the default affiliation of \"Registration Statement\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 7,
+      "sentence": "State Law Compliance is a conceptual and systemic object",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"Law Compliance is a conce\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 9,
+      "column": 1,
+      "sentence": "State unpriced is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 7,
+      "sentence": "State Law Compliance can be unchecked or compliant",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"Law Compliance can be unc\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 11,
+      "column": 1,
+      "sentence": "State unchecked is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 13,
+      "column": 1,
+      "sentence": "State pending approval is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 16,
+      "column": 1,
+      "sentence": "Company handles Selecting Underwriters",
+      "message": "\"Selecting Underwriters\" is used as an object in \"Selecting Underwriters is a conceptual and systemic process\" (line 15) and as a process in \"Company handles Selecting Underwriters\" (line 16); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 19,
+      "column": 1,
+      "sentence": "Underwriter Group handles Advising Company",
+      "message": "\"Advising Company\" is used as an object in \"Advising Company is a conceptual and systemic process\" (line 18) and as a process in \"Underwriter Group handles Advising Company\" (line 19); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 22,
+      "column": 1,
+      "sentence": "Underwriter Group handles Buying Issue",
+      "message": "\"Buying Issue\" is used as an object in \"Buying Issue is a conceptual and systemic process\" (line 21) and as a process in \"Underwriter Group handles Buying Issue\" (line 22); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 25,
+      "column": 1,
+      "sentence": "Underwriter Group handles Preparing Registration Statement",
+      "message": "\"Preparing Registration Statement\" is used as an object in \"Preparing Registration Statement is a conceptual and systemic process\" (line 24) and as a process in \"Underwriter Group handles Preparing Registration Statement\" (line 25); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 28,
+      "column": 1,
+      "sentence": "Underwriter Group handles Checking State Law Compliance",
+      "message": "\"Checking State Law Compliance\" is used as an object in \"Checking State Law Compliance is a conceptual and systemic process\" (line 27) and as a process in \"Underwriter Group handles Checking State Law Compliance\" (line 28); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 31,
+      "column": 1,
+      "sentence": "Underwriter Group handles Firming Issue Price",
+      "message": "\"Firming Issue Price\" is used as an object in \"Firming Issue Price is a conceptual and systemic process\" (line 30) and as a process in \"Underwriter Group handles Firming Issue Price\" (line 31); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 34,
+      "column": 1,
+      "sentence": "Underwriter Group handles Arranging Road Show",
+      "message": "\"Arranging Road Show\" is used as an object in \"Arranging Road Show is a conceptual and systemic process\" (line 33) and as a process in \"Underwriter Group handles Arranging Road Show\" (line 34); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 37,
+      "column": 1,
+      "sentence": "Underwriter Group handles Fixing Issue Price",
+      "message": "\"Fixing Issue Price\" is used as an object in \"Fixing Issue Price is a conceptual and systemic process\" (line 36) and as a process in \"Underwriter Group handles Fixing Issue Price\" (line 37); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 40,
+      "column": 1,
+      "sentence": "SEC handles Reviewing Registration Statement",
+      "message": "\"Reviewing Registration Statement\" is used as an object in \"Reviewing Registration Statement is a conceptual and systemic process\" (line 39) and as a process in \"SEC handles Reviewing Registration Statement\" (line 40); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 46,
+      "column": 39,
+      "sentence": "Checking State Law Compliance changes State Law Compliance from unchecked to compliant",
+      "message": "Not a valid change sentence: \"Checking State Law Compliance changes State Law Compliance from unchecked to compliant\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 39, near \"State Law Compliance from\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 47,
+      "column": 1,
+      "sentence": "Firming Issue Price changes Stock Issue from unpriced to preliminary priced",
+      "message": "State not possible: \"Firming Issue Price changes Stock Issue from unpriced to preliminary priced\" uses the state \"preliminary priced\", which is not a declared state of \"Stock Issue\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"Stock Issue can be ... or preliminary priced.\") or use one of the declared states of \"Stock Issue\": a conceptual and systemic object, fixed priced, unpriced or preliminary priced."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 47,
+      "column": 1,
+      "sentence": "Firming Issue Price changes Stock Issue from unpriced to preliminary priced",
+      "message": "State not possible: \"Firming Issue Price changes Stock Issue from unpriced to preliminary priced\" uses the state \"unpriced\", which is not a declared state of \"Stock Issue\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"Stock Issue can be ... or unpriced.\") or use one of the declared states of \"Stock Issue\": a conceptual and systemic object, fixed priced, unpriced or preliminary priced."
+     }
+    ]
+   }
+  }
+ ],
+ "model_file": {
+  "publisher": "unsloth",
+  "key": "qwen4-35b-a3b",
+  "format": "gguf",
+  "quantization": "Q4_K_M",
+  "size_bytes": 35184587040
+ },
+ "finished": "2026-12-13T23:53:02",
+ "calls_to_pass": null
+}

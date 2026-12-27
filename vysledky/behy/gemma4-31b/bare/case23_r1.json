@@ -1,0 +1,2513 @@
+{
+ "model": "gemma4-31b",
+ "model_id": "gemma-4-31b-it",
+ "provider": "local",
+ "settings": {},
+ "quant": "Q4_K_M",
+ "load": {
+  "context_length": 32768,
+  "gpu": "max",
+  "parallel": 1
+ },
+ "style": "bare",
+ "document": "case23",
+ "repetition": 1,
+ "prompt_sha256": "c44e34fab8145604",
+ "validator": "2.0.2",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "gcp1",
+ "started": "2026-12-13T20:03:01",
+ "status": "failed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 45.9,
+   "usage": {
+    "input": 406,
+    "output": 534,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Object: Request\nObject: Employee\nObject: Email\nObject: Supplier\nObject: Offer\nObject: Form\nObject: Management\nObject: FinancialDepartment\nObject: ITDepartment\nObject: Hardware\nObject: Invoice\n\nState: Received\nState: ApprovedByIT\nState: DeniedByIT\nState: ApprovedByMgmt\nState: DeniedByMgmt\nState: ReworkRequired\nState: ResourcesFound\nState: OrderPrepared\n\nProcess: ReceiveRequest\nProcess: AnalyzeRequestByIT\nProcess: InformEmployeeOfDenial\nProcess: EditAndCompleteRequest\nProcess: RequestPrices\nProcess: ProvideOffer\nProcess: FillAndSendForm\nProcess: AnalyzeRequestByMgmt\nProcess: FindResources\nProcess: PrepareAndSendOrder\nProcess: ReceiveHardware\nProcess: HandleInvoice\n\nReceiveRequest consumes Request.\nReceiveRequest creates Request [Received].\nITDepartment conducts ReceiveRequest.\n\nAnalyzeRequestByIT consumes Request [Received].\nAnalyzeRequestByIT creates Request [ApprovedByIT] or Request [DeniedByIT].\nITDepartment conducts AnalyzeRequestByIT.\n\nInformEmployeeOfDenial consumes Request [DeniedByIT].\nInformEmployeeOfDenial handles Employee.\nInformEmployeeOfDenial handles Email.\nITDepartment conducts InformEmployeeOfDenial.\n\nEditAndCompleteRequest consumes Request [ApprovedByIT] or Request [ReworkRequired].\nEditAndCompleteRequest creates Request [ApprovedByIT].\nITDepartment conducts EditAndCompleteRequest.\n\nRequestPrices consumes Request [ApprovedByIT].\nRequestPrices handles Email.\nRequestPrices handles Supplier.\nITDepartment conducts RequestPrices.\n\nProvideOffer consumes Email.\nProvideOffer creates Offer.\nSupplier conducts ProvideOffer.\n\nFillAndSendForm consumes Offer.\nFillAndSendForm creates Form.\nITDepartment conducts FillAndSendForm.\n\nAnalyzeRequestByMgmt consumes Form.\nAnalyzeRequestByMgmt creates Request [ApprovedByMgmt] or Request [DeniedByMgmt] or Request [ReworkRequired].\nManagement conducts AnalyzeRequestByMgmt.\n\nFindResources consumes Request [ApprovedByMgmt].\nFindResources creates Request [ResourcesFound].\nFinancialDepartment conducts FindResources.\n\nPrepareAndSendOrder consumes Request [ApprovedByMgmt].\nPrepareAndSendOrder creates Request [OrderPrepared].\nITDepartment conducts PrepareAndSendOrder.\n\nReceiveHardware consumes Request [ResourcesFound] and Request [OrderPrepared].\nReceiveHardware creates Hardware.\nITDepartment conducts ReceiveHardware.\n\nHandleInvoice consumes Hardware.\nHandleInvoice handles Invoice.\nFinancialDepartment conducts HandleInvoice.",
+   "opl": "Object: Request\nObject: Employee\nObject: Email\nObject: Supplier\nObject: Offer\nObject: Form\nObject: Management\nObject: FinancialDepartment\nObject: ITDepartment\nObject: Hardware\nObject: Invoice\n\nState: Received\nState: ApprovedByIT\nState: DeniedByIT\nState: ApprovedByMgmt\nState: DeniedByMgmt\nState: ReworkRequired\nState: ResourcesFound\nState: OrderPrepared\n\nProcess: ReceiveRequest\nProcess: AnalyzeRequestByIT\nProcess: InformEmployeeOfDenial\nProcess: EditAndCompleteRequest\nProcess: RequestPrices\nProcess: ProvideOffer\nProcess: FillAndSendForm\nProcess: AnalyzeRequestByMgmt\nProcess: FindResources\nProcess: PrepareAndSendOrder\nProcess: ReceiveHardware\nProcess: HandleInvoice\n\nReceiveRequest consumes Request.\nReceiveRequest creates Request [Received].\nITDepartment conducts ReceiveRequest.\n\nAnalyzeRequestByIT consumes Request [Received].\nAnalyzeRequestByIT creates Request [ApprovedByIT] or Request [DeniedByIT].\nITDepartment conducts AnalyzeRequestByIT.\n\nInformEmployeeOfDenial consumes Request [DeniedByIT].\nInformEmployeeOfDenial handles Employee.\nInformEmployeeOfDenial handles Email.\nITDepartment conducts InformEmployeeOfDenial.\n\nEditAndCompleteRequest consumes Request [ApprovedByIT] or Request [ReworkRequired].\nEditAndCompleteRequest creates Request [ApprovedByIT].\nITDepartment conducts EditAndCompleteRequest.\n\nRequestPrices consumes Request [ApprovedByIT].\nRequestPrices handles Email.\nRequestPrices handles Supplier.\nITDepartment conducts RequestPrices.\n\nProvideOffer consumes Email.\nProvideOffer creates Offer.\nSupplier conducts ProvideOffer.\n\nFillAndSendForm consumes Offer.\nFillAndSendForm creates Form.\nITDepartment conducts FillAndSendForm.\n\nAnalyzeRequestByMgmt consumes Form.\nAnalyzeRequestByMgmt creates Request [ApprovedByMgmt] or Request [DeniedByMgmt] or Request [ReworkRequired].\nManagement conducts AnalyzeRequestByMgmt.\n\nFindResources consumes Request [ApprovedByMgmt].\nFindResources creates Request [ResourcesFound].\nFinancialDepartment conducts FindResources.\n\nPrepareAndSendOrder consumes Request [ApprovedByMgmt].\nPrepareAndSendOrder creates Request [OrderPrepared].\nITDepartment conducts PrepareAndSendOrder.\n\nReceiveHardware consumes Request [ResourcesFound] and Request [OrderPrepared].\nReceiveHardware creates Hardware.\nITDepartment conducts ReceiveHardware.\n\nHandleInvoice consumes Hardware.\nHandleInvoice handles Invoice.\nFinancialDepartment conducts HandleInvoice.",
+   "report": {
+    "sentences": 69,
+    "unreadable": 44,
+    "E": 48,
+    "W": 7,
+    "I": 4,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-8-002, OPM-8-010) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 7,
+      "sentence": "Object: Request",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Request\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 7,
+      "sentence": "Object: Employee",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Employee\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 7,
+      "sentence": "Object: Email",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Email\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 7,
+      "sentence": "Object: Supplier",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Supplier\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 7,
+      "sentence": "Object: Offer",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Offer\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 7,
+      "sentence": "Object: Form",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Form\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 7,
+      "sentence": "Object: Management",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Management\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 7,
+      "sentence": "Object: FinancialDepartment",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": FinancialDepartment\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 7,
+      "sentence": "Object: ITDepartment",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": ITDepartment\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 7,
+      "sentence": "Object: Hardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Hardware\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 7,
+      "sentence": "Object: Invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Invoice\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 6,
+      "sentence": "State: Received",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \": Received\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 6,
+      "sentence": "State: ApprovedByIT",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \": ApprovedByIT\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 6,
+      "sentence": "State: DeniedByIT",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \": DeniedByIT\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 6,
+      "sentence": "State: ApprovedByMgmt",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \": ApprovedByMgmt\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 6,
+      "sentence": "State: DeniedByMgmt",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \": DeniedByMgmt\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 6,
+      "sentence": "State: ReworkRequired",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \": ReworkRequired\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 6,
+      "sentence": "State: ResourcesFound",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \": ResourcesFound\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 6,
+      "sentence": "State: OrderPrepared",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \": OrderPrepared\"; expected <state>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 8,
+      "sentence": "Process: ReceiveRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": ReceiveRequest\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 8,
+      "sentence": "Process: AnalyzeRequestByIT",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": AnalyzeRequestByIT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 8,
+      "sentence": "Process: InformEmployeeOfDenial",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": InformEmployeeOfDenial\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 8,
+      "sentence": "Process: EditAndCompleteRequest",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": EditAndCompleteRequest\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 8,
+      "sentence": "Process: RequestPrices",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": RequestPrices\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 8,
+      "sentence": "Process: ProvideOffer",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": ProvideOffer\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 8,
+      "sentence": "Process: FillAndSendForm",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": FillAndSendForm\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 8,
+      "sentence": "Process: AnalyzeRequestByMgmt",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": AnalyzeRequestByMgmt\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 8,
+      "sentence": "Process: FindResources",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": FindResources\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 8,
+      "sentence": "Process: PrepareAndSendOrder",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": PrepareAndSendOrder\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 8,
+      "sentence": "Process: ReceiveHardware",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": ReceiveHardware\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 8,
+      "sentence": "Process: HandleInvoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": HandleInvoice\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 35,
+      "column": 1,
+      "sentence": "ReceiveRequest consumes Request",
+      "message": "Process name \"ReceiveRequest\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 32,
+      "sentence": "ReceiveRequest creates Request [Received]",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"[Received]\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-006",
+      "severity": "E",
+      "line": 39,
+      "column": 37,
+      "sentence": "AnalyzeRequestByIT consumes Request [Received]",
+      "message": "Not a valid consumption sentence: \"AnalyzeRequestByIT consumes Request [Received]\". Expected \"<Process> consumes <Object>.\" (reading stopped at column 37, near \"[Received]\"; expected ,, and, at, in, of).",
+      "iso": "9.1.2",
+      "hint": "The consuming process is the subject; the consumed object follows \"consumes\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 36,
+      "sentence": "AnalyzeRequestByIT creates Request [ApprovedByIT] or Request [DeniedByIT]",
+      "message": "Not a valid OPL sentence: reading stopped at column 36, near \"[ApprovedByIT] or Request\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-006",
+      "severity": "E",
+      "line": 43,
+      "column": 41,
+      "sentence": "InformEmployeeOfDenial consumes Request [DeniedByIT]",
+      "message": "Not a valid consumption sentence: \"InformEmployeeOfDenial consumes Request [DeniedByIT]\". Expected \"<Process> consumes <Object>.\" (reading stopped at column 41, near \"[DeniedByIT]\"; expected ,, and, at, in, of).",
+      "iso": "9.1.2",
+      "hint": "The consuming process is the subject; the consumed object follows \"consumes\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 44,
+      "column": 1,
+      "sentence": "InformEmployeeOfDenial handles Employee",
+      "message": "Process name \"Employee\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-9-006",
+      "severity": "E",
+      "line": 48,
+      "column": 41,
+      "sentence": "EditAndCompleteRequest consumes Request [ApprovedByIT] or Request [ReworkRequired]",
+      "message": "Not a valid consumption sentence: \"EditAndCompleteRequest consumes Request [ApprovedByIT] or Request [ReworkRequired]\". Expected \"<Process> consumes <Object>.\" (reading stopped at column 41, near \"[ApprovedByIT] or Request\"; expected ,, and, at, in, of).",
+      "iso": "9.1.2",
+      "hint": "The consuming process is the subject; the consumed object follows \"consumes\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 40,
+      "sentence": "EditAndCompleteRequest creates Request [ApprovedByIT]",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, near \"[ApprovedByIT]\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-006",
+      "severity": "E",
+      "line": 52,
+      "column": 32,
+      "sentence": "RequestPrices consumes Request [ApprovedByIT]",
+      "message": "Not a valid consumption sentence: \"RequestPrices consumes Request [ApprovedByIT]\". Expected \"<Process> consumes <Object>.\" (reading stopped at column 32, near \"[ApprovedByIT]\"; expected ,, and, at, in, of).",
+      "iso": "9.1.2",
+      "hint": "The consuming process is the subject; the consumed object follows \"consumes\"."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 53,
+      "column": 1,
+      "sentence": "RequestPrices handles Email",
+      "message": "Links with AND semantics in separate sentences: \"RequestPrices handles Email\" and the sentence on line 45 (\"InformEmployeeOfDenial handles Email\") both give agent (handles) links of \"Email\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"InformEmployeeOfDenial and RequestPrices handle Email.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 54,
+      "column": 1,
+      "sentence": "RequestPrices handles Supplier",
+      "message": "Process name \"Supplier\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 57,
+      "column": 1,
+      "sentence": "ProvideOffer consumes Email",
+      "message": "\"Email\" is used as an object in \"ProvideOffer consumes Email\" (line 57) and as a process in \"InformEmployeeOfDenial handles Email\" (line 45); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 57,
+      "column": 1,
+      "sentence": "ProvideOffer consumes Email",
+      "message": "Process name \"ProvideOffer\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 58,
+      "column": 1,
+      "sentence": "ProvideOffer creates Offer",
+      "message": "Link not possible: \"ProvideOffer creates Offer\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "A process that creates an object is a result link, not a structural one: \"ProvideOffer yields Offer.\""
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 61,
+      "column": 1,
+      "sentence": "FillAndSendForm consumes Offer",
+      "message": "Process name \"FillAndSendForm\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 62,
+      "column": 1,
+      "sentence": "FillAndSendForm creates Form",
+      "message": "Link not possible: \"FillAndSendForm creates Form\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "A process that creates an object is a result link, not a structural one: \"FillAndSendForm yields Form.\""
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 65,
+      "column": 1,
+      "sentence": "AnalyzeRequestByMgmt consumes Form",
+      "message": "Process name \"AnalyzeRequestByMgmt\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 66,
+      "column": 38,
+      "sentence": "AnalyzeRequestByMgmt creates Request [ApprovedByMgmt] or Request [DeniedByMgmt] or Request [ReworkRequired]",
+      "message": "Not a valid OPL sentence: reading stopped at column 38, near \"[ApprovedByMgmt] or Reque\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-006",
+      "severity": "E",
+      "line": 69,
+      "column": 32,
+      "sentence": "FindResources consumes Request [ApprovedByMgmt]",
+      "message": "Not a valid consumption sentence: \"FindResources consumes Request [ApprovedByMgmt]\". Expected \"<Process> consumes <Object>.\" (reading stopped at column 32, near \"[ApprovedByMgmt]\"; expected ,, and, at, in, of).",
+      "iso": "9.1.2",
+      "hint": "The consuming process is the subject; the consumed object follows \"consumes\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 70,
+      "column": 31,
+      "sentence": "FindResources creates Request [ResourcesFound]",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \"[ResourcesFound]\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-006",
+      "severity": "E",
+      "line": 73,
+      "column": 38,
+      "sentence": "PrepareAndSendOrder consumes Request [ApprovedByMgmt]",
+      "message": "Not a valid consumption sentence: \"PrepareAndSendOrder consumes Request [ApprovedByMgmt]\". Expected \"<Process> consumes <Object>.\" (reading stopped at column 38, near \"[ApprovedByMgmt]\"; expected ,, and, at, in, of).",
+      "iso": "9.1.2",
+      "hint": "The consuming process is the subject; the consumed object follows \"consumes\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 74,
+      "column": 37,
+      "sentence": "PrepareAndSendOrder creates Request [OrderPrepared]",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"[OrderPrepared]\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-006",
+      "severity": "E",
+      "line": 77,
+      "column": 34,
+      "sentence": "ReceiveHardware consumes Request [ResourcesFound] and Request [OrderPrepared]",
+      "message": "Not a valid consumption sentence: \"ReceiveHardware consumes Request [ResourcesFound] and Request [OrderPrepared]\". Expected \"<Process> consumes <Object>.\" (reading stopped at column 34, near \"[ResourcesFound] and Requ\"; expected ,, and, at, in, of).",
+      "iso": "9.1.2",
+      "hint": "The consuming process is the subject; the consumed object follows \"consumes\"."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 82,
+      "column": 1,
+      "sentence": "HandleInvoice handles Invoice",
+      "message": "\"HandleInvoice\" is used as an object in \"HandleInvoice handles Invoice\" (line 82) and as a process in \"HandleInvoice consumes Hardware\" (line 81); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 82,
+      "column": 1,
+      "sentence": "HandleInvoice handles Invoice",
+      "message": "Process name \"Invoice\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 58.5,
+   "usage": {
+    "input": 4338,
+    "output": 593,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Request is an object.\nEmployee is an object.\nEmail is an object.\nSupplier is an object.\nOffer is an object.\nForm is an object.\nManagement is an object.\nFinancialDepartment is an object.\nITDepartment is an object.\nHardware is an object.\nInvoice is an object.\n\nReceived is a state of Request.\nApprovedByIT is a state of Request.\nDeniedByIT is a state of Request.\nApprovedByMgmt is a state of Request.\nDeniedByMgmt is a state of Request.\nReworkRequired is a state of Request.\nResourcesFound is a state of Request.\nOrderPrepared is a state of Request.\n\nReceiveRequest is a process.\nAnalyzeRequestByIT is a process.\nInformEmployeeOfDenial is a process.\nEditAndCompleteRequest is a process.\nRequestPrices is a process.\nProvideOffer is a process.\nFillAndSendForm is a process.\nAnalyzeRequestByMgmt is a process.\nFindResources is a process.\nPrepareAndSendOrder is a process.\nReceiveHardware is a process.\nHandleInvoice is a process.\n\nITDepartment conducts ReceiveRequest.\nReceiveRequest yields Request.\nRequest changes to Received.\n\nITDepartment conducts AnalyzeRequestByIT.\nAnalyzeRequestByIT consumes Request.\nAnalyzeRequestByIT yields Request.\nRequest changes to ApprovedByIT.\nRequest changes to DeniedByIT.\n\nITDepartment conducts InformEmployeeOfDenial.\nInformEmployeeOfDenial consumes Request.\nInformEmployeeOfDenial handles Employee.\nInformEmployeeOfDenial handles Email.\n\nITDepartment conducts EditAndCompleteRequest.\nEditAndCompleteRequest consumes Request.\nEditAndCompleteRequest yields Request.\nRequest changes to ApprovedByIT.\n\nITDepartment conducts RequestPrices.\nRequestPrices consumes Request.\nRequestPrices handles Email.\nRequestPrices handles Supplier.\n\nSupplier conducts ProvideOffer.\nProvideOffer consumes Email.\nProvideOffer yields Offer.\n\nITDepartment conducts FillAndSendForm.\nFillAndSendForm consumes Offer.\nFillAndSendForm yields Form.\n\nManagement conducts AnalyzeRequestByMgmt.\nAnalyzeRequestByMgmt consumes Form.\nAnalyzeRequestByMgmt yields Request.\nRequest changes to ApprovedByMgmt.\nRequest changes to DeniedByMgmt.\nRequest changes to ReworkRequired.\n\nFinancialDepartment conducts FindResources.\nFindResources consumes Request.\nFindResources yields Request.\nRequest changes to ResourcesFound.\n\nITDepartment conducts PrepareAndSendOrder.\nPrepareAndSendOrder consumes Request.\nPrepareAndSendOrder yields Request.\nRequest changes to OrderPrepared.\n\nITDepartment conducts ReceiveHardware.\nReceiveHardware consumes Request.\nReceiveHardware yields Hardware.\n\nFinancialDepartment conducts HandleInvoice.\nHandleInvoice consumes Hardware.\nHandleInvoice handles Invoice.",
+   "opl": "Request is an object.\nEmployee is an object.\nEmail is an object.\nSupplier is an object.\nOffer is an object.\nForm is an object.\nManagement is an object.\nFinancialDepartment is an object.\nITDepartment is an object.\nHardware is an object.\nInvoice is an object.\n\nReceived is a state of Request.\nApprovedByIT is a state of Request.\nDeniedByIT is a state of Request.\nApprovedByMgmt is a state of Request.\nDeniedByMgmt is a state of Request.\nReworkRequired is a state of Request.\nResourcesFound is a state of Request.\nOrderPrepared is a state of Request.\n\nReceiveRequest is a process.\nAnalyzeRequestByIT is a process.\nInformEmployeeOfDenial is a process.\nEditAndCompleteRequest is a process.\nRequestPrices is a process.\nProvideOffer is a process.\nFillAndSendForm is a process.\nAnalyzeRequestByMgmt is a process.\nFindResources is a process.\nPrepareAndSendOrder is a process.\nReceiveHardware is a process.\nHandleInvoice is a process.\n\nITDepartment conducts ReceiveRequest.\nReceiveRequest yields Request.\nRequest changes to Received.\n\nITDepartment conducts AnalyzeRequestByIT.\nAnalyzeRequestByIT consumes Request.\nAnalyzeRequestByIT yields Request.\nRequest changes to ApprovedByIT.\nRequest changes to DeniedByIT.\n\nITDepartment conducts InformEmployeeOfDenial.\nInformEmployeeOfDenial consumes Request.\nInformEmployeeOfDenial handles Employee.\nInformEmployeeOfDenial handles Email.\n\nITDepartment conducts EditAndCompleteRequest.\nEditAndCompleteRequest consumes Request.\nEditAndCompleteRequest yields Request.\nRequest changes to ApprovedByIT.\n\nITDepartment conducts RequestPrices.\nRequestPrices consumes Request.\nRequestPrices handles Email.\nRequestPrices handles Supplier.\n\nSupplier conducts ProvideOffer.\nProvideOffer consumes Email.\nProvideOffer yields Offer.\n\nITDepartment conducts FillAndSendForm.\nFillAndSendForm consumes Offer.\nFillAndSendForm yields Form.\n\nManagement conducts AnalyzeRequestByMgmt.\nAnalyzeRequestByMgmt consumes Form.\nAnalyzeRequestByMgmt yields Request.\nRequest changes to ApprovedByMgmt.\nRequest changes to DeniedByMgmt.\nRequest changes to ReworkRequired.\n\nFinancialDepartment conducts FindResources.\nFindResources consumes Request.\nFindResources yields Request.\nRequest changes to ResourcesFound.\n\nITDepartment conducts PrepareAndSendOrder.\nPrepareAndSendOrder consumes Request.\nPrepareAndSendOrder yields Request.\nRequest changes to OrderPrepared.\n\nITDepartment conducts ReceiveHardware.\nReceiveHardware consumes Request.\nReceiveHardware yields Hardware.\n\nFinancialDepartment conducts HandleInvoice.\nHandleInvoice consumes Hardware.\nHandleInvoice handles Invoice.",
+   "report": {
+    "sentences": 77,
+    "unreadable": 9,
+    "E": 29,
+    "W": 9,
+    "I": 3,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 22,
+      "column": 1,
+      "sentence": "ReceiveRequest is a process",
+      "message": "Process name \"ReceiveRequest\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 23,
+      "column": 1,
+      "sentence": "AnalyzeRequestByIT is a process",
+      "message": "Process name \"AnalyzeRequestByIT\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 25,
+      "column": 1,
+      "sentence": "EditAndCompleteRequest is a process",
+      "message": "Process name \"EditAndCompleteRequest\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 27,
+      "column": 1,
+      "sentence": "ProvideOffer is a process",
+      "message": "Process name \"ProvideOffer\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 28,
+      "column": 1,
+      "sentence": "FillAndSendForm is a process",
+      "message": "Process name \"FillAndSendForm\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 29,
+      "column": 1,
+      "sentence": "AnalyzeRequestByMgmt is a process",
+      "message": "Process name \"AnalyzeRequestByMgmt\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 30,
+      "column": 1,
+      "sentence": "FindResources is a process",
+      "message": "Process name \"FindResources\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 31,
+      "column": 1,
+      "sentence": "PrepareAndSendOrder is a process",
+      "message": "Process name \"PrepareAndSendOrder\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 32,
+      "column": 1,
+      "sentence": "ReceiveHardware is a process",
+      "message": "Process name \"ReceiveHardware\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 35,
+      "column": 1,
+      "sentence": "ITDepartment conducts ReceiveRequest",
+      "message": "Link not possible: \"ITDepartment conducts ReceiveRequest\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-8-008",
+      "severity": "E",
+      "line": 35,
+      "column": 1,
+      "sentence": "ITDepartment conducts ReceiveRequest",
+      "message": "\"ReceiveRequest\" has no input: nothing is consumed, affected, or needed by it.",
+      "iso": "8.2.2",
+      "hint": "Add what \"ReceiveRequest\" needs or works on, e.g. \"<Agent> handles ReceiveRequest.\" or \"ReceiveRequest requires <Instrument>.\""
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 37,
+      "column": 17,
+      "sentence": "Request changes to Received",
+      "message": "Not a valid change sentence: \"Request changes to Received\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 17, near \"to Received\"; expected <Name>).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 39,
+      "column": 1,
+      "sentence": "ITDepartment conducts AnalyzeRequestByIT",
+      "message": "Link not possible: \"ITDepartment conducts AnalyzeRequestByIT\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-14-081",
+      "severity": "E",
+      "line": 41,
+      "column": 1,
+      "sentence": "AnalyzeRequestByIT yields Request",
+      "message": "Contradicting facts: \"AnalyzeRequestByIT consumes Request\" (line 40) and \"AnalyzeRequestByIT yields Request\" (line 41).",
+      "iso": "14.2.3",
+      "hint": "Keep the one that holds; if the object is consumed and created again, the process affects it."
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 42,
+      "column": 17,
+      "sentence": "Request changes to ApprovedByIT",
+      "message": "Not a valid change sentence: \"Request changes to ApprovedByIT\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 17, near \"to ApprovedByIT\"; expected <Name>).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 43,
+      "column": 17,
+      "sentence": "Request changes to DeniedByIT",
+      "message": "Not a valid change sentence: \"Request changes to DeniedByIT\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 17, near \"to DeniedByIT\"; expected <Name>).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 47,
+      "column": 1,
+      "sentence": "InformEmployeeOfDenial handles Employee",
+      "message": "\"Employee\" is used as an object in \"Employee is an object\" (line 2) and as a process in \"InformEmployeeOfDenial handles Employee\" (line 47); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 47,
+      "column": 1,
+      "sentence": "InformEmployeeOfDenial handles Employee",
+      "message": "\"InformEmployeeOfDenial\" is used as an object in \"InformEmployeeOfDenial handles Employee\" (line 47) and as a process in \"InformEmployeeOfDenial is a process\" (line 24); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 48,
+      "column": 1,
+      "sentence": "InformEmployeeOfDenial handles Email",
+      "message": "\"Email\" is used as an object in \"Email is an object\" (line 3) and as a process in \"InformEmployeeOfDenial handles Email\" (line 48); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 50,
+      "column": 1,
+      "sentence": "ITDepartment conducts EditAndCompleteRequest",
+      "message": "Link not possible: \"ITDepartment conducts EditAndCompleteRequest\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-14-081",
+      "severity": "E",
+      "line": 52,
+      "column": 1,
+      "sentence": "EditAndCompleteRequest yields Request",
+      "message": "Contradicting facts: \"EditAndCompleteRequest consumes Request\" (line 51) and \"EditAndCompleteRequest yields Request\" (line 52).",
+      "iso": "14.2.3",
+      "hint": "Keep the one that holds; if the object is consumed and created again, the process affects it."
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 53,
+      "column": 17,
+      "sentence": "Request changes to ApprovedByIT",
+      "message": "Not a valid change sentence: \"Request changes to ApprovedByIT\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 17, near \"to ApprovedByIT\"; expected <Name>).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 57,
+      "column": 1,
+      "sentence": "RequestPrices handles Email",
+      "message": "Links with AND semantics in separate sentences: \"RequestPrices handles Email\" and the sentence on line 48 (\"InformEmployeeOfDenial handles Email\") both give agent (handles) links of \"Email\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"InformEmployeeOfDenial and RequestPrices handle Email.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 57,
+      "column": 1,
+      "sentence": "RequestPrices handles Email",
+      "message": "\"RequestPrices\" is used as an object in \"RequestPrices handles Email\" (line 57) and as a process in \"RequestPrices is a process\" (line 26); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 58,
+      "column": 1,
+      "sentence": "RequestPrices handles Supplier",
+      "message": "\"Supplier\" is used as an object in \"Supplier is an object\" (line 4) and as a process in \"RequestPrices handles Supplier\" (line 58); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 64,
+      "column": 1,
+      "sentence": "ITDepartment conducts FillAndSendForm",
+      "message": "Link not possible: \"ITDepartment conducts FillAndSendForm\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 68,
+      "column": 1,
+      "sentence": "Management conducts AnalyzeRequestByMgmt",
+      "message": "Link not possible: \"Management conducts AnalyzeRequestByMgmt\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 71,
+      "column": 17,
+      "sentence": "Request changes to ApprovedByMgmt",
+      "message": "Not a valid change sentence: \"Request changes to ApprovedByMgmt\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 17, near \"to ApprovedByMgmt\"; expected <Name>).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 72,
+      "column": 17,
+      "sentence": "Request changes to DeniedByMgmt",
+      "message": "Not a valid change sentence: \"Request changes to DeniedByMgmt\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 17, near \"to DeniedByMgmt\"; expected <Name>).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 73,
+      "column": 17,
+      "sentence": "Request changes to ReworkRequired",
+      "message": "Not a valid change sentence: \"Request changes to ReworkRequired\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 17, near \"to ReworkRequired\"; expected <Name>).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 75,
+      "column": 1,
+      "sentence": "FinancialDepartment conducts FindResources",
+      "message": "Link not possible: \"FinancialDepartment conducts FindResources\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-14-081",
+      "severity": "E",
+      "line": 77,
+      "column": 1,
+      "sentence": "FindResources yields Request",
+      "message": "Contradicting facts: \"FindResources consumes Request\" (line 76) and \"FindResources yields Request\" (line 77).",
+      "iso": "14.2.3",
+      "hint": "Keep the one that holds; if the object is consumed and created again, the process affects it."
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 78,
+      "column": 17,
+      "sentence": "Request changes to ResourcesFound",
+      "message": "Not a valid change sentence: \"Request changes to ResourcesFound\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 17, near \"to ResourcesFound\"; expected <Name>).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 80,
+      "column": 1,
+      "sentence": "ITDepartment conducts PrepareAndSendOrder",
+      "message": "Link not possible: \"ITDepartment conducts PrepareAndSendOrder\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-14-081",
+      "severity": "E",
+      "line": 82,
+      "column": 1,
+      "sentence": "PrepareAndSendOrder yields Request",
+      "message": "Contradicting facts: \"PrepareAndSendOrder consumes Request\" (line 81) and \"PrepareAndSendOrder yields Request\" (line 82).",
+      "iso": "14.2.3",
+      "hint": "Keep the one that holds; if the object is consumed and created again, the process affects it."
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 83,
+      "column": 17,
+      "sentence": "Request changes to OrderPrepared",
+      "message": "Not a valid change sentence: \"Request changes to OrderPrepared\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 17, near \"to OrderPrepared\"; expected <Name>).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 85,
+      "column": 1,
+      "sentence": "ITDepartment conducts ReceiveHardware",
+      "message": "Link not possible: \"ITDepartment conducts ReceiveHardware\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 91,
+      "column": 1,
+      "sentence": "HandleInvoice handles Invoice",
+      "message": "\"HandleInvoice\" is used as an object in \"HandleInvoice handles Invoice\" (line 91) and as a process in \"HandleInvoice is a process\" (line 33); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 91,
+      "column": 1,
+      "sentence": "HandleInvoice handles Invoice",
+      "message": "\"Invoice\" is used as an object in \"Invoice is an object\" (line 11) and as a process in \"HandleInvoice handles Invoice\" (line 91); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "kind": "repair",
+   "seconds": 62.1,
+   "usage": {
+    "input": 4074,
+    "output": 636,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nRequest is an object.\nEmployee is an object.\nEmail is an object.\nSupplier is an object.\nOffer is an object.\nForm is an object.\nManagement is an object.\nFinancialDepartment is an object.\nITDepartment is an object.\nHardware is an object.\nInvoice is an object.\n\nReceived is a state of Request.\nApprovedByIT is a state of Request.\nDeniedByIT is a state of Request.\nApprovedByMgmt is a state of Request.\nDeniedByMgmt is a state of Request.\nReworkRequired is a state of Request.\nResourcesFound is a state of Request.\nOrderPrepared is a state of Request.\n\nReceiveRequest is a process.\nAnalyzeRequestByIT is a process.\nInformEmployeeOfDenial is a process.\nEditAndCompleteRequest is a process.\nRequestPrices is a process.\nProvideOffer is a process.\nFillAndSendForm is a process.\nAnalyzeRequestByMgmt is a process.\nFindResources is a process.\nPrepareAndSendOrder is a process.\nReceiveHardware is a process.\nHandleInvoice is a process.\n\nITDepartment agent ReceiveRequest.\nReceiveRequest consumes Request.\nReceiveRequest changes Request to Received.\n\nITDepartment agent AnalyzeRequestByIT.\nAnalyzeRequestByIT affects Request.\nAnalyzeRequestByIT changes Request from Received to ApprovedByIT.\nAnalyzeRequestByIT changes Request from Received to DeniedByIT.\n\nITDepartment agent InformEmployeeOfDenial.\nInformEmployeeOfDenial consumes Request.\nInformEmployeeOfDenial affects Employee.\nInformEmployeeOfDenial affects Email.\n\nITDepartment agent EditAndCompleteRequest.\nEditAndCompleteRequest affects Request.\nEditAndCompleteRequest changes Request from ReworkRequired to ApprovedByIT.\n\nITDepartment agent RequestPrices.\nRequestPrices affects Request.\nRequestPrices affects Email.\nRequestPrices affects Supplier.\n\nSupplier agent ProvideOffer.\nProvideOffer consumes Email.\nProvideOffer yields Offer.\n\nITDepartment agent FillAndSendForm.\nFillAndSendForm consumes Offer.\nFillAndSendForm yields Form.\n\nManagement agent AnalyzeRequestByMgmt.\nAnalyzeRequestByMgmt consumes Form.\nAnalyzeRequestByMgmt affects Request.\nAnalyzeRequestByMgmt changes Request from ApprovedByIT to ApprovedByMgmt.\nAnalyzeRequestByMgmt changes Request from ApprovedByIT to DeniedByMgmt.\nAnalyzeRequestByMgmt changes Request from ApprovedByIT to ReworkRequired.\n\nFinancialDepartment agent FindResources.\nFindResources affects Request.\nFindResources changes Request from ApprovedByMgmt to ResourcesFound.\n\nITDepartment agent PrepareAndSendOrder.\nPrepareAndSendOrder affects Request.\nPrepareAndSendOrder changes Request from ApprovedByMgmt to OrderPrepared.\n\nITDepartment agent ReceiveHardware.\nReceiveHardware consumes Request.\nReceiveHardware yields Hardware.\n\nFinancialDepartment agent HandleInvoice.\nHandleInvoice consumes Hardware.\nHandleInvoice affects Invoice.\n</opl>",
+   "opl": "<opl>\nRequest is an object.\nEmployee is an object.\nEmail is an object.\nSupplier is an object.\nOffer is an object.\nForm is an object.\nManagement is an object.\nFinancialDepartment is an object.\nITDepartment is an object.\nHardware is an object.\nInvoice is an object.\n\nReceived is a state of Request.\nApprovedByIT is a state of Request.\nDeniedByIT is a state of Request.\nApprovedByMgmt is a state of Request.\nDeniedByMgmt is a state of Request.\nReworkRequired is a state of Request.\nResourcesFound is a state of Request.\nOrderPrepared is a state of Request.\n\nReceiveRequest is a process.\nAnalyzeRequestByIT is a process.\nInformEmployeeOfDenial is a process.\nEditAndCompleteRequest is a process.\nRequestPrices is a process.\nProvideOffer is a process.\nFillAndSendForm is a process.\nAnalyzeRequestByMgmt is a process.\nFindResources is a process.\nPrepareAndSendOrder is a process.\nReceiveHardware is a process.\nHandleInvoice is a process.\n\nITDepartment agent ReceiveRequest.\nReceiveRequest consumes Request.\nReceiveRequest changes Request to Received.\n\nITDepartment agent AnalyzeRequestByIT.\nAnalyzeRequestByIT affects Request.\nAnalyzeRequestByIT changes Request from Received to ApprovedByIT.\nAnalyzeRequestByIT changes Request from Received to DeniedByIT.\n\nITDepartment agent InformEmployeeOfDenial.\nInformEmployeeOfDenial consumes Request.\nInformEmployeeOfDenial affects Employee.\nInformEmployeeOfDenial affects Email.\n\nITDepartment agent EditAndCompleteRequest.\nEditAndCompleteRequest affects Request.\nEditAndCompleteRequest changes Request from ReworkRequired to ApprovedByIT.\n\nITDepartment agent RequestPrices.\nRequestPrices affects Request.\nRequestPrices affects Email.\nRequestPrices affects Supplier.\n\nSupplier agent ProvideOffer.\nProvideOffer consumes Email.\nProvideOffer yields Offer.\n\nITDepartment agent FillAndSendForm.\nFillAndSendForm consumes Offer.\nFillAndSendForm yields Form.\n\nManagement agent AnalyzeRequestByMgmt.\nAnalyzeRequestByMgmt consumes Form.\nAnalyzeRequestByMgmt affects Request.\nAnalyzeRequestByMgmt changes Request from ApprovedByIT to ApprovedByMgmt.\nAnalyzeRequestByMgmt changes Request from ApprovedByIT to DeniedByMgmt.\nAnalyzeRequestByMgmt changes Request from ApprovedByIT to ReworkRequired.\n\nFinancialDepartment agent FindResources.\nFindResources affects Request.\nFindResources changes Request from ApprovedByMgmt to ResourcesFound.\n\nITDepartment agent PrepareAndSendOrder.\nPrepareAndSendOrder affects Request.\nPrepareAndSendOrder changes Request from ApprovedByMgmt to OrderPrepared.\n\nITDepartment agent ReceiveHardware.\nReceiveHardware consumes Request.\nReceiveHardware yields Hardware.\n\nFinancialDepartment agent HandleInvoice.\nHandleInvoice consumes Hardware.\nHandleInvoice affects Invoice.\n</opl>",
+   "report": {
+    "sentences": 75,
+    "unreadable": 11,
+    "E": 23,
+    "W": 12,
+    "I": 6,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-8-010) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 23,
+      "column": 1,
+      "sentence": "ReceiveRequest is a process",
+      "message": "Process name \"ReceiveRequest\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 24,
+      "column": 1,
+      "sentence": "AnalyzeRequestByIT is a process",
+      "message": "Process name \"AnalyzeRequestByIT\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 25,
+      "column": 1,
+      "sentence": "InformEmployeeOfDenial is a process",
+      "message": "Process name \"InformEmployeeOfDenial\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 26,
+      "column": 1,
+      "sentence": "EditAndCompleteRequest is a process",
+      "message": "Process name \"EditAndCompleteRequest\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 27,
+      "column": 1,
+      "sentence": "RequestPrices is a process",
+      "message": "Process name \"RequestPrices\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 28,
+      "column": 1,
+      "sentence": "ProvideOffer is a process",
+      "message": "Process name \"ProvideOffer\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 29,
+      "column": 1,
+      "sentence": "FillAndSendForm is a process",
+      "message": "Process name \"FillAndSendForm\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 30,
+      "column": 1,
+      "sentence": "AnalyzeRequestByMgmt is a process",
+      "message": "Process name \"AnalyzeRequestByMgmt\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 31,
+      "column": 1,
+      "sentence": "FindResources is a process",
+      "message": "Process name \"FindResources\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 32,
+      "column": 1,
+      "sentence": "PrepareAndSendOrder is a process",
+      "message": "Process name \"PrepareAndSendOrder\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 33,
+      "column": 1,
+      "sentence": "ReceiveHardware is a process",
+      "message": "Process name \"ReceiveHardware\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 34,
+      "column": 1,
+      "sentence": "HandleInvoice is a process",
+      "message": "Process name \"HandleInvoice\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 36,
+      "column": 1,
+      "sentence": "ITDepartment agent ReceiveRequest",
+      "message": "Link not possible: \"ITDepartment agent ReceiveRequest\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 38,
+      "column": 35,
+      "sentence": "ReceiveRequest changes Request to Received",
+      "message": "State \"Received\" in \"ReceiveRequest changes Request to Received\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"ReceiveRequest changes Request to received\"."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 40,
+      "column": 1,
+      "sentence": "ITDepartment agent AnalyzeRequestByIT",
+      "message": "Link not possible: \"ITDepartment agent AnalyzeRequestByIT\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 42,
+      "column": 41,
+      "sentence": "AnalyzeRequestByIT changes Request from Received to ApprovedByIT",
+      "message": "State \"Received, ApprovedByIT\" in \"AnalyzeRequestByIT changes Request from Received to ApprovedByIT\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"AnalyzeRequestByIT changes Request from received to approvedbyit\"."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 43,
+      "column": 41,
+      "sentence": "AnalyzeRequestByIT changes Request from Received to DeniedByIT",
+      "message": "State \"Received, DeniedByIT\" in \"AnalyzeRequestByIT changes Request from Received to DeniedByIT\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"AnalyzeRequestByIT changes Request from received to deniedbyit\"."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 45,
+      "column": 1,
+      "sentence": "ITDepartment agent InformEmployeeOfDenial",
+      "message": "Link not possible: \"ITDepartment agent InformEmployeeOfDenial\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 48,
+      "column": 1,
+      "sentence": "InformEmployeeOfDenial affects Email",
+      "message": "Links with AND semantics in separate sentences: \"InformEmployeeOfDenial affects Email\" and the sentence on line 47 (\"InformEmployeeOfDenial affects Employee\") both give effect (affects) links of \"InformEmployeeOfDenial\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"InformEmployeeOfDenial affects Employee and Email.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 50,
+      "column": 1,
+      "sentence": "ITDepartment agent EditAndCompleteRequest",
+      "message": "Link not possible: \"ITDepartment agent EditAndCompleteRequest\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 52,
+      "column": 45,
+      "sentence": "EditAndCompleteRequest changes Request from ReworkRequired to ApprovedByIT",
+      "message": "State \"ReworkRequired, ApprovedByIT\" in \"EditAndCompleteRequest changes Request from ReworkRequired to ApprovedByIT\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"EditAndCompleteRequest changes Request from reworkrequired to approvedbyit\"."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 54,
+      "column": 1,
+      "sentence": "ITDepartment agent RequestPrices",
+      "message": "Link not possible: \"ITDepartment agent RequestPrices\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 56,
+      "column": 1,
+      "sentence": "RequestPrices affects Email",
+      "message": "Links with AND semantics in separate sentences: \"RequestPrices affects Email\" and the sentence on line 55 (\"RequestPrices affects Request\") both give effect (affects) links of \"RequestPrices\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"RequestPrices affects Request and Email.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 57,
+      "column": 1,
+      "sentence": "RequestPrices affects Supplier",
+      "message": "Links with AND semantics in separate sentences: \"RequestPrices affects Supplier\" and the sentence on line 55 (\"RequestPrices affects Request\") both give effect (affects) links of \"RequestPrices\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"RequestPrices affects Request and Supplier.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 59,
+      "column": 1,
+      "sentence": "Supplier agent ProvideOffer",
+      "message": "Link not possible: \"Supplier agent ProvideOffer\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 63,
+      "column": 1,
+      "sentence": "ITDepartment agent FillAndSendForm",
+      "message": "Link not possible: \"ITDepartment agent FillAndSendForm\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 67,
+      "column": 1,
+      "sentence": "Management agent AnalyzeRequestByMgmt",
+      "message": "Link not possible: \"Management agent AnalyzeRequestByMgmt\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 70,
+      "column": 43,
+      "sentence": "AnalyzeRequestByMgmt changes Request from ApprovedByIT to ApprovedByMgmt",
+      "message": "State \"ApprovedByIT, ApprovedByMgmt\" in \"AnalyzeRequestByMgmt changes Request from ApprovedByIT to ApprovedByMgmt\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"AnalyzeRequestByMgmt changes Request from approvedbyit to approvedbymgmt\"."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 71,
+      "column": 43,
+      "sentence": "AnalyzeRequestByMgmt changes Request from ApprovedByIT to DeniedByMgmt",
+      "message": "State \"ApprovedByIT, DeniedByMgmt\" in \"AnalyzeRequestByMgmt changes Request from ApprovedByIT to DeniedByMgmt\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"AnalyzeRequestByMgmt changes Request from approvedbyit to deniedbymgmt\"."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 72,
+      "column": 43,
+      "sentence": "AnalyzeRequestByMgmt changes Request from ApprovedByIT to ReworkRequired",
+      "message": "State \"ApprovedByIT, ReworkRequired\" in \"AnalyzeRequestByMgmt changes Request from ApprovedByIT to ReworkRequired\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"AnalyzeRequestByMgmt changes Request from approvedbyit to reworkrequired\"."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 74,
+      "column": 1,
+      "sentence": "FinancialDepartment agent FindResources",
+      "message": "Link not possible: \"FinancialDepartment agent FindResources\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 76,
+      "column": 36,
+      "sentence": "FindResources changes Request from ApprovedByMgmt to ResourcesFound",
+      "message": "State \"ApprovedByMgmt, ResourcesFound\" in \"FindResources changes Request from ApprovedByMgmt to ResourcesFound\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"FindResources changes Request from approvedbymgmt to resourcesfound\"."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 78,
+      "column": 1,
+      "sentence": "ITDepartment agent PrepareAndSendOrder",
+      "message": "Link not possible: \"ITDepartment agent PrepareAndSendOrder\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 80,
+      "column": 42,
+      "sentence": "PrepareAndSendOrder changes Request from ApprovedByMgmt to OrderPrepared",
+      "message": "State \"ApprovedByMgmt, OrderPrepared\" in \"PrepareAndSendOrder changes Request from ApprovedByMgmt to OrderPrepared\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"PrepareAndSendOrder changes Request from approvedbymgmt to orderprepared\"."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 82,
+      "column": 1,
+      "sentence": "ITDepartment agent ReceiveHardware",
+      "message": "Link not possible: \"ITDepartment agent ReceiveHardware\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 86,
+      "column": 1,
+      "sentence": "FinancialDepartment agent HandleInvoice",
+      "message": "Link not possible: \"FinancialDepartment agent HandleInvoice\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 89,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "kind": "repair",
+   "seconds": 59.9,
+   "usage": {
+    "input": 3252,
+    "output": 626,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Request is an object.\nEmployee is an object.\nEmail is an object.\nSupplier is an object.\nOffer is an object.\nForm is an object.\nManagement is an object.\nFinancialDepartment is an object.\nITDepartment is an object.\nHardware is an object.\nInvoice is an object.\n\nreceived is a state of Request.\napprovedbyit is a state of Request.\ndeniedbyit is a state of Request.\napprovedbymgmt is a state of Request.\ndeniedbymgmt is a state of Request.\nreworkrequired is a state of Request.\nresourcesfound is a state of Request.\norderprepared is a state of Request.\n\nReceiveRequest is a process.\nAnalyzeRequestByIT is a process.\nInformEmployeeOfDenial is a process.\nEditAndCompleteRequest is a process.\nRequestPrices is a process.\nProvideOffer is a process.\nFillAndSendForm is a process.\nAnalyzeRequestByMgmt is a process.\nFindResources is a process.\nPrepareAndSendOrder is a process.\nReceiveHardware is a process.\nHandleInvoice is a process.\n\nITDepartment performs ReceiveRequest.\nReceiveRequest consumes Request.\nReceiveRequest changes Request to received.\n\nITDepartment performs AnalyzeRequestByIT.\nAnalyzeRequestByIT affects Request.\nAnalyzeRequestByIT changes Request from received to approvedbyit.\nAnalyzeRequestByIT changes Request from received to deniedbyit.\n\nITDepartment performs InformEmployeeOfDenial.\nInformEmployeeOfDenial consumes Request.\nInformEmployeeOfDenial affects Employee.\nInformEmployeeOfDenial affects Email.\n\nITDepartment performs EditAndCompleteRequest.\nEditAndCompleteRequest affects Request.\nEditAndCompleteRequest changes Request from reworkrequired to approvedbyit.\n\nITDepartment performs RequestPrices.\nRequestPrices affects Request.\nRequestPrices affects Email.\nRequestPrices affects Supplier.\n\nSupplier performs ProvideOffer.\nProvideOffer consumes Email.\nProvideOffer yields Offer.\n\nITDepartment performs FillAndSendForm.\nFillAndSendForm consumes Offer.\nFillAndSendForm yields Form.\n\nManagement performs AnalyzeRequestByMgmt.\nAnalyzeRequestByMgmt consumes Form.\nAnalyzeRequestByMgmt affects Request.\nAnalyzeRequestByMgmt changes Request from approvedbyit to approvedbymgmt.\nAnalyzeRequestByMgmt changes Request from approvedbyit to deniedbymgmt.\nAnalyzeRequestByMgmt changes Request from approvedbyit to reworkrequired.\n\nFinancialDepartment performs FindResources.\nFindResources affects Request.\nFindResources changes Request from approvedbymgmt to resourcesfound.\n\nITDepartment performs PrepareAndSendOrder.\nPrepareAndSendOrder affects Request.\nPrepareAndSendOrder changes Request from approvedbymgmt to orderprepared.\n\nITDepartment performs ReceiveHardware.\nReceiveHardware consumes Request.\nReceiveHardware yields Hardware.\n\nFinancialDepartment performs HandleInvoice.\nHandleInvoice consumes Hardware.\nHandleInvoice affects Invoice.",
+   "opl": "Request is an object.\nEmployee is an object.\nEmail is an object.\nSupplier is an object.\nOffer is an object.\nForm is an object.\nManagement is an object.\nFinancialDepartment is an object.\nITDepartment is an object.\nHardware is an object.\nInvoice is an object.\n\nreceived is a state of Request.\napprovedbyit is a state of Request.\ndeniedbyit is a state of Request.\napprovedbymgmt is a state of Request.\ndeniedbymgmt is a state of Request.\nreworkrequired is a state of Request.\nresourcesfound is a state of Request.\norderprepared is a state of Request.\n\nReceiveRequest is a process.\nAnalyzeRequestByIT is a process.\nInformEmployeeOfDenial is a process.\nEditAndCompleteRequest is a process.\nRequestPrices is a process.\nProvideOffer is a process.\nFillAndSendForm is a process.\nAnalyzeRequestByMgmt is a process.\nFindResources is a process.\nPrepareAndSendOrder is a process.\nReceiveHardware is a process.\nHandleInvoice is a process.\n\nITDepartment performs ReceiveRequest.\nReceiveRequest consumes Request.\nReceiveRequest changes Request to received.\n\nITDepartment performs AnalyzeRequestByIT.\nAnalyzeRequestByIT affects Request.\nAnalyzeRequestByIT changes Request from received to approvedbyit.\nAnalyzeRequestByIT changes Request from received to deniedbyit.\n\nITDepartment performs InformEmployeeOfDenial.\nInformEmployeeOfDenial consumes Request.\nInformEmployeeOfDenial affects Employee.\nInformEmployeeOfDenial affects Email.\n\nITDepartment performs EditAndCompleteRequest.\nEditAndCompleteRequest affects Request.\nEditAndCompleteRequest changes Request from reworkrequired to approvedbyit.\n\nITDepartment performs RequestPrices.\nRequestPrices affects Request.\nRequestPrices affects Email.\nRequestPrices affects Supplier.\n\nSupplier performs ProvideOffer.\nProvideOffer consumes Email.\nProvideOffer yields Offer.\n\nITDepartment performs FillAndSendForm.\nFillAndSendForm consumes Offer.\nFillAndSendForm yields Form.\n\nManagement performs AnalyzeRequestByMgmt.\nAnalyzeRequestByMgmt consumes Form.\nAnalyzeRequestByMgmt affects Request.\nAnalyzeRequestByMgmt changes Request from approvedbyit to approvedbymgmt.\nAnalyzeRequestByMgmt changes Request from approvedbyit to deniedbymgmt.\nAnalyzeRequestByMgmt changes Request from approvedbyit to reworkrequired.\n\nFinancialDepartment performs FindResources.\nFindResources affects Request.\nFindResources changes Request from approvedbymgmt to resourcesfound.\n\nITDepartment performs PrepareAndSendOrder.\nPrepareAndSendOrder affects Request.\nPrepareAndSendOrder changes Request from approvedbymgmt to orderprepared.\n\nITDepartment performs ReceiveHardware.\nReceiveHardware consumes Request.\nReceiveHardware yields Hardware.\n\nFinancialDepartment performs HandleInvoice.\nHandleInvoice consumes Hardware.\nHandleInvoice affects Invoice.",
+   "report": {
+    "sentences": 73,
+    "unreadable": 8,
+    "E": 26,
+    "W": 12,
+    "I": 9,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-9-036) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 21,
+      "sentence": "received is a state of Request",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"of Request\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 25,
+      "sentence": "approvedbyit is a state of Request",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"of Request\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 23,
+      "sentence": "deniedbyit is a state of Request",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"of Request\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 27,
+      "sentence": "approvedbymgmt is a state of Request",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"of Request\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 25,
+      "sentence": "deniedbymgmt is a state of Request",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"of Request\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 27,
+      "sentence": "reworkrequired is a state of Request",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"of Request\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 27,
+      "sentence": "resourcesfound is a state of Request",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"of Request\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 26,
+      "sentence": "orderprepared is a state of Request",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"of Request\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 22,
+      "column": 1,
+      "sentence": "ReceiveRequest is a process",
+      "message": "Process name \"ReceiveRequest\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 23,
+      "column": 1,
+      "sentence": "AnalyzeRequestByIT is a process",
+      "message": "Process name \"AnalyzeRequestByIT\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 24,
+      "column": 1,
+      "sentence": "InformEmployeeOfDenial is a process",
+      "message": "Process name \"InformEmployeeOfDenial\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 25,
+      "column": 1,
+      "sentence": "EditAndCompleteRequest is a process",
+      "message": "Process name \"EditAndCompleteRequest\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 26,
+      "column": 1,
+      "sentence": "RequestPrices is a process",
+      "message": "Process name \"RequestPrices\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 27,
+      "column": 1,
+      "sentence": "ProvideOffer is a process",
+      "message": "Process name \"ProvideOffer\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 28,
+      "column": 1,
+      "sentence": "FillAndSendForm is a process",
+      "message": "Process name \"FillAndSendForm\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 29,
+      "column": 1,
+      "sentence": "AnalyzeRequestByMgmt is a process",
+      "message": "Process name \"AnalyzeRequestByMgmt\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 30,
+      "column": 1,
+      "sentence": "FindResources is a process",
+      "message": "Process name \"FindResources\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 31,
+      "column": 1,
+      "sentence": "PrepareAndSendOrder is a process",
+      "message": "Process name \"PrepareAndSendOrder\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 32,
+      "column": 1,
+      "sentence": "ReceiveHardware is a process",
+      "message": "Process name \"ReceiveHardware\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 33,
+      "column": 1,
+      "sentence": "HandleInvoice is a process",
+      "message": "Process name \"HandleInvoice\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 35,
+      "column": 1,
+      "sentence": "ITDepartment performs ReceiveRequest",
+      "message": "Link not possible: \"ITDepartment performs ReceiveRequest\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 37,
+      "column": 1,
+      "sentence": "ReceiveRequest changes Request to received",
+      "message": "\"Request\" is linked to \"ReceiveRequest\" twice (consumption in line 36, effect in line 37); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only affects it: \"ReceiveRequest affects Request.\" (with \"changes ... from ... to ...\" only between declared states of the object)."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 39,
+      "column": 1,
+      "sentence": "ITDepartment performs AnalyzeRequestByIT",
+      "message": "Link not possible: \"ITDepartment performs AnalyzeRequestByIT\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 41,
+      "column": 1,
+      "sentence": "AnalyzeRequestByIT changes Request from received to approvedbyit",
+      "message": "\"Request\" is linked to \"AnalyzeRequestByIT\" twice (effect in line 40, effect in line 41, effect in line 42); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only affects it: \"AnalyzeRequestByIT affects Request.\" (with \"changes ... from ... to ...\" only between declared states of the object)."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 42,
+      "column": 1,
+      "sentence": "AnalyzeRequestByIT changes Request from received to deniedbyit",
+      "message": "Links with AND semantics in separate sentences: \"AnalyzeRequestByIT changes Request from received to deniedbyit\" and the sentence on line 41 (\"AnalyzeRequestByIT changes Request from received to approvedbyit\") both give change (changes) links of \"AnalyzeRequestByIT\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"AnalyzeRequestByIT changes Request from received to approvedbyit and Request from received to deniedbyit.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 44,
+      "column": 1,
+      "sentence": "ITDepartment performs InformEmployeeOfDenial",
+      "message": "Link not possible: \"ITDepartment performs InformEmployeeOfDenial\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 47,
+      "column": 1,
+      "sentence": "InformEmployeeOfDenial affects Email",
+      "message": "Links with AND semantics in separate sentences: \"InformEmployeeOfDenial affects Email\" and the sentence on line 46 (\"InformEmployeeOfDenial affects Employee\") both give effect (affects) links of \"InformEmployeeOfDenial\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"InformEmployeeOfDenial affects Employee and Email.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 49,
+      "column": 1,
+      "sentence": "ITDepartment performs EditAndCompleteRequest",
+      "message": "Link not possible: \"ITDepartment performs EditAndCompleteRequest\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 51,
+      "column": 1,
+      "sentence": "EditAndCompleteRequest changes Request from reworkrequired to approvedbyit",
+      "message": "\"Request\" is linked to \"EditAndCompleteRequest\" twice (effect in line 50, effect in line 51); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only affects it: \"EditAndCompleteRequest affects Request.\" (with \"changes ... from ... to ...\" only between declared states of the object)."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 53,
+      "column": 1,
+      "sentence": "ITDepartment performs RequestPrices",
+      "message": "Link not possible: \"ITDepartment performs RequestPrices\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 55,
+      "column": 1,
+      "sentence": "RequestPrices affects Email",
+      "message": "Links with AND semantics in separate sentences: \"RequestPrices affects Email\" and the sentence on line 54 (\"RequestPrices affects Request\") both give effect (affects) links of \"RequestPrices\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"RequestPrices affects Request and Email.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 56,
+      "column": 1,
+      "sentence": "RequestPrices affects Supplier",
+      "message": "Links with AND semantics in separate sentences: \"RequestPrices affects Supplier\" and the sentence on line 54 (\"RequestPrices affects Request\") both give effect (affects) links of \"RequestPrices\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"RequestPrices affects Request and Supplier.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 58,
+      "column": 1,
+      "sentence": "Supplier performs ProvideOffer",
+      "message": "Link not possible: \"Supplier performs ProvideOffer\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 62,
+      "column": 1,
+      "sentence": "ITDepartment performs FillAndSendForm",
+      "message": "Link not possible: \"ITDepartment performs FillAndSendForm\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 66,
+      "column": 1,
+      "sentence": "Management performs AnalyzeRequestByMgmt",
+      "message": "Link not possible: \"Management performs AnalyzeRequestByMgmt\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 69,
+      "column": 1,
+      "sentence": "AnalyzeRequestByMgmt changes Request from approvedbyit to approvedbymgmt",
+      "message": "\"Request\" is linked to \"AnalyzeRequestByMgmt\" twice (effect in line 68, effect in line 69, effect in line 70, effect in line 71); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only affects it: \"AnalyzeRequestByMgmt affects Request.\" (with \"changes ... from ... to ...\" only between declared states of the object)."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 70,
+      "column": 1,
+      "sentence": "AnalyzeRequestByMgmt changes Request from approvedbyit to deniedbymgmt",
+      "message": "Links with AND semantics in separate sentences: \"AnalyzeRequestByMgmt changes Request from approvedbyit to deniedbymgmt\" and the sentence on line 69 (\"AnalyzeRequestByMgmt changes Request from approvedbyit to approvedbymgmt\") both give change (changes) links of \"AnalyzeRequestByMgmt\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"AnalyzeRequestByMgmt changes Request from approvedbyit to approvedbymgmt and Request from approvedbyit to deniedbymgmt.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 71,
+      "column": 1,
+      "sentence": "AnalyzeRequestByMgmt changes Request from approvedbyit to reworkrequired",
+      "message": "Links with AND semantics in separate sentences: \"AnalyzeRequestByMgmt changes Request from approvedbyit to reworkrequired\" and the sentence on line 69 (\"AnalyzeRequestByMgmt changes Request from approvedbyit to approvedbymgmt\") both give change (changes) links of \"AnalyzeRequestByMgmt\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"AnalyzeRequestByMgmt changes Request from approvedbyit to approvedbymgmt and Request from approvedbyit to reworkrequired.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 73,
+      "column": 1,
+      "sentence": "FinancialDepartment performs FindResources",
+      "message": "Link not possible: \"FinancialDepartment performs FindResources\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 75,
+      "column": 1,
+      "sentence": "FindResources changes Request from approvedbymgmt to resourcesfound",
+      "message": "\"Request\" is linked to \"FindResources\" twice (effect in line 74, effect in line 75); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only affects it: \"FindResources affects Request.\" (with \"changes ... from ... to ...\" only between declared states of the object)."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 77,
+      "column": 1,
+      "sentence": "ITDepartment performs PrepareAndSendOrder",
+      "message": "Link not possible: \"ITDepartment performs PrepareAndSendOrder\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 79,
+      "column": 1,
+      "sentence": "PrepareAndSendOrder changes Request from approvedbymgmt to orderprepared",
+      "message": "\"Request\" is linked to \"PrepareAndSendOrder\" twice (effect in line 78, effect in line 79); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only affects it: \"PrepareAndSendOrder affects Request.\" (with \"changes ... from ... to ...\" only between declared states of the object)."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 81,
+      "column": 1,
+      "sentence": "ITDepartment performs ReceiveHardware",
+      "message": "Link not possible: \"ITDepartment performs ReceiveHardware\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 85,
+      "column": 1,
+      "sentence": "FinancialDepartment performs HandleInvoice",
+      "message": "Link not possible: \"FinancialDepartment performs HandleInvoice\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "kind": "repair",
+   "seconds": 60.4,
+   "usage": {
+    "input": 3562,
+    "output": 626,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Request is an object.\nEmployee is an object.\nEmail is an object.\nSupplier is an object.\nOffer is an object.\nForm is an object.\nManagement is an object.\nFinancialDepartment is an object.\nITDepartment is an object.\nHardware is an object.\nInvoice is an object.\n\nreceived is a state of Request.\napprovedbyit is a state of Request.\ndeniedbyit is a state of Request.\napprovedbymgmt is a state of Request.\ndeniedbymgmt is a state of Request.\nreworkrequired is a state of Request.\nresourcesfound is a state of Request.\norderprepared is a state of Request.\n\nReceiveRequest is a process.\nAnalyzeRequestByIT is a process.\nInformEmployeeOfDenial is a process.\nEditAndCompleteRequest is a process.\nRequestPrices is a process.\nProvideOffer is a process.\nFillAndSendForm is a process.\nAnalyzeRequestByMgmt is a process.\nFindResources is a process.\nPrepareAndSendOrder is a process.\nReceiveHardware is a process.\nHandleInvoice is a process.\n\nITDepartment agent ReceiveRequest.\nReceiveRequest affects Request.\nReceiveRequest changes Request to received.\n\nITDepartment agent AnalyzeRequestByIT.\nAnalyzeRequestByIT affects Request.\nAnalyzeRequestByIT changes Request from received to approvedbyit.\nAnalyzeRequestByIT changes Request from received to deniedbyit.\n\nITDepartment agent InformEmployeeOfDenial.\nInformEmployeeOfDenial consumes Request.\nInformEmployeeOfDenial affects Employee.\nInformEmployeeOfDenial affects Email.\n\nITDepartment agent EditAndCompleteRequest.\nEditAndCompleteRequest affects Request.\nEditAndCompleteRequest changes Request from reworkrequired to approvedbyit.\n\nITDepartment agent RequestPrices.\nRequestPrices affects Request.\nRequestPrices affects Email.\nRequestPrices affects Supplier.\n\nSupplier agent ProvideOffer.\nProvideOffer consumes Email.\nProvideOffer yields Offer.\n\nITDepartment agent FillAndSendForm.\nFillAndSendForm consumes Offer.\nFillAndSendForm yields Form.\n\nManagement agent AnalyzeRequestByMgmt.\nAnalyzeRequestByMgmt consumes Form.\nAnalyzeRequestByMgmt affects Request.\nAnalyzeRequestByMgmt changes Request from approvedbyit to approvedbymgmt.\nAnalyzeRequestByMgmt changes Request from approvedbyit to deniedbymgmt.\nAnalyzeRequestByMgmt changes Request from approvedbyit to reworkrequired.\n\nFinancialDepartment agent FindResources.\nFindResources affects Request.\nFindResources changes Request from approvedbymgmt to resourcesfound.\n\nITDepartment agent PrepareAndSendOrder.\nPrepareAndSendOrder affects Request.\nPrepareAndSendOrder changes Request from approvedbymgmt to orderprepared.\n\nITDepartment agent ReceiveHardware.\nReceiveHardware consumes Request.\nReceiveHardware yields Hardware.\n\nFinancialDepartment agent HandleInvoice.\nHandleInvoice consumes Hardware.\nHandleInvoice affects Invoice.",
+   "opl": "Request is an object.\nEmployee is an object.\nEmail is an object.\nSupplier is an object.\nOffer is an object.\nForm is an object.\nManagement is an object.\nFinancialDepartment is an object.\nITDepartment is an object.\nHardware is an object.\nInvoice is an object.\n\nreceived is a state of Request.\napprovedbyit is a state of Request.\ndeniedbyit is a state of Request.\napprovedbymgmt is a state of Request.\ndeniedbymgmt is a state of Request.\nreworkrequired is a state of Request.\nresourcesfound is a state of Request.\norderprepared is a state of Request.\n\nReceiveRequest is a process.\nAnalyzeRequestByIT is a process.\nInformEmployeeOfDenial is a process.\nEditAndCompleteRequest is a process.\nRequestPrices is a process.\nProvideOffer is a process.\nFillAndSendForm is a process.\nAnalyzeRequestByMgmt is a process.\nFindResources is a process.\nPrepareAndSendOrder is a process.\nReceiveHardware is a process.\nHandleInvoice is a process.\n\nITDepartment agent ReceiveRequest.\nReceiveRequest affects Request.\nReceiveRequest changes Request to received.\n\nITDepartment agent AnalyzeRequestByIT.\nAnalyzeRequestByIT affects Request.\nAnalyzeRequestByIT changes Request from received to approvedbyit.\nAnalyzeRequestByIT changes Request from received to deniedbyit.\n\nITDepartment agent InformEmployeeOfDenial.\nInformEmployeeOfDenial consumes Request.\nInformEmployeeOfDenial affects Employee.\nInformEmployeeOfDenial affects Email.\n\nITDepartment agent EditAndCompleteRequest.\nEditAndCompleteRequest affects Request.\nEditAndCompleteRequest changes Request from reworkrequired to approvedbyit.\n\nITDepartment agent RequestPrices.\nRequestPrices affects Request.\nRequestPrices affects Email.\nRequestPrices affects Supplier.\n\nSupplier agent ProvideOffer.\nProvideOffer consumes Email.\nProvideOffer yields Offer.\n\nITDepartment agent FillAndSendForm.\nFillAndSendForm consumes Offer.\nFillAndSendForm yields Form.\n\nManagement agent AnalyzeRequestByMgmt.\nAnalyzeRequestByMgmt consumes Form.\nAnalyzeRequestByMgmt affects Request.\nAnalyzeRequestByMgmt changes Request from approvedbyit to approvedbymgmt.\nAnalyzeRequestByMgmt changes Request from approvedbyit to deniedbymgmt.\nAnalyzeRequestByMgmt changes Request from approvedbyit to reworkrequired.\n\nFinancialDepartment agent FindResources.\nFindResources affects Request.\nFindResources changes Request from approvedbymgmt to resourcesfound.\n\nITDepartment agent PrepareAndSendOrder.\nPrepareAndSendOrder affects Request.\nPrepareAndSendOrder changes Request from approvedbymgmt to orderprepared.\n\nITDepartment agent ReceiveHardware.\nReceiveHardware consumes Request.\nReceiveHardware yields Hardware.\n\nFinancialDepartment agent HandleInvoice.\nHandleInvoice consumes Hardware.\nHandleInvoice affects Invoice.",
+   "report": {
+    "sentences": 73,
+    "unreadable": 8,
+    "E": 26,
+    "W": 12,
+    "I": 9,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-9-036) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 21,
+      "sentence": "received is a state of Request",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"of Request\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 25,
+      "sentence": "approvedbyit is a state of Request",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"of Request\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 23,
+      "sentence": "deniedbyit is a state of Request",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"of Request\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 27,
+      "sentence": "approvedbymgmt is a state of Request",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"of Request\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 25,
+      "sentence": "deniedbymgmt is a state of Request",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"of Request\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 27,
+      "sentence": "reworkrequired is a state of Request",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"of Request\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 27,
+      "sentence": "resourcesfound is a state of Request",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"of Request\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 26,
+      "sentence": "orderprepared is a state of Request",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"of Request\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 22,
+      "column": 1,
+      "sentence": "ReceiveRequest is a process",
+      "message": "Process name \"ReceiveRequest\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 23,
+      "column": 1,
+      "sentence": "AnalyzeRequestByIT is a process",
+      "message": "Process name \"AnalyzeRequestByIT\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 24,
+      "column": 1,
+      "sentence": "InformEmployeeOfDenial is a process",
+      "message": "Process name \"InformEmployeeOfDenial\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 25,
+      "column": 1,
+      "sentence": "EditAndCompleteRequest is a process",
+      "message": "Process name \"EditAndCompleteRequest\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 26,
+      "column": 1,
+      "sentence": "RequestPrices is a process",
+      "message": "Process name \"RequestPrices\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 27,
+      "column": 1,
+      "sentence": "ProvideOffer is a process",
+      "message": "Process name \"ProvideOffer\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 28,
+      "column": 1,
+      "sentence": "FillAndSendForm is a process",
+      "message": "Process name \"FillAndSendForm\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 29,
+      "column": 1,
+      "sentence": "AnalyzeRequestByMgmt is a process",
+      "message": "Process name \"AnalyzeRequestByMgmt\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 30,
+      "column": 1,
+      "sentence": "FindResources is a process",
+      "message": "Process name \"FindResources\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 31,
+      "column": 1,
+      "sentence": "PrepareAndSendOrder is a process",
+      "message": "Process name \"PrepareAndSendOrder\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 32,
+      "column": 1,
+      "sentence": "ReceiveHardware is a process",
+      "message": "Process name \"ReceiveHardware\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 33,
+      "column": 1,
+      "sentence": "HandleInvoice is a process",
+      "message": "Process name \"HandleInvoice\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 35,
+      "column": 1,
+      "sentence": "ITDepartment agent ReceiveRequest",
+      "message": "Link not possible: \"ITDepartment agent ReceiveRequest\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 37,
+      "column": 1,
+      "sentence": "ReceiveRequest changes Request to received",
+      "message": "\"Request\" is linked to \"ReceiveRequest\" twice (effect in line 36, effect in line 37); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only affects it: \"ReceiveRequest affects Request.\" (with \"changes ... from ... to ...\" only between declared states of the object)."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 39,
+      "column": 1,
+      "sentence": "ITDepartment agent AnalyzeRequestByIT",
+      "message": "Link not possible: \"ITDepartment agent AnalyzeRequestByIT\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 41,
+      "column": 1,
+      "sentence": "AnalyzeRequestByIT changes Request from received to approvedbyit",
+      "message": "\"Request\" is linked to \"AnalyzeRequestByIT\" twice (effect in line 40, effect in line 41, effect in line 42); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only affects it: \"AnalyzeRequestByIT affects Request.\" (with \"changes ... from ... to ...\" only between declared states of the object)."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 42,
+      "column": 1,
+      "sentence": "AnalyzeRequestByIT changes Request from received to deniedbyit",
+      "message": "Links with AND semantics in separate sentences: \"AnalyzeRequestByIT changes Request from received to deniedbyit\" and the sentence on line 41 (\"AnalyzeRequestByIT changes Request from received to approvedbyit\") both give change (changes) links of \"AnalyzeRequestByIT\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"AnalyzeRequestByIT changes Request from received to approvedbyit and Request from received to deniedbyit.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 44,
+      "column": 1,
+      "sentence": "ITDepartment agent InformEmployeeOfDenial",
+      "message": "Link not possible: \"ITDepartment agent InformEmployeeOfDenial\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 47,
+      "column": 1,
+      "sentence": "InformEmployeeOfDenial affects Email",
+      "message": "Links with AND semantics in separate sentences: \"InformEmployeeOfDenial affects Email\" and the sentence on line 46 (\"InformEmployeeOfDenial affects Employee\") both give effect (affects) links of \"InformEmployeeOfDenial\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"InformEmployeeOfDenial affects Employee and Email.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 49,
+      "column": 1,
+      "sentence": "ITDepartment agent EditAndCompleteRequest",
+      "message": "Link not possible: \"ITDepartment agent EditAndCompleteRequest\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 51,
+      "column": 1,
+      "sentence": "EditAndCompleteRequest changes Request from reworkrequired to approvedbyit",
+      "message": "\"Request\" is linked to \"EditAndCompleteRequest\" twice (effect in line 50, effect in line 51); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only affects it: \"EditAndCompleteRequest affects Request.\" (with \"changes ... from ... to ...\" only between declared states of the object)."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 53,
+      "column": 1,
+      "sentence": "ITDepartment agent RequestPrices",
+      "message": "Link not possible: \"ITDepartment agent RequestPrices\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 55,
+      "column": 1,
+      "sentence": "RequestPrices affects Email",
+      "message": "Links with AND semantics in separate sentences: \"RequestPrices affects Email\" and the sentence on line 54 (\"RequestPrices affects Request\") both give effect (affects) links of \"RequestPrices\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"RequestPrices affects Request and Email.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 56,
+      "column": 1,
+      "sentence": "RequestPrices affects Supplier",
+      "message": "Links with AND semantics in separate sentences: \"RequestPrices affects Supplier\" and the sentence on line 54 (\"RequestPrices affects Request\") both give effect (affects) links of \"RequestPrices\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"RequestPrices affects Request and Supplier.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 58,
+      "column": 1,
+      "sentence": "Supplier agent ProvideOffer",
+      "message": "Link not possible: \"Supplier agent ProvideOffer\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 62,
+      "column": 1,
+      "sentence": "ITDepartment agent FillAndSendForm",
+      "message": "Link not possible: \"ITDepartment agent FillAndSendForm\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 66,
+      "column": 1,
+      "sentence": "Management agent AnalyzeRequestByMgmt",
+      "message": "Link not possible: \"Management agent AnalyzeRequestByMgmt\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 69,
+      "column": 1,
+      "sentence": "AnalyzeRequestByMgmt changes Request from approvedbyit to approvedbymgmt",
+      "message": "\"Request\" is linked to \"AnalyzeRequestByMgmt\" twice (effect in line 68, effect in line 69, effect in line 70, effect in line 71); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only affects it: \"AnalyzeRequestByMgmt affects Request.\" (with \"changes ... from ... to ...\" only between declared states of the object)."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 70,
+      "column": 1,
+      "sentence": "AnalyzeRequestByMgmt changes Request from approvedbyit to deniedbymgmt",
+      "message": "Links with AND semantics in separate sentences: \"AnalyzeRequestByMgmt changes Request from approvedbyit to deniedbymgmt\" and the sentence on line 69 (\"AnalyzeRequestByMgmt changes Request from approvedbyit to approvedbymgmt\") both give change (changes) links of \"AnalyzeRequestByMgmt\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"AnalyzeRequestByMgmt changes Request from approvedbyit to approvedbymgmt and Request from approvedbyit to deniedbymgmt.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 71,
+      "column": 1,
+      "sentence": "AnalyzeRequestByMgmt changes Request from approvedbyit to reworkrequired",
+      "message": "Links with AND semantics in separate sentences: \"AnalyzeRequestByMgmt changes Request from approvedbyit to reworkrequired\" and the sentence on line 69 (\"AnalyzeRequestByMgmt changes Request from approvedbyit to approvedbymgmt\") both give change (changes) links of \"AnalyzeRequestByMgmt\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"AnalyzeRequestByMgmt changes Request from approvedbyit to approvedbymgmt and Request from approvedbyit to reworkrequired.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 73,
+      "column": 1,
+      "sentence": "FinancialDepartment agent FindResources",
+      "message": "Link not possible: \"FinancialDepartment agent FindResources\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 75,
+      "column": 1,
+      "sentence": "FindResources changes Request from approvedbymgmt to resourcesfound",
+      "message": "\"Request\" is linked to \"FindResources\" twice (effect in line 74, effect in line 75); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only affects it: \"FindResources affects Request.\" (with \"changes ... from ... to ...\" only between declared states of the object)."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 77,
+      "column": 1,
+      "sentence": "ITDepartment agent PrepareAndSendOrder",
+      "message": "Link not possible: \"ITDepartment agent PrepareAndSendOrder\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 79,
+      "column": 1,
+      "sentence": "PrepareAndSendOrder changes Request from approvedbymgmt to orderprepared",
+      "message": "\"Request\" is linked to \"PrepareAndSendOrder\" twice (effect in line 78, effect in line 79); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only affects it: \"PrepareAndSendOrder affects Request.\" (with \"changes ... from ... to ...\" only between declared states of the object)."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 81,
+      "column": 1,
+      "sentence": "ITDepartment agent ReceiveHardware",
+      "message": "Link not possible: \"ITDepartment agent ReceiveHardware\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     },
+     {
+      "code": "OPM-10-001",
+      "severity": "E",
+      "line": 85,
+      "column": 1,
+      "sentence": "FinancialDepartment agent HandleInvoice",
+      "message": "Link not possible: \"FinancialDepartment agent HandleInvoice\" connects an object with a process; only exhibition (\"exhibits\") may do that.",
+      "iso": "10.1",
+      "hint": "Make one thing a feature of the other (\"<Object> exhibits <Process>.\"), or connect them with a procedural link."
+     }
+    ]
+   }
+  }
+ ],
+ "model_file": {
+  "publisher": "unsloth",
+  "key": "gemma-4-31b-it",
+  "format": "gguf",
+  "quantization": "Q4_K_M",
+  "size_bytes": 18323733440
+ },
+ "finished": "2026-12-13T20:08:21",
+ "calls_to_pass": null
+}

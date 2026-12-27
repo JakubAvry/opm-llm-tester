@@ -1,0 +1,1906 @@
+{
+ "model": "qwen35-0.8b",
+ "model_id": "qwen3.5-0.8b",
+ "provider": "local",
+ "settings": {},
+ "quant": "Q4_K_M",
+ "load": {
+  "context_length": 32768,
+  "gpu": "auto",
+  "parallel": 1
+ },
+ "style": "graph_rag",
+ "document": "case16",
+ "repetition": 1,
+ "prompt_sha256": "09a0adf12758fc42",
+ "validator": "2.0",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "pc1",
+ "started": "2026-12-09T05:15:22",
+ "status": "failed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 6.8,
+   "usage": {
+    "input": 5368,
+    "output": 333,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "SD\nACME Financial Accounting is a physical and environmental object.\nSecretariat is a physical and systemic object.\nAccounting Employee is a physical and systemic object.\nInvoice Record is an informatical and systemic object.\nDocket is an informatical and systemic object.\nCopy of Invoice is an informatical and systemic object.\nCommercial Manager is a physical and systemic object.\nBoard is a physical and environmental object.\nCost Center Manager is a physical and systemic object.\nVendor is a physical and systemic object.\nACME Financial Accounting is an informatical and systemic process.\nSecretariat handles ACME Financial Accounting.\nAccounting Employee handles ACME Financial Accounting.\nInvoice Record requires Secretariat.\nDocket requires Invoice Record.\nCopy of Invoice requires Docket.\nCommercial Manager requires Copy of Invoice.\nBoard requires Commercial Manager.\nCost Center Manager requires Commercial Manager.\nVendor requires Cost Center Manager.\nACME Financial Accounting changes Invoice Record from approved to paid, otherwise ACME Financial Accounting is skipped.\nACME Financial Accounting yields Invoice Record and Copy of Invoice.\nSecretariat handles ACME Financial Accounting.\nAccounting Employee handles ACME Financial Accounting.\nInvoice Record can be approved or paid.\nDocket can be accurate position - AP or inaccurate position - AP.\nCopy of Invoice can be sent to the first cost center manager, based on the docket, or if all items are marked correct, sent back to accounting.\nCommercial Manager requires Copy of Invoice and Docket.\nBoard requires Commercial Manager.\nCost Center Manager requires Commercial Manager.\nVendor requires Cost Center Manager.",
+   "opl": "SD\nACME Financial Accounting is a physical and environmental object.\nSecretariat is a physical and systemic object.\nAccounting Employee is a physical and systemic object.\nInvoice Record is an informatical and systemic object.\nDocket is an informatical and systemic object.\nCopy of Invoice is an informatical and systemic object.\nCommercial Manager is a physical and systemic object.\nBoard is a physical and environmental object.\nCost Center Manager is a physical and systemic object.\nVendor is a physical and systemic object.\nACME Financial Accounting is an informatical and systemic process.\nSecretariat handles ACME Financial Accounting.\nAccounting Employee handles ACME Financial Accounting.\nInvoice Record requires Secretariat.\nDocket requires Invoice Record.\nCopy of Invoice requires Docket.\nCommercial Manager requires Copy of Invoice.\nBoard requires Commercial Manager.\nCost Center Manager requires Commercial Manager.\nVendor requires Cost Center Manager.\nACME Financial Accounting changes Invoice Record from approved to paid, otherwise ACME Financial Accounting is skipped.\nACME Financial Accounting yields Invoice Record and Copy of Invoice.\nSecretariat handles ACME Financial Accounting.\nAccounting Employee handles ACME Financial Accounting.\nInvoice Record can be approved or paid.\nDocket can be accurate position - AP or inaccurate position - AP.\nCopy of Invoice can be sent to the first cost center manager, based on the docket, or if all items are marked correct, sent back to accounting.\nCommercial Manager requires Copy of Invoice and Docket.\nBoard requires Commercial Manager.\nCost Center Manager requires Commercial Manager.\nVendor requires Cost Center Manager.",
+   "report": {
+    "sentences": 31,
+    "unreadable": 3,
+    "E": 11,
+    "W": 18,
+    "I": 6,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-10-050) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-14-068",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "SD contains 2 systemic processes (ACME Financial Accounting, Vendor); it must contain exactly one, the system function.",
+      "iso": "14.2.2.6.1.3",
+      "hint": "Keep the main function in SD and move the others into its refinement, or declare them environmental (\"<Process> is environmental.\")."
+     },
+     {
+      "code": "OPM-14-078",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "The OPL specification has no title (\"OPL specification of <System>\").",
+      "iso": "14.2.2.6.2",
+      "hint": "Start with \"OPL specification of <System>\" and end with \"End of OPL specification of <System>\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "ACME Financial Accounting is a physical and environmental object",
+      "message": "\"ACME Financial Accounting is a physical and environmental object\" states the default affiliation of \"ACME Financial Accounting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "ACME Financial Accounting is a physical and environmental object",
+      "message": "\"ACME Financial Accounting is a physical and environmental object\" states the default essence of \"ACME Financial Accounting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Secretariat is a physical and systemic object",
+      "message": "\"Secretariat is a physical and systemic object\" states the default affiliation of \"Secretariat\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Secretariat is a physical and systemic object",
+      "message": "\"Secretariat is a physical and systemic object\" states the default essence of \"Secretariat\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Accounting Employee is a physical and systemic object",
+      "message": "\"Accounting Employee is a physical and systemic object\" states the default affiliation of \"Accounting Employee\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Accounting Employee is a physical and systemic object",
+      "message": "\"Accounting Employee is a physical and systemic object\" states the default essence of \"Accounting Employee\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 5,
+      "column": 1,
+      "sentence": "Invoice Record is an informatical and systemic object",
+      "message": "\"Invoice Record is an informatical and systemic object\" states the default affiliation of \"Invoice Record\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Docket is an informatical and systemic object",
+      "message": "\"Docket is an informatical and systemic object\" states the default affiliation of \"Docket\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Commercial Manager is a physical and systemic object",
+      "message": "\"Commercial Manager is a physical and systemic object\" states the default affiliation of \"Commercial Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Commercial Manager is a physical and systemic object",
+      "message": "\"Commercial Manager is a physical and systemic object\" states the default essence of \"Commercial Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Board is a physical and environmental object",
+      "message": "\"Board is a physical and environmental object\" states the default essence of \"Board\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Cost Center Manager is a physical and systemic object",
+      "message": "\"Cost Center Manager is a physical and systemic object\" states the default affiliation of \"Cost Center Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Cost Center Manager is a physical and systemic object",
+      "message": "\"Cost Center Manager is a physical and systemic object\" states the default essence of \"Cost Center Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Vendor is a physical and systemic object",
+      "message": "\"Vendor is a physical and systemic object\" states the default affiliation of \"Vendor\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Vendor is a physical and systemic object",
+      "message": "\"Vendor is a physical and systemic object\" states the default essence of \"Vendor\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 14,
+      "column": 1,
+      "sentence": "Accounting Employee handles ACME Financial Accounting",
+      "message": "Links with AND semantics in separate sentences: \"Accounting Employee handles ACME Financial Accounting\" and the sentence on line 13 (\"Secretariat handles ACME Financial Accounting\") both give agent (handles) links of \"ACME Financial Accounting\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Secretariat and Accounting Employee handle ACME Financial Accounting.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 16,
+      "column": 1,
+      "sentence": "Docket requires Invoice Record",
+      "message": "\"Invoice Record\" is used as an object in \"Docket requires Invoice Record\" (line 16) and as a process in \"Invoice Record requires Secretariat\" (line 15); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 17,
+      "column": 1,
+      "sentence": "Copy of Invoice requires Docket",
+      "message": "\"Copy of Invoice\" is used as an object in \"Copy of Invoice is an informatical and systemic object\" (line 7) and as a process in \"Copy of Invoice requires Docket\" (line 17); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 17,
+      "column": 1,
+      "sentence": "Copy of Invoice requires Docket",
+      "message": "\"Docket\" is used as an object in \"Copy of Invoice requires Docket\" (line 17) and as a process in \"Docket requires Invoice Record\" (line 16); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 19,
+      "column": 1,
+      "sentence": "Board requires Commercial Manager",
+      "message": "\"Commercial Manager\" is used as an object in \"Board requires Commercial Manager\" (line 19) and as a process in \"Commercial Manager requires Copy of Invoice\" (line 18); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 19,
+      "column": 1,
+      "sentence": "Board requires Commercial Manager",
+      "message": "\"Board\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Board\" creates, uses up or changes, e.g. \"Board yields <Object>.\""
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 19,
+      "column": 1,
+      "sentence": "Board requires Commercial Manager",
+      "message": "Process name \"Board\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 21,
+      "column": 1,
+      "sentence": "Vendor requires Cost Center Manager",
+      "message": "\"Cost Center Manager\" is used as an object in \"Vendor requires Cost Center Manager\" (line 21) and as a process in \"Cost Center Manager requires Commercial Manager\" (line 20); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 21,
+      "column": 1,
+      "sentence": "Vendor requires Cost Center Manager",
+      "message": "\"Vendor\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Vendor\" creates, uses up or changes, e.g. \"Vendor yields <Object>.\""
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 21,
+      "column": 1,
+      "sentence": "Vendor requires Cost Center Manager",
+      "message": "Process name \"Vendor\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 22,
+      "column": 83,
+      "sentence": "ACME Financial Accounting changes Invoice Record from approved to paid, otherwise ACME Financial Accounting is skipped",
+      "message": "Not a valid change sentence: \"ACME Financial Accounting changes Invoice Record from approved to paid, otherwise ACME Financial Accounting is skipped\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 83, near \"ACME Financial Accounting\"; expected ,, or).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 24,
+      "column": 1,
+      "sentence": "Secretariat handles ACME Financial Accounting",
+      "message": "Links with AND semantics in separate sentences: \"Secretariat handles ACME Financial Accounting\" and the sentence on line 14 (\"Accounting Employee handles ACME Financial Accounting\") both give agent (handles) links of \"ACME Financial Accounting\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Accounting Employee and Secretariat handle ACME Financial Accounting.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 25,
+      "column": 1,
+      "sentence": "Accounting Employee handles ACME Financial Accounting",
+      "message": "Links with AND semantics in separate sentences: \"Accounting Employee handles ACME Financial Accounting\" and the sentence on line 24 (\"Secretariat handles ACME Financial Accounting\") both give agent (handles) links of \"ACME Financial Accounting\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Secretariat and Accounting Employee handle ACME Financial Accounting.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 33,
+      "sentence": "Docket can be accurate position - AP or inaccurate position - AP",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, near \"- AP or inaccurate positi\"; expected ,, <Name>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 118,
+      "sentence": "Copy of Invoice can be sent to the first cost center manager, based on the docket, or if all items are marked correct, sent back to accounting",
+      "message": "Not a valid OPL sentence: reading stopped at column 118, near \", sent back to accounting\"; expected .",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 29,
+      "column": 1,
+      "sentence": "Commercial Manager requires Copy of Invoice and Docket",
+      "message": "Links with AND semantics in separate sentences: \"Commercial Manager requires Copy of Invoice and Docket\" and the sentence on line 18 (\"Commercial Manager requires Copy of Invoice\") both give instrument (requires) links of \"Commercial Manager\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Commercial Manager requires Copy of Invoice and Docket.\" (more things: \"A, B, and C\")."
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 5.4,
+   "usage": {
+    "input": 6865,
+    "output": 333,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "SD\nACME Financial Accounting is a physical and environmental object.\nSecretariat is a physical and systemic object.\nAccounting Employee is a physical and systemic object.\nInvoice Record is an informatical and systemic object.\nDocket is an informatical and systemic object.\nCopy of Invoice is an informatical and systemic object.\nCommercial Manager is a physical and systemic object.\nBoard is a physical and environmental object.\nCost Center Manager is a physical and systemic object.\nVendor is a physical and systemic object.\nACME Financial Accounting is an informatical and systemic process.\nSecretariat handles ACME Financial Accounting.\nAccounting Employee handles ACME Financial Accounting.\nInvoice Record requires Secretariat.\nDocket requires Invoice Record.\nCopy of Invoice requires Docket.\nCommercial Manager requires Copy of Invoice.\nBoard requires Commercial Manager.\nCost Center Manager requires Commercial Manager.\nVendor requires Cost Center Manager.\nACME Financial Accounting changes Invoice Record from approved to paid, otherwise ACME Financial Accounting is skipped.\nACME Financial Accounting yields Invoice Record and Copy of Invoice.\nSecretariat handles ACME Financial Accounting.\nAccounting Employee handles ACME Financial Accounting.\nInvoice Record can be approved or paid.\nDocket can be accurate position - AP or inaccurate position - AP.\nCopy of Invoice can be sent to the first cost center manager, based on the docket, or if all items are marked correct, sent back to accounting.\nCommercial Manager requires Copy of Invoice and Docket.\nBoard requires Commercial Manager.\nCost Center Manager requires Commercial Manager.\nVendor requires Cost Center Manager.",
+   "opl": "SD\nACME Financial Accounting is a physical and environmental object.\nSecretariat is a physical and systemic object.\nAccounting Employee is a physical and systemic object.\nInvoice Record is an informatical and systemic object.\nDocket is an informatical and systemic object.\nCopy of Invoice is an informatical and systemic object.\nCommercial Manager is a physical and systemic object.\nBoard is a physical and environmental object.\nCost Center Manager is a physical and systemic object.\nVendor is a physical and systemic object.\nACME Financial Accounting is an informatical and systemic process.\nSecretariat handles ACME Financial Accounting.\nAccounting Employee handles ACME Financial Accounting.\nInvoice Record requires Secretariat.\nDocket requires Invoice Record.\nCopy of Invoice requires Docket.\nCommercial Manager requires Copy of Invoice.\nBoard requires Commercial Manager.\nCost Center Manager requires Commercial Manager.\nVendor requires Cost Center Manager.\nACME Financial Accounting changes Invoice Record from approved to paid, otherwise ACME Financial Accounting is skipped.\nACME Financial Accounting yields Invoice Record and Copy of Invoice.\nSecretariat handles ACME Financial Accounting.\nAccounting Employee handles ACME Financial Accounting.\nInvoice Record can be approved or paid.\nDocket can be accurate position - AP or inaccurate position - AP.\nCopy of Invoice can be sent to the first cost center manager, based on the docket, or if all items are marked correct, sent back to accounting.\nCommercial Manager requires Copy of Invoice and Docket.\nBoard requires Commercial Manager.\nCost Center Manager requires Commercial Manager.\nVendor requires Cost Center Manager.",
+   "report": {
+    "sentences": 31,
+    "unreadable": 3,
+    "E": 11,
+    "W": 18,
+    "I": 6,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-10-050) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-14-068",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "SD contains 2 systemic processes (ACME Financial Accounting, Vendor); it must contain exactly one, the system function.",
+      "iso": "14.2.2.6.1.3",
+      "hint": "Keep the main function in SD and move the others into its refinement, or declare them environmental (\"<Process> is environmental.\")."
+     },
+     {
+      "code": "OPM-14-078",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "The OPL specification has no title (\"OPL specification of <System>\").",
+      "iso": "14.2.2.6.2",
+      "hint": "Start with \"OPL specification of <System>\" and end with \"End of OPL specification of <System>\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "ACME Financial Accounting is a physical and environmental object",
+      "message": "\"ACME Financial Accounting is a physical and environmental object\" states the default affiliation of \"ACME Financial Accounting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "ACME Financial Accounting is a physical and environmental object",
+      "message": "\"ACME Financial Accounting is a physical and environmental object\" states the default essence of \"ACME Financial Accounting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Secretariat is a physical and systemic object",
+      "message": "\"Secretariat is a physical and systemic object\" states the default affiliation of \"Secretariat\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Secretariat is a physical and systemic object",
+      "message": "\"Secretariat is a physical and systemic object\" states the default essence of \"Secretariat\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Accounting Employee is a physical and systemic object",
+      "message": "\"Accounting Employee is a physical and systemic object\" states the default affiliation of \"Accounting Employee\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Accounting Employee is a physical and systemic object",
+      "message": "\"Accounting Employee is a physical and systemic object\" states the default essence of \"Accounting Employee\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 5,
+      "column": 1,
+      "sentence": "Invoice Record is an informatical and systemic object",
+      "message": "\"Invoice Record is an informatical and systemic object\" states the default affiliation of \"Invoice Record\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Docket is an informatical and systemic object",
+      "message": "\"Docket is an informatical and systemic object\" states the default affiliation of \"Docket\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Commercial Manager is a physical and systemic object",
+      "message": "\"Commercial Manager is a physical and systemic object\" states the default affiliation of \"Commercial Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Commercial Manager is a physical and systemic object",
+      "message": "\"Commercial Manager is a physical and systemic object\" states the default essence of \"Commercial Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Board is a physical and environmental object",
+      "message": "\"Board is a physical and environmental object\" states the default essence of \"Board\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Cost Center Manager is a physical and systemic object",
+      "message": "\"Cost Center Manager is a physical and systemic object\" states the default affiliation of \"Cost Center Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Cost Center Manager is a physical and systemic object",
+      "message": "\"Cost Center Manager is a physical and systemic object\" states the default essence of \"Cost Center Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Vendor is a physical and systemic object",
+      "message": "\"Vendor is a physical and systemic object\" states the default affiliation of \"Vendor\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Vendor is a physical and systemic object",
+      "message": "\"Vendor is a physical and systemic object\" states the default essence of \"Vendor\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 14,
+      "column": 1,
+      "sentence": "Accounting Employee handles ACME Financial Accounting",
+      "message": "Links with AND semantics in separate sentences: \"Accounting Employee handles ACME Financial Accounting\" and the sentence on line 13 (\"Secretariat handles ACME Financial Accounting\") both give agent (handles) links of \"ACME Financial Accounting\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Secretariat and Accounting Employee handle ACME Financial Accounting.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 16,
+      "column": 1,
+      "sentence": "Docket requires Invoice Record",
+      "message": "\"Invoice Record\" is used as an object in \"Docket requires Invoice Record\" (line 16) and as a process in \"Invoice Record requires Secretariat\" (line 15); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 17,
+      "column": 1,
+      "sentence": "Copy of Invoice requires Docket",
+      "message": "\"Copy of Invoice\" is used as an object in \"Copy of Invoice is an informatical and systemic object\" (line 7) and as a process in \"Copy of Invoice requires Docket\" (line 17); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 17,
+      "column": 1,
+      "sentence": "Copy of Invoice requires Docket",
+      "message": "\"Docket\" is used as an object in \"Copy of Invoice requires Docket\" (line 17) and as a process in \"Docket requires Invoice Record\" (line 16); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 19,
+      "column": 1,
+      "sentence": "Board requires Commercial Manager",
+      "message": "\"Commercial Manager\" is used as an object in \"Board requires Commercial Manager\" (line 19) and as a process in \"Commercial Manager requires Copy of Invoice\" (line 18); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 19,
+      "column": 1,
+      "sentence": "Board requires Commercial Manager",
+      "message": "\"Board\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Board\" creates, uses up or changes, e.g. \"Board yields <Object>.\""
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 19,
+      "column": 1,
+      "sentence": "Board requires Commercial Manager",
+      "message": "Process name \"Board\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 21,
+      "column": 1,
+      "sentence": "Vendor requires Cost Center Manager",
+      "message": "\"Cost Center Manager\" is used as an object in \"Vendor requires Cost Center Manager\" (line 21) and as a process in \"Cost Center Manager requires Commercial Manager\" (line 20); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 21,
+      "column": 1,
+      "sentence": "Vendor requires Cost Center Manager",
+      "message": "\"Vendor\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Vendor\" creates, uses up or changes, e.g. \"Vendor yields <Object>.\""
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 21,
+      "column": 1,
+      "sentence": "Vendor requires Cost Center Manager",
+      "message": "Process name \"Vendor\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 22,
+      "column": 83,
+      "sentence": "ACME Financial Accounting changes Invoice Record from approved to paid, otherwise ACME Financial Accounting is skipped",
+      "message": "Not a valid change sentence: \"ACME Financial Accounting changes Invoice Record from approved to paid, otherwise ACME Financial Accounting is skipped\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 83, near \"ACME Financial Accounting\"; expected ,, or).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 24,
+      "column": 1,
+      "sentence": "Secretariat handles ACME Financial Accounting",
+      "message": "Links with AND semantics in separate sentences: \"Secretariat handles ACME Financial Accounting\" and the sentence on line 14 (\"Accounting Employee handles ACME Financial Accounting\") both give agent (handles) links of \"ACME Financial Accounting\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Accounting Employee and Secretariat handle ACME Financial Accounting.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 25,
+      "column": 1,
+      "sentence": "Accounting Employee handles ACME Financial Accounting",
+      "message": "Links with AND semantics in separate sentences: \"Accounting Employee handles ACME Financial Accounting\" and the sentence on line 24 (\"Secretariat handles ACME Financial Accounting\") both give agent (handles) links of \"ACME Financial Accounting\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Secretariat and Accounting Employee handle ACME Financial Accounting.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 33,
+      "sentence": "Docket can be accurate position - AP or inaccurate position - AP",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, near \"- AP or inaccurate positi\"; expected ,, <Name>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 118,
+      "sentence": "Copy of Invoice can be sent to the first cost center manager, based on the docket, or if all items are marked correct, sent back to accounting",
+      "message": "Not a valid OPL sentence: reading stopped at column 118, near \", sent back to accounting\"; expected .",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 29,
+      "column": 1,
+      "sentence": "Commercial Manager requires Copy of Invoice and Docket",
+      "message": "Links with AND semantics in separate sentences: \"Commercial Manager requires Copy of Invoice and Docket\" and the sentence on line 18 (\"Commercial Manager requires Copy of Invoice\") both give instrument (requires) links of \"Commercial Manager\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Commercial Manager requires Copy of Invoice and Docket.\" (more things: \"A, B, and C\")."
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "kind": "repair",
+   "seconds": 1.7,
+   "usage": {
+    "input": 6865,
+    "output": 333,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "SD\nACME Financial Accounting is a physical and environmental object.\nSecretariat is a physical and systemic object.\nAccounting Employee is a physical and systemic object.\nInvoice Record is an informatical and systemic object.\nDocket is an informatical and systemic object.\nCopy of Invoice is an informatical and systemic object.\nCommercial Manager is a physical and systemic object.\nBoard is a physical and environmental object.\nCost Center Manager is a physical and systemic object.\nVendor is a physical and systemic object.\nACME Financial Accounting is an informatical and systemic process.\nSecretariat handles ACME Financial Accounting.\nAccounting Employee handles ACME Financial Accounting.\nInvoice Record requires Secretariat.\nDocket requires Invoice Record.\nCopy of Invoice requires Docket.\nCommercial Manager requires Copy of Invoice.\nBoard requires Commercial Manager.\nCost Center Manager requires Commercial Manager.\nVendor requires Cost Center Manager.\nACME Financial Accounting changes Invoice Record from approved to paid, otherwise ACME Financial Accounting is skipped.\nACME Financial Accounting yields Invoice Record and Copy of Invoice.\nSecretariat handles ACME Financial Accounting.\nAccounting Employee handles ACME Financial Accounting.\nInvoice Record can be approved or paid.\nDocket can be accurate position - AP or inaccurate position - AP.\nCopy of Invoice can be sent to the first cost center manager, based on the docket, or if all items are marked correct, sent back to accounting.\nCommercial Manager requires Copy of Invoice and Docket.\nBoard requires Commercial Manager.\nCost Center Manager requires Commercial Manager.\nVendor requires Cost Center Manager.",
+   "opl": "SD\nACME Financial Accounting is a physical and environmental object.\nSecretariat is a physical and systemic object.\nAccounting Employee is a physical and systemic object.\nInvoice Record is an informatical and systemic object.\nDocket is an informatical and systemic object.\nCopy of Invoice is an informatical and systemic object.\nCommercial Manager is a physical and systemic object.\nBoard is a physical and environmental object.\nCost Center Manager is a physical and systemic object.\nVendor is a physical and systemic object.\nACME Financial Accounting is an informatical and systemic process.\nSecretariat handles ACME Financial Accounting.\nAccounting Employee handles ACME Financial Accounting.\nInvoice Record requires Secretariat.\nDocket requires Invoice Record.\nCopy of Invoice requires Docket.\nCommercial Manager requires Copy of Invoice.\nBoard requires Commercial Manager.\nCost Center Manager requires Commercial Manager.\nVendor requires Cost Center Manager.\nACME Financial Accounting changes Invoice Record from approved to paid, otherwise ACME Financial Accounting is skipped.\nACME Financial Accounting yields Invoice Record and Copy of Invoice.\nSecretariat handles ACME Financial Accounting.\nAccounting Employee handles ACME Financial Accounting.\nInvoice Record can be approved or paid.\nDocket can be accurate position - AP or inaccurate position - AP.\nCopy of Invoice can be sent to the first cost center manager, based on the docket, or if all items are marked correct, sent back to accounting.\nCommercial Manager requires Copy of Invoice and Docket.\nBoard requires Commercial Manager.\nCost Center Manager requires Commercial Manager.\nVendor requires Cost Center Manager.",
+   "report": {
+    "sentences": 31,
+    "unreadable": 3,
+    "E": 11,
+    "W": 18,
+    "I": 6,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-10-050) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-14-068",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "SD contains 2 systemic processes (ACME Financial Accounting, Vendor); it must contain exactly one, the system function.",
+      "iso": "14.2.2.6.1.3",
+      "hint": "Keep the main function in SD and move the others into its refinement, or declare them environmental (\"<Process> is environmental.\")."
+     },
+     {
+      "code": "OPM-14-078",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "The OPL specification has no title (\"OPL specification of <System>\").",
+      "iso": "14.2.2.6.2",
+      "hint": "Start with \"OPL specification of <System>\" and end with \"End of OPL specification of <System>\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "ACME Financial Accounting is a physical and environmental object",
+      "message": "\"ACME Financial Accounting is a physical and environmental object\" states the default affiliation of \"ACME Financial Accounting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "ACME Financial Accounting is a physical and environmental object",
+      "message": "\"ACME Financial Accounting is a physical and environmental object\" states the default essence of \"ACME Financial Accounting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Secretariat is a physical and systemic object",
+      "message": "\"Secretariat is a physical and systemic object\" states the default affiliation of \"Secretariat\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Secretariat is a physical and systemic object",
+      "message": "\"Secretariat is a physical and systemic object\" states the default essence of \"Secretariat\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Accounting Employee is a physical and systemic object",
+      "message": "\"Accounting Employee is a physical and systemic object\" states the default affiliation of \"Accounting Employee\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Accounting Employee is a physical and systemic object",
+      "message": "\"Accounting Employee is a physical and systemic object\" states the default essence of \"Accounting Employee\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 5,
+      "column": 1,
+      "sentence": "Invoice Record is an informatical and systemic object",
+      "message": "\"Invoice Record is an informatical and systemic object\" states the default affiliation of \"Invoice Record\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Docket is an informatical and systemic object",
+      "message": "\"Docket is an informatical and systemic object\" states the default affiliation of \"Docket\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Commercial Manager is a physical and systemic object",
+      "message": "\"Commercial Manager is a physical and systemic object\" states the default affiliation of \"Commercial Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Commercial Manager is a physical and systemic object",
+      "message": "\"Commercial Manager is a physical and systemic object\" states the default essence of \"Commercial Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Board is a physical and environmental object",
+      "message": "\"Board is a physical and environmental object\" states the default essence of \"Board\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Cost Center Manager is a physical and systemic object",
+      "message": "\"Cost Center Manager is a physical and systemic object\" states the default affiliation of \"Cost Center Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Cost Center Manager is a physical and systemic object",
+      "message": "\"Cost Center Manager is a physical and systemic object\" states the default essence of \"Cost Center Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Vendor is a physical and systemic object",
+      "message": "\"Vendor is a physical and systemic object\" states the default affiliation of \"Vendor\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Vendor is a physical and systemic object",
+      "message": "\"Vendor is a physical and systemic object\" states the default essence of \"Vendor\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 14,
+      "column": 1,
+      "sentence": "Accounting Employee handles ACME Financial Accounting",
+      "message": "Links with AND semantics in separate sentences: \"Accounting Employee handles ACME Financial Accounting\" and the sentence on line 13 (\"Secretariat handles ACME Financial Accounting\") both give agent (handles) links of \"ACME Financial Accounting\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Secretariat and Accounting Employee handle ACME Financial Accounting.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 16,
+      "column": 1,
+      "sentence": "Docket requires Invoice Record",
+      "message": "\"Invoice Record\" is used as an object in \"Docket requires Invoice Record\" (line 16) and as a process in \"Invoice Record requires Secretariat\" (line 15); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 17,
+      "column": 1,
+      "sentence": "Copy of Invoice requires Docket",
+      "message": "\"Copy of Invoice\" is used as an object in \"Copy of Invoice is an informatical and systemic object\" (line 7) and as a process in \"Copy of Invoice requires Docket\" (line 17); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 17,
+      "column": 1,
+      "sentence": "Copy of Invoice requires Docket",
+      "message": "\"Docket\" is used as an object in \"Copy of Invoice requires Docket\" (line 17) and as a process in \"Docket requires Invoice Record\" (line 16); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 19,
+      "column": 1,
+      "sentence": "Board requires Commercial Manager",
+      "message": "\"Commercial Manager\" is used as an object in \"Board requires Commercial Manager\" (line 19) and as a process in \"Commercial Manager requires Copy of Invoice\" (line 18); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 19,
+      "column": 1,
+      "sentence": "Board requires Commercial Manager",
+      "message": "\"Board\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Board\" creates, uses up or changes, e.g. \"Board yields <Object>.\""
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 19,
+      "column": 1,
+      "sentence": "Board requires Commercial Manager",
+      "message": "Process name \"Board\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 21,
+      "column": 1,
+      "sentence": "Vendor requires Cost Center Manager",
+      "message": "\"Cost Center Manager\" is used as an object in \"Vendor requires Cost Center Manager\" (line 21) and as a process in \"Cost Center Manager requires Commercial Manager\" (line 20); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 21,
+      "column": 1,
+      "sentence": "Vendor requires Cost Center Manager",
+      "message": "\"Vendor\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Vendor\" creates, uses up or changes, e.g. \"Vendor yields <Object>.\""
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 21,
+      "column": 1,
+      "sentence": "Vendor requires Cost Center Manager",
+      "message": "Process name \"Vendor\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 22,
+      "column": 83,
+      "sentence": "ACME Financial Accounting changes Invoice Record from approved to paid, otherwise ACME Financial Accounting is skipped",
+      "message": "Not a valid change sentence: \"ACME Financial Accounting changes Invoice Record from approved to paid, otherwise ACME Financial Accounting is skipped\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 83, near \"ACME Financial Accounting\"; expected ,, or).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 24,
+      "column": 1,
+      "sentence": "Secretariat handles ACME Financial Accounting",
+      "message": "Links with AND semantics in separate sentences: \"Secretariat handles ACME Financial Accounting\" and the sentence on line 14 (\"Accounting Employee handles ACME Financial Accounting\") both give agent (handles) links of \"ACME Financial Accounting\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Accounting Employee and Secretariat handle ACME Financial Accounting.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 25,
+      "column": 1,
+      "sentence": "Accounting Employee handles ACME Financial Accounting",
+      "message": "Links with AND semantics in separate sentences: \"Accounting Employee handles ACME Financial Accounting\" and the sentence on line 24 (\"Secretariat handles ACME Financial Accounting\") both give agent (handles) links of \"ACME Financial Accounting\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Secretariat and Accounting Employee handle ACME Financial Accounting.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 33,
+      "sentence": "Docket can be accurate position - AP or inaccurate position - AP",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, near \"- AP or inaccurate positi\"; expected ,, <Name>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 118,
+      "sentence": "Copy of Invoice can be sent to the first cost center manager, based on the docket, or if all items are marked correct, sent back to accounting",
+      "message": "Not a valid OPL sentence: reading stopped at column 118, near \", sent back to accounting\"; expected .",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 29,
+      "column": 1,
+      "sentence": "Commercial Manager requires Copy of Invoice and Docket",
+      "message": "Links with AND semantics in separate sentences: \"Commercial Manager requires Copy of Invoice and Docket\" and the sentence on line 18 (\"Commercial Manager requires Copy of Invoice\") both give instrument (requires) links of \"Commercial Manager\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Commercial Manager requires Copy of Invoice and Docket.\" (more things: \"A, B, and C\")."
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "kind": "repair",
+   "seconds": 1.7,
+   "usage": {
+    "input": 6865,
+    "output": 333,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "SD\nACME Financial Accounting is a physical and environmental object.\nSecretariat is a physical and systemic object.\nAccounting Employee is a physical and systemic object.\nInvoice Record is an informatical and systemic object.\nDocket is an informatical and systemic object.\nCopy of Invoice is an informatical and systemic object.\nCommercial Manager is a physical and systemic object.\nBoard is a physical and environmental object.\nCost Center Manager is a physical and systemic object.\nVendor is a physical and systemic object.\nACME Financial Accounting is an informatical and systemic process.\nSecretariat handles ACME Financial Accounting.\nAccounting Employee handles ACME Financial Accounting.\nInvoice Record requires Secretariat.\nDocket requires Invoice Record.\nCopy of Invoice requires Docket.\nCommercial Manager requires Copy of Invoice.\nBoard requires Commercial Manager.\nCost Center Manager requires Commercial Manager.\nVendor requires Cost Center Manager.\nACME Financial Accounting changes Invoice Record from approved to paid, otherwise ACME Financial Accounting is skipped.\nACME Financial Accounting yields Invoice Record and Copy of Invoice.\nSecretariat handles ACME Financial Accounting.\nAccounting Employee handles ACME Financial Accounting.\nInvoice Record can be approved or paid.\nDocket can be accurate position - AP or inaccurate position - AP.\nCopy of Invoice can be sent to the first cost center manager, based on the docket, or if all items are marked correct, sent back to accounting.\nCommercial Manager requires Copy of Invoice and Docket.\nBoard requires Commercial Manager.\nCost Center Manager requires Commercial Manager.\nVendor requires Cost Center Manager.",
+   "opl": "SD\nACME Financial Accounting is a physical and environmental object.\nSecretariat is a physical and systemic object.\nAccounting Employee is a physical and systemic object.\nInvoice Record is an informatical and systemic object.\nDocket is an informatical and systemic object.\nCopy of Invoice is an informatical and systemic object.\nCommercial Manager is a physical and systemic object.\nBoard is a physical and environmental object.\nCost Center Manager is a physical and systemic object.\nVendor is a physical and systemic object.\nACME Financial Accounting is an informatical and systemic process.\nSecretariat handles ACME Financial Accounting.\nAccounting Employee handles ACME Financial Accounting.\nInvoice Record requires Secretariat.\nDocket requires Invoice Record.\nCopy of Invoice requires Docket.\nCommercial Manager requires Copy of Invoice.\nBoard requires Commercial Manager.\nCost Center Manager requires Commercial Manager.\nVendor requires Cost Center Manager.\nACME Financial Accounting changes Invoice Record from approved to paid, otherwise ACME Financial Accounting is skipped.\nACME Financial Accounting yields Invoice Record and Copy of Invoice.\nSecretariat handles ACME Financial Accounting.\nAccounting Employee handles ACME Financial Accounting.\nInvoice Record can be approved or paid.\nDocket can be accurate position - AP or inaccurate position - AP.\nCopy of Invoice can be sent to the first cost center manager, based on the docket, or if all items are marked correct, sent back to accounting.\nCommercial Manager requires Copy of Invoice and Docket.\nBoard requires Commercial Manager.\nCost Center Manager requires Commercial Manager.\nVendor requires Cost Center Manager.",
+   "report": {
+    "sentences": 31,
+    "unreadable": 3,
+    "E": 11,
+    "W": 18,
+    "I": 6,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-10-050) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-14-068",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "SD contains 2 systemic processes (ACME Financial Accounting, Vendor); it must contain exactly one, the system function.",
+      "iso": "14.2.2.6.1.3",
+      "hint": "Keep the main function in SD and move the others into its refinement, or declare them environmental (\"<Process> is environmental.\")."
+     },
+     {
+      "code": "OPM-14-078",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "The OPL specification has no title (\"OPL specification of <System>\").",
+      "iso": "14.2.2.6.2",
+      "hint": "Start with \"OPL specification of <System>\" and end with \"End of OPL specification of <System>\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "ACME Financial Accounting is a physical and environmental object",
+      "message": "\"ACME Financial Accounting is a physical and environmental object\" states the default affiliation of \"ACME Financial Accounting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "ACME Financial Accounting is a physical and environmental object",
+      "message": "\"ACME Financial Accounting is a physical and environmental object\" states the default essence of \"ACME Financial Accounting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Secretariat is a physical and systemic object",
+      "message": "\"Secretariat is a physical and systemic object\" states the default affiliation of \"Secretariat\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Secretariat is a physical and systemic object",
+      "message": "\"Secretariat is a physical and systemic object\" states the default essence of \"Secretariat\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Accounting Employee is a physical and systemic object",
+      "message": "\"Accounting Employee is a physical and systemic object\" states the default affiliation of \"Accounting Employee\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Accounting Employee is a physical and systemic object",
+      "message": "\"Accounting Employee is a physical and systemic object\" states the default essence of \"Accounting Employee\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 5,
+      "column": 1,
+      "sentence": "Invoice Record is an informatical and systemic object",
+      "message": "\"Invoice Record is an informatical and systemic object\" states the default affiliation of \"Invoice Record\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Docket is an informatical and systemic object",
+      "message": "\"Docket is an informatical and systemic object\" states the default affiliation of \"Docket\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Commercial Manager is a physical and systemic object",
+      "message": "\"Commercial Manager is a physical and systemic object\" states the default affiliation of \"Commercial Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Commercial Manager is a physical and systemic object",
+      "message": "\"Commercial Manager is a physical and systemic object\" states the default essence of \"Commercial Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Board is a physical and environmental object",
+      "message": "\"Board is a physical and environmental object\" states the default essence of \"Board\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Cost Center Manager is a physical and systemic object",
+      "message": "\"Cost Center Manager is a physical and systemic object\" states the default affiliation of \"Cost Center Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Cost Center Manager is a physical and systemic object",
+      "message": "\"Cost Center Manager is a physical and systemic object\" states the default essence of \"Cost Center Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Vendor is a physical and systemic object",
+      "message": "\"Vendor is a physical and systemic object\" states the default affiliation of \"Vendor\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Vendor is a physical and systemic object",
+      "message": "\"Vendor is a physical and systemic object\" states the default essence of \"Vendor\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 14,
+      "column": 1,
+      "sentence": "Accounting Employee handles ACME Financial Accounting",
+      "message": "Links with AND semantics in separate sentences: \"Accounting Employee handles ACME Financial Accounting\" and the sentence on line 13 (\"Secretariat handles ACME Financial Accounting\") both give agent (handles) links of \"ACME Financial Accounting\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Secretariat and Accounting Employee handle ACME Financial Accounting.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 16,
+      "column": 1,
+      "sentence": "Docket requires Invoice Record",
+      "message": "\"Invoice Record\" is used as an object in \"Docket requires Invoice Record\" (line 16) and as a process in \"Invoice Record requires Secretariat\" (line 15); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 17,
+      "column": 1,
+      "sentence": "Copy of Invoice requires Docket",
+      "message": "\"Copy of Invoice\" is used as an object in \"Copy of Invoice is an informatical and systemic object\" (line 7) and as a process in \"Copy of Invoice requires Docket\" (line 17); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 17,
+      "column": 1,
+      "sentence": "Copy of Invoice requires Docket",
+      "message": "\"Docket\" is used as an object in \"Copy of Invoice requires Docket\" (line 17) and as a process in \"Docket requires Invoice Record\" (line 16); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 19,
+      "column": 1,
+      "sentence": "Board requires Commercial Manager",
+      "message": "\"Commercial Manager\" is used as an object in \"Board requires Commercial Manager\" (line 19) and as a process in \"Commercial Manager requires Copy of Invoice\" (line 18); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 19,
+      "column": 1,
+      "sentence": "Board requires Commercial Manager",
+      "message": "\"Board\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Board\" creates, uses up or changes, e.g. \"Board yields <Object>.\""
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 19,
+      "column": 1,
+      "sentence": "Board requires Commercial Manager",
+      "message": "Process name \"Board\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 21,
+      "column": 1,
+      "sentence": "Vendor requires Cost Center Manager",
+      "message": "\"Cost Center Manager\" is used as an object in \"Vendor requires Cost Center Manager\" (line 21) and as a process in \"Cost Center Manager requires Commercial Manager\" (line 20); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 21,
+      "column": 1,
+      "sentence": "Vendor requires Cost Center Manager",
+      "message": "\"Vendor\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Vendor\" creates, uses up or changes, e.g. \"Vendor yields <Object>.\""
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 21,
+      "column": 1,
+      "sentence": "Vendor requires Cost Center Manager",
+      "message": "Process name \"Vendor\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 22,
+      "column": 83,
+      "sentence": "ACME Financial Accounting changes Invoice Record from approved to paid, otherwise ACME Financial Accounting is skipped",
+      "message": "Not a valid change sentence: \"ACME Financial Accounting changes Invoice Record from approved to paid, otherwise ACME Financial Accounting is skipped\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 83, near \"ACME Financial Accounting\"; expected ,, or).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 24,
+      "column": 1,
+      "sentence": "Secretariat handles ACME Financial Accounting",
+      "message": "Links with AND semantics in separate sentences: \"Secretariat handles ACME Financial Accounting\" and the sentence on line 14 (\"Accounting Employee handles ACME Financial Accounting\") both give agent (handles) links of \"ACME Financial Accounting\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Accounting Employee and Secretariat handle ACME Financial Accounting.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 25,
+      "column": 1,
+      "sentence": "Accounting Employee handles ACME Financial Accounting",
+      "message": "Links with AND semantics in separate sentences: \"Accounting Employee handles ACME Financial Accounting\" and the sentence on line 24 (\"Secretariat handles ACME Financial Accounting\") both give agent (handles) links of \"ACME Financial Accounting\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Secretariat and Accounting Employee handle ACME Financial Accounting.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 33,
+      "sentence": "Docket can be accurate position - AP or inaccurate position - AP",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, near \"- AP or inaccurate positi\"; expected ,, <Name>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 118,
+      "sentence": "Copy of Invoice can be sent to the first cost center manager, based on the docket, or if all items are marked correct, sent back to accounting",
+      "message": "Not a valid OPL sentence: reading stopped at column 118, near \", sent back to accounting\"; expected .",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 29,
+      "column": 1,
+      "sentence": "Commercial Manager requires Copy of Invoice and Docket",
+      "message": "Links with AND semantics in separate sentences: \"Commercial Manager requires Copy of Invoice and Docket\" and the sentence on line 18 (\"Commercial Manager requires Copy of Invoice\") both give instrument (requires) links of \"Commercial Manager\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Commercial Manager requires Copy of Invoice and Docket.\" (more things: \"A, B, and C\")."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "kind": "repair",
+   "seconds": 1.7,
+   "usage": {
+    "input": 6865,
+    "output": 333,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "SD\nACME Financial Accounting is a physical and environmental object.\nSecretariat is a physical and systemic object.\nAccounting Employee is a physical and systemic object.\nInvoice Record is an informatical and systemic object.\nDocket is an informatical and systemic object.\nCopy of Invoice is an informatical and systemic object.\nCommercial Manager is a physical and systemic object.\nBoard is a physical and environmental object.\nCost Center Manager is a physical and systemic object.\nVendor is a physical and systemic object.\n\nACME Financial Accounting is an informatical and systemic process.\nSecretariat handles ACME Financial Accounting.\nAccounting Employee handles ACME Financial Accounting.\nInvoice Record requires Secretariat.\nDocket requires Invoice Record.\nCopy of Invoice requires Docket.\nCommercial Manager requires Copy of Invoice.\nBoard requires Commercial Manager.\nCost Center Manager requires Commercial Manager.\nVendor requires Cost Center Manager.\n\nACME Financial Accounting changes Invoice Record from approved to paid, otherwise ACME Financial Accounting is skipped.\nACME Financial Accounting yields Invoice Record and Copy of Invoice.\nSecretariat handles ACME Financial Accounting.\nAccounting Employee handles ACME Financial Accounting.\nInvoice Record can be approved or paid.\nDocket can be accurate position - AP or inaccurate position - AP.\nCopy of Invoice can be sent to the first cost center manager, based on the docket, or if all items are marked correct, sent back to accounting.\nCommercial Manager requires Copy of Invoice and Docket.\nBoard requires Commercial Manager.\nCost Center Manager requires Commercial Manager.\nVendor requires Cost Center Manager.",
+   "opl": "SD\nACME Financial Accounting is a physical and environmental object.\nSecretariat is a physical and systemic object.\nAccounting Employee is a physical and systemic object.\nInvoice Record is an informatical and systemic object.\nDocket is an informatical and systemic object.\nCopy of Invoice is an informatical and systemic object.\nCommercial Manager is a physical and systemic object.\nBoard is a physical and environmental object.\nCost Center Manager is a physical and systemic object.\nVendor is a physical and systemic object.\n\nACME Financial Accounting is an informatical and systemic process.\nSecretariat handles ACME Financial Accounting.\nAccounting Employee handles ACME Financial Accounting.\nInvoice Record requires Secretariat.\nDocket requires Invoice Record.\nCopy of Invoice requires Docket.\nCommercial Manager requires Copy of Invoice.\nBoard requires Commercial Manager.\nCost Center Manager requires Commercial Manager.\nVendor requires Cost Center Manager.\n\nACME Financial Accounting changes Invoice Record from approved to paid, otherwise ACME Financial Accounting is skipped.\nACME Financial Accounting yields Invoice Record and Copy of Invoice.\nSecretariat handles ACME Financial Accounting.\nAccounting Employee handles ACME Financial Accounting.\nInvoice Record can be approved or paid.\nDocket can be accurate position - AP or inaccurate position - AP.\nCopy of Invoice can be sent to the first cost center manager, based on the docket, or if all items are marked correct, sent back to accounting.\nCommercial Manager requires Copy of Invoice and Docket.\nBoard requires Commercial Manager.\nCost Center Manager requires Commercial Manager.\nVendor requires Cost Center Manager.",
+   "report": {
+    "sentences": 31,
+    "unreadable": 3,
+    "E": 11,
+    "W": 18,
+    "I": 6,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-10-050) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-14-068",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "SD contains 2 systemic processes (ACME Financial Accounting, Vendor); it must contain exactly one, the system function.",
+      "iso": "14.2.2.6.1.3",
+      "hint": "Keep the main function in SD and move the others into its refinement, or declare them environmental (\"<Process> is environmental.\")."
+     },
+     {
+      "code": "OPM-14-078",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "SD",
+      "message": "The OPL specification has no title (\"OPL specification of <System>\").",
+      "iso": "14.2.2.6.2",
+      "hint": "Start with \"OPL specification of <System>\" and end with \"End of OPL specification of <System>\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "ACME Financial Accounting is a physical and environmental object",
+      "message": "\"ACME Financial Accounting is a physical and environmental object\" states the default affiliation of \"ACME Financial Accounting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "ACME Financial Accounting is a physical and environmental object",
+      "message": "\"ACME Financial Accounting is a physical and environmental object\" states the default essence of \"ACME Financial Accounting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Secretariat is a physical and systemic object",
+      "message": "\"Secretariat is a physical and systemic object\" states the default affiliation of \"Secretariat\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Secretariat is a physical and systemic object",
+      "message": "\"Secretariat is a physical and systemic object\" states the default essence of \"Secretariat\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Accounting Employee is a physical and systemic object",
+      "message": "\"Accounting Employee is a physical and systemic object\" states the default affiliation of \"Accounting Employee\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Accounting Employee is a physical and systemic object",
+      "message": "\"Accounting Employee is a physical and systemic object\" states the default essence of \"Accounting Employee\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 5,
+      "column": 1,
+      "sentence": "Invoice Record is an informatical and systemic object",
+      "message": "\"Invoice Record is an informatical and systemic object\" states the default affiliation of \"Invoice Record\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Docket is an informatical and systemic object",
+      "message": "\"Docket is an informatical and systemic object\" states the default affiliation of \"Docket\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Commercial Manager is a physical and systemic object",
+      "message": "\"Commercial Manager is a physical and systemic object\" states the default affiliation of \"Commercial Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Commercial Manager is a physical and systemic object",
+      "message": "\"Commercial Manager is a physical and systemic object\" states the default essence of \"Commercial Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Board is a physical and environmental object",
+      "message": "\"Board is a physical and environmental object\" states the default essence of \"Board\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Cost Center Manager is a physical and systemic object",
+      "message": "\"Cost Center Manager is a physical and systemic object\" states the default affiliation of \"Cost Center Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Cost Center Manager is a physical and systemic object",
+      "message": "\"Cost Center Manager is a physical and systemic object\" states the default essence of \"Cost Center Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Vendor is a physical and systemic object",
+      "message": "\"Vendor is a physical and systemic object\" states the default affiliation of \"Vendor\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Vendor is a physical and systemic object",
+      "message": "\"Vendor is a physical and systemic object\" states the default essence of \"Vendor\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 15,
+      "column": 1,
+      "sentence": "Accounting Employee handles ACME Financial Accounting",
+      "message": "Links with AND semantics in separate sentences: \"Accounting Employee handles ACME Financial Accounting\" and the sentence on line 14 (\"Secretariat handles ACME Financial Accounting\") both give agent (handles) links of \"ACME Financial Accounting\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Secretariat and Accounting Employee handle ACME Financial Accounting.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 17,
+      "column": 1,
+      "sentence": "Docket requires Invoice Record",
+      "message": "\"Invoice Record\" is used as an object in \"Docket requires Invoice Record\" (line 17) and as a process in \"Invoice Record requires Secretariat\" (line 16); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 18,
+      "column": 1,
+      "sentence": "Copy of Invoice requires Docket",
+      "message": "\"Copy of Invoice\" is used as an object in \"Copy of Invoice is an informatical and systemic object\" (line 7) and as a process in \"Copy of Invoice requires Docket\" (line 18); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 18,
+      "column": 1,
+      "sentence": "Copy of Invoice requires Docket",
+      "message": "\"Docket\" is used as an object in \"Copy of Invoice requires Docket\" (line 18) and as a process in \"Docket requires Invoice Record\" (line 17); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 20,
+      "column": 1,
+      "sentence": "Board requires Commercial Manager",
+      "message": "\"Commercial Manager\" is used as an object in \"Board requires Commercial Manager\" (line 20) and as a process in \"Commercial Manager requires Copy of Invoice\" (line 19); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 20,
+      "column": 1,
+      "sentence": "Board requires Commercial Manager",
+      "message": "\"Board\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Board\" creates, uses up or changes, e.g. \"Board yields <Object>.\""
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 20,
+      "column": 1,
+      "sentence": "Board requires Commercial Manager",
+      "message": "Process name \"Board\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-7-009",
+      "severity": "E",
+      "line": 22,
+      "column": 1,
+      "sentence": "Vendor requires Cost Center Manager",
+      "message": "\"Cost Center Manager\" is used as an object in \"Vendor requires Cost Center Manager\" (line 22) and as a process in \"Cost Center Manager requires Commercial Manager\" (line 21); a thing is either an object or a process.",
+      "iso": "7.3.1",
+      "hint": "Rename one of them (processes usually end in -ing), or correct the sentence that uses the wrong kind."
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 22,
+      "column": 1,
+      "sentence": "Vendor requires Cost Center Manager",
+      "message": "\"Vendor\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Vendor\" creates, uses up or changes, e.g. \"Vendor yields <Object>.\""
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 22,
+      "column": 1,
+      "sentence": "Vendor requires Cost Center Manager",
+      "message": "Process name \"Vendor\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 24,
+      "column": 83,
+      "sentence": "ACME Financial Accounting changes Invoice Record from approved to paid, otherwise ACME Financial Accounting is skipped",
+      "message": "Not a valid change sentence: \"ACME Financial Accounting changes Invoice Record from approved to paid, otherwise ACME Financial Accounting is skipped\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 83, near \"ACME Financial Accounting\"; expected ,, or).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 26,
+      "column": 1,
+      "sentence": "Secretariat handles ACME Financial Accounting",
+      "message": "Links with AND semantics in separate sentences: \"Secretariat handles ACME Financial Accounting\" and the sentence on line 15 (\"Accounting Employee handles ACME Financial Accounting\") both give agent (handles) links of \"ACME Financial Accounting\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Accounting Employee and Secretariat handle ACME Financial Accounting.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 27,
+      "column": 1,
+      "sentence": "Accounting Employee handles ACME Financial Accounting",
+      "message": "Links with AND semantics in separate sentences: \"Accounting Employee handles ACME Financial Accounting\" and the sentence on line 26 (\"Secretariat handles ACME Financial Accounting\") both give agent (handles) links of \"ACME Financial Accounting\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Secretariat and Accounting Employee handle ACME Financial Accounting.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 33,
+      "sentence": "Docket can be accurate position - AP or inaccurate position - AP",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, near \"- AP or inaccurate positi\"; expected ,, <Name>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 118,
+      "sentence": "Copy of Invoice can be sent to the first cost center manager, based on the docket, or if all items are marked correct, sent back to accounting",
+      "message": "Not a valid OPL sentence: reading stopped at column 118, near \", sent back to accounting\"; expected .",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 31,
+      "column": 1,
+      "sentence": "Commercial Manager requires Copy of Invoice and Docket",
+      "message": "Links with AND semantics in separate sentences: \"Commercial Manager requires Copy of Invoice and Docket\" and the sentence on line 19 (\"Commercial Manager requires Copy of Invoice\") both give instrument (requires) links of \"Commercial Manager\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Commercial Manager requires Copy of Invoice and Docket.\" (more things: \"A, B, and C\")."
+     }
+    ]
+   }
+  }
+ ],
+ "finished": "2026-12-09T05:15:47",
+ "calls_to_pass": null
+}

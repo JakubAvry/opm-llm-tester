@@ -1,0 +1,3811 @@
+{
+ "model": "gemma4-e4b",
+ "model_id": "google/gemma-4-e4b",
+ "provider": "local",
+ "settings": {},
+ "quant": "Q4_K_M",
+ "style": "bare",
+ "document": "case23",
+ "repetition": 1,
+ "prompt_sha256": "c44e34fab8145604",
+ "validator": "2.0",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "pc1",
+ "started": "2026-12-08T01:36:51",
+ "status": "failed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 18.9,
+   "usage": {
+    "input": 402,
+    "output": 735,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "```opl\nobject Request;\n\nprocess BuyNewHardware;\n    start by ReceiveRequest();\n    do\n        if AnalyzeRequest() then\n            if EditAndCompleteRequest() then\n                SendPriceInquiryToSupplier();\n                receiveOfferFromSupplier() -> FillAndSendFormToManagement();\n                analyzeManagementDecision(managementDecision) ->\n                    if managementDecision == Approved then\n                        ForwardOfferToFinancialDepartment() -> ITDepartmentPreparesOrder();\n                        ITDepartmentSendsOrderToSupplier();\n                        waitForAcceptanceAndResourcesFound() -> ReceiveHardware();\n                        ProcessInvoiceByFinance();\n                        end;\n                    else if managementDecision == ReworkNeeded then\n                        SendRequestBackToITForRework() -> EditAndCompleteRequest();\n                    else\n                        DenyRequestAfterManagementAnalysis();\n                        end;\n                end;\n            else\n                InformEmployeeOfDenial();\n                end;\n        else\n            // This branch is implicitly handled by the initial analysis decision leading to denial, \n            // but based on the text structure (Analyze -> [Approve | Deny]), we handle Denial here for completeness if Analyze fails.\n            InformEmployeeOfDenial();\n        end;\n    end;\n\nstate ReceiveRequest() {\n    // Initial state/step when the request is received\n}\n\nprocess AnalyzeRequest() returns boolean {\n    if ITDepartmentAnalyzes(request) then\n        return true; // Approved or needs further action (implicitly, if not denied immediately)\n    else\n        // If analysis leads to immediate denial based on rules not detailed but implied by 'Deny' path\n        return false; \n}\n\nprocess InformEmployeeOfDenial() {\n    SendEmailToEmployee(reason: \"Request Denied\");\n}\n\nprocess EditAndCompleteRequest() {\n    ITDepartmentEditsAndCompletes();\n}\n\nprocess SendPriceInquiryToSupplier() {\n    SendEmailToSupplier(\"Inquire about prices for requested items\");\n}\n\nstate receiveOfferFromSupplier() {\n    // State representing waiting for the supplier's offer\n}\n\nprocess FillAndSendFormToManagement() {\n    FillForm(offer) -> SendFormToManagement();\n}\n\nstate analyzeManagementDecision(managementDecision: ApprovalStatus) {\n    if managementDecision == Approved then\n        ForwardOfferToFinancialDepartment();\n    else if managementDecision == ReworkNeeded then\n        // This path leads back to IT rework, handled by the calling process logic flow.\n    else // Denied\n        DenyRequestAfterManagementAnalysis();\n    end;\n}\n\nprocess ForwardOfferToFinancialDepartment() {\n    Forward(offer) -> FinancialDepartmentFindsResources();\n}\n\nstate ITDepartmentPreparesOrder() {\n    ITDepartmentPreparesAndSendsOrder();\n}\n\nprocess ITDepartmentSendsOrderToSupplier() {\n    SendOrderToSupplier();\n}\n\nstate waitForAcceptanceAndResourcesFound() {\n    // Waits for two conditions: Supplier acceptance AND Financial resources found.\n}\n\nprocess ReceiveHardware() {\n    ITDepartmentReceivesHardware();\n}\n\nprocess ProcessInvoiceByFinance() {\n    FinancialDepartmentHandlesInvoice();\n}\n\nprocess SendRequestBackToITForRework() {\n    SendRequestBack(reason: \"Management requested rework\");\n}\n\nprocess DenyRequestAfterManagementAnalysis() {\n    // This covers the management decision to deny after reviewing the offer.\n    end; \n}\n```",
+   "opl": "object Request;\n\nprocess BuyNewHardware;\n    start by ReceiveRequest();\n    do\n        if AnalyzeRequest() then\n            if EditAndCompleteRequest() then\n                SendPriceInquiryToSupplier();\n                receiveOfferFromSupplier() -> FillAndSendFormToManagement();\n                analyzeManagementDecision(managementDecision) ->\n                    if managementDecision == Approved then\n                        ForwardOfferToFinancialDepartment() -> ITDepartmentPreparesOrder();\n                        ITDepartmentSendsOrderToSupplier();\n                        waitForAcceptanceAndResourcesFound() -> ReceiveHardware();\n                        ProcessInvoiceByFinance();\n                        end;\n                    else if managementDecision == ReworkNeeded then\n                        SendRequestBackToITForRework() -> EditAndCompleteRequest();\n                    else\n                        DenyRequestAfterManagementAnalysis();\n                        end;\n                end;\n            else\n                InformEmployeeOfDenial();\n                end;\n        else\n            // This branch is implicitly handled by the initial analysis decision leading to denial, \n            // but based on the text structure (Analyze -> [Approve | Deny]), we handle Denial here for completeness if Analyze fails.\n            InformEmployeeOfDenial();\n        end;\n    end;\n\nstate ReceiveRequest() {\n    // Initial state/step when the request is received\n}\n\nprocess AnalyzeRequest() returns boolean {\n    if ITDepartmentAnalyzes(request) then\n        return true; // Approved or needs further action (implicitly, if not denied immediately)\n    else\n        // If analysis leads to immediate denial based on rules not detailed but implied by 'Deny' path\n        return false; \n}\n\nprocess InformEmployeeOfDenial() {\n    SendEmailToEmployee(reason: \"Request Denied\");\n}\n\nprocess EditAndCompleteRequest() {\n    ITDepartmentEditsAndCompletes();\n}\n\nprocess SendPriceInquiryToSupplier() {\n    SendEmailToSupplier(\"Inquire about prices for requested items\");\n}\n\nstate receiveOfferFromSupplier() {\n    // State representing waiting for the supplier's offer\n}\n\nprocess FillAndSendFormToManagement() {\n    FillForm(offer) -> SendFormToManagement();\n}\n\nstate analyzeManagementDecision(managementDecision: ApprovalStatus) {\n    if managementDecision == Approved then\n        ForwardOfferToFinancialDepartment();\n    else if managementDecision == ReworkNeeded then\n        // This path leads back to IT rework, handled by the calling process logic flow.\n    else // Denied\n        DenyRequestAfterManagementAnalysis();\n    end;\n}\n\nprocess ForwardOfferToFinancialDepartment() {\n    Forward(offer) -> FinancialDepartmentFindsResources();\n}\n\nstate ITDepartmentPreparesOrder() {\n    ITDepartmentPreparesAndSendsOrder();\n}\n\nprocess ITDepartmentSendsOrderToSupplier() {\n    SendOrderToSupplier();\n}\n\nstate waitForAcceptanceAndResourcesFound() {\n    // Waits for two conditions: Supplier acceptance AND Financial resources found.\n}\n\nprocess ReceiveHardware() {\n    ITDepartmentReceivesHardware();\n}\n\nprocess ProcessInvoiceByFinance() {\n    FinancialDepartmentHandlesInvoice();\n}\n\nprocess SendRequestBackToITForRework() {\n    SendRequestBack(reason: \"Management requested rework\");\n}\n\nprocess DenyRequestAfterManagementAnalysis() {\n    // This covers the management decision to deny after reviewing the offer.\n    end; \n}",
+   "report": {
+    "sentences": 89,
+    "unreadable": 89,
+    "E": 89,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 15,
+      "sentence": "object Request;",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 23,
+      "sentence": "process BuyNewHardware;",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 28,
+      "sentence": "start by ReceiveRequest();",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \"();\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 7,
+      "sentence": "do",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 26,
+      "sentence": "if AnalyzeRequest() then",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"() then\"; expected ,, <tag>, and, at, does, exists, handle, handles.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 38,
+      "sentence": "if EditAndCompleteRequest() then",
+      "message": "Not a valid OPL sentence: reading stopped at column 38, near \"() then\"; expected ,, <tag>, and, at, does, exists, handle, handles.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 43,
+      "sentence": "SendPriceInquiryToSupplier();",
+      "message": "Not a valid OPL sentence: reading stopped at column 43, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 41,
+      "sentence": "receiveOfferFromSupplier() -> FillAndSendFormToManagement();",
+      "message": "Not a valid OPL sentence: reading stopped at column 41, near \"() -> FillAndSendFormToMa\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 42,
+      "sentence": "analyzeManagementDecision(managementDecision) ->",
+      "message": "Not a valid OPL sentence: reading stopped at column 42, near \"(managementDecision) ->\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 43,
+      "sentence": "if managementDecision == Approved then",
+      "message": "Not a valid OPL sentence: reading stopped at column 43, near \"== Approved then\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 58,
+      "sentence": "ForwardOfferToFinancialDepartment() -> ITDepartmentPreparesOrder();",
+      "message": "Not a valid OPL sentence: reading stopped at column 58, near \"() -> ITDepartmentPrepare\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 57,
+      "sentence": "ITDepartmentSendsOrderToSupplier();",
+      "message": "Not a valid OPL sentence: reading stopped at column 57, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 59,
+      "sentence": "waitForAcceptanceAndResourcesFound() -> ReceiveHardware();",
+      "message": "Not a valid OPL sentence: reading stopped at column 59, near \"() -> ReceiveHardware();\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 48,
+      "sentence": "ProcessInvoiceByFinance();",
+      "message": "Not a valid OPL sentence: reading stopped at column 48, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 28,
+      "sentence": "end;",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 48,
+      "sentence": "else if managementDecision == ReworkNeeded then",
+      "message": "Not a valid OPL sentence: reading stopped at column 48, near \"== ReworkNeeded then\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 53,
+      "sentence": "SendRequestBackToITForRework() -> EditAndCompleteRequest();",
+      "message": "Not a valid OPL sentence: reading stopped at column 53, near \"() -> EditAndCompleteRequ\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 25,
+      "sentence": "else",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 59,
+      "sentence": "DenyRequestAfterManagementAnalysis();",
+      "message": "Not a valid OPL sentence: reading stopped at column 59, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 28,
+      "sentence": "end;",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 20,
+      "sentence": "end;",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 17,
+      "sentence": "else",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 39,
+      "sentence": "InformEmployeeOfDenial();",
+      "message": "Not a valid OPL sentence: reading stopped at column 39, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 20,
+      "sentence": "end;",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 13,
+      "sentence": "else",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 13,
+      "sentence": "// This branch is implicitly handled by the initial analysis decision leading to denial,",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"// This branch is implici\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-031",
+      "severity": "E",
+      "line": 28,
+      "column": 13,
+      "sentence": "// but based on the text structure (Analyze -> [Approve | Deny]), we handle Denial here for completeness if Analyze fails",
+      "message": "Not a valid agent sentence: \"// but based on the text structure (Analyze -> [Approve | Deny]), we handle Denial here for completeness if Analyze fails\". Expected \"<Agent> handles <Process>.\" (reading stopped at column 13, near \"// but based on the text \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At).",
+      "iso": "9.2.2",
+      "hint": "The agent is the subject; the process it handles follows \"handles\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 35,
+      "sentence": "InformEmployeeOfDenial();",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 12,
+      "sentence": "end;",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 8,
+      "sentence": "end;",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 21,
+      "sentence": "state ReceiveRequest() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 5,
+      "sentence": "// Initial state/step when the request is received",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"// Initial state/step whe\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 23,
+      "sentence": "process AnalyzeRequest() returns boolean {",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"() returns boolean {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 28,
+      "sentence": "if ITDepartmentAnalyzes(request) then",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \"(request) then\"; expected ,, <tag>, and, at, does, exists, handle, handles.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 20,
+      "sentence": "return true; // Approved or needs further action (implicitly, if not denied immediately)",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"; // Approved or needs fu\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 9,
+      "sentence": "else",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 9,
+      "sentence": "// If analysis leads to immediate denial based on rules not detailed but implied by 'Deny' path",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"// If analysis leads to i\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 21,
+      "sentence": "return false;",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 31,
+      "sentence": "process InformEmployeeOfDenial() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 24,
+      "sentence": "SendEmailToEmployee(reason: \"Request Denied\");",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(reason: \"Request Denied\"\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 31,
+      "sentence": "process EditAndCompleteRequest() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 34,
+      "sentence": "ITDepartmentEditsAndCompletes();",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 35,
+      "sentence": "process SendPriceInquiryToSupplier() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 24,
+      "sentence": "SendEmailToSupplier(\"Inquire about prices for requested items\");",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(\"Inquire about prices fo\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 31,
+      "sentence": "state receiveOfferFromSupplier() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \"() {\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 5,
+      "sentence": "// State representing waiting for the supplier's offer",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"// State representing wai\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 36,
+      "sentence": "process FillAndSendFormToManagement() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 36, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 13,
+      "sentence": "FillForm(offer) -> SendFormToManagement();",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"(offer) -> SendFormToMana\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 65,
+      "column": 32,
+      "sentence": "state analyzeManagementDecision(managementDecision: ApprovalStatus) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"(managementDecision: Appr\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 66,
+      "column": 27,
+      "sentence": "if managementDecision == Approved then",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"== Approved then\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 67,
+      "column": 42,
+      "sentence": "ForwardOfferToFinancialDepartment();",
+      "message": "Not a valid OPL sentence: reading stopped at column 42, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 68,
+      "column": 32,
+      "sentence": "else if managementDecision == ReworkNeeded then",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"== ReworkNeeded then\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 69,
+      "column": 9,
+      "sentence": "// This path leads back to IT rework, handled by the calling process logic flow",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"// This path leads back t\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 70,
+      "column": 10,
+      "sentence": "else // Denied",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"// Denied\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 71,
+      "column": 43,
+      "sentence": "DenyRequestAfterManagementAnalysis();",
+      "message": "Not a valid OPL sentence: reading stopped at column 43, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 72,
+      "column": 8,
+      "sentence": "end;",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 73,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 75,
+      "column": 42,
+      "sentence": "process ForwardOfferToFinancialDepartment() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 42, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 76,
+      "column": 12,
+      "sentence": "Forward(offer) -> FinancialDepartmentFindsResources();",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \"(offer) -> FinancialDepar\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 77,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 79,
+      "column": 32,
+      "sentence": "state ITDepartmentPreparesOrder() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 80,
+      "column": 38,
+      "sentence": "ITDepartmentPreparesAndSendsOrder();",
+      "message": "Not a valid OPL sentence: reading stopped at column 38, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 81,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 83,
+      "column": 41,
+      "sentence": "process ITDepartmentSendsOrderToSupplier() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 41, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 84,
+      "column": 24,
+      "sentence": "SendOrderToSupplier();",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 85,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 87,
+      "column": 41,
+      "sentence": "state waitForAcceptanceAndResourcesFound() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 41, near \"() {\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 88,
+      "column": 5,
+      "sentence": "// Waits for two conditions: Supplier acceptance AND Financial resources found",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"// Waits for two conditio\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 89,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 91,
+      "column": 24,
+      "sentence": "process ReceiveHardware() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 92,
+      "column": 33,
+      "sentence": "ITDepartmentReceivesHardware();",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 93,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 95,
+      "column": 32,
+      "sentence": "process ProcessInvoiceByFinance() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 96,
+      "column": 38,
+      "sentence": "FinancialDepartmentHandlesInvoice();",
+      "message": "Not a valid OPL sentence: reading stopped at column 38, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 97,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 99,
+      "column": 37,
+      "sentence": "process SendRequestBackToITForRework() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 100,
+      "column": 20,
+      "sentence": "SendRequestBack(reason: \"Management requested rework\");",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(reason: \"Management requ\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 101,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 103,
+      "column": 43,
+      "sentence": "process DenyRequestAfterManagementAnalysis() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 43, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 104,
+      "column": 5,
+      "sentence": "// This covers the management decision to deny after reviewing the offer",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"// This covers the manage\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 105,
+      "column": 8,
+      "sentence": "end;",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 106,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 36.5,
+   "usage": {
+    "input": 6741,
+    "output": 719,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nobject Request;\n\nprocess BuyNewHardware initiates ReceiveRequest();\n    do\n        AnalyzeRequest() ->\n            if true then // Simplified conditional structure for clarity in OPL flow context\n                EditAndCompleteRequest() ->\n                    SendPriceInquiryToSupplier() ->\n                        receiveOfferFromSupplier() -> FillAndSendFormToManagement() ->\n                            analyzeManagementDecision(managementDecision) ->\n                                if managementDecision == Approved then\n                                    ForwardOfferToFinancialDepartment() -> ITDepartmentPreparesOrder() ->\n                                        ITDepartmentSendsOrderToSupplier() ->\n                                            waitForAcceptanceAndResourcesFound() -> ReceiveHardware() -> ProcessInvoiceByFinance()\n                                else if managementDecision == ReworkNeeded then\n                                    SendRequestBackToITForRework() -> EditAndCompleteRequest() // Loop back to editing/completing\n                                else // Denied by Management\n                                    DenyRequestAfterManagementAnalysis()\n                else // Failed initial analysis step leading directly to denial (or insufficient info)\n                    InformEmployeeOfDenial()\n            else // Analysis determined immediate failure path not covered by explicit paths above\n                 InformEmployeeOfDenial()\n\nstate ReceiveRequest() {}\n\nprocess AnalyzeRequest() returns boolean {\n    // Check if IT Department can analyze and proceed. Assume success here initiates the main flow if analysis is possible.\n    return true; \n}\n\nprocess InformEmployeeOfDenial() {\n    SendEmailToEmployee(reason: \"Request Denied\");\n}\n\nprocess EditAndCompleteRequest() {\n    ITDepartmentEditsAndCompletes();\n}\n\nprocess SendPriceInquiryToSupplier() {\n    SendEmailToSupplier(\"Inquire about prices for requested items\");\n}\n\nstate receiveOfferFromSupplier() {} // Represents waiting state\n\nprocess FillAndSendFormToManagement() {\n    FillForm(offer) -> SendFormToManagement();\n}\n\n// Assuming ApprovalStatus is an enumeration or type that can be checked against.\nprocess analyzeManagementDecision(managementDecision: ApprovalStatus) {\n    if managementDecision == Approved then\n        ForwardOfferToFinancialDepartment();\n    else if managementDecision == ReworkNeeded then\n        SendRequestBackToITForRework(); // This sends the request back, allowing rework cycle to repeat\n    else // Denied by Management\n        DenyRequestAfterManagementAnalysis();\n}\n\nprocess ForwardOfferToFinancialDepartment() {\n    Forward(offer) -> FinancialDepartmentFindsResources();\n}\n\nstate ITDepartmentPreparesOrder() {}\n\nprocess ITDepartmentSendsOrderToSupplier() {\n    SendOrderToSupplier();\n}\n\nstate waitForAcceptanceAndResourcesFound() {} // Represents waiting state\n\nprocess ReceiveHardware() {\n    ITDepartmentReceivesHardware();\n}\n\nprocess ProcessInvoiceByFinance() {\n    FinancialDepartmentHandlesInvoice();\n}\n\nprocess SendRequestBackToITForRework() {\n    SendRequestBack(reason: \"Management requested rework\");\n}\n\nprocess DenyRequestAfterManagementAnalysis() {\n    // End process flow upon management denial\n}\n\n// Dummy processes/states for structure completion, assuming they are defined elsewhere or implicitly handled.\nprocess FinancialDepartmentFindsResources() {}\nprocess SendFormToManagement() {}\nstate ITDepartmentEditsAndCompletes() {} // Treat as a state/step if it's just an activity\nstate SendOrderToSupplier() {} \n\n</opl>",
+   "opl": "<opl>\nobject Request;\n\nprocess BuyNewHardware initiates ReceiveRequest();\n    do\n        AnalyzeRequest() ->\n            if true then // Simplified conditional structure for clarity in OPL flow context\n                EditAndCompleteRequest() ->\n                    SendPriceInquiryToSupplier() ->\n                        receiveOfferFromSupplier() -> FillAndSendFormToManagement() ->\n                            analyzeManagementDecision(managementDecision) ->\n                                if managementDecision == Approved then\n                                    ForwardOfferToFinancialDepartment() -> ITDepartmentPreparesOrder() ->\n                                        ITDepartmentSendsOrderToSupplier() ->\n                                            waitForAcceptanceAndResourcesFound() -> ReceiveHardware() -> ProcessInvoiceByFinance()\n                                else if managementDecision == ReworkNeeded then\n                                    SendRequestBackToITForRework() -> EditAndCompleteRequest() // Loop back to editing/completing\n                                else // Denied by Management\n                                    DenyRequestAfterManagementAnalysis()\n                else // Failed initial analysis step leading directly to denial (or insufficient info)\n                    InformEmployeeOfDenial()\n            else // Analysis determined immediate failure path not covered by explicit paths above\n                 InformEmployeeOfDenial()\n\nstate ReceiveRequest() {}\n\nprocess AnalyzeRequest() returns boolean {\n    // Check if IT Department can analyze and proceed. Assume success here initiates the main flow if analysis is possible.\n    return true; \n}\n\nprocess InformEmployeeOfDenial() {\n    SendEmailToEmployee(reason: \"Request Denied\");\n}\n\nprocess EditAndCompleteRequest() {\n    ITDepartmentEditsAndCompletes();\n}\n\nprocess SendPriceInquiryToSupplier() {\n    SendEmailToSupplier(\"Inquire about prices for requested items\");\n}\n\nstate receiveOfferFromSupplier() {} // Represents waiting state\n\nprocess FillAndSendFormToManagement() {\n    FillForm(offer) -> SendFormToManagement();\n}\n\n// Assuming ApprovalStatus is an enumeration or type that can be checked against.\nprocess analyzeManagementDecision(managementDecision: ApprovalStatus) {\n    if managementDecision == Approved then\n        ForwardOfferToFinancialDepartment();\n    else if managementDecision == ReworkNeeded then\n        SendRequestBackToITForRework(); // This sends the request back, allowing rework cycle to repeat\n    else // Denied by Management\n        DenyRequestAfterManagementAnalysis();\n}\n\nprocess ForwardOfferToFinancialDepartment() {\n    Forward(offer) -> FinancialDepartmentFindsResources();\n}\n\nstate ITDepartmentPreparesOrder() {}\n\nprocess ITDepartmentSendsOrderToSupplier() {\n    SendOrderToSupplier();\n}\n\nstate waitForAcceptanceAndResourcesFound() {} // Represents waiting state\n\nprocess ReceiveHardware() {\n    ITDepartmentReceivesHardware();\n}\n\nprocess ProcessInvoiceByFinance() {\n    FinancialDepartmentHandlesInvoice();\n}\n\nprocess SendRequestBackToITForRework() {\n    SendRequestBack(reason: \"Management requested rework\");\n}\n\nprocess DenyRequestAfterManagementAnalysis() {\n    // End process flow upon management denial\n}\n\n// Dummy processes/states for structure completion, assuming they are defined elsewhere or implicitly handled.\nprocess FinancialDepartmentFindsResources() {}\nprocess SendFormToManagement() {}\nstate ITDepartmentEditsAndCompletes() {} // Treat as a state/step if it's just an activity\nstate SendOrderToSupplier() {} \n\n</opl>",
+   "report": {
+    "sentences": 76,
+    "unreadable": 76,
+    "E": 76,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 15,
+      "sentence": "object Request;",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 48,
+      "sentence": "process BuyNewHardware initiates ReceiveRequest();",
+      "message": "Not a valid OPL sentence: reading stopped at column 48, near \"();\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 7,
+      "sentence": "do",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 23,
+      "sentence": "AnalyzeRequest() ->",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"() ->\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 26,
+      "sentence": "if true then // Simplified conditional structure for clarity in OPL flow context",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"// Simplified conditional\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 39,
+      "sentence": "EditAndCompleteRequest() ->",
+      "message": "Not a valid OPL sentence: reading stopped at column 39, near \"() ->\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 47,
+      "sentence": "SendPriceInquiryToSupplier() ->",
+      "message": "Not a valid OPL sentence: reading stopped at column 47, near \"() ->\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 49,
+      "sentence": "receiveOfferFromSupplier() -> FillAndSendFormToManagement() ->",
+      "message": "Not a valid OPL sentence: reading stopped at column 49, near \"() -> FillAndSendFormToMa\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 54,
+      "sentence": "analyzeManagementDecision(managementDecision) ->",
+      "message": "Not a valid OPL sentence: reading stopped at column 54, near \"(managementDecision) ->\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 55,
+      "sentence": "if managementDecision == Approved then",
+      "message": "Not a valid OPL sentence: reading stopped at column 55, near \"== Approved then\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 70,
+      "sentence": "ForwardOfferToFinancialDepartment() -> ITDepartmentPreparesOrder() ->",
+      "message": "Not a valid OPL sentence: reading stopped at column 70, near \"() -> ITDepartmentPrepare\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 73,
+      "sentence": "ITDepartmentSendsOrderToSupplier() ->",
+      "message": "Not a valid OPL sentence: reading stopped at column 73, near \"() ->\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 79,
+      "sentence": "waitForAcceptanceAndResourcesFound() -> ReceiveHardware() -> ProcessInvoiceByFinance()",
+      "message": "Not a valid OPL sentence: reading stopped at column 79, near \"() -> ReceiveHardware() -\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 60,
+      "sentence": "else if managementDecision == ReworkNeeded then",
+      "message": "Not a valid OPL sentence: reading stopped at column 60, near \"== ReworkNeeded then\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 65,
+      "sentence": "SendRequestBackToITForRework() -> EditAndCompleteRequest() // Loop back to editing/completing",
+      "message": "Not a valid OPL sentence: reading stopped at column 65, near \"() -> EditAndCompleteRequ\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 38,
+      "sentence": "else // Denied by Management",
+      "message": "Not a valid OPL sentence: reading stopped at column 38, near \"// Denied by Management\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 71,
+      "sentence": "DenyRequestAfterManagementAnalysis()",
+      "message": "Not a valid OPL sentence: reading stopped at column 71, near \"()\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 22,
+      "sentence": "else // Failed initial analysis step leading directly to denial (or insufficient info)",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"// Failed initial analysi\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 43,
+      "sentence": "InformEmployeeOfDenial()",
+      "message": "Not a valid OPL sentence: reading stopped at column 43, near \"()\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 18,
+      "sentence": "else // Analysis determined immediate failure path not covered by explicit paths above",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \"// Analysis determined im\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 40,
+      "sentence": "InformEmployeeOfDenial()",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, near \"()\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 21,
+      "sentence": "state ReceiveRequest() {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"() {}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 23,
+      "sentence": "process AnalyzeRequest() returns boolean {",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"() returns boolean {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 5,
+      "sentence": "// Check if IT Department can analyze and proceed",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"// Check if IT Department\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 28,
+      "column": 123,
+      "sentence": "Assume success here initiates the main flow if analysis is possible",
+      "message": "Name \"possible\" in \"Assume success here initiates the main flow if analysis is possible\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Assume success here initiates the main flow if analysis is Possible\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 16,
+      "sentence": "return true;",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 31,
+      "sentence": "process InformEmployeeOfDenial() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 24,
+      "sentence": "SendEmailToEmployee(reason: \"Request Denied\");",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(reason: \"Request Denied\"\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 31,
+      "sentence": "process EditAndCompleteRequest() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 34,
+      "sentence": "ITDepartmentEditsAndCompletes();",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 35,
+      "sentence": "process SendPriceInquiryToSupplier() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 24,
+      "sentence": "SendEmailToSupplier(\"Inquire about prices for requested items\");",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(\"Inquire about prices fo\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 31,
+      "sentence": "state receiveOfferFromSupplier() {} // Represents waiting state",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \"() {} // Represents waiti\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 36,
+      "sentence": "process FillAndSendFormToManagement() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 36, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 13,
+      "sentence": "FillForm(offer) -> SendFormToManagement();",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"(offer) -> SendFormToMana\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 1,
+      "sentence": "// Assuming ApprovalStatus is an enumeration or type that can be checked against",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"// Assuming ApprovalStatu\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 34,
+      "sentence": "process analyzeManagementDecision(managementDecision: ApprovalStatus) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \"(managementDecision: Appr\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 27,
+      "sentence": "if managementDecision == Approved then",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"== Approved then\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 42,
+      "sentence": "ForwardOfferToFinancialDepartment();",
+      "message": "Not a valid OPL sentence: reading stopped at column 42, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 32,
+      "sentence": "else if managementDecision == ReworkNeeded then",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"== ReworkNeeded then\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 37,
+      "sentence": "SendRequestBackToITForRework(); // This sends the request back, allowing rework cycle to repeat",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"(); // This sends the req\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 10,
+      "sentence": "else // Denied by Management",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"// Denied by Management\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 43,
+      "sentence": "DenyRequestAfterManagementAnalysis();",
+      "message": "Not a valid OPL sentence: reading stopped at column 43, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 42,
+      "sentence": "process ForwardOfferToFinancialDepartment() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 42, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 12,
+      "sentence": "Forward(offer) -> FinancialDepartmentFindsResources();",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \"(offer) -> FinancialDepar\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 64,
+      "column": 32,
+      "sentence": "state ITDepartmentPreparesOrder() {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"() {}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 66,
+      "column": 41,
+      "sentence": "process ITDepartmentSendsOrderToSupplier() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 41, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 67,
+      "column": 24,
+      "sentence": "SendOrderToSupplier();",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 68,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 70,
+      "column": 41,
+      "sentence": "state waitForAcceptanceAndResourcesFound() {} // Represents waiting state",
+      "message": "Not a valid OPL sentence: reading stopped at column 41, near \"() {} // Represents waiti\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 72,
+      "column": 24,
+      "sentence": "process ReceiveHardware() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 73,
+      "column": 33,
+      "sentence": "ITDepartmentReceivesHardware();",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 74,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 76,
+      "column": 32,
+      "sentence": "process ProcessInvoiceByFinance() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 77,
+      "column": 38,
+      "sentence": "FinancialDepartmentHandlesInvoice();",
+      "message": "Not a valid OPL sentence: reading stopped at column 38, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 78,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 80,
+      "column": 37,
+      "sentence": "process SendRequestBackToITForRework() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 81,
+      "column": 20,
+      "sentence": "SendRequestBack(reason: \"Management requested rework\");",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(reason: \"Management requ\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 82,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 84,
+      "column": 43,
+      "sentence": "process DenyRequestAfterManagementAnalysis() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 43, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 85,
+      "column": 5,
+      "sentence": "// End process flow upon management denial",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"// End process flow upon \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 86,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 88,
+      "column": 1,
+      "sentence": "// Dummy processes/states for structure completion, assuming they are defined elsewhere or implicitly handled",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"// Dummy processes/states\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 89,
+      "column": 42,
+      "sentence": "process FinancialDepartmentFindsResources() {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 42, near \"() {}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 90,
+      "column": 29,
+      "sentence": "process SendFormToManagement() {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \"() {}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 91,
+      "column": 36,
+      "sentence": "state ITDepartmentEditsAndCompletes() {} // Treat as a state/step if it's just an activity",
+      "message": "Not a valid OPL sentence: reading stopped at column 36, near \"() {} // Treat as a state\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 92,
+      "column": 26,
+      "sentence": "state SendOrderToSupplier() {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"() {}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 94,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "kind": "repair",
+   "seconds": 31.1,
+   "usage": {
+    "input": 6081,
+    "output": 604,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "object Request;\n\nprocess BuyNewHardware initiates ReceiveRequest();\n    do\n        AnalyzeRequest() ->\n            if true then \n                EditAndCompleteRequest() ->\n                    SendPriceInquiryToSupplier() ->\n                        receiveOfferFromSupplier() -> FillAndSendFormToManagement() ->\n                            analyzeManagementDecision(managementDecision) ->\n                                if managementDecision == Approved then\n                                    ForwardOfferToFinancialDepartment() -> ITDepartmentPreparesOrder() ->\n                                        ITDepartmentSendsOrderToSupplier() ->\n                                            waitForAcceptanceAndResourcesFound() -> ReceiveHardware() -> ProcessInvoiceByFinance()\n                                else if managementDecision == ReworkNeeded then\n                                    SendRequestBackToITForRework() -> EditAndCompleteRequest() \n                                else // Denied by Management\n                                    DenyRequestAfterManagementAnalysis()\n                else // Failed initial analysis step leading directly to denial (or insufficient info)\n                    InformEmployeeOfDenial()\n            else // Analysis determined immediate failure path not covered by explicit paths above\n                 InformEmployeeOfDenial()\n\nstate ReceiveRequest() {}\n\nprocess AnalyzeRequest() returns boolean {\n    return true; \n}\n\nprocess InformEmployeeOfDenial() {\n    SendEmailToEmployee(reason: \"Request Denied\");\n}\n\nprocess EditAndCompleteRequest() {\n    ITDepartmentEditsAndCompletes();\n}\n\nprocess SendPriceInquiryToSupplier() {\n    SendEmailToSupplier(\"Inquire about prices for requested items\");\n}\n\nstate receiveOfferFromSupplier() {} \n\nprocess FillAndSendFormToManagement() {\n    FillForm(offer) -> SendFormToManagement();\n}\n\nprocess analyzeManagementDecision(managementDecision: ApprovalStatus) {\n    if managementDecision == Approved then\n        ForwardOfferToFinancialDepartment();\n    else if managementDecision == ReworkNeeded then\n        SendRequestBackToITForRework(); \n    else // Denied by Management\n        DenyRequestAfterManagementAnalysis();\n}\n\nprocess ForwardOfferToFinancialDepartment() {\n    Forward(offer) -> FinancialDepartmentFindsResources();\n}\n\nstate ITDepartmentPreparesOrder() {}\n\nprocess ITDepartmentSendsOrderToSupplier() {\n    SendOrderToSupplier();\n}\n\nstate waitForAcceptanceAndResourcesFound() {} \n\nprocess ReceiveHardware() {\n    ITDepartmentReceivesHardware();\n}\n\nprocess ProcessInvoiceByFinance() {\n    FinancialDepartmentHandlesInvoice();\n}\n\nprocess SendRequestBackToITForRework() {\n    SendRequestBack(reason: \"Management requested rework\");\n}\n\nprocess DenyRequestAfterManagementAnalysis() {\n    // End process flow upon management denial\n}\n\nprocess FinancialDepartmentFindsResources() {}\nprocess SendFormToManagement() {}\nstate ITDepartmentEditsAndCompletes() {} \nstate SendOrderToSupplier() {}",
+   "opl": "object Request;\n\nprocess BuyNewHardware initiates ReceiveRequest();\n    do\n        AnalyzeRequest() ->\n            if true then \n                EditAndCompleteRequest() ->\n                    SendPriceInquiryToSupplier() ->\n                        receiveOfferFromSupplier() -> FillAndSendFormToManagement() ->\n                            analyzeManagementDecision(managementDecision) ->\n                                if managementDecision == Approved then\n                                    ForwardOfferToFinancialDepartment() -> ITDepartmentPreparesOrder() ->\n                                        ITDepartmentSendsOrderToSupplier() ->\n                                            waitForAcceptanceAndResourcesFound() -> ReceiveHardware() -> ProcessInvoiceByFinance()\n                                else if managementDecision == ReworkNeeded then\n                                    SendRequestBackToITForRework() -> EditAndCompleteRequest() \n                                else // Denied by Management\n                                    DenyRequestAfterManagementAnalysis()\n                else // Failed initial analysis step leading directly to denial (or insufficient info)\n                    InformEmployeeOfDenial()\n            else // Analysis determined immediate failure path not covered by explicit paths above\n                 InformEmployeeOfDenial()\n\nstate ReceiveRequest() {}\n\nprocess AnalyzeRequest() returns boolean {\n    return true; \n}\n\nprocess InformEmployeeOfDenial() {\n    SendEmailToEmployee(reason: \"Request Denied\");\n}\n\nprocess EditAndCompleteRequest() {\n    ITDepartmentEditsAndCompletes();\n}\n\nprocess SendPriceInquiryToSupplier() {\n    SendEmailToSupplier(\"Inquire about prices for requested items\");\n}\n\nstate receiveOfferFromSupplier() {} \n\nprocess FillAndSendFormToManagement() {\n    FillForm(offer) -> SendFormToManagement();\n}\n\nprocess analyzeManagementDecision(managementDecision: ApprovalStatus) {\n    if managementDecision == Approved then\n        ForwardOfferToFinancialDepartment();\n    else if managementDecision == ReworkNeeded then\n        SendRequestBackToITForRework(); \n    else // Denied by Management\n        DenyRequestAfterManagementAnalysis();\n}\n\nprocess ForwardOfferToFinancialDepartment() {\n    Forward(offer) -> FinancialDepartmentFindsResources();\n}\n\nstate ITDepartmentPreparesOrder() {}\n\nprocess ITDepartmentSendsOrderToSupplier() {\n    SendOrderToSupplier();\n}\n\nstate waitForAcceptanceAndResourcesFound() {} \n\nprocess ReceiveHardware() {\n    ITDepartmentReceivesHardware();\n}\n\nprocess ProcessInvoiceByFinance() {\n    FinancialDepartmentHandlesInvoice();\n}\n\nprocess SendRequestBackToITForRework() {\n    SendRequestBack(reason: \"Management requested rework\");\n}\n\nprocess DenyRequestAfterManagementAnalysis() {\n    // End process flow upon management denial\n}\n\nprocess FinancialDepartmentFindsResources() {}\nprocess SendFormToManagement() {}\nstate ITDepartmentEditsAndCompletes() {} \nstate SendOrderToSupplier() {}",
+   "report": {
+    "sentences": 70,
+    "unreadable": 70,
+    "E": 70,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 15,
+      "sentence": "object Request;",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 48,
+      "sentence": "process BuyNewHardware initiates ReceiveRequest();",
+      "message": "Not a valid OPL sentence: reading stopped at column 48, near \"();\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 7,
+      "sentence": "do",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 23,
+      "sentence": "AnalyzeRequest() ->",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"() ->\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 25,
+      "sentence": "if true then",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 39,
+      "sentence": "EditAndCompleteRequest() ->",
+      "message": "Not a valid OPL sentence: reading stopped at column 39, near \"() ->\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 47,
+      "sentence": "SendPriceInquiryToSupplier() ->",
+      "message": "Not a valid OPL sentence: reading stopped at column 47, near \"() ->\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 49,
+      "sentence": "receiveOfferFromSupplier() -> FillAndSendFormToManagement() ->",
+      "message": "Not a valid OPL sentence: reading stopped at column 49, near \"() -> FillAndSendFormToMa\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 54,
+      "sentence": "analyzeManagementDecision(managementDecision) ->",
+      "message": "Not a valid OPL sentence: reading stopped at column 54, near \"(managementDecision) ->\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 55,
+      "sentence": "if managementDecision == Approved then",
+      "message": "Not a valid OPL sentence: reading stopped at column 55, near \"== Approved then\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 70,
+      "sentence": "ForwardOfferToFinancialDepartment() -> ITDepartmentPreparesOrder() ->",
+      "message": "Not a valid OPL sentence: reading stopped at column 70, near \"() -> ITDepartmentPrepare\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 73,
+      "sentence": "ITDepartmentSendsOrderToSupplier() ->",
+      "message": "Not a valid OPL sentence: reading stopped at column 73, near \"() ->\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 79,
+      "sentence": "waitForAcceptanceAndResourcesFound() -> ReceiveHardware() -> ProcessInvoiceByFinance()",
+      "message": "Not a valid OPL sentence: reading stopped at column 79, near \"() -> ReceiveHardware() -\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 60,
+      "sentence": "else if managementDecision == ReworkNeeded then",
+      "message": "Not a valid OPL sentence: reading stopped at column 60, near \"== ReworkNeeded then\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 65,
+      "sentence": "SendRequestBackToITForRework() -> EditAndCompleteRequest()",
+      "message": "Not a valid OPL sentence: reading stopped at column 65, near \"() -> EditAndCompleteRequ\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 38,
+      "sentence": "else // Denied by Management",
+      "message": "Not a valid OPL sentence: reading stopped at column 38, near \"// Denied by Management\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 71,
+      "sentence": "DenyRequestAfterManagementAnalysis()",
+      "message": "Not a valid OPL sentence: reading stopped at column 71, near \"()\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 22,
+      "sentence": "else // Failed initial analysis step leading directly to denial (or insufficient info)",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"// Failed initial analysi\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 43,
+      "sentence": "InformEmployeeOfDenial()",
+      "message": "Not a valid OPL sentence: reading stopped at column 43, near \"()\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 18,
+      "sentence": "else // Analysis determined immediate failure path not covered by explicit paths above",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \"// Analysis determined im\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 40,
+      "sentence": "InformEmployeeOfDenial()",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, near \"()\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 21,
+      "sentence": "state ReceiveRequest() {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"() {}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 23,
+      "sentence": "process AnalyzeRequest() returns boolean {",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"() returns boolean {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 16,
+      "sentence": "return true;",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 31,
+      "sentence": "process InformEmployeeOfDenial() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 24,
+      "sentence": "SendEmailToEmployee(reason: \"Request Denied\");",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(reason: \"Request Denied\"\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 31,
+      "sentence": "process EditAndCompleteRequest() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 34,
+      "sentence": "ITDepartmentEditsAndCompletes();",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 35,
+      "sentence": "process SendPriceInquiryToSupplier() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 24,
+      "sentence": "SendEmailToSupplier(\"Inquire about prices for requested items\");",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(\"Inquire about prices fo\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 31,
+      "sentence": "state receiveOfferFromSupplier() {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \"() {}\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 36,
+      "sentence": "process FillAndSendFormToManagement() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 36, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 13,
+      "sentence": "FillForm(offer) -> SendFormToManagement();",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"(offer) -> SendFormToMana\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 34,
+      "sentence": "process analyzeManagementDecision(managementDecision: ApprovalStatus) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \"(managementDecision: Appr\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 27,
+      "sentence": "if managementDecision == Approved then",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"== Approved then\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 42,
+      "sentence": "ForwardOfferToFinancialDepartment();",
+      "message": "Not a valid OPL sentence: reading stopped at column 42, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 32,
+      "sentence": "else if managementDecision == ReworkNeeded then",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"== ReworkNeeded then\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 37,
+      "sentence": "SendRequestBackToITForRework();",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 10,
+      "sentence": "else // Denied by Management",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"// Denied by Management\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 43,
+      "sentence": "DenyRequestAfterManagementAnalysis();",
+      "message": "Not a valid OPL sentence: reading stopped at column 43, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 42,
+      "sentence": "process ForwardOfferToFinancialDepartment() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 42, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 12,
+      "sentence": "Forward(offer) -> FinancialDepartmentFindsResources();",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \"(offer) -> FinancialDepar\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 32,
+      "sentence": "state ITDepartmentPreparesOrder() {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"() {}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 41,
+      "sentence": "process ITDepartmentSendsOrderToSupplier() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 41, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 64,
+      "column": 24,
+      "sentence": "SendOrderToSupplier();",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 65,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 67,
+      "column": 41,
+      "sentence": "state waitForAcceptanceAndResourcesFound() {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 41, near \"() {}\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 69,
+      "column": 24,
+      "sentence": "process ReceiveHardware() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 70,
+      "column": 33,
+      "sentence": "ITDepartmentReceivesHardware();",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 71,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 73,
+      "column": 32,
+      "sentence": "process ProcessInvoiceByFinance() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 74,
+      "column": 38,
+      "sentence": "FinancialDepartmentHandlesInvoice();",
+      "message": "Not a valid OPL sentence: reading stopped at column 38, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 75,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 77,
+      "column": 37,
+      "sentence": "process SendRequestBackToITForRework() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 78,
+      "column": 20,
+      "sentence": "SendRequestBack(reason: \"Management requested rework\");",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(reason: \"Management requ\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 79,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 81,
+      "column": 43,
+      "sentence": "process DenyRequestAfterManagementAnalysis() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 43, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 82,
+      "column": 5,
+      "sentence": "// End process flow upon management denial",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"// End process flow upon \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 83,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 85,
+      "column": 42,
+      "sentence": "process FinancialDepartmentFindsResources() {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 42, near \"() {}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 86,
+      "column": 29,
+      "sentence": "process SendFormToManagement() {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \"() {}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 87,
+      "column": 36,
+      "sentence": "state ITDepartmentEditsAndCompletes() {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 36, near \"() {}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 88,
+      "column": 26,
+      "sentence": "state SendOrderToSupplier() {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"() {}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "kind": "repair",
+   "seconds": 27.5,
+   "usage": {
+    "input": 5441,
+    "output": 565,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nobject Request;\n\nprocess BuyNewHardware initiates ReceiveRequest() -> AnalyzeRequest() ->\n    if true then \n        EditAndCompleteRequest() -> SendPriceInquiryToSupplier() -> receiveOfferFromSupplier() -> FillAndSendFormToManagement() -> analyzeManagementDecision(managementDecision) ->\n            if managementDecision == Approved then\n                ForwardOfferToFinancialDepartment() -> ITDepartmentPreparesOrder() -> ITDepartmentSendsOrderToSupplier() -> waitForAcceptanceAndResourcesFound() -> ReceiveHardware() -> ProcessInvoiceByFinance()\n            else if managementDecision == ReworkNeeded then\n                SendRequestBackToITForRework() -> EditAndCompleteRequest() \n            else // Denied by Management\n                DenyRequestAfterManagementAnalysis()\n    else // Initial analysis failure path (implied)\n        InformEmployeeOfDenial()\n\nstate ReceiveRequest() {}\n\nprocess AnalyzeRequest() returns boolean {\n    return true; \n}\n\nprocess InformEmployeeOfDenial() {\n    SendEmailToEmployee(reason: \"Request Denied\");\n}\n\nprocess EditAndCompleteRequest() {\n    ITDepartmentEditsAndCompletes();\n}\n\nprocess SendPriceInquiryToSupplier() {\n    SendEmailToSupplier(\"Inquire about prices for requested items\");\n}\n\nstate receiveOfferFromSupplier() {} \n\nprocess FillAndSendFormToManagement() {\n    FillForm(offer) -> SendFormToManagement();\n}\n\nprocess analyzeManagementDecision(managementDecision: ApprovalStatus) {\n    if managementDecision == Approved then\n        ForwardOfferToFinancialDepartment();\n    else if managementDecision == ReworkNeeded then\n        SendRequestBackToITForRework(); \n    else // Denied by Management\n        DenyRequestAfterManagementAnalysis();\n}\n\nprocess ForwardOfferToFinancialDepartment() {\n    Forward(offer) -> FinancialDepartmentFindsResources();\n}\n\nstate ITDepartmentPreparesOrder() {}\n\nprocess ITDepartmentSendsOrderToSupplier() {\n    SendOrderToSupplier();\n}\n\nstate waitForAcceptanceAndResourcesFound() {} \n\nprocess ReceiveHardware() {\n    ITDepartmentReceivesHardware();\n}\n\nprocess ProcessInvoiceByFinance() {\n    FinancialDepartmentHandlesInvoice();\n}\n\nprocess SendRequestBackToITForRework() {\n    SendRequestBack(reason: \"Management requested rework\");\n}\n\nprocess DenyRequestAfterManagementAnalysis() {\n    // End process flow upon management denial\n}\n\nprocess FinancialDepartmentFindsResources() {}\nprocess SendFormToManagement() {}\nstate ITDepartmentEditsAndCompletes() {} \nstate SendOrderToSupplier() {}\n</opl>",
+   "opl": "<opl>\nobject Request;\n\nprocess BuyNewHardware initiates ReceiveRequest() -> AnalyzeRequest() ->\n    if true then \n        EditAndCompleteRequest() -> SendPriceInquiryToSupplier() -> receiveOfferFromSupplier() -> FillAndSendFormToManagement() -> analyzeManagementDecision(managementDecision) ->\n            if managementDecision == Approved then\n                ForwardOfferToFinancialDepartment() -> ITDepartmentPreparesOrder() -> ITDepartmentSendsOrderToSupplier() -> waitForAcceptanceAndResourcesFound() -> ReceiveHardware() -> ProcessInvoiceByFinance()\n            else if managementDecision == ReworkNeeded then\n                SendRequestBackToITForRework() -> EditAndCompleteRequest() \n            else // Denied by Management\n                DenyRequestAfterManagementAnalysis()\n    else // Initial analysis failure path (implied)\n        InformEmployeeOfDenial()\n\nstate ReceiveRequest() {}\n\nprocess AnalyzeRequest() returns boolean {\n    return true; \n}\n\nprocess InformEmployeeOfDenial() {\n    SendEmailToEmployee(reason: \"Request Denied\");\n}\n\nprocess EditAndCompleteRequest() {\n    ITDepartmentEditsAndCompletes();\n}\n\nprocess SendPriceInquiryToSupplier() {\n    SendEmailToSupplier(\"Inquire about prices for requested items\");\n}\n\nstate receiveOfferFromSupplier() {} \n\nprocess FillAndSendFormToManagement() {\n    FillForm(offer) -> SendFormToManagement();\n}\n\nprocess analyzeManagementDecision(managementDecision: ApprovalStatus) {\n    if managementDecision == Approved then\n        ForwardOfferToFinancialDepartment();\n    else if managementDecision == ReworkNeeded then\n        SendRequestBackToITForRework(); \n    else // Denied by Management\n        DenyRequestAfterManagementAnalysis();\n}\n\nprocess ForwardOfferToFinancialDepartment() {\n    Forward(offer) -> FinancialDepartmentFindsResources();\n}\n\nstate ITDepartmentPreparesOrder() {}\n\nprocess ITDepartmentSendsOrderToSupplier() {\n    SendOrderToSupplier();\n}\n\nstate waitForAcceptanceAndResourcesFound() {} \n\nprocess ReceiveHardware() {\n    ITDepartmentReceivesHardware();\n}\n\nprocess ProcessInvoiceByFinance() {\n    FinancialDepartmentHandlesInvoice();\n}\n\nprocess SendRequestBackToITForRework() {\n    SendRequestBack(reason: \"Management requested rework\");\n}\n\nprocess DenyRequestAfterManagementAnalysis() {\n    // End process flow upon management denial\n}\n\nprocess FinancialDepartmentFindsResources() {}\nprocess SendFormToManagement() {}\nstate ITDepartmentEditsAndCompletes() {} \nstate SendOrderToSupplier() {}\n</opl>",
+   "report": {
+    "sentences": 63,
+    "unreadable": 63,
+    "E": 63,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 15,
+      "sentence": "object Request;",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 48,
+      "sentence": "process BuyNewHardware initiates ReceiveRequest() -> AnalyzeRequest() ->",
+      "message": "Not a valid OPL sentence: reading stopped at column 48, near \"() -> AnalyzeRequest() ->\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 17,
+      "sentence": "if true then",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 31,
+      "sentence": "EditAndCompleteRequest() -> SendPriceInquiryToSupplier() -> receiveOfferFromSupplier() -> FillAndSendFormToManagement() -> analyzeManagementDecision(managementDecision) ->",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \"() -> SendPriceInquiryToS\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 35,
+      "sentence": "if managementDecision == Approved then",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"== Approved then\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 50,
+      "sentence": "ForwardOfferToFinancialDepartment() -> ITDepartmentPreparesOrder() -> ITDepartmentSendsOrderToSupplier() -> waitForAcceptanceAndResourcesFound() -> ReceiveHardware() -> ProcessInvoiceByFinance()",
+      "message": "Not a valid OPL sentence: reading stopped at column 50, near \"() -> ITDepartmentPrepare\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 40,
+      "sentence": "else if managementDecision == ReworkNeeded then",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, near \"== ReworkNeeded then\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 45,
+      "sentence": "SendRequestBackToITForRework() -> EditAndCompleteRequest()",
+      "message": "Not a valid OPL sentence: reading stopped at column 45, near \"() -> EditAndCompleteRequ\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 18,
+      "sentence": "else // Denied by Management",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \"// Denied by Management\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 51,
+      "sentence": "DenyRequestAfterManagementAnalysis()",
+      "message": "Not a valid OPL sentence: reading stopped at column 51, near \"()\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 10,
+      "sentence": "else // Initial analysis failure path (implied)",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"// Initial analysis failu\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 31,
+      "sentence": "InformEmployeeOfDenial()",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \"()\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 21,
+      "sentence": "state ReceiveRequest() {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"() {}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 23,
+      "sentence": "process AnalyzeRequest() returns boolean {",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"() returns boolean {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 16,
+      "sentence": "return true;",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 31,
+      "sentence": "process InformEmployeeOfDenial() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 24,
+      "sentence": "SendEmailToEmployee(reason: \"Request Denied\");",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(reason: \"Request Denied\"\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 31,
+      "sentence": "process EditAndCompleteRequest() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 34,
+      "sentence": "ITDepartmentEditsAndCompletes();",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 35,
+      "sentence": "process SendPriceInquiryToSupplier() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 24,
+      "sentence": "SendEmailToSupplier(\"Inquire about prices for requested items\");",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(\"Inquire about prices fo\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 31,
+      "sentence": "state receiveOfferFromSupplier() {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \"() {}\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 36,
+      "sentence": "process FillAndSendFormToManagement() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 36, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 13,
+      "sentence": "FillForm(offer) -> SendFormToManagement();",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"(offer) -> SendFormToMana\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 34,
+      "sentence": "process analyzeManagementDecision(managementDecision: ApprovalStatus) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \"(managementDecision: Appr\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 27,
+      "sentence": "if managementDecision == Approved then",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"== Approved then\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 42,
+      "sentence": "ForwardOfferToFinancialDepartment();",
+      "message": "Not a valid OPL sentence: reading stopped at column 42, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 32,
+      "sentence": "else if managementDecision == ReworkNeeded then",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"== ReworkNeeded then\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 37,
+      "sentence": "SendRequestBackToITForRework();",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 10,
+      "sentence": "else // Denied by Management",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"// Denied by Management\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 43,
+      "sentence": "DenyRequestAfterManagementAnalysis();",
+      "message": "Not a valid OPL sentence: reading stopped at column 43, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 42,
+      "sentence": "process ForwardOfferToFinancialDepartment() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 42, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 12,
+      "sentence": "Forward(offer) -> FinancialDepartmentFindsResources();",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \"(offer) -> FinancialDepar\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 32,
+      "sentence": "state ITDepartmentPreparesOrder() {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"() {}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 41,
+      "sentence": "process ITDepartmentSendsOrderToSupplier() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 41, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 24,
+      "sentence": "SendOrderToSupplier();",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 41,
+      "sentence": "state waitForAcceptanceAndResourcesFound() {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 41, near \"() {}\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 24,
+      "sentence": "process ReceiveHardware() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 33,
+      "sentence": "ITDepartmentReceivesHardware();",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 65,
+      "column": 32,
+      "sentence": "process ProcessInvoiceByFinance() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 66,
+      "column": 38,
+      "sentence": "FinancialDepartmentHandlesInvoice();",
+      "message": "Not a valid OPL sentence: reading stopped at column 38, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 67,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 69,
+      "column": 37,
+      "sentence": "process SendRequestBackToITForRework() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 70,
+      "column": 20,
+      "sentence": "SendRequestBack(reason: \"Management requested rework\");",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(reason: \"Management requ\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 71,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 73,
+      "column": 43,
+      "sentence": "process DenyRequestAfterManagementAnalysis() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 43, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 74,
+      "column": 5,
+      "sentence": "// End process flow upon management denial",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"// End process flow upon \"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 75,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 77,
+      "column": 42,
+      "sentence": "process FinancialDepartmentFindsResources() {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 42, near \"() {}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 78,
+      "column": 29,
+      "sentence": "process SendFormToManagement() {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \"() {}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 79,
+      "column": 36,
+      "sentence": "state ITDepartmentEditsAndCompletes() {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 36, near \"() {}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 80,
+      "column": 26,
+      "sentence": "state SendOrderToSupplier() {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"() {}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 81,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "kind": "repair",
+   "seconds": 25.1,
+   "usage": {
+    "input": 5052,
+    "output": 524,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "process BuyNewHardware initiates ReceiveRequest() -> AnalyzeRequest() ->\n    if true then \n        EditAndCompleteRequest() -> SendPriceInquiryToSupplier() -> receiveOfferFromSupplier() -> FillAndSendFormToManagement() -> analyzeManagementDecision(managementDecision) ->\n            if managementDecision == Approved then\n                ForwardOfferToFinancialDepartment() -> ITDepartmentPreparesOrder() -> ITDepartmentSendsOrderToSupplier() -> waitForAcceptanceAndResourcesFound() -> ReceiveHardware() -> ProcessInvoiceByFinance()\n            else if managementDecision == ReworkNeeded then\n                SendRequestBackToITForRework() -> EditAndCompleteRequest() \n            else // Denied by Management\n                DenyRequestAfterManagementAnalysis()\n    else // Initial analysis failure path (implied)\n        InformEmployeeOfDenial()\n\nstate ReceiveRequest() {}\n\nprocess AnalyzeRequest returns boolean {\n    return true; \n}\n\nprocess InformEmployeeOfDenial {\n    SendEmailToEmployee(reason: \"Request Denied\");\n}\n\nprocess EditAndCompleteRequest {\n    ITDepartmentEditsAndCompletes();\n}\n\nprocess SendPriceInquiryToSupplier {\n    SendEmailToSupplier(\"Inquire about prices for requested items\");\n}\n\nstate receiveOfferFromSupplier {} \n\nprocess FillAndSendFormToManagement {\n    FillForm(offer) -> SendFormToManagement();\n}\n\nprocess analyzeManagementDecision (managementDecision: ApprovalStatus) {\n    if managementDecision == Approved then\n        ForwardOfferToFinancialDepartment();\n    else if managementDecision == ReworkNeeded then\n        SendRequestBackToITForRework(); \n    else // Denied by Management\n        DenyRequestAfterManagementAnalysis();\n}\n\nprocess ForwardOfferToFinancialDepartment {\n    Forward(offer) -> FinancialDepartmentFindsResources();\n}\n\nstate ITDepartmentPreparesOrder {}\n\nprocess ITDepartmentSendsOrderToSupplier {\n    SendOrderToSupplier();\n}\n\nstate waitForAcceptanceAndResourcesFound {} \n\nprocess ReceiveHardware {\n    ITDepartmentReceivesHardware();\n}\n\nprocess ProcessInvoiceByFinance {\n    FinancialDepartmentHandlesInvoice();\n}\n\nprocess SendRequestBackToITForRework {\n    SendRequestBack(reason: \"Management requested rework\");\n}\n\nprocess DenyRequestAfterManagementAnalysis {}\n\nprocess FinancialDepartmentFindsResources {}\nprocess SendFormToManagement {}\nstate ITDepartmentEditsAndCompletes {} \nstate SendOrderToSupplier {}",
+   "opl": "process BuyNewHardware initiates ReceiveRequest() -> AnalyzeRequest() ->\n    if true then \n        EditAndCompleteRequest() -> SendPriceInquiryToSupplier() -> receiveOfferFromSupplier() -> FillAndSendFormToManagement() -> analyzeManagementDecision(managementDecision) ->\n            if managementDecision == Approved then\n                ForwardOfferToFinancialDepartment() -> ITDepartmentPreparesOrder() -> ITDepartmentSendsOrderToSupplier() -> waitForAcceptanceAndResourcesFound() -> ReceiveHardware() -> ProcessInvoiceByFinance()\n            else if managementDecision == ReworkNeeded then\n                SendRequestBackToITForRework() -> EditAndCompleteRequest() \n            else // Denied by Management\n                DenyRequestAfterManagementAnalysis()\n    else // Initial analysis failure path (implied)\n        InformEmployeeOfDenial()\n\nstate ReceiveRequest() {}\n\nprocess AnalyzeRequest returns boolean {\n    return true; \n}\n\nprocess InformEmployeeOfDenial {\n    SendEmailToEmployee(reason: \"Request Denied\");\n}\n\nprocess EditAndCompleteRequest {\n    ITDepartmentEditsAndCompletes();\n}\n\nprocess SendPriceInquiryToSupplier {\n    SendEmailToSupplier(\"Inquire about prices for requested items\");\n}\n\nstate receiveOfferFromSupplier {} \n\nprocess FillAndSendFormToManagement {\n    FillForm(offer) -> SendFormToManagement();\n}\n\nprocess analyzeManagementDecision (managementDecision: ApprovalStatus) {\n    if managementDecision == Approved then\n        ForwardOfferToFinancialDepartment();\n    else if managementDecision == ReworkNeeded then\n        SendRequestBackToITForRework(); \n    else // Denied by Management\n        DenyRequestAfterManagementAnalysis();\n}\n\nprocess ForwardOfferToFinancialDepartment {\n    Forward(offer) -> FinancialDepartmentFindsResources();\n}\n\nstate ITDepartmentPreparesOrder {}\n\nprocess ITDepartmentSendsOrderToSupplier {\n    SendOrderToSupplier();\n}\n\nstate waitForAcceptanceAndResourcesFound {} \n\nprocess ReceiveHardware {\n    ITDepartmentReceivesHardware();\n}\n\nprocess ProcessInvoiceByFinance {\n    FinancialDepartmentHandlesInvoice();\n}\n\nprocess SendRequestBackToITForRework {\n    SendRequestBack(reason: \"Management requested rework\");\n}\n\nprocess DenyRequestAfterManagementAnalysis {}\n\nprocess FinancialDepartmentFindsResources {}\nprocess SendFormToManagement {}\nstate ITDepartmentEditsAndCompletes {} \nstate SendOrderToSupplier {}",
+   "report": {
+    "sentences": 58,
+    "unreadable": 58,
+    "E": 58,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 48,
+      "sentence": "process BuyNewHardware initiates ReceiveRequest() -> AnalyzeRequest() ->",
+      "message": "Not a valid OPL sentence: reading stopped at column 48, near \"() -> AnalyzeRequest() ->\"; expected ,, at, in, of, which.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 17,
+      "sentence": "if true then",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 31,
+      "sentence": "EditAndCompleteRequest() -> SendPriceInquiryToSupplier() -> receiveOfferFromSupplier() -> FillAndSendFormToManagement() -> analyzeManagementDecision(managementDecision) ->",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \"() -> SendPriceInquiryToS\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 35,
+      "sentence": "if managementDecision == Approved then",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"== Approved then\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 50,
+      "sentence": "ForwardOfferToFinancialDepartment() -> ITDepartmentPreparesOrder() -> ITDepartmentSendsOrderToSupplier() -> waitForAcceptanceAndResourcesFound() -> ReceiveHardware() -> ProcessInvoiceByFinance()",
+      "message": "Not a valid OPL sentence: reading stopped at column 50, near \"() -> ITDepartmentPrepare\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 40,
+      "sentence": "else if managementDecision == ReworkNeeded then",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, near \"== ReworkNeeded then\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 45,
+      "sentence": "SendRequestBackToITForRework() -> EditAndCompleteRequest()",
+      "message": "Not a valid OPL sentence: reading stopped at column 45, near \"() -> EditAndCompleteRequ\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 18,
+      "sentence": "else // Denied by Management",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \"// Denied by Management\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 51,
+      "sentence": "DenyRequestAfterManagementAnalysis()",
+      "message": "Not a valid OPL sentence: reading stopped at column 51, near \"()\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 10,
+      "sentence": "else // Initial analysis failure path (implied)",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"// Initial analysis failu\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 31,
+      "sentence": "InformEmployeeOfDenial()",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \"()\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 21,
+      "sentence": "state ReceiveRequest() {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"() {}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 40,
+      "sentence": "process AnalyzeRequest returns boolean {",
+      "message": "Not a valid OPL sentence: reading stopped at column 40, near \"{\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 16,
+      "sentence": "return true;",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \";\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 32,
+      "sentence": "process InformEmployeeOfDenial {",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 24,
+      "sentence": "SendEmailToEmployee(reason: \"Request Denied\");",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(reason: \"Request Denied\"\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 32,
+      "sentence": "process EditAndCompleteRequest {",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 34,
+      "sentence": "ITDepartmentEditsAndCompletes();",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 36,
+      "sentence": "process SendPriceInquiryToSupplier {",
+      "message": "Not a valid OPL sentence: reading stopped at column 36, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 24,
+      "sentence": "SendEmailToSupplier(\"Inquire about prices for requested items\");",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(\"Inquire about prices fo\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 32,
+      "sentence": "state receiveOfferFromSupplier {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"{}\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 37,
+      "sentence": "process FillAndSendFormToManagement {",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 13,
+      "sentence": "FillForm(offer) -> SendFormToManagement();",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"(offer) -> SendFormToMana\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 35,
+      "sentence": "process analyzeManagementDecision (managementDecision: ApprovalStatus) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \"(managementDecision: Appr\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 27,
+      "sentence": "if managementDecision == Approved then",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"== Approved then\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 42,
+      "sentence": "ForwardOfferToFinancialDepartment();",
+      "message": "Not a valid OPL sentence: reading stopped at column 42, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 32,
+      "sentence": "else if managementDecision == ReworkNeeded then",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"== ReworkNeeded then\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 37,
+      "sentence": "SendRequestBackToITForRework();",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 10,
+      "sentence": "else // Denied by Management",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"// Denied by Management\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 43,
+      "sentence": "DenyRequestAfterManagementAnalysis();",
+      "message": "Not a valid OPL sentence: reading stopped at column 43, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 43,
+      "sentence": "process ForwardOfferToFinancialDepartment {",
+      "message": "Not a valid OPL sentence: reading stopped at column 43, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 12,
+      "sentence": "Forward(offer) -> FinancialDepartmentFindsResources();",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \"(offer) -> FinancialDepar\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 33,
+      "sentence": "state ITDepartmentPreparesOrder {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, near \"{}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 42,
+      "sentence": "process ITDepartmentSendsOrderToSupplier {",
+      "message": "Not a valid OPL sentence: reading stopped at column 42, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 24,
+      "sentence": "SendOrderToSupplier();",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 42,
+      "sentence": "state waitForAcceptanceAndResourcesFound {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 42, near \"{}\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 25,
+      "sentence": "process ReceiveHardware {",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 33,
+      "sentence": "ITDepartmentReceivesHardware();",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 33,
+      "sentence": "process ProcessInvoiceByFinance {",
+      "message": "Not a valid OPL sentence: reading stopped at column 33, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 38,
+      "sentence": "FinancialDepartmentHandlesInvoice();",
+      "message": "Not a valid OPL sentence: reading stopped at column 38, near \"();\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 64,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 66,
+      "column": 38,
+      "sentence": "process SendRequestBackToITForRework {",
+      "message": "Not a valid OPL sentence: reading stopped at column 38, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 67,
+      "column": 20,
+      "sentence": "SendRequestBack(reason: \"Management requested rework\");",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(reason: \"Management requ\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 68,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 70,
+      "column": 44,
+      "sentence": "process DenyRequestAfterManagementAnalysis {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 44, near \"{}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 72,
+      "column": 43,
+      "sentence": "process FinancialDepartmentFindsResources {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 43, near \"{}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 73,
+      "column": 30,
+      "sentence": "process SendFormToManagement {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"{}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 74,
+      "column": 37,
+      "sentence": "state ITDepartmentEditsAndCompletes {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"{}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 75,
+      "column": 27,
+      "sentence": "state SendOrderToSupplier {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"{}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  }
+ ],
+ "finished": "2026-12-08T01:39:17",
+ "calls_to_pass": null
+}

@@ -1,0 +1,3546 @@
+{
+ "model": "gemma4-e4b",
+ "model_id": "google/gemma-4-e4b",
+ "provider": "local",
+ "settings": {},
+ "quant": "Q4_K_M",
+ "load": {
+  "context_length": 32768,
+  "gpu": "auto",
+  "parallel": 1
+ },
+ "style": "bare",
+ "document": "case21",
+ "repetition": 1,
+ "prompt_sha256": "c1b632abc1832d94",
+ "validator": "2.0",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "pc1",
+ "started": "2026-12-09T08:04:10",
+ "status": "failed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 12.1,
+   "usage": {
+    "input": 236,
+    "output": 475,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "BEGIN MODEL PaymentProcessModel\n\n  OBJECT VendorInvoice {\n    ATTRIBUTE invoiceId : String\n    ATTRIBUTE amountDue : Float\n    ATTRIBUTE isPaid : Boolean\n  }\n\n  OBJECT PaymentReport {\n    ATTRIBUTE reportId : String\n    ATTRIBUTE generationDate : Date\n    ATTRIBUTE paymentDetails : List<PaymentDetail>\n  }\n\n  OBJECT Client {\n    ATTRIBUTE clientId : String\n    ATTRIBUTE name : String\n  }\n\n  OBJECT Department {\n    ATTRIBUTE departmentName : String\n  }\n\n  OBJECT PaymentOffice {\n    DEPARTMENT = &Department(\"Payment Office\")\n  }\n\n  OBJECT AccountsReceivableDepartment {\n    DEPARTMENT = &Department(\"Accounts Receivable Department\")\n  }\n\n  OBJECT RegistryOffice {\n    DEPARTMENT = &Department(\"Registry Office\")\n  }\n\n  ATTRIBUTE paymentFee : Float\nEND OBJECT\n\nBEGIN PROCESS WeeklyPaymentCycle {\n  INPUT PaymentReportInput : PaymentReport\n  OUTPUT []\n\n  START: GeneratePaymentReportAndPayVendor(PaymentReportInput) -> SendReports(PaymentReportInput);\nEND PROCESS\n\nBEGIN PROCESS SendReports {\n  INPUT reportToSend : PaymentReport\n  OUTPUT []\n\n  SEND_TO_CLIENT(reportToSend, Client) -> SendToRegistryOffice(reportToSend);\nEND PROCESS\n\nBEGIN PROCESS GenerateMonthlyInvoiceAndCharge {\n  INPUT client : Client\n  OUTPUT VendorInvoice\n  ACTIONS:\n    // 1. Generate invoice\n    CREATE VendorInvoice(invoiceId := \"INV-\" + &Client.clientId + \"-\" + CURRENT_MONTH(), amountDue := $35.0);\n\n    // 2. Notify client\n    SEND_NOTIFICATION(client, \"Your monthly invoice is ready.\", &VendorInvoice);\nEND PROCESS\n\nBEGIN PROCESS ArchiveAndTrackPayment {\n  INPUT paidInvoices : List<VendorInvoice>\n  OUTPUT []\n  ACTIONS:\n    FOR EACH invoice IN paidInvoices DO\n      // 1. Select and archive based on vendor/payment data\n      SELECT_AND_ARCHIVE(invoice, \"per vendor\");\n      SELECT_AND_ARCHIVE(invoice, \"per payment data\");\n\n      // 2. Track down the payment\n      TRACK_PAYMENT(invoice);\n    END FOR;\nEND PROCESS\n\nBEGIN MODEL END\n",
+   "opl": "BEGIN MODEL PaymentProcessModel\n\n  OBJECT VendorInvoice {\n    ATTRIBUTE invoiceId : String\n    ATTRIBUTE amountDue : Float\n    ATTRIBUTE isPaid : Boolean\n  }\n\n  OBJECT PaymentReport {\n    ATTRIBUTE reportId : String\n    ATTRIBUTE generationDate : Date\n    ATTRIBUTE paymentDetails : List<PaymentDetail>\n  }\n\n  OBJECT Client {\n    ATTRIBUTE clientId : String\n    ATTRIBUTE name : String\n  }\n\n  OBJECT Department {\n    ATTRIBUTE departmentName : String\n  }\n\n  OBJECT PaymentOffice {\n    DEPARTMENT = &Department(\"Payment Office\")\n  }\n\n  OBJECT AccountsReceivableDepartment {\n    DEPARTMENT = &Department(\"Accounts Receivable Department\")\n  }\n\n  OBJECT RegistryOffice {\n    DEPARTMENT = &Department(\"Registry Office\")\n  }\n\n  ATTRIBUTE paymentFee : Float\nEND OBJECT\n\nBEGIN PROCESS WeeklyPaymentCycle {\n  INPUT PaymentReportInput : PaymentReport\n  OUTPUT []\n\n  START: GeneratePaymentReportAndPayVendor(PaymentReportInput) -> SendReports(PaymentReportInput);\nEND PROCESS\n\nBEGIN PROCESS SendReports {\n  INPUT reportToSend : PaymentReport\n  OUTPUT []\n\n  SEND_TO_CLIENT(reportToSend, Client) -> SendToRegistryOffice(reportToSend);\nEND PROCESS\n\nBEGIN PROCESS GenerateMonthlyInvoiceAndCharge {\n  INPUT client : Client\n  OUTPUT VendorInvoice\n  ACTIONS:\n    // 1. Generate invoice\n    CREATE VendorInvoice(invoiceId := \"INV-\" + &Client.clientId + \"-\" + CURRENT_MONTH(), amountDue := $35.0);\n\n    // 2. Notify client\n    SEND_NOTIFICATION(client, \"Your monthly invoice is ready.\", &VendorInvoice);\nEND PROCESS\n\nBEGIN PROCESS ArchiveAndTrackPayment {\n  INPUT paidInvoices : List<VendorInvoice>\n  OUTPUT []\n  ACTIONS:\n    FOR EACH invoice IN paidInvoices DO\n      // 1. Select and archive based on vendor/payment data\n      SELECT_AND_ARCHIVE(invoice, \"per vendor\");\n      SELECT_AND_ARCHIVE(invoice, \"per payment data\");\n\n      // 2. Track down the payment\n      TRACK_PAYMENT(invoice);\n    END FOR;\nEND PROCESS\n\nBEGIN MODEL END",
+   "report": {
+    "sentences": 65,
+    "unreadable": 65,
+    "E": 65,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 32,
+      "sentence": "BEGIN MODEL PaymentProcessModel",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 24,
+      "sentence": "OBJECT VendorInvoice {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 25,
+      "sentence": "ATTRIBUTE invoiceId : String",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": String\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 25,
+      "sentence": "ATTRIBUTE amountDue : Float",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": Float\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 22,
+      "sentence": "ATTRIBUTE isPaid : Boolean",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": Boolean\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 24,
+      "sentence": "OBJECT PaymentReport {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 24,
+      "sentence": "ATTRIBUTE reportId : String",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \": String\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 30,
+      "sentence": "ATTRIBUTE generationDate : Date",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \": Date\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 30,
+      "sentence": "ATTRIBUTE paymentDetails : List<PaymentDetail>",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \": List<PaymentDetail>\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 17,
+      "sentence": "OBJECT Client {",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 24,
+      "sentence": "ATTRIBUTE clientId : String",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \": String\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 20,
+      "sentence": "ATTRIBUTE name : String",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \": String\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 21,
+      "sentence": "OBJECT Department {",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 30,
+      "sentence": "ATTRIBUTE departmentName : String",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \": String\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 24,
+      "sentence": "OBJECT PaymentOffice {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 16,
+      "sentence": "DEPARTMENT = &Department(\"Payment Office\")",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"= &Department(\"Payment Of\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 39,
+      "sentence": "OBJECT AccountsReceivableDepartment {",
+      "message": "Not a valid OPL sentence: reading stopped at column 39, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 16,
+      "sentence": "DEPARTMENT = &Department(\"Accounts Receivable Department\")",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"= &Department(\"Accounts R\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 25,
+      "sentence": "OBJECT RegistryOffice {",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 16,
+      "sentence": "DEPARTMENT = &Department(\"Registry Office\")",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"= &Department(\"Registry O\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 24,
+      "sentence": "ATTRIBUTE paymentFee : Float",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \": Float\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 11,
+      "sentence": "END OBJECT",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 34,
+      "sentence": "BEGIN PROCESS WeeklyPaymentCycle {",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 28,
+      "sentence": "INPUT PaymentReportInput : PaymentReport",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \": PaymentReport\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 10,
+      "sentence": "OUTPUT []",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"[]\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 8,
+      "sentence": "START: GeneratePaymentReportAndPayVendor(PaymentReportInput) -> SendReports(PaymentReportInput);",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": GeneratePaymentReportAn\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 12,
+      "sentence": "END PROCESS",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 27,
+      "sentence": "BEGIN PROCESS SendReports {",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 22,
+      "sentence": "INPUT reportToSend : PaymentReport",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": PaymentReport\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 10,
+      "sentence": "OUTPUT []",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"[]\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 17,
+      "sentence": "SEND_TO_CLIENT(reportToSend, Client) -> SendToRegistryOffice(reportToSend);",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \"(reportToSend, Client) ->\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 12,
+      "sentence": "END PROCESS",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 47,
+      "sentence": "BEGIN PROCESS GenerateMonthlyInvoiceAndCharge {",
+      "message": "Not a valid OPL sentence: reading stopped at column 47, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 16,
+      "sentence": "INPUT client : Client",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": Client\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 23,
+      "sentence": "OUTPUT VendorInvoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 10,
+      "sentence": "ACTIONS:",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 5,
+      "sentence": "// 1",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"// 1\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 27,
+      "sentence": "Generate invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 25,
+      "sentence": "CREATE VendorInvoice(invoiceId := \"INV-\" + &Client.clientId + \"-\" + CURRENT_MONTH(), amountDue := $35.0);",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"(invoiceId := \"INV-\" + &C\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 5,
+      "sentence": "// 2",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"// 2\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 24,
+      "sentence": "Notify client",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 22,
+      "sentence": "SEND_NOTIFICATION(client, \"Your monthly invoice is ready.\", &VendorInvoice);",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"(client, \"Your monthly in\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 12,
+      "sentence": "END PROCESS",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 64,
+      "column": 38,
+      "sentence": "BEGIN PROCESS ArchiveAndTrackPayment {",
+      "message": "Not a valid OPL sentence: reading stopped at column 38, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 65,
+      "column": 22,
+      "sentence": "INPUT paidInvoices : List<VendorInvoice>",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": List<VendorInvoice>\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 66,
+      "column": 10,
+      "sentence": "OUTPUT []",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"[]\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 67,
+      "column": 10,
+      "sentence": "ACTIONS:",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 68,
+      "column": 25,
+      "sentence": "FOR EACH invoice IN paidInvoices DO",
+      "message": "Name \"invoice\" in \"FOR EACH invoice IN paidInvoices DO\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"FOR EACH Invoice IN paidInvoices DO\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 69,
+      "column": 7,
+      "sentence": "// 1",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"// 1\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 69,
+      "column": 41,
+      "sentence": "Select and archive based on vendor/payment data",
+      "message": "Name \"archive based on vendor/payment data\" in \"Select and archive based on vendor/payment data\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Select and Archive Based On Vendor/Payment Data\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 70,
+      "column": 25,
+      "sentence": "SELECT_AND_ARCHIVE(invoice, \"per vendor\");",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"(invoice, \"per vendor\");\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 71,
+      "column": 25,
+      "sentence": "SELECT_AND_ARCHIVE(invoice, \"per payment data\");",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"(invoice, \"per payment da\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 73,
+      "column": 7,
+      "sentence": "// 2",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"// 2\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 73,
+      "column": 35,
+      "sentence": "Track down the payment",
+      "message": "Name \"down the payment\" in \"Track down the payment\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Track Down the Payment\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 74,
+      "column": 20,
+      "sentence": "TRACK_PAYMENT(invoice);",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(invoice);\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 75,
+      "column": 12,
+      "sentence": "END FOR;",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \";\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 76,
+      "column": 12,
+      "sentence": "END PROCESS",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 78,
+      "column": 16,
+      "sentence": "BEGIN MODEL END",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 23.7,
+   "usage": {
+    "input": 5015,
+    "output": 482,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nBEGIN MODEL PaymentProcessModel\n\n  OBJECT VendorInvoice {\n    ATTRIBUTE invoiceId : String\n    ATTRIBUTE amountDue : Float\n    ATTRIBUTE isPaid : Boolean\n  }\n\n  OBJECT PaymentReport {\n    ATTRIBUTE reportId : String\n    ATTRIBUTE generationDate : Date\n    ATTRIBUTE paymentDetails : List<PaymentDetail>\n  }\n\n  OBJECT Client {\n    ATTRIBUTE clientId : String\n    ATTRIBUTE name : String\n  }\n\n  OBJECT Department {\n    ATTRIBUTE departmentName : String\n  }\n\n  OBJECT PaymentOffice {\n    DEPARTMENT = &Department(\"Payment Office\")\n  }\n\n  OBJECT AccountsReceivableDepartment {\n    DEPARTMENT = &Department(\"Accounts Receivable Department\")\n  }\n\n  OBJECT RegistryOffice {\n    DEPARTMENT = &Department(\"Registry Office\")\n  }\n\n  ATTRIBUTE paymentFee : Float\nEND OBJECT\n\nBEGIN PROCESS WeeklyPaymentCycle {\n  INPUT PaymentReportInput : PaymentReport\n  OUTPUT []\n\n  START: GeneratePaymentReportAndPayVendor(PaymentReportInput) -> SendReports(PaymentReportInput);\nEND PROCESS\n\nBEGIN PROCESS SendReports {\n  INPUT reportToSend : PaymentReport\n  OUTPUT []\n\n  SEND_TO_CLIENT(reportToSend, Client) -> SendToRegistryOffice(reportToSend);\nEND PROCESS\n\nBEGIN PROCESS GenerateMonthlyInvoiceAndCharge {\n  INPUT client : Client\n  OUTPUT VendorInvoice\n  ACTIONS:\n    // 1. Generate invoice\n    CREATE VendorInvoice(invoiceId := \"INV-\" + &Client.clientId + \"-\" + CURRENT_MONTH(), amountDue := $35.0);\n\n    // 2. Notify client\n    SEND_NOTIFICATION(client, \"Your monthly invoice is ready.\", &VendorInvoice);\nEND PROCESS\n\nBEGIN PROCESS ArchiveAndTrackPayment {\n  INPUT paidInvoices : List<VendorInvoice>\n  OUTPUT []\n  ACTIONS:\n    FOR EACH Invoice IN paidInvoices DO\n      // 1. Select and archive based on vendor/payment data\n      SELECT_AND_ARCHIVE(Invoice, \"per vendor\");\n      SELECT_AND_ARCHIVE(Invoice, \"per payment data\");\n\n      // 2. Track down the payment\n      TRACK_PAYMENT(Invoice);\n    END FOR;\nEND PROCESS\n\nBEGIN MODEL END\n</opl>",
+   "opl": "<opl>\nBEGIN MODEL PaymentProcessModel\n\n  OBJECT VendorInvoice {\n    ATTRIBUTE invoiceId : String\n    ATTRIBUTE amountDue : Float\n    ATTRIBUTE isPaid : Boolean\n  }\n\n  OBJECT PaymentReport {\n    ATTRIBUTE reportId : String\n    ATTRIBUTE generationDate : Date\n    ATTRIBUTE paymentDetails : List<PaymentDetail>\n  }\n\n  OBJECT Client {\n    ATTRIBUTE clientId : String\n    ATTRIBUTE name : String\n  }\n\n  OBJECT Department {\n    ATTRIBUTE departmentName : String\n  }\n\n  OBJECT PaymentOffice {\n    DEPARTMENT = &Department(\"Payment Office\")\n  }\n\n  OBJECT AccountsReceivableDepartment {\n    DEPARTMENT = &Department(\"Accounts Receivable Department\")\n  }\n\n  OBJECT RegistryOffice {\n    DEPARTMENT = &Department(\"Registry Office\")\n  }\n\n  ATTRIBUTE paymentFee : Float\nEND OBJECT\n\nBEGIN PROCESS WeeklyPaymentCycle {\n  INPUT PaymentReportInput : PaymentReport\n  OUTPUT []\n\n  START: GeneratePaymentReportAndPayVendor(PaymentReportInput) -> SendReports(PaymentReportInput);\nEND PROCESS\n\nBEGIN PROCESS SendReports {\n  INPUT reportToSend : PaymentReport\n  OUTPUT []\n\n  SEND_TO_CLIENT(reportToSend, Client) -> SendToRegistryOffice(reportToSend);\nEND PROCESS\n\nBEGIN PROCESS GenerateMonthlyInvoiceAndCharge {\n  INPUT client : Client\n  OUTPUT VendorInvoice\n  ACTIONS:\n    // 1. Generate invoice\n    CREATE VendorInvoice(invoiceId := \"INV-\" + &Client.clientId + \"-\" + CURRENT_MONTH(), amountDue := $35.0);\n\n    // 2. Notify client\n    SEND_NOTIFICATION(client, \"Your monthly invoice is ready.\", &VendorInvoice);\nEND PROCESS\n\nBEGIN PROCESS ArchiveAndTrackPayment {\n  INPUT paidInvoices : List<VendorInvoice>\n  OUTPUT []\n  ACTIONS:\n    FOR EACH Invoice IN paidInvoices DO\n      // 1. Select and archive based on vendor/payment data\n      SELECT_AND_ARCHIVE(Invoice, \"per vendor\");\n      SELECT_AND_ARCHIVE(Invoice, \"per payment data\");\n\n      // 2. Track down the payment\n      TRACK_PAYMENT(Invoice);\n    END FOR;\nEND PROCESS\n\nBEGIN MODEL END\n</opl>",
+   "report": {
+    "sentences": 67,
+    "unreadable": 66,
+    "E": 66,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 32,
+      "sentence": "BEGIN MODEL PaymentProcessModel",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 24,
+      "sentence": "OBJECT VendorInvoice {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 25,
+      "sentence": "ATTRIBUTE invoiceId : String",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": String\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 25,
+      "sentence": "ATTRIBUTE amountDue : Float",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": Float\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 22,
+      "sentence": "ATTRIBUTE isPaid : Boolean",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": Boolean\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 24,
+      "sentence": "OBJECT PaymentReport {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 24,
+      "sentence": "ATTRIBUTE reportId : String",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \": String\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 30,
+      "sentence": "ATTRIBUTE generationDate : Date",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \": Date\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 30,
+      "sentence": "ATTRIBUTE paymentDetails : List<PaymentDetail>",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \": List<PaymentDetail>\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 17,
+      "sentence": "OBJECT Client {",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 24,
+      "sentence": "ATTRIBUTE clientId : String",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \": String\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 20,
+      "sentence": "ATTRIBUTE name : String",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \": String\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 21,
+      "sentence": "OBJECT Department {",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 30,
+      "sentence": "ATTRIBUTE departmentName : String",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \": String\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 24,
+      "sentence": "OBJECT PaymentOffice {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 16,
+      "sentence": "DEPARTMENT = &Department(\"Payment Office\")",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"= &Department(\"Payment Of\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 39,
+      "sentence": "OBJECT AccountsReceivableDepartment {",
+      "message": "Not a valid OPL sentence: reading stopped at column 39, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 16,
+      "sentence": "DEPARTMENT = &Department(\"Accounts Receivable Department\")",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"= &Department(\"Accounts R\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 25,
+      "sentence": "OBJECT RegistryOffice {",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 16,
+      "sentence": "DEPARTMENT = &Department(\"Registry Office\")",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"= &Department(\"Registry O\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 24,
+      "sentence": "ATTRIBUTE paymentFee : Float",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \": Float\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 11,
+      "sentence": "END OBJECT",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 34,
+      "sentence": "BEGIN PROCESS WeeklyPaymentCycle {",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 28,
+      "sentence": "INPUT PaymentReportInput : PaymentReport",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \": PaymentReport\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 10,
+      "sentence": "OUTPUT []",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"[]\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 8,
+      "sentence": "START: GeneratePaymentReportAndPayVendor(PaymentReportInput) -> SendReports(PaymentReportInput);",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": GeneratePaymentReportAn\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 12,
+      "sentence": "END PROCESS",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 27,
+      "sentence": "BEGIN PROCESS SendReports {",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 22,
+      "sentence": "INPUT reportToSend : PaymentReport",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": PaymentReport\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 10,
+      "sentence": "OUTPUT []",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"[]\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 17,
+      "sentence": "SEND_TO_CLIENT(reportToSend, Client) -> SendToRegistryOffice(reportToSend);",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \"(reportToSend, Client) ->\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 12,
+      "sentence": "END PROCESS",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 47,
+      "sentence": "BEGIN PROCESS GenerateMonthlyInvoiceAndCharge {",
+      "message": "Not a valid OPL sentence: reading stopped at column 47, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 16,
+      "sentence": "INPUT client : Client",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": Client\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 23,
+      "sentence": "OUTPUT VendorInvoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 10,
+      "sentence": "ACTIONS:",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 5,
+      "sentence": "// 1",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"// 1\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 27,
+      "sentence": "Generate invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 25,
+      "sentence": "CREATE VendorInvoice(invoiceId := \"INV-\" + &Client.clientId + \"-\" + CURRENT_MONTH(), amountDue := $35.0);",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"(invoiceId := \"INV-\" + &C\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 5,
+      "sentence": "// 2",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"// 2\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 24,
+      "sentence": "Notify client",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 22,
+      "sentence": "SEND_NOTIFICATION(client, \"Your monthly invoice is ready.\", &VendorInvoice);",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"(client, \"Your monthly in\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 12,
+      "sentence": "END PROCESS",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 65,
+      "column": 38,
+      "sentence": "BEGIN PROCESS ArchiveAndTrackPayment {",
+      "message": "Not a valid OPL sentence: reading stopped at column 38, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 66,
+      "column": 22,
+      "sentence": "INPUT paidInvoices : List<VendorInvoice>",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": List<VendorInvoice>\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 67,
+      "column": 10,
+      "sentence": "OUTPUT []",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"[]\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 68,
+      "column": 10,
+      "sentence": "ACTIONS:",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 70,
+      "column": 7,
+      "sentence": "// 1",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"// 1\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 70,
+      "column": 41,
+      "sentence": "Select and archive based on vendor/payment data",
+      "message": "Name \"archive based on vendor/payment data\" in \"Select and archive based on vendor/payment data\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Select and Archive Based On Vendor/Payment Data\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 71,
+      "column": 25,
+      "sentence": "SELECT_AND_ARCHIVE(Invoice, \"per vendor\");",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"(Invoice, \"per vendor\");\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 72,
+      "column": 25,
+      "sentence": "SELECT_AND_ARCHIVE(Invoice, \"per payment data\");",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"(Invoice, \"per payment da\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 74,
+      "column": 7,
+      "sentence": "// 2",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"// 2\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 74,
+      "column": 35,
+      "sentence": "Track down the payment",
+      "message": "Name \"down the payment\" in \"Track down the payment\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Track Down the Payment\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 75,
+      "column": 20,
+      "sentence": "TRACK_PAYMENT(Invoice);",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(Invoice);\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 76,
+      "column": 12,
+      "sentence": "END FOR;",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \";\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 77,
+      "column": 12,
+      "sentence": "END PROCESS",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 79,
+      "column": 16,
+      "sentence": "BEGIN MODEL END",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 80,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "kind": "repair",
+   "seconds": 24.3,
+   "usage": {
+    "input": 5072,
+    "output": 482,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nBEGIN MODEL PaymentProcessModel\n\n  OBJECT VendorInvoice {\n    ATTRIBUTE invoiceId : String\n    ATTRIBUTE amountDue : Float\n    ATTRIBUTE isPaid : Boolean\n  }\n\n  OBJECT PaymentReport {\n    ATTRIBUTE reportId : String\n    ATTRIBUTE generationDate : Date\n    ATTRIBUTE paymentDetails : List<PaymentDetail>\n  }\n\n  OBJECT Client {\n    ATTRIBUTE clientId : String\n    ATTRIBUTE name : String\n  }\n\n  OBJECT Department {\n    ATTRIBUTE departmentName : String\n  }\n\n  OBJECT PaymentOffice {\n    DEPARTMENT = &Department(\"Payment Office\")\n  }\n\n  OBJECT AccountsReceivableDepartment {\n    DEPARTMENT = &Department(\"Accounts Receivable Department\")\n  }\n\n  OBJECT RegistryOffice {\n    DEPARTMENT = &Department(\"Registry Office\")\n  }\n\n  ATTRIBUTE paymentFee : Float\nEND OBJECT\n\nBEGIN PROCESS WeeklyPaymentCycle {\n  INPUT PaymentReportInput : PaymentReport\n  OUTPUT []\n\n  START: GeneratePaymentReportAndPayVendor(PaymentReportInput) -> SendReports(PaymentReportInput);\nEND PROCESS\n\nBEGIN PROCESS SendReports {\n  INPUT reportToSend : PaymentReport\n  OUTPUT []\n\n  SEND_TO_CLIENT(reportToSend, Client) -> SendToRegistryOffice(reportToSend);\nEND PROCESS\n\nBEGIN PROCESS GenerateMonthlyInvoiceAndCharge {\n  INPUT client : Client\n  OUTPUT VendorInvoice\n  ACTIONS:\n    // 1. Generate invoice\n    CREATE VendorInvoice(invoiceId := \"INV-\" + &Client.clientId + \"-\" + CURRENT_MONTH(), amountDue := $35.0);\n\n    // 2. Notify client\n    SEND_NOTIFICATION(client, \"Your monthly invoice is ready.\", &VendorInvoice);\nEND PROCESS\n\nBEGIN PROCESS ArchiveAndTrackPayment {\n  INPUT paidInvoices : List<VendorInvoice>\n  OUTPUT []\n  ACTIONS:\n    FOR EACH Invoice IN paidInvoices DO\n      // 1. Select and archive based on vendor/payment data\n      SELECT_AND_ARCHIVE(Invoice, \"per vendor\");\n      SELECT_AND_ARCHIVE(Invoice, \"per payment data\");\n\n      // 2. Track down the payment\n      TRACK_PAYMENT(Invoice);\n    END FOR;\nEND PROCESS\n\nBEGIN MODEL END\n</opl>",
+   "opl": "<opl>\nBEGIN MODEL PaymentProcessModel\n\n  OBJECT VendorInvoice {\n    ATTRIBUTE invoiceId : String\n    ATTRIBUTE amountDue : Float\n    ATTRIBUTE isPaid : Boolean\n  }\n\n  OBJECT PaymentReport {\n    ATTRIBUTE reportId : String\n    ATTRIBUTE generationDate : Date\n    ATTRIBUTE paymentDetails : List<PaymentDetail>\n  }\n\n  OBJECT Client {\n    ATTRIBUTE clientId : String\n    ATTRIBUTE name : String\n  }\n\n  OBJECT Department {\n    ATTRIBUTE departmentName : String\n  }\n\n  OBJECT PaymentOffice {\n    DEPARTMENT = &Department(\"Payment Office\")\n  }\n\n  OBJECT AccountsReceivableDepartment {\n    DEPARTMENT = &Department(\"Accounts Receivable Department\")\n  }\n\n  OBJECT RegistryOffice {\n    DEPARTMENT = &Department(\"Registry Office\")\n  }\n\n  ATTRIBUTE paymentFee : Float\nEND OBJECT\n\nBEGIN PROCESS WeeklyPaymentCycle {\n  INPUT PaymentReportInput : PaymentReport\n  OUTPUT []\n\n  START: GeneratePaymentReportAndPayVendor(PaymentReportInput) -> SendReports(PaymentReportInput);\nEND PROCESS\n\nBEGIN PROCESS SendReports {\n  INPUT reportToSend : PaymentReport\n  OUTPUT []\n\n  SEND_TO_CLIENT(reportToSend, Client) -> SendToRegistryOffice(reportToSend);\nEND PROCESS\n\nBEGIN PROCESS GenerateMonthlyInvoiceAndCharge {\n  INPUT client : Client\n  OUTPUT VendorInvoice\n  ACTIONS:\n    // 1. Generate invoice\n    CREATE VendorInvoice(invoiceId := \"INV-\" + &Client.clientId + \"-\" + CURRENT_MONTH(), amountDue := $35.0);\n\n    // 2. Notify client\n    SEND_NOTIFICATION(client, \"Your monthly invoice is ready.\", &VendorInvoice);\nEND PROCESS\n\nBEGIN PROCESS ArchiveAndTrackPayment {\n  INPUT paidInvoices : List<VendorInvoice>\n  OUTPUT []\n  ACTIONS:\n    FOR EACH Invoice IN paidInvoices DO\n      // 1. Select and archive based on vendor/payment data\n      SELECT_AND_ARCHIVE(Invoice, \"per vendor\");\n      SELECT_AND_ARCHIVE(Invoice, \"per payment data\");\n\n      // 2. Track down the payment\n      TRACK_PAYMENT(Invoice);\n    END FOR;\nEND PROCESS\n\nBEGIN MODEL END\n</opl>",
+   "report": {
+    "sentences": 67,
+    "unreadable": 66,
+    "E": 66,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 32,
+      "sentence": "BEGIN MODEL PaymentProcessModel",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 24,
+      "sentence": "OBJECT VendorInvoice {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 25,
+      "sentence": "ATTRIBUTE invoiceId : String",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": String\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 25,
+      "sentence": "ATTRIBUTE amountDue : Float",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": Float\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 22,
+      "sentence": "ATTRIBUTE isPaid : Boolean",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": Boolean\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 24,
+      "sentence": "OBJECT PaymentReport {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 24,
+      "sentence": "ATTRIBUTE reportId : String",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \": String\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 30,
+      "sentence": "ATTRIBUTE generationDate : Date",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \": Date\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 30,
+      "sentence": "ATTRIBUTE paymentDetails : List<PaymentDetail>",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \": List<PaymentDetail>\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 17,
+      "sentence": "OBJECT Client {",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 24,
+      "sentence": "ATTRIBUTE clientId : String",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \": String\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 20,
+      "sentence": "ATTRIBUTE name : String",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \": String\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 21,
+      "sentence": "OBJECT Department {",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 30,
+      "sentence": "ATTRIBUTE departmentName : String",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \": String\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 24,
+      "sentence": "OBJECT PaymentOffice {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 16,
+      "sentence": "DEPARTMENT = &Department(\"Payment Office\")",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"= &Department(\"Payment Of\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 39,
+      "sentence": "OBJECT AccountsReceivableDepartment {",
+      "message": "Not a valid OPL sentence: reading stopped at column 39, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 16,
+      "sentence": "DEPARTMENT = &Department(\"Accounts Receivable Department\")",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"= &Department(\"Accounts R\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 25,
+      "sentence": "OBJECT RegistryOffice {",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 16,
+      "sentence": "DEPARTMENT = &Department(\"Registry Office\")",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"= &Department(\"Registry O\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 24,
+      "sentence": "ATTRIBUTE paymentFee : Float",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \": Float\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 11,
+      "sentence": "END OBJECT",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 34,
+      "sentence": "BEGIN PROCESS WeeklyPaymentCycle {",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 28,
+      "sentence": "INPUT PaymentReportInput : PaymentReport",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \": PaymentReport\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 10,
+      "sentence": "OUTPUT []",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"[]\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 8,
+      "sentence": "START: GeneratePaymentReportAndPayVendor(PaymentReportInput) -> SendReports(PaymentReportInput);",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": GeneratePaymentReportAn\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 12,
+      "sentence": "END PROCESS",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 27,
+      "sentence": "BEGIN PROCESS SendReports {",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 22,
+      "sentence": "INPUT reportToSend : PaymentReport",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": PaymentReport\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 10,
+      "sentence": "OUTPUT []",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"[]\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 17,
+      "sentence": "SEND_TO_CLIENT(reportToSend, Client) -> SendToRegistryOffice(reportToSend);",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \"(reportToSend, Client) ->\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 12,
+      "sentence": "END PROCESS",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 47,
+      "sentence": "BEGIN PROCESS GenerateMonthlyInvoiceAndCharge {",
+      "message": "Not a valid OPL sentence: reading stopped at column 47, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 16,
+      "sentence": "INPUT client : Client",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": Client\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 23,
+      "sentence": "OUTPUT VendorInvoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 10,
+      "sentence": "ACTIONS:",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 5,
+      "sentence": "// 1",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"// 1\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 27,
+      "sentence": "Generate invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 25,
+      "sentence": "CREATE VendorInvoice(invoiceId := \"INV-\" + &Client.clientId + \"-\" + CURRENT_MONTH(), amountDue := $35.0);",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"(invoiceId := \"INV-\" + &C\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 5,
+      "sentence": "// 2",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"// 2\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 24,
+      "sentence": "Notify client",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 22,
+      "sentence": "SEND_NOTIFICATION(client, \"Your monthly invoice is ready.\", &VendorInvoice);",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"(client, \"Your monthly in\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 12,
+      "sentence": "END PROCESS",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 65,
+      "column": 38,
+      "sentence": "BEGIN PROCESS ArchiveAndTrackPayment {",
+      "message": "Not a valid OPL sentence: reading stopped at column 38, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 66,
+      "column": 22,
+      "sentence": "INPUT paidInvoices : List<VendorInvoice>",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": List<VendorInvoice>\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 67,
+      "column": 10,
+      "sentence": "OUTPUT []",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"[]\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 68,
+      "column": 10,
+      "sentence": "ACTIONS:",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 70,
+      "column": 7,
+      "sentence": "// 1",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"// 1\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 70,
+      "column": 41,
+      "sentence": "Select and archive based on vendor/payment data",
+      "message": "Name \"archive based on vendor/payment data\" in \"Select and archive based on vendor/payment data\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Select and Archive Based On Vendor/Payment Data\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 71,
+      "column": 25,
+      "sentence": "SELECT_AND_ARCHIVE(Invoice, \"per vendor\");",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"(Invoice, \"per vendor\");\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 72,
+      "column": 25,
+      "sentence": "SELECT_AND_ARCHIVE(Invoice, \"per payment data\");",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"(Invoice, \"per payment da\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 74,
+      "column": 7,
+      "sentence": "// 2",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"// 2\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 74,
+      "column": 35,
+      "sentence": "Track down the payment",
+      "message": "Name \"down the payment\" in \"Track down the payment\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Track Down the Payment\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 75,
+      "column": 20,
+      "sentence": "TRACK_PAYMENT(Invoice);",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(Invoice);\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 76,
+      "column": 12,
+      "sentence": "END FOR;",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \";\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 77,
+      "column": 12,
+      "sentence": "END PROCESS",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 79,
+      "column": 16,
+      "sentence": "BEGIN MODEL END",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 80,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "kind": "repair",
+   "seconds": 12.6,
+   "usage": {
+    "input": 5072,
+    "output": 482,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nBEGIN MODEL PaymentProcessModel\n\n  OBJECT VendorInvoice {\n    ATTRIBUTE invoiceId : String\n    ATTRIBUTE amountDue : Float\n    ATTRIBUTE isPaid : Boolean\n  }\n\n  OBJECT PaymentReport {\n    ATTRIBUTE reportId : String\n    ATTRIBUTE generationDate : Date\n    ATTRIBUTE paymentDetails : List<PaymentDetail>\n  }\n\n  OBJECT Client {\n    ATTRIBUTE clientId : String\n    ATTRIBUTE name : String\n  }\n\n  OBJECT Department {\n    ATTRIBUTE departmentName : String\n  }\n\n  OBJECT PaymentOffice {\n    DEPARTMENT = &Department(\"Payment Office\")\n  }\n\n  OBJECT AccountsReceivableDepartment {\n    DEPARTMENT = &Department(\"Accounts Receivable Department\")\n  }\n\n  OBJECT RegistryOffice {\n    DEPARTMENT = &Department(\"Registry Office\")\n  }\n\n  ATTRIBUTE paymentFee : Float\nEND OBJECT\n\nBEGIN PROCESS WeeklyPaymentCycle {\n  INPUT PaymentReportInput : PaymentReport\n  OUTPUT []\n\n  START: GeneratePaymentReportAndPayVendor(PaymentReportInput) -> SendReports(PaymentReportInput);\nEND PROCESS\n\nBEGIN PROCESS SendReports {\n  INPUT reportToSend : PaymentReport\n  OUTPUT []\n\n  SEND_TO_CLIENT(reportToSend, Client) -> SendToRegistryOffice(reportToSend);\nEND PROCESS\n\nBEGIN PROCESS GenerateMonthlyInvoiceAndCharge {\n  INPUT client : Client\n  OUTPUT VendorInvoice\n  ACTIONS:\n    // 1. Generate invoice\n    CREATE VendorInvoice(invoiceId := \"INV-\" + &Client.clientId + \"-\" + CURRENT_MONTH(), amountDue := $35.0);\n\n    // 2. Notify client\n    SEND_NOTIFICATION(client, \"Your monthly invoice is ready.\", &VendorInvoice);\nEND PROCESS\n\nBEGIN PROCESS ArchiveAndTrackPayment {\n  INPUT paidInvoices : List<VendorInvoice>\n  OUTPUT []\n  ACTIONS:\n    FOR EACH Invoice IN paidInvoices DO\n      // 1. Select and archive based on vendor/payment data\n      SELECT_AND_ARCHIVE(Invoice, \"per vendor\");\n      SELECT_AND_ARCHIVE(Invoice, \"per payment data\");\n\n      // 2. Track down the payment\n      TRACK_PAYMENT(Invoice);\n    END FOR;\nEND PROCESS\n\nBEGIN MODEL END\n</opl>",
+   "opl": "<opl>\nBEGIN MODEL PaymentProcessModel\n\n  OBJECT VendorInvoice {\n    ATTRIBUTE invoiceId : String\n    ATTRIBUTE amountDue : Float\n    ATTRIBUTE isPaid : Boolean\n  }\n\n  OBJECT PaymentReport {\n    ATTRIBUTE reportId : String\n    ATTRIBUTE generationDate : Date\n    ATTRIBUTE paymentDetails : List<PaymentDetail>\n  }\n\n  OBJECT Client {\n    ATTRIBUTE clientId : String\n    ATTRIBUTE name : String\n  }\n\n  OBJECT Department {\n    ATTRIBUTE departmentName : String\n  }\n\n  OBJECT PaymentOffice {\n    DEPARTMENT = &Department(\"Payment Office\")\n  }\n\n  OBJECT AccountsReceivableDepartment {\n    DEPARTMENT = &Department(\"Accounts Receivable Department\")\n  }\n\n  OBJECT RegistryOffice {\n    DEPARTMENT = &Department(\"Registry Office\")\n  }\n\n  ATTRIBUTE paymentFee : Float\nEND OBJECT\n\nBEGIN PROCESS WeeklyPaymentCycle {\n  INPUT PaymentReportInput : PaymentReport\n  OUTPUT []\n\n  START: GeneratePaymentReportAndPayVendor(PaymentReportInput) -> SendReports(PaymentReportInput);\nEND PROCESS\n\nBEGIN PROCESS SendReports {\n  INPUT reportToSend : PaymentReport\n  OUTPUT []\n\n  SEND_TO_CLIENT(reportToSend, Client) -> SendToRegistryOffice(reportToSend);\nEND PROCESS\n\nBEGIN PROCESS GenerateMonthlyInvoiceAndCharge {\n  INPUT client : Client\n  OUTPUT VendorInvoice\n  ACTIONS:\n    // 1. Generate invoice\n    CREATE VendorInvoice(invoiceId := \"INV-\" + &Client.clientId + \"-\" + CURRENT_MONTH(), amountDue := $35.0);\n\n    // 2. Notify client\n    SEND_NOTIFICATION(client, \"Your monthly invoice is ready.\", &VendorInvoice);\nEND PROCESS\n\nBEGIN PROCESS ArchiveAndTrackPayment {\n  INPUT paidInvoices : List<VendorInvoice>\n  OUTPUT []\n  ACTIONS:\n    FOR EACH Invoice IN paidInvoices DO\n      // 1. Select and archive based on vendor/payment data\n      SELECT_AND_ARCHIVE(Invoice, \"per vendor\");\n      SELECT_AND_ARCHIVE(Invoice, \"per payment data\");\n\n      // 2. Track down the payment\n      TRACK_PAYMENT(Invoice);\n    END FOR;\nEND PROCESS\n\nBEGIN MODEL END\n</opl>",
+   "report": {
+    "sentences": 67,
+    "unreadable": 66,
+    "E": 66,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 32,
+      "sentence": "BEGIN MODEL PaymentProcessModel",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 24,
+      "sentence": "OBJECT VendorInvoice {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 25,
+      "sentence": "ATTRIBUTE invoiceId : String",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": String\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 25,
+      "sentence": "ATTRIBUTE amountDue : Float",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": Float\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 22,
+      "sentence": "ATTRIBUTE isPaid : Boolean",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": Boolean\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 24,
+      "sentence": "OBJECT PaymentReport {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 24,
+      "sentence": "ATTRIBUTE reportId : String",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \": String\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 30,
+      "sentence": "ATTRIBUTE generationDate : Date",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \": Date\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 30,
+      "sentence": "ATTRIBUTE paymentDetails : List<PaymentDetail>",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \": List<PaymentDetail>\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 17,
+      "sentence": "OBJECT Client {",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 24,
+      "sentence": "ATTRIBUTE clientId : String",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \": String\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 20,
+      "sentence": "ATTRIBUTE name : String",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \": String\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 21,
+      "sentence": "OBJECT Department {",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 30,
+      "sentence": "ATTRIBUTE departmentName : String",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \": String\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 24,
+      "sentence": "OBJECT PaymentOffice {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 16,
+      "sentence": "DEPARTMENT = &Department(\"Payment Office\")",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"= &Department(\"Payment Of\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 39,
+      "sentence": "OBJECT AccountsReceivableDepartment {",
+      "message": "Not a valid OPL sentence: reading stopped at column 39, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 16,
+      "sentence": "DEPARTMENT = &Department(\"Accounts Receivable Department\")",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"= &Department(\"Accounts R\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 25,
+      "sentence": "OBJECT RegistryOffice {",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 16,
+      "sentence": "DEPARTMENT = &Department(\"Registry Office\")",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"= &Department(\"Registry O\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 24,
+      "sentence": "ATTRIBUTE paymentFee : Float",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \": Float\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 11,
+      "sentence": "END OBJECT",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 34,
+      "sentence": "BEGIN PROCESS WeeklyPaymentCycle {",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 28,
+      "sentence": "INPUT PaymentReportInput : PaymentReport",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \": PaymentReport\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 10,
+      "sentence": "OUTPUT []",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"[]\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 8,
+      "sentence": "START: GeneratePaymentReportAndPayVendor(PaymentReportInput) -> SendReports(PaymentReportInput);",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": GeneratePaymentReportAn\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 12,
+      "sentence": "END PROCESS",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 27,
+      "sentence": "BEGIN PROCESS SendReports {",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 22,
+      "sentence": "INPUT reportToSend : PaymentReport",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": PaymentReport\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 10,
+      "sentence": "OUTPUT []",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"[]\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 17,
+      "sentence": "SEND_TO_CLIENT(reportToSend, Client) -> SendToRegistryOffice(reportToSend);",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \"(reportToSend, Client) ->\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 12,
+      "sentence": "END PROCESS",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 47,
+      "sentence": "BEGIN PROCESS GenerateMonthlyInvoiceAndCharge {",
+      "message": "Not a valid OPL sentence: reading stopped at column 47, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 16,
+      "sentence": "INPUT client : Client",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": Client\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 23,
+      "sentence": "OUTPUT VendorInvoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 10,
+      "sentence": "ACTIONS:",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 5,
+      "sentence": "// 1",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"// 1\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 27,
+      "sentence": "Generate invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 25,
+      "sentence": "CREATE VendorInvoice(invoiceId := \"INV-\" + &Client.clientId + \"-\" + CURRENT_MONTH(), amountDue := $35.0);",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"(invoiceId := \"INV-\" + &C\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 5,
+      "sentence": "// 2",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"// 2\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 24,
+      "sentence": "Notify client",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 22,
+      "sentence": "SEND_NOTIFICATION(client, \"Your monthly invoice is ready.\", &VendorInvoice);",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"(client, \"Your monthly in\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 12,
+      "sentence": "END PROCESS",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 65,
+      "column": 38,
+      "sentence": "BEGIN PROCESS ArchiveAndTrackPayment {",
+      "message": "Not a valid OPL sentence: reading stopped at column 38, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 66,
+      "column": 22,
+      "sentence": "INPUT paidInvoices : List<VendorInvoice>",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": List<VendorInvoice>\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 67,
+      "column": 10,
+      "sentence": "OUTPUT []",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"[]\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 68,
+      "column": 10,
+      "sentence": "ACTIONS:",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 70,
+      "column": 7,
+      "sentence": "// 1",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"// 1\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 70,
+      "column": 41,
+      "sentence": "Select and archive based on vendor/payment data",
+      "message": "Name \"archive based on vendor/payment data\" in \"Select and archive based on vendor/payment data\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Select and Archive Based On Vendor/Payment Data\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 71,
+      "column": 25,
+      "sentence": "SELECT_AND_ARCHIVE(Invoice, \"per vendor\");",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"(Invoice, \"per vendor\");\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 72,
+      "column": 25,
+      "sentence": "SELECT_AND_ARCHIVE(Invoice, \"per payment data\");",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"(Invoice, \"per payment da\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 74,
+      "column": 7,
+      "sentence": "// 2",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"// 2\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 74,
+      "column": 35,
+      "sentence": "Track down the payment",
+      "message": "Name \"down the payment\" in \"Track down the payment\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Track Down the Payment\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 75,
+      "column": 20,
+      "sentence": "TRACK_PAYMENT(Invoice);",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(Invoice);\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 76,
+      "column": 12,
+      "sentence": "END FOR;",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \";\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 77,
+      "column": 12,
+      "sentence": "END PROCESS",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 79,
+      "column": 16,
+      "sentence": "BEGIN MODEL END",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 80,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "kind": "repair",
+   "seconds": 12.6,
+   "usage": {
+    "input": 5072,
+    "output": 482,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nBEGIN MODEL PaymentProcessModel\n\n  OBJECT VendorInvoice {\n    ATTRIBUTE invoiceId : String\n    ATTRIBUTE amountDue : Float\n    ATTRIBUTE isPaid : Boolean\n  }\n\n  OBJECT PaymentReport {\n    ATTRIBUTE reportId : String\n    ATTRIBUTE generationDate : Date\n    ATTRIBUTE paymentDetails : List<PaymentDetail>\n  }\n\n  OBJECT Client {\n    ATTRIBUTE clientId : String\n    ATTRIBUTE name : String\n  }\n\n  OBJECT Department {\n    ATTRIBUTE departmentName : String\n  }\n\n  OBJECT PaymentOffice {\n    DEPARTMENT = &Department(\"Payment Office\")\n  }\n\n  OBJECT AccountsReceivableDepartment {\n    DEPARTMENT = &Department(\"Accounts Receivable Department\")\n  }\n\n  OBJECT RegistryOffice {\n    DEPARTMENT = &Department(\"Registry Office\")\n  }\n\n  ATTRIBUTE paymentFee : Float\nEND OBJECT\n\nBEGIN PROCESS WeeklyPaymentCycle {\n  INPUT PaymentReportInput : PaymentReport\n  OUTPUT []\n\n  START: GeneratePaymentReportAndPayVendor(PaymentReportInput) -> SendReports(PaymentReportInput);\nEND PROCESS\n\nBEGIN PROCESS SendReports {\n  INPUT reportToSend : PaymentReport\n  OUTPUT []\n\n  SEND_TO_CLIENT(reportToSend, Client) -> SendToRegistryOffice(reportToSend);\nEND PROCESS\n\nBEGIN PROCESS GenerateMonthlyInvoiceAndCharge {\n  INPUT client : Client\n  OUTPUT VendorInvoice\n  ACTIONS:\n    // 1. Generate invoice\n    CREATE VendorInvoice(invoiceId := \"INV-\" + &Client.clientId + \"-\" + CURRENT_MONTH(), amountDue := $35.0);\n\n    // 2. Notify client\n    SEND_NOTIFICATION(client, \"Your monthly invoice is ready.\", &VendorInvoice);\nEND PROCESS\n\nBEGIN PROCESS ArchiveAndTrackPayment {\n  INPUT paidInvoices : List<VendorInvoice>\n  OUTPUT []\n  ACTIONS:\n    FOR EACH Invoice IN paidInvoices DO\n      // 1. Select and archive based on vendor/payment data\n      SELECT_AND_ARCHIVE(Invoice, \"per vendor\");\n      SELECT_AND_ARCHIVE(Invoice, \"per payment data\");\n\n      // 2. Track down the payment\n      TRACK_PAYMENT(Invoice);\n    END FOR;\nEND PROCESS\n\nBEGIN MODEL END\n</opl>",
+   "opl": "<opl>\nBEGIN MODEL PaymentProcessModel\n\n  OBJECT VendorInvoice {\n    ATTRIBUTE invoiceId : String\n    ATTRIBUTE amountDue : Float\n    ATTRIBUTE isPaid : Boolean\n  }\n\n  OBJECT PaymentReport {\n    ATTRIBUTE reportId : String\n    ATTRIBUTE generationDate : Date\n    ATTRIBUTE paymentDetails : List<PaymentDetail>\n  }\n\n  OBJECT Client {\n    ATTRIBUTE clientId : String\n    ATTRIBUTE name : String\n  }\n\n  OBJECT Department {\n    ATTRIBUTE departmentName : String\n  }\n\n  OBJECT PaymentOffice {\n    DEPARTMENT = &Department(\"Payment Office\")\n  }\n\n  OBJECT AccountsReceivableDepartment {\n    DEPARTMENT = &Department(\"Accounts Receivable Department\")\n  }\n\n  OBJECT RegistryOffice {\n    DEPARTMENT = &Department(\"Registry Office\")\n  }\n\n  ATTRIBUTE paymentFee : Float\nEND OBJECT\n\nBEGIN PROCESS WeeklyPaymentCycle {\n  INPUT PaymentReportInput : PaymentReport\n  OUTPUT []\n\n  START: GeneratePaymentReportAndPayVendor(PaymentReportInput) -> SendReports(PaymentReportInput);\nEND PROCESS\n\nBEGIN PROCESS SendReports {\n  INPUT reportToSend : PaymentReport\n  OUTPUT []\n\n  SEND_TO_CLIENT(reportToSend, Client) -> SendToRegistryOffice(reportToSend);\nEND PROCESS\n\nBEGIN PROCESS GenerateMonthlyInvoiceAndCharge {\n  INPUT client : Client\n  OUTPUT VendorInvoice\n  ACTIONS:\n    // 1. Generate invoice\n    CREATE VendorInvoice(invoiceId := \"INV-\" + &Client.clientId + \"-\" + CURRENT_MONTH(), amountDue := $35.0);\n\n    // 2. Notify client\n    SEND_NOTIFICATION(client, \"Your monthly invoice is ready.\", &VendorInvoice);\nEND PROCESS\n\nBEGIN PROCESS ArchiveAndTrackPayment {\n  INPUT paidInvoices : List<VendorInvoice>\n  OUTPUT []\n  ACTIONS:\n    FOR EACH Invoice IN paidInvoices DO\n      // 1. Select and archive based on vendor/payment data\n      SELECT_AND_ARCHIVE(Invoice, \"per vendor\");\n      SELECT_AND_ARCHIVE(Invoice, \"per payment data\");\n\n      // 2. Track down the payment\n      TRACK_PAYMENT(Invoice);\n    END FOR;\nEND PROCESS\n\nBEGIN MODEL END\n</opl>",
+   "report": {
+    "sentences": 67,
+    "unreadable": 66,
+    "E": 66,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 32,
+      "sentence": "BEGIN MODEL PaymentProcessModel",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 24,
+      "sentence": "OBJECT VendorInvoice {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 25,
+      "sentence": "ATTRIBUTE invoiceId : String",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": String\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 25,
+      "sentence": "ATTRIBUTE amountDue : Float",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": Float\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 22,
+      "sentence": "ATTRIBUTE isPaid : Boolean",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": Boolean\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 24,
+      "sentence": "OBJECT PaymentReport {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 24,
+      "sentence": "ATTRIBUTE reportId : String",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \": String\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 30,
+      "sentence": "ATTRIBUTE generationDate : Date",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \": Date\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 30,
+      "sentence": "ATTRIBUTE paymentDetails : List<PaymentDetail>",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \": List<PaymentDetail>\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 17,
+      "sentence": "OBJECT Client {",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 24,
+      "sentence": "ATTRIBUTE clientId : String",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \": String\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 20,
+      "sentence": "ATTRIBUTE name : String",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \": String\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 21,
+      "sentence": "OBJECT Department {",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 30,
+      "sentence": "ATTRIBUTE departmentName : String",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \": String\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 24,
+      "sentence": "OBJECT PaymentOffice {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 16,
+      "sentence": "DEPARTMENT = &Department(\"Payment Office\")",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"= &Department(\"Payment Of\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 39,
+      "sentence": "OBJECT AccountsReceivableDepartment {",
+      "message": "Not a valid OPL sentence: reading stopped at column 39, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 16,
+      "sentence": "DEPARTMENT = &Department(\"Accounts Receivable Department\")",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"= &Department(\"Accounts R\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 25,
+      "sentence": "OBJECT RegistryOffice {",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 16,
+      "sentence": "DEPARTMENT = &Department(\"Registry Office\")",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"= &Department(\"Registry O\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 24,
+      "sentence": "ATTRIBUTE paymentFee : Float",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \": Float\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 11,
+      "sentence": "END OBJECT",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 34,
+      "sentence": "BEGIN PROCESS WeeklyPaymentCycle {",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 28,
+      "sentence": "INPUT PaymentReportInput : PaymentReport",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \": PaymentReport\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 10,
+      "sentence": "OUTPUT []",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"[]\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 8,
+      "sentence": "START: GeneratePaymentReportAndPayVendor(PaymentReportInput) -> SendReports(PaymentReportInput);",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": GeneratePaymentReportAn\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 12,
+      "sentence": "END PROCESS",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 27,
+      "sentence": "BEGIN PROCESS SendReports {",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 22,
+      "sentence": "INPUT reportToSend : PaymentReport",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": PaymentReport\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 10,
+      "sentence": "OUTPUT []",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"[]\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 17,
+      "sentence": "SEND_TO_CLIENT(reportToSend, Client) -> SendToRegistryOffice(reportToSend);",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \"(reportToSend, Client) ->\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 12,
+      "sentence": "END PROCESS",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 47,
+      "sentence": "BEGIN PROCESS GenerateMonthlyInvoiceAndCharge {",
+      "message": "Not a valid OPL sentence: reading stopped at column 47, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 16,
+      "sentence": "INPUT client : Client",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": Client\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 23,
+      "sentence": "OUTPUT VendorInvoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 10,
+      "sentence": "ACTIONS:",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 5,
+      "sentence": "// 1",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"// 1\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 27,
+      "sentence": "Generate invoice",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 25,
+      "sentence": "CREATE VendorInvoice(invoiceId := \"INV-\" + &Client.clientId + \"-\" + CURRENT_MONTH(), amountDue := $35.0);",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"(invoiceId := \"INV-\" + &C\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 5,
+      "sentence": "// 2",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"// 2\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 24,
+      "sentence": "Notify client",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 22,
+      "sentence": "SEND_NOTIFICATION(client, \"Your monthly invoice is ready.\", &VendorInvoice);",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"(client, \"Your monthly in\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 12,
+      "sentence": "END PROCESS",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 65,
+      "column": 38,
+      "sentence": "BEGIN PROCESS ArchiveAndTrackPayment {",
+      "message": "Not a valid OPL sentence: reading stopped at column 38, near \"{\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 66,
+      "column": 22,
+      "sentence": "INPUT paidInvoices : List<VendorInvoice>",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": List<VendorInvoice>\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 67,
+      "column": 10,
+      "sentence": "OUTPUT []",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"[]\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 68,
+      "column": 10,
+      "sentence": "ACTIONS:",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 70,
+      "column": 7,
+      "sentence": "// 1",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"// 1\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 70,
+      "column": 41,
+      "sentence": "Select and archive based on vendor/payment data",
+      "message": "Name \"archive based on vendor/payment data\" in \"Select and archive based on vendor/payment data\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Select and Archive Based On Vendor/Payment Data\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 71,
+      "column": 25,
+      "sentence": "SELECT_AND_ARCHIVE(Invoice, \"per vendor\");",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"(Invoice, \"per vendor\");\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 72,
+      "column": 25,
+      "sentence": "SELECT_AND_ARCHIVE(Invoice, \"per payment data\");",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"(Invoice, \"per payment da\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 74,
+      "column": 7,
+      "sentence": "// 2",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"// 2\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 74,
+      "column": 35,
+      "sentence": "Track down the payment",
+      "message": "Name \"down the payment\" in \"Track down the payment\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Track Down the Payment\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 75,
+      "column": 20,
+      "sentence": "TRACK_PAYMENT(Invoice);",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(Invoice);\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 76,
+      "column": 12,
+      "sentence": "END FOR;",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \";\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 77,
+      "column": 12,
+      "sentence": "END PROCESS",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 79,
+      "column": 16,
+      "sentence": "BEGIN MODEL END",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 80,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  }
+ ],
+ "finished": "2026-12-09T08:05:39",
+ "calls_to_pass": null
+}

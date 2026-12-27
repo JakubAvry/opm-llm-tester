@@ -1,0 +1,4886 @@
+{
+ "model": "gemma4-e4b",
+ "model_id": "google/gemma-4-e4b",
+ "provider": "local",
+ "settings": {},
+ "quant": "Q4_K_M",
+ "load": {
+  "context_length": 32768,
+  "gpu": "auto",
+  "parallel": 1
+ },
+ "style": "bare",
+ "document": "case25",
+ "repetition": 1,
+ "prompt_sha256": "05aa624375cbbd2a",
+ "validator": "2.0",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "pc1",
+ "started": "2026-12-09T08:07:05",
+ "status": "failed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 18.7,
+   "usage": {
+    "input": 344,
+    "output": 732,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "object Guest {\n  state Hungry\n  action selectDish(dish: Dish)\n  action waitForTurn()\n  action placeOrder()\n  action receiveBuzzer(message: String)\n  action pickUpMeal()\n}\n\nobject Employee {\n  action enterOrder(order: Order, guest: Guest): Boolean\n  action collectPayment(guest: Guest): MoneyCollected\n  action setUpAndPassBuzzer(guest: Guest, message: String): BuzzerGiven\n  action informChef(order: Order)\n  action receiveMealReadyNotification(): Void\n  action ringBuzzer()\n  action callGuest(guest: Guest): Boolean\n  action handOverMeal(guest: Guest, meal: Meal)\n}\n\nobject Chef {\n  action prepareMeal(dish: Dish): Meal\n  action notifyMealReady(): Void\n}\n\nobject POS_System {}\n\nobject Order {\n  attribute dishName : String\n  attribute quantity : Integer\n}\n\nobject Dish {\n  attribute name : String\n  attribute price : Float\n}\n\nobject MoneyCollected {}\n\nobject BuzzerGiven {}\n\nobject Meal {}\n\nprocess EnterRestaurant() {\n  start with Guest in state Hungry;\n}\n\nprocess SelectAndWaitForDish() {\n  guest := getGuest();\n  dish := selectDish(guest, changingMealRange);\n  guest.selectDish(dish);\n  waitForTurn(guest);\n}\n\nprocess PlaceOrder() {\n  employee := getEmployee();\n  order := createOrderFromSelection();\n  employee.placeOrder(order, guest);\n}\n\nprocess ProcessPayment() {\n  employee := getEmployee();\n  paymentStatus := employee.collectPayment(guest);\n  if (paymentStatus.isSuccessful()) {\n    buzzerMessage := \"When the buzzer rings, your dinner is ready\";\n    buzzerGiven := employee.setUpAndPassBuzzer(guest, buzzerMessage);\n    employee.informChef(order);\n  } else {\n    // Handle payment failure (not detailed in description)\n  }\n}\n\nprocess PrepareMeal() {\n  chef := getChef();\n  meal := chef.prepareMeal(dishFromOrder());\n  chef.notifyMealReady();\n}\n\nprocess SignalMealReady() {\n  employee := getEmployee();\n  if (waitForNotificationFromChef()) {\n    buzzerGiven := employee.ringBuzzer();\n  }\n}\n\nprocess CollectMealAndEat() {\n  guest := getGuest();\n  pickUpMeal(guest);\n}\n\nprocess HandOverMeal() {\n  employee := getEmployee();\n  if (waitForGuestAtServiceHatch()) {\n    meal := getFinishedMeal();\n    employee.handOverMeal(guest, meal);\n  }\n}\n\nprocess MonitorAndCallOut() {\n  employee := getEmployee();\n  timeout := 5 minutes;\n  callCount := 0;\n  while (waitPeriodExceeds(timeout) AND guestIsNotAtServiceHatch()) {\n    if (callCount < maxCalls) {\n      success := employee.callGuest(guest);\n      if (!success) {\n        // Wait and retry or handle persistent absence\n      }\n      callCount := callCount + 1;\n    } else {\n      break; // Stop calling after too many attempts\n    }\n  }\n}",
+   "opl": "object Guest {\n  state Hungry\n  action selectDish(dish: Dish)\n  action waitForTurn()\n  action placeOrder()\n  action receiveBuzzer(message: String)\n  action pickUpMeal()\n}\n\nobject Employee {\n  action enterOrder(order: Order, guest: Guest): Boolean\n  action collectPayment(guest: Guest): MoneyCollected\n  action setUpAndPassBuzzer(guest: Guest, message: String): BuzzerGiven\n  action informChef(order: Order)\n  action receiveMealReadyNotification(): Void\n  action ringBuzzer()\n  action callGuest(guest: Guest): Boolean\n  action handOverMeal(guest: Guest, meal: Meal)\n}\n\nobject Chef {\n  action prepareMeal(dish: Dish): Meal\n  action notifyMealReady(): Void\n}\n\nobject POS_System {}\n\nobject Order {\n  attribute dishName : String\n  attribute quantity : Integer\n}\n\nobject Dish {\n  attribute name : String\n  attribute price : Float\n}\n\nobject MoneyCollected {}\n\nobject BuzzerGiven {}\n\nobject Meal {}\n\nprocess EnterRestaurant() {\n  start with Guest in state Hungry;\n}\n\nprocess SelectAndWaitForDish() {\n  guest := getGuest();\n  dish := selectDish(guest, changingMealRange);\n  guest.selectDish(dish);\n  waitForTurn(guest);\n}\n\nprocess PlaceOrder() {\n  employee := getEmployee();\n  order := createOrderFromSelection();\n  employee.placeOrder(order, guest);\n}\n\nprocess ProcessPayment() {\n  employee := getEmployee();\n  paymentStatus := employee.collectPayment(guest);\n  if (paymentStatus.isSuccessful()) {\n    buzzerMessage := \"When the buzzer rings, your dinner is ready\";\n    buzzerGiven := employee.setUpAndPassBuzzer(guest, buzzerMessage);\n    employee.informChef(order);\n  } else {\n    // Handle payment failure (not detailed in description)\n  }\n}\n\nprocess PrepareMeal() {\n  chef := getChef();\n  meal := chef.prepareMeal(dishFromOrder());\n  chef.notifyMealReady();\n}\n\nprocess SignalMealReady() {\n  employee := getEmployee();\n  if (waitForNotificationFromChef()) {\n    buzzerGiven := employee.ringBuzzer();\n  }\n}\n\nprocess CollectMealAndEat() {\n  guest := getGuest();\n  pickUpMeal(guest);\n}\n\nprocess HandOverMeal() {\n  employee := getEmployee();\n  if (waitForGuestAtServiceHatch()) {\n    meal := getFinishedMeal();\n    employee.handOverMeal(guest, meal);\n  }\n}\n\nprocess MonitorAndCallOut() {\n  employee := getEmployee();\n  timeout := 5 minutes;\n  callCount := 0;\n  while (waitPeriodExceeds(timeout) AND guestIsNotAtServiceHatch()) {\n    if (callCount < maxCalls) {\n      success := employee.callGuest(guest);\n      if (!success) {\n        // Wait and retry or handle persistent absence\n      }\n      callCount := callCount + 1;\n    } else {\n      break; // Stop calling after too many attempts\n    }\n  }\n}",
+   "report": {
+    "sentences": 97,
+    "unreadable": 97,
+    "E": 97,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 14,
+      "sentence": "object Guest {",
+      "message": "Not a valid OPL sentence: reading stopped at column 14, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 15,
+      "sentence": "state Hungry",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 20,
+      "sentence": "action selectDish(dish: Dish)",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(dish: Dish)\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 21,
+      "sentence": "action waitForTurn()",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 20,
+      "sentence": "action placeOrder()",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 23,
+      "sentence": "action receiveBuzzer(message: String)",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"(message: String)\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 20,
+      "sentence": "action pickUpMeal()",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 17,
+      "sentence": "object Employee {",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 20,
+      "sentence": "action enterOrder(order: Order, guest: Guest): Boolean",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(order: Order, guest: Gue\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 24,
+      "sentence": "action collectPayment(guest: Guest): MoneyCollected",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(guest: Guest): MoneyColl\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 28,
+      "sentence": "action setUpAndPassBuzzer(guest: Guest, message: String): BuzzerGiven",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \"(guest: Guest, message: S\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 20,
+      "sentence": "action informChef(order: Order)",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(order: Order)\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 38,
+      "sentence": "action receiveMealReadyNotification(): Void",
+      "message": "Not a valid OPL sentence: reading stopped at column 38, near \"(): Void\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 20,
+      "sentence": "action ringBuzzer()",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 19,
+      "sentence": "action callGuest(guest: Guest): Boolean",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"(guest: Guest): Boolean\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 22,
+      "sentence": "action handOverMeal(guest: Guest, meal: Meal)",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"(guest: Guest, meal: Meal\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 13,
+      "sentence": "object Chef {",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 21,
+      "sentence": "action prepareMeal(dish: Dish): Meal",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"(dish: Dish): Meal\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 25,
+      "sentence": "action notifyMealReady(): Void",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"(): Void\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 19,
+      "sentence": "object POS_System {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"{}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 14,
+      "sentence": "object Order {",
+      "message": "Not a valid OPL sentence: reading stopped at column 14, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 22,
+      "sentence": "attribute dishName : String",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": String\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 22,
+      "sentence": "attribute quantity : Integer",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": Integer\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 13,
+      "sentence": "object Dish {",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 18,
+      "sentence": "attribute name : String",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \": String\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 19,
+      "sentence": "attribute price : Float",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \": Float\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 23,
+      "sentence": "object MoneyCollected {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"{}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 20,
+      "sentence": "object BuzzerGiven {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"{}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 13,
+      "sentence": "object Meal {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"{}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 24,
+      "sentence": "process EnterRestaurant() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 35,
+      "sentence": "start with Guest in state Hungry;",
+      "message": "Not a valid OPL sentence: reading stopped at column 35, near \";\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 29,
+      "sentence": "process SelectAndWaitForDish() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 9,
+      "sentence": "guest := getGuest();",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \":= getGuest();\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 8,
+      "sentence": "dish := selectDish(guest, changingMealRange);",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \":= selectDish(guest, chan\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 8,
+      "sentence": "guest.selectDish(dish);",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \".selectDish(dish);\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 14,
+      "sentence": "waitForTurn(guest);",
+      "message": "Not a valid OPL sentence: reading stopped at column 14, near \"(guest);\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 19,
+      "sentence": "process PlaceOrder() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 12,
+      "sentence": "employee := getEmployee();",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \":= getEmployee();\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 9,
+      "sentence": "order := createOrderFromSelection();",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \":= createOrderFromSelecti\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 11,
+      "sentence": "employee.placeOrder(order, guest);",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \".placeOrder(order, guest)\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 23,
+      "sentence": "process ProcessPayment() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 12,
+      "sentence": "employee := getEmployee();",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \":= getEmployee();\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 17,
+      "sentence": "paymentStatus := employee.collectPayment(guest);",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \":= employee.collectPaymen\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 64,
+      "column": 6,
+      "sentence": "if (paymentStatus.isSuccessful()) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \"(paymentStatus.isSuccessf\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 65,
+      "column": 19,
+      "sentence": "buzzerMessage := \"When the buzzer rings, your dinner is ready\";",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \":= \"When the buzzer rings\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 66,
+      "column": 17,
+      "sentence": "buzzerGiven := employee.setUpAndPassBuzzer(guest, buzzerMessage);",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \":= employee.setUpAndPassB\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 67,
+      "column": 13,
+      "sentence": "employee.informChef(order);",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \".informChef(order);\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 68,
+      "column": 3,
+      "sentence": "} else {",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"} else {\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 69,
+      "column": 5,
+      "sentence": "// Handle payment failure (not detailed in description)",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"// Handle payment failure\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 70,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 71,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 73,
+      "column": 20,
+      "sentence": "process PrepareMeal() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 74,
+      "column": 8,
+      "sentence": "chef := getChef();",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \":= getChef();\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 75,
+      "column": 8,
+      "sentence": "meal := chef.prepareMeal(dishFromOrder());",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \":= chef.prepareMeal(dishF\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 76,
+      "column": 7,
+      "sentence": "chef.notifyMealReady();",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \".notifyMealReady();\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 77,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 79,
+      "column": 24,
+      "sentence": "process SignalMealReady() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 80,
+      "column": 12,
+      "sentence": "employee := getEmployee();",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \":= getEmployee();\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 81,
+      "column": 6,
+      "sentence": "if (waitForNotificationFromChef()) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \"(waitForNotificationFromC\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 82,
+      "column": 17,
+      "sentence": "buzzerGiven := employee.ringBuzzer();",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \":= employee.ringBuzzer();\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 83,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 84,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 86,
+      "column": 26,
+      "sentence": "process CollectMealAndEat() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 87,
+      "column": 9,
+      "sentence": "guest := getGuest();",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \":= getGuest();\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 88,
+      "column": 13,
+      "sentence": "pickUpMeal(guest);",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"(guest);\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 89,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 91,
+      "column": 21,
+      "sentence": "process HandOverMeal() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 92,
+      "column": 12,
+      "sentence": "employee := getEmployee();",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \":= getEmployee();\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 93,
+      "column": 6,
+      "sentence": "if (waitForGuestAtServiceHatch()) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \"(waitForGuestAtServiceHat\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 94,
+      "column": 10,
+      "sentence": "meal := getFinishedMeal();",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \":= getFinishedMeal();\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 95,
+      "column": 13,
+      "sentence": "employee.handOverMeal(guest, meal);",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \".handOverMeal(guest, meal\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 96,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 97,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 99,
+      "column": 26,
+      "sentence": "process MonitorAndCallOut() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 100,
+      "column": 12,
+      "sentence": "employee := getEmployee();",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \":= getEmployee();\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 101,
+      "column": 11,
+      "sentence": "timeout := 5 minutes;",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \":= 5 minutes;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 102,
+      "column": 13,
+      "sentence": "callCount := 0;",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \":= 0;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 103,
+      "column": 9,
+      "sentence": "while (waitPeriodExceeds(timeout) AND guestIsNotAtServiceHatch()) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"(waitPeriodExceeds(timeou\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 104,
+      "column": 8,
+      "sentence": "if (callCount < maxCalls) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \"(callCount < maxCalls) {\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 105,
+      "column": 15,
+      "sentence": "success := employee.callGuest(guest);",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \":= employee.callGuest(gue\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 106,
+      "column": 10,
+      "sentence": "if (!success) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \"(!success) {\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-031",
+      "severity": "E",
+      "line": 107,
+      "column": 9,
+      "sentence": "// Wait and retry or handle persistent absence",
+      "message": "Not a valid agent sentence: \"// Wait and retry or handle persistent absence\". Expected \"<Agent> handles <Process>.\" (reading stopped at column 9, near \"// Wait and retry or hand\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At).",
+      "iso": "9.2.2",
+      "hint": "The agent is the subject; the process it handles follows \"handles\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 108,
+      "column": 7,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 109,
+      "column": 17,
+      "sentence": "callCount := callCount + 1;",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \":= callCount + 1;\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 110,
+      "column": 5,
+      "sentence": "} else {",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"} else {\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 111,
+      "column": 12,
+      "sentence": "break; // Stop calling after too many attempts",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \"; // Stop calling after t\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 112,
+      "column": 5,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 113,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 114,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 35.9,
+   "usage": {
+    "input": 6897,
+    "output": 663,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nobject Guest {\n  state Hungry\n}\n\nobject Employee {\n  action enterOrder(order: Order, guest: Guest)\n  action collectPayment(guest: Guest): PaymentStatus\n  action setUpAndPassBuzzer(guest: Guest, message: String): BuzzerGiven\n  action informChef(order: Order)\n  action ringBuzzer()\n  action callGuest(guest: Guest): Boolean\n  action handOverMeal(guest: Guest, meal: Meal)\n}\n\nobject Chef {\n  action prepareMeal(dish: Dish): Meal\n  action notifyMealReady(): Void\n}\n\nobject POS_System {}\n\nobject Order {\n  attribute dishName : String\n  attribute quantity : Integer\n}\n\nobject Dish {\n  attribute name : String\n  attribute price : Float\n}\n\nobject MoneyCollected {}\n\nobject BuzzerGiven {}\n\nobject Meal {}\n\nobject PaymentStatus {\n  property isSuccessful: Boolean\n}\n\nprocess EnterRestaurant() {\n  start with Guest in state Hungry\n}\n\nprocess SelectAndWaitForDish() {\n  guest := getGuest()\n  dish := selectDish(changingMealRange)\n  guest.selectDish(dish)\n  waitForTurn(guest)\n}\n\nprocess PlaceOrder() {\n  employee := getEmployee()\n  order := createOrderFromSelection()\n  employee.placeOrder(order, guest)\n}\n\nprocess ProcessPayment() {\n  employee := getEmployee()\n  paymentStatus := employee.collectPayment(guest)\n  if (paymentStatus.isSuccessful) {\n    buzzerMessage := \"When the buzzer rings, your dinner is ready\"\n    buzzerGiven := employee.setUpAndPassBuzzer(guest, buzzerMessage)\n    employee.informChef(order)\n  }\n}\n\nprocess PrepareMeal() {\n  chef := getChef()\n  meal := chef.prepareMeal(dishFromOrder())\n  chef.notifyMealReady()\n}\n\nprocess SignalMealReady() {\n  employee := getEmployee()\n  if (waitForNotificationFromChef()) {\n    buzzerGiven := employee.ringBuzzer()\n  }\n}\n\nprocess PickUpMealAndEat() {\n  guest := getGuest()\n  pickUpMeal(guest)\n}\n\nprocess HandOverMeal() {\n  employee := getEmployee()\n  if (waitForGuestAtServiceHatch()) {\n    meal := getFinishedMeal()\n    employee.handOverMeal(guest, meal)\n  }\n}\n\nprocess MonitorAndCallOut() {\n  employee := getEmployee()\n  timeout := 5 minutes\n  callCount := 0\n  while (waitPeriodExceeds(timeout) AND guestIsNotAtServiceHatch()) {\n    if (callCount < maxCalls) {\n      success := employee.callGuest(guest)\n      // No specific handling for failure detailed, just continue loop if necessary\n      callCount := callCount + 1\n    } else {\n      break\n    }\n  }\n}\n</opl>",
+   "opl": "<opl>\nobject Guest {\n  state Hungry\n}\n\nobject Employee {\n  action enterOrder(order: Order, guest: Guest)\n  action collectPayment(guest: Guest): PaymentStatus\n  action setUpAndPassBuzzer(guest: Guest, message: String): BuzzerGiven\n  action informChef(order: Order)\n  action ringBuzzer()\n  action callGuest(guest: Guest): Boolean\n  action handOverMeal(guest: Guest, meal: Meal)\n}\n\nobject Chef {\n  action prepareMeal(dish: Dish): Meal\n  action notifyMealReady(): Void\n}\n\nobject POS_System {}\n\nobject Order {\n  attribute dishName : String\n  attribute quantity : Integer\n}\n\nobject Dish {\n  attribute name : String\n  attribute price : Float\n}\n\nobject MoneyCollected {}\n\nobject BuzzerGiven {}\n\nobject Meal {}\n\nobject PaymentStatus {\n  property isSuccessful: Boolean\n}\n\nprocess EnterRestaurant() {\n  start with Guest in state Hungry\n}\n\nprocess SelectAndWaitForDish() {\n  guest := getGuest()\n  dish := selectDish(changingMealRange)\n  guest.selectDish(dish)\n  waitForTurn(guest)\n}\n\nprocess PlaceOrder() {\n  employee := getEmployee()\n  order := createOrderFromSelection()\n  employee.placeOrder(order, guest)\n}\n\nprocess ProcessPayment() {\n  employee := getEmployee()\n  paymentStatus := employee.collectPayment(guest)\n  if (paymentStatus.isSuccessful) {\n    buzzerMessage := \"When the buzzer rings, your dinner is ready\"\n    buzzerGiven := employee.setUpAndPassBuzzer(guest, buzzerMessage)\n    employee.informChef(order)\n  }\n}\n\nprocess PrepareMeal() {\n  chef := getChef()\n  meal := chef.prepareMeal(dishFromOrder())\n  chef.notifyMealReady()\n}\n\nprocess SignalMealReady() {\n  employee := getEmployee()\n  if (waitForNotificationFromChef()) {\n    buzzerGiven := employee.ringBuzzer()\n  }\n}\n\nprocess PickUpMealAndEat() {\n  guest := getGuest()\n  pickUpMeal(guest)\n}\n\nprocess HandOverMeal() {\n  employee := getEmployee()\n  if (waitForGuestAtServiceHatch()) {\n    meal := getFinishedMeal()\n    employee.handOverMeal(guest, meal)\n  }\n}\n\nprocess MonitorAndCallOut() {\n  employee := getEmployee()\n  timeout := 5 minutes\n  callCount := 0\n  while (waitPeriodExceeds(timeout) AND guestIsNotAtServiceHatch()) {\n    if (callCount < maxCalls) {\n      success := employee.callGuest(guest)\n      // No specific handling for failure detailed, just continue loop if necessary\n      callCount := callCount + 1\n    } else {\n      break\n    }\n  }\n}\n</opl>",
+   "report": {
+    "sentences": 92,
+    "unreadable": 91,
+    "E": 91,
+    "W": 0,
+    "I": 3,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-9-036) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 14,
+      "sentence": "object Guest {",
+      "message": "Not a valid OPL sentence: reading stopped at column 14, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 15,
+      "sentence": "state Hungry",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 17,
+      "sentence": "object Employee {",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 20,
+      "sentence": "action enterOrder(order: Order, guest: Guest)",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(order: Order, guest: Gue\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 24,
+      "sentence": "action collectPayment(guest: Guest): PaymentStatus",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(guest: Guest): PaymentSt\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 28,
+      "sentence": "action setUpAndPassBuzzer(guest: Guest, message: String): BuzzerGiven",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \"(guest: Guest, message: S\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 20,
+      "sentence": "action informChef(order: Order)",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(order: Order)\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 20,
+      "sentence": "action ringBuzzer()",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 19,
+      "sentence": "action callGuest(guest: Guest): Boolean",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"(guest: Guest): Boolean\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 22,
+      "sentence": "action handOverMeal(guest: Guest, meal: Meal)",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"(guest: Guest, meal: Meal\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 13,
+      "sentence": "object Chef {",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 21,
+      "sentence": "action prepareMeal(dish: Dish): Meal",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"(dish: Dish): Meal\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 25,
+      "sentence": "action notifyMealReady(): Void",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"(): Void\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 19,
+      "sentence": "object POS_System {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"{}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 14,
+      "sentence": "object Order {",
+      "message": "Not a valid OPL sentence: reading stopped at column 14, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 22,
+      "sentence": "attribute dishName : String",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": String\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 22,
+      "sentence": "attribute quantity : Integer",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": Integer\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 13,
+      "sentence": "object Dish {",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 18,
+      "sentence": "attribute name : String",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \": String\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 19,
+      "sentence": "attribute price : Float",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \": Float\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 23,
+      "sentence": "object MoneyCollected {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"{}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 20,
+      "sentence": "object BuzzerGiven {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"{}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 13,
+      "sentence": "object Meal {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"{}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 22,
+      "sentence": "object PaymentStatus {",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 24,
+      "sentence": "property isSuccessful: Boolean",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \": Boolean\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 24,
+      "sentence": "process EnterRestaurant() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 29,
+      "sentence": "process SelectAndWaitForDish() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 9,
+      "sentence": "guest := getGuest()",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \":= getGuest()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 8,
+      "sentence": "dish := selectDish(changingMealRange)",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \":= selectDish(changingMea\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 8,
+      "sentence": "guest.selectDish(dish)",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \".selectDish(dish)\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 14,
+      "sentence": "waitForTurn(guest)",
+      "message": "Not a valid OPL sentence: reading stopped at column 14, near \"(guest)\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 19,
+      "sentence": "process PlaceOrder() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 12,
+      "sentence": "employee := getEmployee()",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \":= getEmployee()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 9,
+      "sentence": "order := createOrderFromSelection()",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \":= createOrderFromSelecti\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 11,
+      "sentence": "employee.placeOrder(order, guest)",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \".placeOrder(order, guest)\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 23,
+      "sentence": "process ProcessPayment() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 12,
+      "sentence": "employee := getEmployee()",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \":= getEmployee()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 17,
+      "sentence": "paymentStatus := employee.collectPayment(guest)",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \":= employee.collectPaymen\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 6,
+      "sentence": "if (paymentStatus.isSuccessful) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \"(paymentStatus.isSuccessf\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 64,
+      "column": 19,
+      "sentence": "buzzerMessage := \"When the buzzer rings, your dinner is ready\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \":= \"When the buzzer rings\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 65,
+      "column": 17,
+      "sentence": "buzzerGiven := employee.setUpAndPassBuzzer(guest, buzzerMessage)",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \":= employee.setUpAndPassB\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 66,
+      "column": 13,
+      "sentence": "employee.informChef(order)",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \".informChef(order)\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 67,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 68,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 70,
+      "column": 20,
+      "sentence": "process PrepareMeal() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 71,
+      "column": 8,
+      "sentence": "chef := getChef()",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \":= getChef()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 72,
+      "column": 8,
+      "sentence": "meal := chef.prepareMeal(dishFromOrder())",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \":= chef.prepareMeal(dishF\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 73,
+      "column": 7,
+      "sentence": "chef.notifyMealReady()",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \".notifyMealReady()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 74,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 76,
+      "column": 24,
+      "sentence": "process SignalMealReady() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 77,
+      "column": 12,
+      "sentence": "employee := getEmployee()",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \":= getEmployee()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 78,
+      "column": 6,
+      "sentence": "if (waitForNotificationFromChef()) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \"(waitForNotificationFromC\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 79,
+      "column": 17,
+      "sentence": "buzzerGiven := employee.ringBuzzer()",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \":= employee.ringBuzzer()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 80,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 81,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 83,
+      "column": 25,
+      "sentence": "process PickUpMealAndEat() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 84,
+      "column": 9,
+      "sentence": "guest := getGuest()",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \":= getGuest()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 85,
+      "column": 13,
+      "sentence": "pickUpMeal(guest)",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"(guest)\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 86,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 88,
+      "column": 21,
+      "sentence": "process HandOverMeal() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 89,
+      "column": 12,
+      "sentence": "employee := getEmployee()",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \":= getEmployee()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 90,
+      "column": 6,
+      "sentence": "if (waitForGuestAtServiceHatch()) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \"(waitForGuestAtServiceHat\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 91,
+      "column": 10,
+      "sentence": "meal := getFinishedMeal()",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \":= getFinishedMeal()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 92,
+      "column": 13,
+      "sentence": "employee.handOverMeal(guest, meal)",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \".handOverMeal(guest, meal\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 93,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 94,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 96,
+      "column": 26,
+      "sentence": "process MonitorAndCallOut() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 97,
+      "column": 12,
+      "sentence": "employee := getEmployee()",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \":= getEmployee()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 98,
+      "column": 11,
+      "sentence": "timeout := 5 minutes",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \":= 5 minutes\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 99,
+      "column": 13,
+      "sentence": "callCount := 0",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \":= 0\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 100,
+      "column": 9,
+      "sentence": "while (waitPeriodExceeds(timeout) AND guestIsNotAtServiceHatch()) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"(waitPeriodExceeds(timeou\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 101,
+      "column": 8,
+      "sentence": "if (callCount < maxCalls) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \"(callCount < maxCalls) {\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 102,
+      "column": 15,
+      "sentence": "success := employee.callGuest(guest)",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \":= employee.callGuest(gue\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 103,
+      "column": 7,
+      "sentence": "// No specific handling for failure detailed, just continue loop if necessary",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"// No specific handling f\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 104,
+      "column": 17,
+      "sentence": "callCount := callCount + 1",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \":= callCount + 1\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 105,
+      "column": 5,
+      "sentence": "} else {",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"} else {\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 106,
+      "column": 12,
+      "sentence": "break",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 107,
+      "column": 5,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 108,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 109,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 110,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "kind": "repair",
+   "seconds": 33.9,
+   "usage": {
+    "input": 6422,
+    "output": 653,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "object Guest {\n  state Hungry\n}\n\nobject Employee {\n  action enterOrder(order: Order, guest: Guest)\n  action collectPayment(guest: Guest): PaymentStatus\n  action setUpAndPassBuzzer(guest: Guest, message: String): BuzzerGiven\n  action informChef(order: Order)\n  action ringBuzzer(): Void\n  action callGuest(guest: Guest): Boolean\n  action handOverMeal(guest: Guest, meal: Meal)\n}\n\nobject Chef {\n  action prepareMeal(dish: Dish): Meal\n  action notifyMealReady(): Void\n}\n\nobject POS_System {}\n\nobject Order {\n  attribute dishName : String\n  attribute quantity : Integer\n}\n\nobject Dish {\n  attribute name : String\n  attribute price : Float\n}\n\nobject MoneyCollected {}\n\nobject BuzzerGiven {}\n\nobject Meal {}\n\nobject PaymentStatus {\n  property isSuccessful: Boolean\n}\n\nprocess EnterRestaurant() {\n  start with Guest in state Hungry\n}\n\nprocess SelectAndWaitForDish() {\n  guest := getGuest()\n  dish := selectDish(changingMealRange)\n  guest.selectDish(dish)\n  waitForTurn(guest)\n}\n\nprocess PlaceOrder() {\n  employee := getEmployee()\n  order := createOrderFromSelection()\n  employee.placeOrder(order, guest)\n}\n\nprocess ProcessPayment() {\n  employee := getEmployee()\n  paymentStatus := employee.collectPayment(guest)\n  if (paymentStatus.isSuccessful) {\n    buzzerMessage := \"When the buzzer rings, your dinner is ready\"\n    buzzerGiven := employee.setUpAndPassBuzzer(guest, buzzerMessage)\n    employee.informChef(order)\n  }\n}\n\nprocess PrepareMeal() {\n  chef := getChef()\n  meal := chef.prepareMeal(dishFromOrder())\n  chef.notifyMealReady()\n}\n\nprocess SignalMealReady() {\n  employee := getEmployee()\n  if (waitForNotificationFromChef()) {\n    buzzerGiven := employee.ringBuzzer()\n  }\n}\n\nprocess PickUpMealAndEat() {\n  guest := getGuest()\n  pickUpMeal(guest)\n}\n\nprocess HandOverMeal() {\n  employee := getEmployee()\n  if (waitForGuestAtServiceHatch()) {\n    meal := getFinishedMeal()\n    employee.handOverMeal(guest, meal)\n  }\n}\n\nprocess MonitorAndCallOut() {\n  employee := getEmployee()\n  timeout := 5 minutes\n  callCount := 0\n  while (waitPeriodExceeds(timeout) AND guestIsNotAtServiceHatch()) {\n    if (callCount < maxCalls) {\n      success := employee.callGuest(guest)\n      // No specific handling for failure detailed, just continue loop if necessary\n      callCount := callCount + 1\n    } else {\n      break\n    }\n  }",
+   "opl": "object Guest {\n  state Hungry\n}\n\nobject Employee {\n  action enterOrder(order: Order, guest: Guest)\n  action collectPayment(guest: Guest): PaymentStatus\n  action setUpAndPassBuzzer(guest: Guest, message: String): BuzzerGiven\n  action informChef(order: Order)\n  action ringBuzzer(): Void\n  action callGuest(guest: Guest): Boolean\n  action handOverMeal(guest: Guest, meal: Meal)\n}\n\nobject Chef {\n  action prepareMeal(dish: Dish): Meal\n  action notifyMealReady(): Void\n}\n\nobject POS_System {}\n\nobject Order {\n  attribute dishName : String\n  attribute quantity : Integer\n}\n\nobject Dish {\n  attribute name : String\n  attribute price : Float\n}\n\nobject MoneyCollected {}\n\nobject BuzzerGiven {}\n\nobject Meal {}\n\nobject PaymentStatus {\n  property isSuccessful: Boolean\n}\n\nprocess EnterRestaurant() {\n  start with Guest in state Hungry\n}\n\nprocess SelectAndWaitForDish() {\n  guest := getGuest()\n  dish := selectDish(changingMealRange)\n  guest.selectDish(dish)\n  waitForTurn(guest)\n}\n\nprocess PlaceOrder() {\n  employee := getEmployee()\n  order := createOrderFromSelection()\n  employee.placeOrder(order, guest)\n}\n\nprocess ProcessPayment() {\n  employee := getEmployee()\n  paymentStatus := employee.collectPayment(guest)\n  if (paymentStatus.isSuccessful) {\n    buzzerMessage := \"When the buzzer rings, your dinner is ready\"\n    buzzerGiven := employee.setUpAndPassBuzzer(guest, buzzerMessage)\n    employee.informChef(order)\n  }\n}\n\nprocess PrepareMeal() {\n  chef := getChef()\n  meal := chef.prepareMeal(dishFromOrder())\n  chef.notifyMealReady()\n}\n\nprocess SignalMealReady() {\n  employee := getEmployee()\n  if (waitForNotificationFromChef()) {\n    buzzerGiven := employee.ringBuzzer()\n  }\n}\n\nprocess PickUpMealAndEat() {\n  guest := getGuest()\n  pickUpMeal(guest)\n}\n\nprocess HandOverMeal() {\n  employee := getEmployee()\n  if (waitForGuestAtServiceHatch()) {\n    meal := getFinishedMeal()\n    employee.handOverMeal(guest, meal)\n  }\n}\n\nprocess MonitorAndCallOut() {\n  employee := getEmployee()\n  timeout := 5 minutes\n  callCount := 0\n  while (waitPeriodExceeds(timeout) AND guestIsNotAtServiceHatch()) {\n    if (callCount < maxCalls) {\n      success := employee.callGuest(guest)\n      // No specific handling for failure detailed, just continue loop if necessary\n      callCount := callCount + 1\n    } else {\n      break\n    }\n  }",
+   "report": {
+    "sentences": 89,
+    "unreadable": 88,
+    "E": 88,
+    "W": 0,
+    "I": 3,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-9-036) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 14,
+      "sentence": "object Guest {",
+      "message": "Not a valid OPL sentence: reading stopped at column 14, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 15,
+      "sentence": "state Hungry",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 17,
+      "sentence": "object Employee {",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 20,
+      "sentence": "action enterOrder(order: Order, guest: Guest)",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(order: Order, guest: Gue\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 24,
+      "sentence": "action collectPayment(guest: Guest): PaymentStatus",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(guest: Guest): PaymentSt\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 28,
+      "sentence": "action setUpAndPassBuzzer(guest: Guest, message: String): BuzzerGiven",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \"(guest: Guest, message: S\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 20,
+      "sentence": "action informChef(order: Order)",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(order: Order)\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 20,
+      "sentence": "action ringBuzzer(): Void",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(): Void\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 19,
+      "sentence": "action callGuest(guest: Guest): Boolean",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"(guest: Guest): Boolean\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 22,
+      "sentence": "action handOverMeal(guest: Guest, meal: Meal)",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"(guest: Guest, meal: Meal\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 13,
+      "sentence": "object Chef {",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 21,
+      "sentence": "action prepareMeal(dish: Dish): Meal",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"(dish: Dish): Meal\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 25,
+      "sentence": "action notifyMealReady(): Void",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"(): Void\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 19,
+      "sentence": "object POS_System {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"{}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 14,
+      "sentence": "object Order {",
+      "message": "Not a valid OPL sentence: reading stopped at column 14, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 22,
+      "sentence": "attribute dishName : String",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": String\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 22,
+      "sentence": "attribute quantity : Integer",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": Integer\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 13,
+      "sentence": "object Dish {",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 18,
+      "sentence": "attribute name : String",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \": String\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 19,
+      "sentence": "attribute price : Float",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \": Float\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 23,
+      "sentence": "object MoneyCollected {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"{}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 20,
+      "sentence": "object BuzzerGiven {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"{}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 13,
+      "sentence": "object Meal {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"{}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 22,
+      "sentence": "object PaymentStatus {",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 24,
+      "sentence": "property isSuccessful: Boolean",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \": Boolean\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 24,
+      "sentence": "process EnterRestaurant() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 29,
+      "sentence": "process SelectAndWaitForDish() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 9,
+      "sentence": "guest := getGuest()",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \":= getGuest()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 8,
+      "sentence": "dish := selectDish(changingMealRange)",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \":= selectDish(changingMea\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 8,
+      "sentence": "guest.selectDish(dish)",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \".selectDish(dish)\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 14,
+      "sentence": "waitForTurn(guest)",
+      "message": "Not a valid OPL sentence: reading stopped at column 14, near \"(guest)\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 19,
+      "sentence": "process PlaceOrder() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 12,
+      "sentence": "employee := getEmployee()",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \":= getEmployee()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 9,
+      "sentence": "order := createOrderFromSelection()",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \":= createOrderFromSelecti\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 11,
+      "sentence": "employee.placeOrder(order, guest)",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \".placeOrder(order, guest)\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 23,
+      "sentence": "process ProcessPayment() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 12,
+      "sentence": "employee := getEmployee()",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \":= getEmployee()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 17,
+      "sentence": "paymentStatus := employee.collectPayment(guest)",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \":= employee.collectPaymen\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 6,
+      "sentence": "if (paymentStatus.isSuccessful) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \"(paymentStatus.isSuccessf\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 19,
+      "sentence": "buzzerMessage := \"When the buzzer rings, your dinner is ready\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \":= \"When the buzzer rings\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 64,
+      "column": 17,
+      "sentence": "buzzerGiven := employee.setUpAndPassBuzzer(guest, buzzerMessage)",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \":= employee.setUpAndPassB\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 65,
+      "column": 13,
+      "sentence": "employee.informChef(order)",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \".informChef(order)\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 66,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 67,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 69,
+      "column": 20,
+      "sentence": "process PrepareMeal() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 70,
+      "column": 8,
+      "sentence": "chef := getChef()",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \":= getChef()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 71,
+      "column": 8,
+      "sentence": "meal := chef.prepareMeal(dishFromOrder())",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \":= chef.prepareMeal(dishF\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 72,
+      "column": 7,
+      "sentence": "chef.notifyMealReady()",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \".notifyMealReady()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 73,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 75,
+      "column": 24,
+      "sentence": "process SignalMealReady() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 76,
+      "column": 12,
+      "sentence": "employee := getEmployee()",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \":= getEmployee()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 77,
+      "column": 6,
+      "sentence": "if (waitForNotificationFromChef()) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \"(waitForNotificationFromC\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 78,
+      "column": 17,
+      "sentence": "buzzerGiven := employee.ringBuzzer()",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \":= employee.ringBuzzer()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 79,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 80,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 82,
+      "column": 25,
+      "sentence": "process PickUpMealAndEat() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 83,
+      "column": 9,
+      "sentence": "guest := getGuest()",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \":= getGuest()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 84,
+      "column": 13,
+      "sentence": "pickUpMeal(guest)",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"(guest)\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 85,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 87,
+      "column": 21,
+      "sentence": "process HandOverMeal() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 88,
+      "column": 12,
+      "sentence": "employee := getEmployee()",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \":= getEmployee()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 89,
+      "column": 6,
+      "sentence": "if (waitForGuestAtServiceHatch()) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \"(waitForGuestAtServiceHat\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 90,
+      "column": 10,
+      "sentence": "meal := getFinishedMeal()",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \":= getFinishedMeal()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 91,
+      "column": 13,
+      "sentence": "employee.handOverMeal(guest, meal)",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \".handOverMeal(guest, meal\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 92,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 93,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 95,
+      "column": 26,
+      "sentence": "process MonitorAndCallOut() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 96,
+      "column": 12,
+      "sentence": "employee := getEmployee()",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \":= getEmployee()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 97,
+      "column": 11,
+      "sentence": "timeout := 5 minutes",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \":= 5 minutes\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 98,
+      "column": 13,
+      "sentence": "callCount := 0",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \":= 0\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 99,
+      "column": 9,
+      "sentence": "while (waitPeriodExceeds(timeout) AND guestIsNotAtServiceHatch()) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"(waitPeriodExceeds(timeou\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 100,
+      "column": 8,
+      "sentence": "if (callCount < maxCalls) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \"(callCount < maxCalls) {\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 101,
+      "column": 15,
+      "sentence": "success := employee.callGuest(guest)",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \":= employee.callGuest(gue\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 102,
+      "column": 7,
+      "sentence": "// No specific handling for failure detailed, just continue loop if necessary",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"// No specific handling f\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 103,
+      "column": 17,
+      "sentence": "callCount := callCount + 1",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \":= callCount + 1\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 104,
+      "column": 5,
+      "sentence": "} else {",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"} else {\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 105,
+      "column": 12,
+      "sentence": "break",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 106,
+      "column": 5,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 107,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "kind": "repair",
+   "seconds": 33.7,
+   "usage": {
+    "input": 6223,
+    "output": 677,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nobject Guest {\n  state Hungry\n}\n\nobject Employee {\n  action enterOrder(order: Order, guest: Guest)\n  action collectPayment(guest: Guest): PaymentStatus\n  action setUpAndPassBuzzer(guest: Guest, message: String): BuzzerGiven\n  action informChef(order: Order)\n  action ringBuzzer(): Void\n  action callGuest(guest: Guest): Boolean\n  action handOverMeal(guest: Guest, meal: Meal)\n}\n\nobject Chef {\n  action prepareMeal(dish: Dish): Meal\n  action notifyMealReady(): Void\n}\n\nobject POS_System {}\n\nobject Order {\n  attribute dishName : String\n  attribute quantity : Integer\n}\n\nobject Dish {\n  attribute name : String\n  attribute price : Float\n}\n\nobject MoneyCollected {}\n\nobject BuzzerGiven {}\n\nobject Meal {}\n\nobject PaymentStatus {\n  property isSuccessful: Boolean\n}\n\nprocess EnterRestaurant() {\n  guest := getGuest()\n  if (guest.getCurrentState() != State.Hungry) {\n    raise Exception(\"Guest must start feeling hungry.\");\n  }\n}\n\nprocess SelectAndWaitForDish() {\n  guest := getGuest()\n  dish := selectDish(changingMealRange)\n  guest.selectDish(dish)\n  waitForTurn(guest)\n}\n\nprocess PlaceOrder() {\n  employee := getEmployee()\n  order := createOrderFromSelection()\n  employee.placeOrder(order, guest)\n}\n\nprocess ProcessPayment() {\n  employee := getEmployee()\n  paymentStatus := employee.collectPayment(guest)\n  if (paymentStatus.isSuccessful) {\n    buzzerMessage := \"When the buzzer rings, your dinner is ready\"\n    buzzerGiven := employee.setUpAndPassBuzzer(guest, buzzerMessage)\n    employee.informChef(order)\n  }\n}\n\nprocess PrepareMeal() {\n  chef := getChef()\n  meal := chef.prepareMeal(dishFromOrder())\n  chef.notifyMealReady()\n}\n\nprocess SignalMealReady() {\n  employee := getEmployee()\n  if (waitForNotificationFromChef()) {\n    buzzerGiven := employee.ringBuzzer()\n  }\n}\n\nprocess PickUpMealAndEat() {\n  guest := getGuest()\n  pickUpMeal(guest)\n}\n\nprocess HandOverMeal() {\n  employee := getEmployee()\n  if (waitForGuestAtServiceHatch()) {\n    meal := getFinishedMeal()\n    employee.handOverMeal(guest, meal)\n  }\n}\n\nprocess MonitorAndCallOut() {\n  employee := getEmployee()\n  timeout : Time = 5 minutes\n  callCount := 0\n  while (waitPeriodExceeds(timeout) AND guestIsNotAtServiceHatch()) {\n    if (callCount < maxCalls) {\n      success := employee.callGuest(guest)\n      callCount := callCount + 1\n    } else {\n      break\n    }\n  }\n</opl>",
+   "opl": "<opl>\nobject Guest {\n  state Hungry\n}\n\nobject Employee {\n  action enterOrder(order: Order, guest: Guest)\n  action collectPayment(guest: Guest): PaymentStatus\n  action setUpAndPassBuzzer(guest: Guest, message: String): BuzzerGiven\n  action informChef(order: Order)\n  action ringBuzzer(): Void\n  action callGuest(guest: Guest): Boolean\n  action handOverMeal(guest: Guest, meal: Meal)\n}\n\nobject Chef {\n  action prepareMeal(dish: Dish): Meal\n  action notifyMealReady(): Void\n}\n\nobject POS_System {}\n\nobject Order {\n  attribute dishName : String\n  attribute quantity : Integer\n}\n\nobject Dish {\n  attribute name : String\n  attribute price : Float\n}\n\nobject MoneyCollected {}\n\nobject BuzzerGiven {}\n\nobject Meal {}\n\nobject PaymentStatus {\n  property isSuccessful: Boolean\n}\n\nprocess EnterRestaurant() {\n  guest := getGuest()\n  if (guest.getCurrentState() != State.Hungry) {\n    raise Exception(\"Guest must start feeling hungry.\");\n  }\n}\n\nprocess SelectAndWaitForDish() {\n  guest := getGuest()\n  dish := selectDish(changingMealRange)\n  guest.selectDish(dish)\n  waitForTurn(guest)\n}\n\nprocess PlaceOrder() {\n  employee := getEmployee()\n  order := createOrderFromSelection()\n  employee.placeOrder(order, guest)\n}\n\nprocess ProcessPayment() {\n  employee := getEmployee()\n  paymentStatus := employee.collectPayment(guest)\n  if (paymentStatus.isSuccessful) {\n    buzzerMessage := \"When the buzzer rings, your dinner is ready\"\n    buzzerGiven := employee.setUpAndPassBuzzer(guest, buzzerMessage)\n    employee.informChef(order)\n  }\n}\n\nprocess PrepareMeal() {\n  chef := getChef()\n  meal := chef.prepareMeal(dishFromOrder())\n  chef.notifyMealReady()\n}\n\nprocess SignalMealReady() {\n  employee := getEmployee()\n  if (waitForNotificationFromChef()) {\n    buzzerGiven := employee.ringBuzzer()\n  }\n}\n\nprocess PickUpMealAndEat() {\n  guest := getGuest()\n  pickUpMeal(guest)\n}\n\nprocess HandOverMeal() {\n  employee := getEmployee()\n  if (waitForGuestAtServiceHatch()) {\n    meal := getFinishedMeal()\n    employee.handOverMeal(guest, meal)\n  }\n}\n\nprocess MonitorAndCallOut() {\n  employee := getEmployee()\n  timeout : Time = 5 minutes\n  callCount := 0\n  while (waitPeriodExceeds(timeout) AND guestIsNotAtServiceHatch()) {\n    if (callCount < maxCalls) {\n      success := employee.callGuest(guest)\n      callCount := callCount + 1\n    } else {\n      break\n    }\n  }\n</opl>",
+   "report": {
+    "sentences": 93,
+    "unreadable": 93,
+    "E": 93,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 14,
+      "sentence": "object Guest {",
+      "message": "Not a valid OPL sentence: reading stopped at column 14, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 15,
+      "sentence": "state Hungry",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 17,
+      "sentence": "object Employee {",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 20,
+      "sentence": "action enterOrder(order: Order, guest: Guest)",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(order: Order, guest: Gue\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 24,
+      "sentence": "action collectPayment(guest: Guest): PaymentStatus",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(guest: Guest): PaymentSt\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 28,
+      "sentence": "action setUpAndPassBuzzer(guest: Guest, message: String): BuzzerGiven",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \"(guest: Guest, message: S\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 20,
+      "sentence": "action informChef(order: Order)",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(order: Order)\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 20,
+      "sentence": "action ringBuzzer(): Void",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(): Void\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 19,
+      "sentence": "action callGuest(guest: Guest): Boolean",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"(guest: Guest): Boolean\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 22,
+      "sentence": "action handOverMeal(guest: Guest, meal: Meal)",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"(guest: Guest, meal: Meal\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 13,
+      "sentence": "object Chef {",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 21,
+      "sentence": "action prepareMeal(dish: Dish): Meal",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"(dish: Dish): Meal\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 25,
+      "sentence": "action notifyMealReady(): Void",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"(): Void\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 19,
+      "sentence": "object POS_System {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"{}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 14,
+      "sentence": "object Order {",
+      "message": "Not a valid OPL sentence: reading stopped at column 14, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 22,
+      "sentence": "attribute dishName : String",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": String\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 22,
+      "sentence": "attribute quantity : Integer",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": Integer\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 13,
+      "sentence": "object Dish {",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 18,
+      "sentence": "attribute name : String",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \": String\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 19,
+      "sentence": "attribute price : Float",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \": Float\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 23,
+      "sentence": "object MoneyCollected {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"{}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 20,
+      "sentence": "object BuzzerGiven {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"{}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 13,
+      "sentence": "object Meal {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"{}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 22,
+      "sentence": "object PaymentStatus {",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 24,
+      "sentence": "property isSuccessful: Boolean",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \": Boolean\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 24,
+      "sentence": "process EnterRestaurant() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 9,
+      "sentence": "guest := getGuest()",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \":= getGuest()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 6,
+      "sentence": "if (guest.getCurrentState() != State.Hungry) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \"(guest.getCurrentState() \"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 20,
+      "sentence": "raise Exception(\"Guest must start feeling hungry.\");",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(\"Guest must start feelin\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 29,
+      "sentence": "process SelectAndWaitForDish() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 9,
+      "sentence": "guest := getGuest()",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \":= getGuest()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 8,
+      "sentence": "dish := selectDish(changingMealRange)",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \":= selectDish(changingMea\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 8,
+      "sentence": "guest.selectDish(dish)",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \".selectDish(dish)\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 14,
+      "sentence": "waitForTurn(guest)",
+      "message": "Not a valid OPL sentence: reading stopped at column 14, near \"(guest)\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 19,
+      "sentence": "process PlaceOrder() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 12,
+      "sentence": "employee := getEmployee()",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \":= getEmployee()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 9,
+      "sentence": "order := createOrderFromSelection()",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \":= createOrderFromSelecti\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 11,
+      "sentence": "employee.placeOrder(order, guest)",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \".placeOrder(order, guest)\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 23,
+      "sentence": "process ProcessPayment() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 64,
+      "column": 12,
+      "sentence": "employee := getEmployee()",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \":= getEmployee()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 65,
+      "column": 17,
+      "sentence": "paymentStatus := employee.collectPayment(guest)",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \":= employee.collectPaymen\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 66,
+      "column": 6,
+      "sentence": "if (paymentStatus.isSuccessful) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \"(paymentStatus.isSuccessf\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 67,
+      "column": 19,
+      "sentence": "buzzerMessage := \"When the buzzer rings, your dinner is ready\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \":= \"When the buzzer rings\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 68,
+      "column": 17,
+      "sentence": "buzzerGiven := employee.setUpAndPassBuzzer(guest, buzzerMessage)",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \":= employee.setUpAndPassB\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 69,
+      "column": 13,
+      "sentence": "employee.informChef(order)",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \".informChef(order)\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 70,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 71,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 73,
+      "column": 20,
+      "sentence": "process PrepareMeal() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 74,
+      "column": 8,
+      "sentence": "chef := getChef()",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \":= getChef()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 75,
+      "column": 8,
+      "sentence": "meal := chef.prepareMeal(dishFromOrder())",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \":= chef.prepareMeal(dishF\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 76,
+      "column": 7,
+      "sentence": "chef.notifyMealReady()",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \".notifyMealReady()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 77,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 79,
+      "column": 24,
+      "sentence": "process SignalMealReady() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 80,
+      "column": 12,
+      "sentence": "employee := getEmployee()",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \":= getEmployee()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 81,
+      "column": 6,
+      "sentence": "if (waitForNotificationFromChef()) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \"(waitForNotificationFromC\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 82,
+      "column": 17,
+      "sentence": "buzzerGiven := employee.ringBuzzer()",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \":= employee.ringBuzzer()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 83,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 84,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 86,
+      "column": 25,
+      "sentence": "process PickUpMealAndEat() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 87,
+      "column": 9,
+      "sentence": "guest := getGuest()",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \":= getGuest()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 88,
+      "column": 13,
+      "sentence": "pickUpMeal(guest)",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"(guest)\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 89,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 91,
+      "column": 21,
+      "sentence": "process HandOverMeal() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 92,
+      "column": 12,
+      "sentence": "employee := getEmployee()",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \":= getEmployee()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 93,
+      "column": 6,
+      "sentence": "if (waitForGuestAtServiceHatch()) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \"(waitForGuestAtServiceHat\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 94,
+      "column": 10,
+      "sentence": "meal := getFinishedMeal()",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \":= getFinishedMeal()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 95,
+      "column": 13,
+      "sentence": "employee.handOverMeal(guest, meal)",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \".handOverMeal(guest, meal\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 96,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 97,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 99,
+      "column": 26,
+      "sentence": "process MonitorAndCallOut() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 100,
+      "column": 12,
+      "sentence": "employee := getEmployee()",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \":= getEmployee()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 101,
+      "column": 11,
+      "sentence": "timeout : Time = 5 minutes",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": Time = 5 minutes\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 102,
+      "column": 13,
+      "sentence": "callCount := 0",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \":= 0\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 103,
+      "column": 9,
+      "sentence": "while (waitPeriodExceeds(timeout) AND guestIsNotAtServiceHatch()) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"(waitPeriodExceeds(timeou\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 104,
+      "column": 8,
+      "sentence": "if (callCount < maxCalls) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \"(callCount < maxCalls) {\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 105,
+      "column": 15,
+      "sentence": "success := employee.callGuest(guest)",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \":= employee.callGuest(gue\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 106,
+      "column": 17,
+      "sentence": "callCount := callCount + 1",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \":= callCount + 1\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 107,
+      "column": 5,
+      "sentence": "} else {",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"} else {\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 108,
+      "column": 12,
+      "sentence": "break",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 109,
+      "column": 5,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 110,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 111,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "kind": "repair",
+   "seconds": 35.0,
+   "usage": {
+    "input": 6562,
+    "output": 676,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "```opl\nobject Guest {\n  state Hungry\n}\n\nobject Employee {\n  action enterOrder(order: Order, guest: Guest)\n  action collectPayment(guest: Guest): PaymentStatus\n  action setUpAndPassBuzzer(guest: Guest, message: String): BuzzerGiven\n  action informChef(order: Order)\n  action ringBuzzer(): Void\n  action callGuest(guest: Guest): Boolean\n  action handOverMeal(guest: Guest, meal: Meal)\n}\n\nobject Chef {\n  action prepareMeal(dish: Dish): Meal\n  action notifyMealReady(): Void\n}\n\nobject POS_System {}\n\nobject Order {\n  attribute dishName : String\n  attribute quantity : Integer\n}\n\nobject Dish {\n  attribute name : String\n  attribute price : Float\n}\n\nobject MoneyCollected {}\n\nobject BuzzerGiven {}\n\nobject Meal {}\n\nobject PaymentStatus {\n  property isSuccessful: Boolean\n}\n\nprocess EnterRestaurant() {\n  guest := getGuest()\n  if (guest.getCurrentState() != State.Hungry) {\n    raise Exception(\"Guest must start feeling hungry.\");\n  }\n}\n\nprocess SelectAndWaitForDish() {\n  guest := getGuest()\n  dish := selectDish(changingMealRange)\n  guest.selectDish(dish)\n  waitForTurn(guest)\n}\n\nprocess PlaceOrder() {\n  employee := getEmployee()\n  order := createOrderFromSelection()\n  employee.placeOrder(order, guest)\n}\n\nprocess ProcessPayment() {\n  employee := getEmployee()\n  paymentStatus := employee.collectPayment(guest)\n  if (paymentStatus.isSuccessful) {\n    buzzerMessage := \"When the buzzer rings, your dinner is ready\"\n    buzzerGiven := employee.setUpAndPassBuzzer(guest, buzzerMessage)\n    employee.informChef(order)\n  }\n}\n\nprocess PrepareMeal() {\n  chef := getChef()\n  meal := chef.prepareMeal(dishFromOrder())\n  chef.notifyMealReady()\n}\n\nprocess SignalMealReady() {\n  employee := getEmployee()\n  if (waitForNotificationFromChef()) {\n    buzzerGiven := employee.ringBuzzer()\n  }\n}\n\nprocess PickUpMealAndEat() {\n  guest := getGuest()\n  pickUpMeal(guest)\n}\n\nprocess HandOverMeal() {\n  employee := getEmployee()\n  if (waitForGuestAtServiceHatch()) {\n    meal := getFinishedMeal()\n    employee.handOverMeal(guest, meal)\n  }\n}\n\nprocess MonitorAndCallOut() {\n  employee := getEmployee()\n  timeout : Time = 5 minutes\n  callCount := 0\n  while (waitPeriodExceeds(timeout) AND guestIsNotAtServiceHatch()) {\n    if (callCount < maxCalls) {\n      success := employee.callGuest(guest)\n      callCount := callCount + 1\n    } else {\n      break\n    }\n  }\n}\n```",
+   "opl": "object Guest {\n  state Hungry\n}\n\nobject Employee {\n  action enterOrder(order: Order, guest: Guest)\n  action collectPayment(guest: Guest): PaymentStatus\n  action setUpAndPassBuzzer(guest: Guest, message: String): BuzzerGiven\n  action informChef(order: Order)\n  action ringBuzzer(): Void\n  action callGuest(guest: Guest): Boolean\n  action handOverMeal(guest: Guest, meal: Meal)\n}\n\nobject Chef {\n  action prepareMeal(dish: Dish): Meal\n  action notifyMealReady(): Void\n}\n\nobject POS_System {}\n\nobject Order {\n  attribute dishName : String\n  attribute quantity : Integer\n}\n\nobject Dish {\n  attribute name : String\n  attribute price : Float\n}\n\nobject MoneyCollected {}\n\nobject BuzzerGiven {}\n\nobject Meal {}\n\nobject PaymentStatus {\n  property isSuccessful: Boolean\n}\n\nprocess EnterRestaurant() {\n  guest := getGuest()\n  if (guest.getCurrentState() != State.Hungry) {\n    raise Exception(\"Guest must start feeling hungry.\");\n  }\n}\n\nprocess SelectAndWaitForDish() {\n  guest := getGuest()\n  dish := selectDish(changingMealRange)\n  guest.selectDish(dish)\n  waitForTurn(guest)\n}\n\nprocess PlaceOrder() {\n  employee := getEmployee()\n  order := createOrderFromSelection()\n  employee.placeOrder(order, guest)\n}\n\nprocess ProcessPayment() {\n  employee := getEmployee()\n  paymentStatus := employee.collectPayment(guest)\n  if (paymentStatus.isSuccessful) {\n    buzzerMessage := \"When the buzzer rings, your dinner is ready\"\n    buzzerGiven := employee.setUpAndPassBuzzer(guest, buzzerMessage)\n    employee.informChef(order)\n  }\n}\n\nprocess PrepareMeal() {\n  chef := getChef()\n  meal := chef.prepareMeal(dishFromOrder())\n  chef.notifyMealReady()\n}\n\nprocess SignalMealReady() {\n  employee := getEmployee()\n  if (waitForNotificationFromChef()) {\n    buzzerGiven := employee.ringBuzzer()\n  }\n}\n\nprocess PickUpMealAndEat() {\n  guest := getGuest()\n  pickUpMeal(guest)\n}\n\nprocess HandOverMeal() {\n  employee := getEmployee()\n  if (waitForGuestAtServiceHatch()) {\n    meal := getFinishedMeal()\n    employee.handOverMeal(guest, meal)\n  }\n}\n\nprocess MonitorAndCallOut() {\n  employee := getEmployee()\n  timeout : Time = 5 minutes\n  callCount := 0\n  while (waitPeriodExceeds(timeout) AND guestIsNotAtServiceHatch()) {\n    if (callCount < maxCalls) {\n      success := employee.callGuest(guest)\n      callCount := callCount + 1\n    } else {\n      break\n    }\n  }\n}",
+   "report": {
+    "sentences": 92,
+    "unreadable": 92,
+    "E": 92,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 14,
+      "sentence": "object Guest {",
+      "message": "Not a valid OPL sentence: reading stopped at column 14, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 15,
+      "sentence": "state Hungry",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 17,
+      "sentence": "object Employee {",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 20,
+      "sentence": "action enterOrder(order: Order, guest: Guest)",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(order: Order, guest: Gue\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 24,
+      "sentence": "action collectPayment(guest: Guest): PaymentStatus",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(guest: Guest): PaymentSt\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 28,
+      "sentence": "action setUpAndPassBuzzer(guest: Guest, message: String): BuzzerGiven",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, near \"(guest: Guest, message: S\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 20,
+      "sentence": "action informChef(order: Order)",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(order: Order)\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 20,
+      "sentence": "action ringBuzzer(): Void",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(): Void\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 19,
+      "sentence": "action callGuest(guest: Guest): Boolean",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"(guest: Guest): Boolean\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 22,
+      "sentence": "action handOverMeal(guest: Guest, meal: Meal)",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"(guest: Guest, meal: Meal\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 13,
+      "sentence": "object Chef {",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 21,
+      "sentence": "action prepareMeal(dish: Dish): Meal",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"(dish: Dish): Meal\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 25,
+      "sentence": "action notifyMealReady(): Void",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"(): Void\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 19,
+      "sentence": "object POS_System {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"{}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 14,
+      "sentence": "object Order {",
+      "message": "Not a valid OPL sentence: reading stopped at column 14, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 22,
+      "sentence": "attribute dishName : String",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": String\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 22,
+      "sentence": "attribute quantity : Integer",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": Integer\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 13,
+      "sentence": "object Dish {",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 18,
+      "sentence": "attribute name : String",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \": String\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 19,
+      "sentence": "attribute price : Float",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \": Float\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 23,
+      "sentence": "object MoneyCollected {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"{}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 20,
+      "sentence": "object BuzzerGiven {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"{}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 13,
+      "sentence": "object Meal {}",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"{}\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 22,
+      "sentence": "object PaymentStatus {",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"{\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 24,
+      "sentence": "property isSuccessful: Boolean",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \": Boolean\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 24,
+      "sentence": "process EnterRestaurant() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 9,
+      "sentence": "guest := getGuest()",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \":= getGuest()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 6,
+      "sentence": "if (guest.getCurrentState() != State.Hungry) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \"(guest.getCurrentState() \"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 20,
+      "sentence": "raise Exception(\"Guest must start feeling hungry.\");",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(\"Guest must start feelin\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 29,
+      "sentence": "process SelectAndWaitForDish() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 29, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 9,
+      "sentence": "guest := getGuest()",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \":= getGuest()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 8,
+      "sentence": "dish := selectDish(changingMealRange)",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \":= selectDish(changingMea\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 8,
+      "sentence": "guest.selectDish(dish)",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \".selectDish(dish)\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 14,
+      "sentence": "waitForTurn(guest)",
+      "message": "Not a valid OPL sentence: reading stopped at column 14, near \"(guest)\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 19,
+      "sentence": "process PlaceOrder() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 12,
+      "sentence": "employee := getEmployee()",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \":= getEmployee()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 9,
+      "sentence": "order := createOrderFromSelection()",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \":= createOrderFromSelecti\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 11,
+      "sentence": "employee.placeOrder(order, guest)",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \".placeOrder(order, guest)\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 23,
+      "sentence": "process ProcessPayment() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 12,
+      "sentence": "employee := getEmployee()",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \":= getEmployee()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 64,
+      "column": 17,
+      "sentence": "paymentStatus := employee.collectPayment(guest)",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \":= employee.collectPaymen\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 65,
+      "column": 6,
+      "sentence": "if (paymentStatus.isSuccessful) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \"(paymentStatus.isSuccessf\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 66,
+      "column": 19,
+      "sentence": "buzzerMessage := \"When the buzzer rings, your dinner is ready\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \":= \"When the buzzer rings\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 67,
+      "column": 17,
+      "sentence": "buzzerGiven := employee.setUpAndPassBuzzer(guest, buzzerMessage)",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \":= employee.setUpAndPassB\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 68,
+      "column": 13,
+      "sentence": "employee.informChef(order)",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \".informChef(order)\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 69,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 70,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 72,
+      "column": 20,
+      "sentence": "process PrepareMeal() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 73,
+      "column": 8,
+      "sentence": "chef := getChef()",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \":= getChef()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 74,
+      "column": 8,
+      "sentence": "meal := chef.prepareMeal(dishFromOrder())",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \":= chef.prepareMeal(dishF\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 75,
+      "column": 7,
+      "sentence": "chef.notifyMealReady()",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \".notifyMealReady()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 76,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 78,
+      "column": 24,
+      "sentence": "process SignalMealReady() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 79,
+      "column": 12,
+      "sentence": "employee := getEmployee()",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \":= getEmployee()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 80,
+      "column": 6,
+      "sentence": "if (waitForNotificationFromChef()) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \"(waitForNotificationFromC\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 81,
+      "column": 17,
+      "sentence": "buzzerGiven := employee.ringBuzzer()",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \":= employee.ringBuzzer()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 82,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 83,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 85,
+      "column": 25,
+      "sentence": "process PickUpMealAndEat() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 86,
+      "column": 9,
+      "sentence": "guest := getGuest()",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \":= getGuest()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 87,
+      "column": 13,
+      "sentence": "pickUpMeal(guest)",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"(guest)\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 88,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 90,
+      "column": 21,
+      "sentence": "process HandOverMeal() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 91,
+      "column": 12,
+      "sentence": "employee := getEmployee()",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \":= getEmployee()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 92,
+      "column": 6,
+      "sentence": "if (waitForGuestAtServiceHatch()) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \"(waitForGuestAtServiceHat\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 93,
+      "column": 10,
+      "sentence": "meal := getFinishedMeal()",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \":= getFinishedMeal()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 94,
+      "column": 13,
+      "sentence": "employee.handOverMeal(guest, meal)",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \".handOverMeal(guest, meal\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 95,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 96,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 98,
+      "column": 26,
+      "sentence": "process MonitorAndCallOut() {",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"() {\"; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 99,
+      "column": 12,
+      "sentence": "employee := getEmployee()",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \":= getEmployee()\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 100,
+      "column": 11,
+      "sentence": "timeout : Time = 5 minutes",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \": Time = 5 minutes\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 101,
+      "column": 13,
+      "sentence": "callCount := 0",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \":= 0\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 102,
+      "column": 9,
+      "sentence": "while (waitPeriodExceeds(timeout) AND guestIsNotAtServiceHatch()) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"(waitPeriodExceeds(timeou\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 103,
+      "column": 8,
+      "sentence": "if (callCount < maxCalls) {",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \"(callCount < maxCalls) {\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 104,
+      "column": 15,
+      "sentence": "success := employee.callGuest(guest)",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \":= employee.callGuest(gue\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 105,
+      "column": 17,
+      "sentence": "callCount := callCount + 1",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \":= callCount + 1\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 106,
+      "column": 5,
+      "sentence": "} else {",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"} else {\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 107,
+      "column": 12,
+      "sentence": "break",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 108,
+      "column": 5,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 109,
+      "column": 3,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 3, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 110,
+      "column": 1,
+      "sentence": "}",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"}\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  }
+ ],
+ "finished": "2026-12-09T08:09:46",
+ "calls_to_pass": null
+}

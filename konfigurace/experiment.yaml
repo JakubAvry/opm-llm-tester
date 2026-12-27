@@ -1,0 +1,137 @@
+description: |
+  Co se měřilo (spouští beh/spust.py <část>)
+
+  Běh = model x styl promptu x dokument x opakování
+
+  Když v části chybí:
+  - documents (všech 12 dokumentů měření)
+  - runs (jeden běh)
+  - results (výsledky jdou do vysledky/behy)
+
+  Hotové běhy se přeskočí
+  Modely jsou v modely.yaml
+  Styly promptu v sestaveni/sloz.py
+
+validator_profile: iso
+max_calls: 5                     # 1 vygenerování + max 4 opravy
+budget_usd: 30                   # strop útraty na jedno spuštění
+
+documents: [case24, case23, case18, case6, case19, case12, case21, case8, case25, case14, case16, case17]
+# neviděné dokumenty (nic se na nich neladilo)
+unseen_documents: &unseen [case26, case27, case28, case29, case30, case31, case32, case33, case34, case35]
+# čtyři dokumenty pro dražší nebo pomalejší části
+four_documents: &four [case24, case23, case18, case6]
+
+parts:
+
+  # hlavní měření (vysledky/behy)
+
+  vlajkove:
+    models: [sol62, sonnet55]
+    styles: [bare, examples, metamodel, fixed_extract, text_rag, graph_rag]
+  vlajkove_gemini:
+    models: [gemini4h]
+    styles: [bare, metamodel, graph_rag]
+  vlajkove_opakovani:                   # rozptyl stejných běhů
+    models: [sol62, sonnet55, gemini4h]
+    styles: [bare, graph_rag]
+    documents: *four
+    runs: 3
+
+  lokalni_holy_prompt:
+    models: [qwen35-0.8b, qwen35-2b, qwen35-4b, qwen35-9b, qwen35-27b, gemma4-e2b, gemma4-e4b, gemma4-12b, gemma4-31b]
+    styles: [bare]
+  lokalni_male:
+    models: [qwen35-0.8b, qwen35-2b, gemma4-e2b, gemma4-e4b]
+    styles: [examples, graph_rag]
+  lokalni_vetsi:
+    models: [qwen35-4b, qwen35-9b, qwen35-27b, gemma4-12b, gemma4-31b]
+    styles: [examples, graph_rag]
+    runs: 3
+  lokalni_metamodel:
+    models: [gemma4-12b, qwen35-27b, gemma4-31b]
+    styles: [metamodel]
+    runs: 3
+  lokalni_metamodel_mensi:
+    models: [qwen35-4b, qwen35-9b]
+    styles: [metamodel]
+  lokalni_premysleni:            # malé modely se zapnutým přemýšlením (long = delší limit výstupu)
+    models: [qwen35-2b-think, qwen35-4b-think, qwen35-9b-think, gemma4-e2b-think, gemma4-e4b-think,
+             qwen35-2b-think-long, qwen35-4b-think-long]
+    styles: [bare, graph_rag]
+    documents: *four
+
+  qwen4_low:                     # doporučené nastavení
+    models: [qwen4-35b-low]
+    styles: [bare, examples, metamodel, graph_rag]
+    runs: 3
+  qwen4_high:
+    models: [qwen4-35b-high]
+    styles: [metamodel, graph_rag]
+    runs: 3
+  qwen4_lm_studio:               # bez přemýšlení a s ním
+    models: [qwen4-35b, qwen4-35b-think]
+    styles: [examples, metamodel, graph_rag]
+
+  # stejné běhy na druhém stroji (vysledky/kalibrace_gcp)
+
+  kalibrace_gcp:
+    models: [gemma4-12b]
+    styles: [graph_rag]
+    runs: 3
+    results: kalibrace_gcp
+
+  # pokus: pomáhají hlášení validátoru? (vysledky/pokus_hlaseni)
+  # none = jen "ještě není správně", errors = chyby bez rad, hints = chyby s radami
+
+  hlaseni_gemma:
+    models: [gemma4-12b]
+    styles: [graph_rag]
+    runs: 3
+    feedback: [none, errors, hints]
+    reuse_first: true
+    results: pokus_hlaseni
+  hlaseni_gemma_metamodel:
+    models: [gemma4-12b]
+    styles: [metamodel]
+    runs: 3
+    feedback: [errors, hints]
+    reuse_first: true
+    results: pokus_hlaseni
+  hlaseni_qwen4:
+    models: [qwen4-35b-low]
+    styles: [metamodel, graph_rag]
+    runs: 3
+    feedback: [none, errors, hints]
+    reuse_first: true
+    results: pokus_hlaseni
+  hlaseni_vlajkove:
+    models: [sonnet55, sol62, gemini4h]
+    styles: [bare]
+    feedback: [none, errors, hints]
+    reuse_first: true
+    results: pokus_hlaseni
+
+  # neviděné dokumenty (vysledky/nove_dokumenty)
+
+  nove_qwen4:
+    models: [qwen4-35b-low, qwen4-35b-high]
+    styles: [metamodel, graph_rag]
+    documents: *unseen
+    runs: 3
+    results: nove_dokumenty
+  nove_vlajkove:
+    models: [sol62, sonnet55, gemini4h]
+    styles: [metamodel, graph_rag]
+    documents: *unseen
+    results: nove_dokumenty
+
+  # graph RAG bez API, rysy vybral Qwen4 (vysledky/graph_rag_lokalne)
+
+  graph_rag_lokalne:
+    models: [qwen4-35b-low]
+    styles: [graph_rag_qwen4]
+    documents: [case24, case23, case18, case6, case19, case12, case21, case8, case25, case14, case16, case17,
+                case26, case27, case28, case29, case30, case31, case32, case33, case34, case35]
+    runs: 3
+    results: graph_rag_lokalne

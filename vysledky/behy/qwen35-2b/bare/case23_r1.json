@@ -1,0 +1,4201 @@
+{
+ "model": "qwen35-2b",
+ "model_id": "qwen3.5-2b",
+ "provider": "local",
+ "settings": {},
+ "quant": "Q4_K_M",
+ "style": "bare",
+ "document": "case23",
+ "repetition": 1,
+ "prompt_sha256": "c44e34fab8145604",
+ "validator": "2.0",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "pc1",
+ "started": "2026-12-07T23:40:37",
+ "status": "failed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 5.1,
+   "usage": {
+    "input": 406,
+    "output": 725,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "BEGIN PROCESS: BUY_NEW_HARDWARE\n  START WITH EVENT: RECEIVE_REQUEST_FOR_HARDWARE\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: REQUEST_RECEIVED\n        ACTION: SEND_EMAIL_NOTIFICATION\n          MESSAGE_CONTENT: \"New request for new hardware received\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: ANALYZE_REQUEST\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: REQUEST_ANALYSIS_COMPLETE\n      INPUT_DATA: {request_id, item_list}\n        ACTION: EVALUATE_APPROVAL_STATUS\n          IF APPROVED:\n            GO_TO_STEP: EDIT_AND_COMPLETE_REQUEST\n          ELSE:\n            GO_TO_STEP: SEND_DENIAL_NOTIFICATION\n              MESSAGE_CONTENT: \"Request denied by IT department\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: SEND_OFFER_FROM_SUPPLIER\n    FROM OBJECT: SUPPLIER\n      TO STATE: OFFER_RECEIVED\n        ACTION: SEND_EMAIL_OFFER\n          MESSAGE_CONTENT: \"Price offer for requested items attached\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: FILL_FORM_AND_SEND_TO_MANAGEMENT\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: FORM_COMPLETED\n        ACTION: CREATE_ORDER_FORM\n          DATA_SOURCE: {offer_details}\n          TARGET_OBJECT: MANAGEMENT\n          MESSAGE_CONTENT: \"Order form submitted for approval\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: MANAGE_APPROVAL_DECISION\n    FROM OBJECT: MANAGEMENT\n      TO STATE: DECISION_MADE\n        ACTION: EVALUATE_REQUEST_STATUS\n          IF APPROVED:\n            GO_TO_STEP: FORWARD_OFFER_TO_FINANCE\n              MESSAGE_CONTENT: \"Request approved, offer forwarded to finance\"\n          ELSE:\n            GO_TO_STEP: DENY_REQUEST\n              MESSAGE_CONTENT: \"Management denies request\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: FINANCIAL_RESOURCES_CHECK\n    FROM OBJECT: FINANCIAL_DEPARTMENT\n      TO STATE: RESOURCES_FOUND\n        ACTION: VERIFY_FINANCIAL_CAPACITY\n          CONDITION: {budget_available, resource_allocated}\n            IF TRUE:\n              GO_TO_STEP: SEND_ORDER_TO_SUPPLIER\n                MESSAGE_CONTENT: \"Financial resources confirmed, order sent to supplier\"\n            ELSE:\n              GO_TO_STEP: REJECT_OFFER\n                MESSAGE_CONTENT: \"No financial resources available for this request\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: RECEIVE_HARDWARE_FROM_SUPPLIER\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: HARDWARE_RECEIVED\n        ACTION: DELIVER_ITEMS_TO_LOCATION\n          CONDITION: {order_accepted, payment_confirmed}\n            IF TRUE:\n              GO_TO_STEP: FINANCIAL_INVOICE_PROCESSING\n                MESSAGE_CONTENT: \"Hardware received by IT department\"\n            ELSE:\n              GO_TO_STEP: REJECT_OFFER\n                MESSAGE_CONTENT: \"Order not accepted or payment pending\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: FINANCE_INVOICE_AND_END_PROCESS\n    FROM OBJECT: FINANCIAL_DEPARTMENT\n      TO STATE: INVOICE_GENERATED\n        ACTION: PROCESS_FINANCIAL_INVOICE\n          CONDITION: {order_accepted, hardware_delivered}\n            IF TRUE:\n              GO_TO_STEP: END_PROCESS\n                MESSAGE_CONTENT: \"Invoice processed and process ended\"\n            ELSE:\n              GO_TO_STEP: REJECT_OFFER\n                MESSAGE_CONTENT: \"Financial invoice not generated yet\"\nEND PROCESS: BUY_NEW_HARDWARE",
+   "opl": "BEGIN PROCESS: BUY_NEW_HARDWARE\n  START WITH EVENT: RECEIVE_REQUEST_FOR_HARDWARE\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: REQUEST_RECEIVED\n        ACTION: SEND_EMAIL_NOTIFICATION\n          MESSAGE_CONTENT: \"New request for new hardware received\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: ANALYZE_REQUEST\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: REQUEST_ANALYSIS_COMPLETE\n      INPUT_DATA: {request_id, item_list}\n        ACTION: EVALUATE_APPROVAL_STATUS\n          IF APPROVED:\n            GO_TO_STEP: EDIT_AND_COMPLETE_REQUEST\n          ELSE:\n            GO_TO_STEP: SEND_DENIAL_NOTIFICATION\n              MESSAGE_CONTENT: \"Request denied by IT department\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: SEND_OFFER_FROM_SUPPLIER\n    FROM OBJECT: SUPPLIER\n      TO STATE: OFFER_RECEIVED\n        ACTION: SEND_EMAIL_OFFER\n          MESSAGE_CONTENT: \"Price offer for requested items attached\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: FILL_FORM_AND_SEND_TO_MANAGEMENT\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: FORM_COMPLETED\n        ACTION: CREATE_ORDER_FORM\n          DATA_SOURCE: {offer_details}\n          TARGET_OBJECT: MANAGEMENT\n          MESSAGE_CONTENT: \"Order form submitted for approval\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: MANAGE_APPROVAL_DECISION\n    FROM OBJECT: MANAGEMENT\n      TO STATE: DECISION_MADE\n        ACTION: EVALUATE_REQUEST_STATUS\n          IF APPROVED:\n            GO_TO_STEP: FORWARD_OFFER_TO_FINANCE\n              MESSAGE_CONTENT: \"Request approved, offer forwarded to finance\"\n          ELSE:\n            GO_TO_STEP: DENY_REQUEST\n              MESSAGE_CONTENT: \"Management denies request\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: FINANCIAL_RESOURCES_CHECK\n    FROM OBJECT: FINANCIAL_DEPARTMENT\n      TO STATE: RESOURCES_FOUND\n        ACTION: VERIFY_FINANCIAL_CAPACITY\n          CONDITION: {budget_available, resource_allocated}\n            IF TRUE:\n              GO_TO_STEP: SEND_ORDER_TO_SUPPLIER\n                MESSAGE_CONTENT: \"Financial resources confirmed, order sent to supplier\"\n            ELSE:\n              GO_TO_STEP: REJECT_OFFER\n                MESSAGE_CONTENT: \"No financial resources available for this request\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: RECEIVE_HARDWARE_FROM_SUPPLIER\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: HARDWARE_RECEIVED\n        ACTION: DELIVER_ITEMS_TO_LOCATION\n          CONDITION: {order_accepted, payment_confirmed}\n            IF TRUE:\n              GO_TO_STEP: FINANCIAL_INVOICE_PROCESSING\n                MESSAGE_CONTENT: \"Hardware received by IT department\"\n            ELSE:\n              GO_TO_STEP: REJECT_OFFER\n                MESSAGE_CONTENT: \"Order not accepted or payment pending\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: FINANCE_INVOICE_AND_END_PROCESS\n    FROM OBJECT: FINANCIAL_DEPARTMENT\n      TO STATE: INVOICE_GENERATED\n        ACTION: PROCESS_FINANCIAL_INVOICE\n          CONDITION: {order_accepted, hardware_delivered}\n            IF TRUE:\n              GO_TO_STEP: END_PROCESS\n                MESSAGE_CONTENT: \"Invoice processed and process ended\"\n            ELSE:\n              GO_TO_STEP: REJECT_OFFER\n                MESSAGE_CONTENT: \"Financial invoice not generated yet\"\nEND PROCESS: BUY_NEW_HARDWARE",
+   "report": {
+    "sentences": 79,
+    "unreadable": 79,
+    "E": 79,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 14,
+      "sentence": "BEGIN PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 14, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 19,
+      "sentence": "START WITH EVENT: RECEIVE_REQUEST_FOR_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \": RECEIVE_REQUEST_FOR_HAR\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 16,
+      "sentence": "FROM OBJECT: IT_DEPARTMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": IT_DEPARTMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 15,
+      "sentence": "TO STATE: REQUEST_RECEIVED",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": REQUEST_RECEIVED\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 15,
+      "sentence": "ACTION: SEND_EMAIL_NOTIFICATION",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": SEND_EMAIL_NOTIFICATION\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 26,
+      "sentence": "MESSAGE_CONTENT: \"New request for new hardware received\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \": \"New request for new ha\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 12,
+      "sentence": "NEXT STEP: ANALYZE_REQUEST",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": ANALYZE_REQUEST\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 16,
+      "sentence": "FROM OBJECT: IT_DEPARTMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": IT_DEPARTMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 15,
+      "sentence": "TO STATE: REQUEST_ANALYSIS_COMPLETE",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": REQUEST_ANALYSIS_COMPLE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 17,
+      "sentence": "INPUT_DATA: {request_id, item_list}",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \": {request_id, item_list}\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 15,
+      "sentence": "ACTION: EVALUATE_APPROVAL_STATUS",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": EVALUATE_APPROVAL_STATU\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 22,
+      "sentence": "IF APPROVED:",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 23,
+      "sentence": "GO_TO_STEP: EDIT_AND_COMPLETE_REQUEST",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \": EDIT_AND_COMPLETE_REQUE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 15,
+      "sentence": "ELSE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 23,
+      "sentence": "GO_TO_STEP: SEND_DENIAL_NOTIFICATION",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \": SEND_DENIAL_NOTIFICATIO\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 30,
+      "sentence": "MESSAGE_CONTENT: \"Request denied by IT department\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \": \"Request denied by IT d\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 12,
+      "sentence": "NEXT STEP: SEND_OFFER_FROM_SUPPLIER",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": SEND_OFFER_FROM_SUPPLIE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 16,
+      "sentence": "FROM OBJECT: SUPPLIER",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": SUPPLIER\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 15,
+      "sentence": "TO STATE: OFFER_RECEIVED",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": OFFER_RECEIVED\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 15,
+      "sentence": "ACTION: SEND_EMAIL_OFFER",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": SEND_EMAIL_OFFER\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 26,
+      "sentence": "MESSAGE_CONTENT: \"Price offer for requested items attached\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \": \"Price offer for reques\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 12,
+      "sentence": "NEXT STEP: FILL_FORM_AND_SEND_TO_MANAGEMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": FILL_FORM_AND_SEND_TO_M\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 16,
+      "sentence": "FROM OBJECT: IT_DEPARTMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": IT_DEPARTMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 15,
+      "sentence": "TO STATE: FORM_COMPLETED",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": FORM_COMPLETED\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 15,
+      "sentence": "ACTION: CREATE_ORDER_FORM",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": CREATE_ORDER_FORM\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 22,
+      "sentence": "DATA_SOURCE: {offer_details}",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": {offer_details}\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 24,
+      "sentence": "TARGET_OBJECT: MANAGEMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \": MANAGEMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 26,
+      "sentence": "MESSAGE_CONTENT: \"Order form submitted for approval\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \": \"Order form submitted f\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 12,
+      "sentence": "NEXT STEP: MANAGE_APPROVAL_DECISION",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": MANAGE_APPROVAL_DECISIO\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 16,
+      "sentence": "FROM OBJECT: MANAGEMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": MANAGEMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 15,
+      "sentence": "TO STATE: DECISION_MADE",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": DECISION_MADE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 15,
+      "sentence": "ACTION: EVALUATE_REQUEST_STATUS",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": EVALUATE_REQUEST_STATUS\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 22,
+      "sentence": "IF APPROVED:",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 23,
+      "sentence": "GO_TO_STEP: FORWARD_OFFER_TO_FINANCE",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \": FORWARD_OFFER_TO_FINANC\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 30,
+      "sentence": "MESSAGE_CONTENT: \"Request approved, offer forwarded to finance\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \": \"Request approved, offe\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 15,
+      "sentence": "ELSE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 23,
+      "sentence": "GO_TO_STEP: DENY_REQUEST",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \": DENY_REQUEST\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 30,
+      "sentence": "MESSAGE_CONTENT: \"Management denies request\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \": \"Management denies requ\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 12,
+      "sentence": "NEXT STEP: FINANCIAL_RESOURCES_CHECK",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": FINANCIAL_RESOURCES_CHE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 16,
+      "sentence": "FROM OBJECT: FINANCIAL_DEPARTMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": FINANCIAL_DEPARTMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 15,
+      "sentence": "TO STATE: RESOURCES_FOUND",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": RESOURCES_FOUND\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 15,
+      "sentence": "ACTION: VERIFY_FINANCIAL_CAPACITY",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": VERIFY_FINANCIAL_CAPACI\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 20,
+      "sentence": "CONDITION: {budget_available, resource_allocated}",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \": {budget_available, reso\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 20,
+      "sentence": "IF TRUE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 25,
+      "sentence": "GO_TO_STEP: SEND_ORDER_TO_SUPPLIER",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": SEND_ORDER_TO_SUPPLIER\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 32,
+      "sentence": "MESSAGE_CONTENT: \"Financial resources confirmed, order sent to supplier\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \": \"Financial resources co\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 17,
+      "sentence": "ELSE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 25,
+      "sentence": "GO_TO_STEP: REJECT_OFFER",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": REJECT_OFFER\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 32,
+      "sentence": "MESSAGE_CONTENT: \"No financial resources available for this request\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \": \"No financial resources\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 12,
+      "sentence": "NEXT STEP: RECEIVE_HARDWARE_FROM_SUPPLIER",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": RECEIVE_HARDWARE_FROM_S\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 16,
+      "sentence": "FROM OBJECT: IT_DEPARTMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": IT_DEPARTMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 15,
+      "sentence": "TO STATE: HARDWARE_RECEIVED",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": HARDWARE_RECEIVED\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 15,
+      "sentence": "ACTION: DELIVER_ITEMS_TO_LOCATION",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": DELIVER_ITEMS_TO_LOCATI\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 20,
+      "sentence": "CONDITION: {order_accepted, payment_confirmed}",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \": {order_accepted, paymen\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 20,
+      "sentence": "IF TRUE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 25,
+      "sentence": "GO_TO_STEP: FINANCIAL_INVOICE_PROCESSING",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": FINANCIAL_INVOICE_PROCE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 32,
+      "sentence": "MESSAGE_CONTENT: \"Hardware received by IT department\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \": \"Hardware received by I\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 64,
+      "column": 17,
+      "sentence": "ELSE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 65,
+      "column": 25,
+      "sentence": "GO_TO_STEP: REJECT_OFFER",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": REJECT_OFFER\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 66,
+      "column": 32,
+      "sentence": "MESSAGE_CONTENT: \"Order not accepted or payment pending\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \": \"Order not accepted or \"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 67,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 68,
+      "column": 12,
+      "sentence": "NEXT STEP: FINANCE_INVOICE_AND_END_PROCESS",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": FINANCE_INVOICE_AND_END\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 69,
+      "column": 16,
+      "sentence": "FROM OBJECT: FINANCIAL_DEPARTMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": FINANCIAL_DEPARTMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 70,
+      "column": 15,
+      "sentence": "TO STATE: INVOICE_GENERATED",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": INVOICE_GENERATED\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 71,
+      "column": 15,
+      "sentence": "ACTION: PROCESS_FINANCIAL_INVOICE",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": PROCESS_FINANCIAL_INVOI\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 72,
+      "column": 20,
+      "sentence": "CONDITION: {order_accepted, hardware_delivered}",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \": {order_accepted, hardwa\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 73,
+      "column": 20,
+      "sentence": "IF TRUE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 74,
+      "column": 25,
+      "sentence": "GO_TO_STEP: END_PROCESS",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": END_PROCESS\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 75,
+      "column": 32,
+      "sentence": "MESSAGE_CONTENT: \"Invoice processed and process ended\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \": \"Invoice processed and \"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 76,
+      "column": 17,
+      "sentence": "ELSE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 77,
+      "column": 25,
+      "sentence": "GO_TO_STEP: REJECT_OFFER",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": REJECT_OFFER\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 78,
+      "column": 32,
+      "sentence": "MESSAGE_CONTENT: \"Financial invoice not generated yet\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \": \"Financial invoice not \"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 79,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 13.6,
+   "usage": {
+    "input": 6463,
+    "output": 723,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "BEGIN PROCESS: BUY_NEW_HARDWARE\n  START WITH EVENT: RECEIVE_REQUEST_FOR_HARDWARE\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: REQUEST_RECEIVED\n        ACTION: SEND_EMAIL_NOTIFICATION\n          MESSAGE_CONTENT: \"New request for new hardware received\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: ANALYZE_REQUEST\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: REQUEST_ANALYSIS_COMPLETE\n      INPUT_DATA: {request_id, item_list}\n        ACTION: EVALUATE_APPROVAL_STATUS\n          IF APPROVED:\n            GO_TO_STEP: EDIT_AND_COMPLETE_REQUEST\n          ELSE:\n            GO_TO_STEP: SEND_DENIAL_NOTIFICATION\n              MESSAGE_CONTENT: \"Request denied by IT department\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: SEND_OFFER_FROM_SUPPLIER\n    FROM OBJECT: SUPPLIER\n      TO STATE: OFFER_RECEIVED\n        ACTION: SEND_EMAIL_OFFER\n          MESSAGE_CONTENT: \"Price offer for requested items attached\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: FILL_FORM_AND_SEND_TO_MANAGEMENT\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: FORM_COMPLETED\n        ACTION: CREATE_ORDER_FORM\n          DATA_SOURCE: {offer_details}\n          TARGET_OBJECT: MANAGEMENT\n          MESSAGE_CONTENT: \"Order form submitted for approval\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: MANAGE_APPROVAL_DECISION\n    FROM OBJECT: MANAGEMENT\n      TO STATE: DECISION_MADE\n        ACTION: EVALUATE_REQUEST_STATUS\n          IF APPROVED:\n            GO_TO_STEP: FORWARD_OFFER_TO_FINANCE\n              MESSAGE_CONTENT: \"Request approved, offer forwarded to finance\"\n          ELSE:\n            GO_TO_STEP: DENY_REQUEST\n              MESSAGE_CONTENT: \"Management denies request\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: FINANCIAL_RESOURCES_CHECK\n    FROM OBJECT: FINANCIAL_DEPARTMENT\n      TO STATE: RESOURCES_FOUND\n        ACTION: VERIFY_FINANCIAL_CAPACITY\n          CONDITION: {budget_available, resource_allocated}\n            IF TRUE:\n              GO_TO_STEP: SEND_ORDER_TO_SUPPLIER\n                MESSAGE_CONTENT: \"Financial resources confirmed, order sent to supplier\"\n            ELSE:\n              GO_TO_STEP: REJECT_OFFER\n                MESSAGE_CONTENT: \"No financial resources available for this request\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: RECEIVE_HARDWARE_FROM_SUPPLIER\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: HARDWARE_RECEIVED\n        ACTION: DELIVER_ITEMS_TO_LOCATION\n          CONDITION: {order_accepted, payment_confirmed}\n            IF TRUE:\n              GO_TO_STEP: FINANCIAL_INVOICE_PROCESSING\n                MESSAGE_CONTENT: \"Hardware received by IT department\"\n            ELSE:\n              GO_TO_STEP: REJECT_OFFER\n                MESSAGE_CONTENT: \"Order not accepted or payment pending\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: FINANCE_INVOICE_AND_END_PROCESS\n    FROM OBJECT: FINANCIAL_DEPARTMENT\n      TO STATE: INVOICE_GENERATED\n        ACTION: PROCESS_FINANCIAL_INVOICE\n          CONDITION: {order_accepted, hardware_delivered}\n            IF TRUE:\n              GO_TO_STEP: END_PROCESS\n                MESSAGE_CONTENT: \"Invoice processed and process ended\"\n            ELSE:\n              GO_TO_STEP: REJECT_OFFER\n                MESSAGE_CONTENT: \"Financial invoice not generated yet\"\nEND PROCESS: BUY_NEW_HARDWARE",
+   "opl": "BEGIN PROCESS: BUY_NEW_HARDWARE\n  START WITH EVENT: RECEIVE_REQUEST_FOR_HARDWARE\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: REQUEST_RECEIVED\n        ACTION: SEND_EMAIL_NOTIFICATION\n          MESSAGE_CONTENT: \"New request for new hardware received\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: ANALYZE_REQUEST\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: REQUEST_ANALYSIS_COMPLETE\n      INPUT_DATA: {request_id, item_list}\n        ACTION: EVALUATE_APPROVAL_STATUS\n          IF APPROVED:\n            GO_TO_STEP: EDIT_AND_COMPLETE_REQUEST\n          ELSE:\n            GO_TO_STEP: SEND_DENIAL_NOTIFICATION\n              MESSAGE_CONTENT: \"Request denied by IT department\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: SEND_OFFER_FROM_SUPPLIER\n    FROM OBJECT: SUPPLIER\n      TO STATE: OFFER_RECEIVED\n        ACTION: SEND_EMAIL_OFFER\n          MESSAGE_CONTENT: \"Price offer for requested items attached\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: FILL_FORM_AND_SEND_TO_MANAGEMENT\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: FORM_COMPLETED\n        ACTION: CREATE_ORDER_FORM\n          DATA_SOURCE: {offer_details}\n          TARGET_OBJECT: MANAGEMENT\n          MESSAGE_CONTENT: \"Order form submitted for approval\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: MANAGE_APPROVAL_DECISION\n    FROM OBJECT: MANAGEMENT\n      TO STATE: DECISION_MADE\n        ACTION: EVALUATE_REQUEST_STATUS\n          IF APPROVED:\n            GO_TO_STEP: FORWARD_OFFER_TO_FINANCE\n              MESSAGE_CONTENT: \"Request approved, offer forwarded to finance\"\n          ELSE:\n            GO_TO_STEP: DENY_REQUEST\n              MESSAGE_CONTENT: \"Management denies request\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: FINANCIAL_RESOURCES_CHECK\n    FROM OBJECT: FINANCIAL_DEPARTMENT\n      TO STATE: RESOURCES_FOUND\n        ACTION: VERIFY_FINANCIAL_CAPACITY\n          CONDITION: {budget_available, resource_allocated}\n            IF TRUE:\n              GO_TO_STEP: SEND_ORDER_TO_SUPPLIER\n                MESSAGE_CONTENT: \"Financial resources confirmed, order sent to supplier\"\n            ELSE:\n              GO_TO_STEP: REJECT_OFFER\n                MESSAGE_CONTENT: \"No financial resources available for this request\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: RECEIVE_HARDWARE_FROM_SUPPLIER\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: HARDWARE_RECEIVED\n        ACTION: DELIVER_ITEMS_TO_LOCATION\n          CONDITION: {order_accepted, payment_confirmed}\n            IF TRUE:\n              GO_TO_STEP: FINANCIAL_INVOICE_PROCESSING\n                MESSAGE_CONTENT: \"Hardware received by IT department\"\n            ELSE:\n              GO_TO_STEP: REJECT_OFFER\n                MESSAGE_CONTENT: \"Order not accepted or payment pending\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: FINANCE_INVOICE_AND_END_PROCESS\n    FROM OBJECT: FINANCIAL_DEPARTMENT\n      TO STATE: INVOICE_GENERATED\n        ACTION: PROCESS_FINANCIAL_INVOICE\n          CONDITION: {order_accepted, hardware_delivered}\n            IF TRUE:\n              GO_TO_STEP: END_PROCESS\n                MESSAGE_CONTENT: \"Invoice processed and process ended\"\n            ELSE:\n              GO_TO_STEP: REJECT_OFFER\n                MESSAGE_CONTENT: \"Financial invoice not generated yet\"\nEND PROCESS: BUY_NEW_HARDWARE",
+   "report": {
+    "sentences": 79,
+    "unreadable": 79,
+    "E": 79,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 14,
+      "sentence": "BEGIN PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 14, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 19,
+      "sentence": "START WITH EVENT: RECEIVE_REQUEST_FOR_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \": RECEIVE_REQUEST_FOR_HAR\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 16,
+      "sentence": "FROM OBJECT: IT_DEPARTMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": IT_DEPARTMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 15,
+      "sentence": "TO STATE: REQUEST_RECEIVED",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": REQUEST_RECEIVED\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 15,
+      "sentence": "ACTION: SEND_EMAIL_NOTIFICATION",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": SEND_EMAIL_NOTIFICATION\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 26,
+      "sentence": "MESSAGE_CONTENT: \"New request for new hardware received\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \": \"New request for new ha\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 12,
+      "sentence": "NEXT STEP: ANALYZE_REQUEST",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": ANALYZE_REQUEST\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 16,
+      "sentence": "FROM OBJECT: IT_DEPARTMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": IT_DEPARTMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 15,
+      "sentence": "TO STATE: REQUEST_ANALYSIS_COMPLETE",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": REQUEST_ANALYSIS_COMPLE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 17,
+      "sentence": "INPUT_DATA: {request_id, item_list}",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \": {request_id, item_list}\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 15,
+      "sentence": "ACTION: EVALUATE_APPROVAL_STATUS",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": EVALUATE_APPROVAL_STATU\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 22,
+      "sentence": "IF APPROVED:",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 23,
+      "sentence": "GO_TO_STEP: EDIT_AND_COMPLETE_REQUEST",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \": EDIT_AND_COMPLETE_REQUE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 15,
+      "sentence": "ELSE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 23,
+      "sentence": "GO_TO_STEP: SEND_DENIAL_NOTIFICATION",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \": SEND_DENIAL_NOTIFICATIO\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 30,
+      "sentence": "MESSAGE_CONTENT: \"Request denied by IT department\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \": \"Request denied by IT d\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 12,
+      "sentence": "NEXT STEP: SEND_OFFER_FROM_SUPPLIER",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": SEND_OFFER_FROM_SUPPLIE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 16,
+      "sentence": "FROM OBJECT: SUPPLIER",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": SUPPLIER\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 15,
+      "sentence": "TO STATE: OFFER_RECEIVED",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": OFFER_RECEIVED\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 15,
+      "sentence": "ACTION: SEND_EMAIL_OFFER",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": SEND_EMAIL_OFFER\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 26,
+      "sentence": "MESSAGE_CONTENT: \"Price offer for requested items attached\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \": \"Price offer for reques\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 12,
+      "sentence": "NEXT STEP: FILL_FORM_AND_SEND_TO_MANAGEMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": FILL_FORM_AND_SEND_TO_M\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 16,
+      "sentence": "FROM OBJECT: IT_DEPARTMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": IT_DEPARTMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 15,
+      "sentence": "TO STATE: FORM_COMPLETED",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": FORM_COMPLETED\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 15,
+      "sentence": "ACTION: CREATE_ORDER_FORM",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": CREATE_ORDER_FORM\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 22,
+      "sentence": "DATA_SOURCE: {offer_details}",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": {offer_details}\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 24,
+      "sentence": "TARGET_OBJECT: MANAGEMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \": MANAGEMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 26,
+      "sentence": "MESSAGE_CONTENT: \"Order form submitted for approval\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \": \"Order form submitted f\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 12,
+      "sentence": "NEXT STEP: MANAGE_APPROVAL_DECISION",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": MANAGE_APPROVAL_DECISIO\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 16,
+      "sentence": "FROM OBJECT: MANAGEMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": MANAGEMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 15,
+      "sentence": "TO STATE: DECISION_MADE",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": DECISION_MADE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 15,
+      "sentence": "ACTION: EVALUATE_REQUEST_STATUS",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": EVALUATE_REQUEST_STATUS\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 22,
+      "sentence": "IF APPROVED:",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 23,
+      "sentence": "GO_TO_STEP: FORWARD_OFFER_TO_FINANCE",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \": FORWARD_OFFER_TO_FINANC\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 30,
+      "sentence": "MESSAGE_CONTENT: \"Request approved, offer forwarded to finance\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \": \"Request approved, offe\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 15,
+      "sentence": "ELSE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 23,
+      "sentence": "GO_TO_STEP: DENY_REQUEST",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \": DENY_REQUEST\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 30,
+      "sentence": "MESSAGE_CONTENT: \"Management denies request\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \": \"Management denies requ\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 12,
+      "sentence": "NEXT STEP: FINANCIAL_RESOURCES_CHECK",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": FINANCIAL_RESOURCES_CHE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 16,
+      "sentence": "FROM OBJECT: FINANCIAL_DEPARTMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": FINANCIAL_DEPARTMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 15,
+      "sentence": "TO STATE: RESOURCES_FOUND",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": RESOURCES_FOUND\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 15,
+      "sentence": "ACTION: VERIFY_FINANCIAL_CAPACITY",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": VERIFY_FINANCIAL_CAPACI\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 20,
+      "sentence": "CONDITION: {budget_available, resource_allocated}",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \": {budget_available, reso\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 20,
+      "sentence": "IF TRUE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 25,
+      "sentence": "GO_TO_STEP: SEND_ORDER_TO_SUPPLIER",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": SEND_ORDER_TO_SUPPLIER\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 32,
+      "sentence": "MESSAGE_CONTENT: \"Financial resources confirmed, order sent to supplier\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \": \"Financial resources co\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 17,
+      "sentence": "ELSE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 25,
+      "sentence": "GO_TO_STEP: REJECT_OFFER",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": REJECT_OFFER\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 32,
+      "sentence": "MESSAGE_CONTENT: \"No financial resources available for this request\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \": \"No financial resources\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 12,
+      "sentence": "NEXT STEP: RECEIVE_HARDWARE_FROM_SUPPLIER",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": RECEIVE_HARDWARE_FROM_S\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 16,
+      "sentence": "FROM OBJECT: IT_DEPARTMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": IT_DEPARTMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 15,
+      "sentence": "TO STATE: HARDWARE_RECEIVED",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": HARDWARE_RECEIVED\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 15,
+      "sentence": "ACTION: DELIVER_ITEMS_TO_LOCATION",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": DELIVER_ITEMS_TO_LOCATI\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 20,
+      "sentence": "CONDITION: {order_accepted, payment_confirmed}",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \": {order_accepted, paymen\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 20,
+      "sentence": "IF TRUE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 25,
+      "sentence": "GO_TO_STEP: FINANCIAL_INVOICE_PROCESSING",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": FINANCIAL_INVOICE_PROCE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 32,
+      "sentence": "MESSAGE_CONTENT: \"Hardware received by IT department\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \": \"Hardware received by I\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 64,
+      "column": 17,
+      "sentence": "ELSE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 65,
+      "column": 25,
+      "sentence": "GO_TO_STEP: REJECT_OFFER",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": REJECT_OFFER\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 66,
+      "column": 32,
+      "sentence": "MESSAGE_CONTENT: \"Order not accepted or payment pending\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \": \"Order not accepted or \"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 67,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 68,
+      "column": 12,
+      "sentence": "NEXT STEP: FINANCE_INVOICE_AND_END_PROCESS",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": FINANCE_INVOICE_AND_END\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 69,
+      "column": 16,
+      "sentence": "FROM OBJECT: FINANCIAL_DEPARTMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": FINANCIAL_DEPARTMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 70,
+      "column": 15,
+      "sentence": "TO STATE: INVOICE_GENERATED",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": INVOICE_GENERATED\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 71,
+      "column": 15,
+      "sentence": "ACTION: PROCESS_FINANCIAL_INVOICE",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": PROCESS_FINANCIAL_INVOI\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 72,
+      "column": 20,
+      "sentence": "CONDITION: {order_accepted, hardware_delivered}",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \": {order_accepted, hardwa\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 73,
+      "column": 20,
+      "sentence": "IF TRUE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 74,
+      "column": 25,
+      "sentence": "GO_TO_STEP: END_PROCESS",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": END_PROCESS\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 75,
+      "column": 32,
+      "sentence": "MESSAGE_CONTENT: \"Invoice processed and process ended\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \": \"Invoice processed and \"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 76,
+      "column": 17,
+      "sentence": "ELSE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 77,
+      "column": 25,
+      "sentence": "GO_TO_STEP: REJECT_OFFER",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": REJECT_OFFER\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 78,
+      "column": 32,
+      "sentence": "MESSAGE_CONTENT: \"Financial invoice not generated yet\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \": \"Financial invoice not \"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 79,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "kind": "repair",
+   "seconds": 5.2,
+   "usage": {
+    "input": 6463,
+    "output": 723,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "BEGIN PROCESS: BUY_NEW_HARDWARE\n  START WITH EVENT: RECEIVE_REQUEST_FOR_HARDWARE\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: REQUEST_RECEIVED\n        ACTION: SEND_EMAIL_NOTIFICATION\n          MESSAGE_CONTENT: \"New request for new hardware received\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: ANALYZE_REQUEST\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: REQUEST_ANALYSIS_COMPLETE\n      INPUT_DATA: {request_id, item_list}\n        ACTION: EVALUATE_APPROVAL_STATUS\n          IF APPROVED:\n            GO_TO_STEP: EDIT_AND_COMPLETE_REQUEST\n          ELSE:\n            GO_TO_STEP: SEND_DENIAL_NOTIFICATION\n              MESSAGE_CONTENT: \"Request denied by IT department\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: SEND_OFFER_FROM_SUPPLIER\n    FROM OBJECT: SUPPLIER\n      TO STATE: OFFER_RECEIVED\n        ACTION: SEND_EMAIL_OFFER\n          MESSAGE_CONTENT: \"Price offer for requested items attached\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: FILL_FORM_AND_SEND_TO_MANAGEMENT\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: FORM_COMPLETED\n        ACTION: CREATE_ORDER_FORM\n          DATA_SOURCE: {offer_details}\n          TARGET_OBJECT: MANAGEMENT\n          MESSAGE_CONTENT: \"Order form submitted for approval\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: MANAGE_APPROVAL_DECISION\n    FROM OBJECT: MANAGEMENT\n      TO STATE: DECISION_MADE\n        ACTION: EVALUATE_REQUEST_STATUS\n          IF APPROVED:\n            GO_TO_STEP: FORWARD_OFFER_TO_FINANCE\n              MESSAGE_CONTENT: \"Request approved, offer forwarded to finance\"\n          ELSE:\n            GO_TO_STEP: DENY_REQUEST\n              MESSAGE_CONTENT: \"Management denies request\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: FINANCIAL_RESOURCES_CHECK\n    FROM OBJECT: FINANCIAL_DEPARTMENT\n      TO STATE: RESOURCES_FOUND\n        ACTION: VERIFY_FINANCIAL_CAPACITY\n          CONDITION: {budget_available, resource_allocated}\n            IF TRUE:\n              GO_TO_STEP: SEND_ORDER_TO_SUPPLIER\n                MESSAGE_CONTENT: \"Financial resources confirmed, order sent to supplier\"\n            ELSE:\n              GO_TO_STEP: REJECT_OFFER\n                MESSAGE_CONTENT: \"No financial resources available for this request\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: RECEIVE_HARDWARE_FROM_SUPPLIER\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: HARDWARE_RECEIVED\n        ACTION: DELIVER_ITEMS_TO_LOCATION\n          CONDITION: {order_accepted, payment_confirmed}\n            IF TRUE:\n              GO_TO_STEP: FINANCIAL_INVOICE_PROCESSING\n                MESSAGE_CONTENT: \"Hardware received by IT department\"\n            ELSE:\n              GO_TO_STEP: REJECT_OFFER\n                MESSAGE_CONTENT: \"Order not accepted or payment pending\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: FINANCE_INVOICE_AND_END_PROCESS\n    FROM OBJECT: FINANCIAL_DEPARTMENT\n      TO STATE: INVOICE_GENERATED\n        ACTION: PROCESS_FINANCIAL_INVOICE\n          CONDITION: {order_accepted, hardware_delivered}\n            IF TRUE:\n              GO_TO_STEP: END_PROCESS\n                MESSAGE_CONTENT: \"Invoice processed and process ended\"\n            ELSE:\n              GO_TO_STEP: REJECT_OFFER\n                MESSAGE_CONTENT: \"Financial invoice not generated yet\"\nEND PROCESS: BUY_NEW_HARDWARE",
+   "opl": "BEGIN PROCESS: BUY_NEW_HARDWARE\n  START WITH EVENT: RECEIVE_REQUEST_FOR_HARDWARE\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: REQUEST_RECEIVED\n        ACTION: SEND_EMAIL_NOTIFICATION\n          MESSAGE_CONTENT: \"New request for new hardware received\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: ANALYZE_REQUEST\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: REQUEST_ANALYSIS_COMPLETE\n      INPUT_DATA: {request_id, item_list}\n        ACTION: EVALUATE_APPROVAL_STATUS\n          IF APPROVED:\n            GO_TO_STEP: EDIT_AND_COMPLETE_REQUEST\n          ELSE:\n            GO_TO_STEP: SEND_DENIAL_NOTIFICATION\n              MESSAGE_CONTENT: \"Request denied by IT department\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: SEND_OFFER_FROM_SUPPLIER\n    FROM OBJECT: SUPPLIER\n      TO STATE: OFFER_RECEIVED\n        ACTION: SEND_EMAIL_OFFER\n          MESSAGE_CONTENT: \"Price offer for requested items attached\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: FILL_FORM_AND_SEND_TO_MANAGEMENT\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: FORM_COMPLETED\n        ACTION: CREATE_ORDER_FORM\n          DATA_SOURCE: {offer_details}\n          TARGET_OBJECT: MANAGEMENT\n          MESSAGE_CONTENT: \"Order form submitted for approval\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: MANAGE_APPROVAL_DECISION\n    FROM OBJECT: MANAGEMENT\n      TO STATE: DECISION_MADE\n        ACTION: EVALUATE_REQUEST_STATUS\n          IF APPROVED:\n            GO_TO_STEP: FORWARD_OFFER_TO_FINANCE\n              MESSAGE_CONTENT: \"Request approved, offer forwarded to finance\"\n          ELSE:\n            GO_TO_STEP: DENY_REQUEST\n              MESSAGE_CONTENT: \"Management denies request\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: FINANCIAL_RESOURCES_CHECK\n    FROM OBJECT: FINANCIAL_DEPARTMENT\n      TO STATE: RESOURCES_FOUND\n        ACTION: VERIFY_FINANCIAL_CAPACITY\n          CONDITION: {budget_available, resource_allocated}\n            IF TRUE:\n              GO_TO_STEP: SEND_ORDER_TO_SUPPLIER\n                MESSAGE_CONTENT: \"Financial resources confirmed, order sent to supplier\"\n            ELSE:\n              GO_TO_STEP: REJECT_OFFER\n                MESSAGE_CONTENT: \"No financial resources available for this request\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: RECEIVE_HARDWARE_FROM_SUPPLIER\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: HARDWARE_RECEIVED\n        ACTION: DELIVER_ITEMS_TO_LOCATION\n          CONDITION: {order_accepted, payment_confirmed}\n            IF TRUE:\n              GO_TO_STEP: FINANCIAL_INVOICE_PROCESSING\n                MESSAGE_CONTENT: \"Hardware received by IT department\"\n            ELSE:\n              GO_TO_STEP: REJECT_OFFER\n                MESSAGE_CONTENT: \"Order not accepted or payment pending\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: FINANCE_INVOICE_AND_END_PROCESS\n    FROM OBJECT: FINANCIAL_DEPARTMENT\n      TO STATE: INVOICE_GENERATED\n        ACTION: PROCESS_FINANCIAL_INVOICE\n          CONDITION: {order_accepted, hardware_delivered}\n            IF TRUE:\n              GO_TO_STEP: END_PROCESS\n                MESSAGE_CONTENT: \"Invoice processed and process ended\"\n            ELSE:\n              GO_TO_STEP: REJECT_OFFER\n                MESSAGE_CONTENT: \"Financial invoice not generated yet\"\nEND PROCESS: BUY_NEW_HARDWARE",
+   "report": {
+    "sentences": 79,
+    "unreadable": 79,
+    "E": 79,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 14,
+      "sentence": "BEGIN PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 14, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 19,
+      "sentence": "START WITH EVENT: RECEIVE_REQUEST_FOR_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \": RECEIVE_REQUEST_FOR_HAR\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 16,
+      "sentence": "FROM OBJECT: IT_DEPARTMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": IT_DEPARTMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 15,
+      "sentence": "TO STATE: REQUEST_RECEIVED",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": REQUEST_RECEIVED\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 15,
+      "sentence": "ACTION: SEND_EMAIL_NOTIFICATION",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": SEND_EMAIL_NOTIFICATION\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 26,
+      "sentence": "MESSAGE_CONTENT: \"New request for new hardware received\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \": \"New request for new ha\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 12,
+      "sentence": "NEXT STEP: ANALYZE_REQUEST",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": ANALYZE_REQUEST\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 16,
+      "sentence": "FROM OBJECT: IT_DEPARTMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": IT_DEPARTMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 15,
+      "sentence": "TO STATE: REQUEST_ANALYSIS_COMPLETE",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": REQUEST_ANALYSIS_COMPLE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 17,
+      "sentence": "INPUT_DATA: {request_id, item_list}",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \": {request_id, item_list}\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 15,
+      "sentence": "ACTION: EVALUATE_APPROVAL_STATUS",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": EVALUATE_APPROVAL_STATU\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 22,
+      "sentence": "IF APPROVED:",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 23,
+      "sentence": "GO_TO_STEP: EDIT_AND_COMPLETE_REQUEST",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \": EDIT_AND_COMPLETE_REQUE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 15,
+      "sentence": "ELSE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 23,
+      "sentence": "GO_TO_STEP: SEND_DENIAL_NOTIFICATION",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \": SEND_DENIAL_NOTIFICATIO\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 30,
+      "sentence": "MESSAGE_CONTENT: \"Request denied by IT department\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \": \"Request denied by IT d\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 12,
+      "sentence": "NEXT STEP: SEND_OFFER_FROM_SUPPLIER",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": SEND_OFFER_FROM_SUPPLIE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 16,
+      "sentence": "FROM OBJECT: SUPPLIER",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": SUPPLIER\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 15,
+      "sentence": "TO STATE: OFFER_RECEIVED",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": OFFER_RECEIVED\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 15,
+      "sentence": "ACTION: SEND_EMAIL_OFFER",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": SEND_EMAIL_OFFER\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 26,
+      "sentence": "MESSAGE_CONTENT: \"Price offer for requested items attached\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \": \"Price offer for reques\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 12,
+      "sentence": "NEXT STEP: FILL_FORM_AND_SEND_TO_MANAGEMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": FILL_FORM_AND_SEND_TO_M\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 16,
+      "sentence": "FROM OBJECT: IT_DEPARTMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": IT_DEPARTMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 15,
+      "sentence": "TO STATE: FORM_COMPLETED",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": FORM_COMPLETED\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 15,
+      "sentence": "ACTION: CREATE_ORDER_FORM",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": CREATE_ORDER_FORM\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 22,
+      "sentence": "DATA_SOURCE: {offer_details}",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": {offer_details}\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 24,
+      "sentence": "TARGET_OBJECT: MANAGEMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \": MANAGEMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 26,
+      "sentence": "MESSAGE_CONTENT: \"Order form submitted for approval\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \": \"Order form submitted f\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 12,
+      "sentence": "NEXT STEP: MANAGE_APPROVAL_DECISION",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": MANAGE_APPROVAL_DECISIO\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 16,
+      "sentence": "FROM OBJECT: MANAGEMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": MANAGEMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 15,
+      "sentence": "TO STATE: DECISION_MADE",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": DECISION_MADE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 15,
+      "sentence": "ACTION: EVALUATE_REQUEST_STATUS",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": EVALUATE_REQUEST_STATUS\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 22,
+      "sentence": "IF APPROVED:",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 23,
+      "sentence": "GO_TO_STEP: FORWARD_OFFER_TO_FINANCE",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \": FORWARD_OFFER_TO_FINANC\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 30,
+      "sentence": "MESSAGE_CONTENT: \"Request approved, offer forwarded to finance\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \": \"Request approved, offe\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 15,
+      "sentence": "ELSE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 23,
+      "sentence": "GO_TO_STEP: DENY_REQUEST",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \": DENY_REQUEST\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 30,
+      "sentence": "MESSAGE_CONTENT: \"Management denies request\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \": \"Management denies requ\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 12,
+      "sentence": "NEXT STEP: FINANCIAL_RESOURCES_CHECK",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": FINANCIAL_RESOURCES_CHE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 16,
+      "sentence": "FROM OBJECT: FINANCIAL_DEPARTMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": FINANCIAL_DEPARTMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 15,
+      "sentence": "TO STATE: RESOURCES_FOUND",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": RESOURCES_FOUND\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 15,
+      "sentence": "ACTION: VERIFY_FINANCIAL_CAPACITY",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": VERIFY_FINANCIAL_CAPACI\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 20,
+      "sentence": "CONDITION: {budget_available, resource_allocated}",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \": {budget_available, reso\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 20,
+      "sentence": "IF TRUE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 25,
+      "sentence": "GO_TO_STEP: SEND_ORDER_TO_SUPPLIER",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": SEND_ORDER_TO_SUPPLIER\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 32,
+      "sentence": "MESSAGE_CONTENT: \"Financial resources confirmed, order sent to supplier\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \": \"Financial resources co\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 17,
+      "sentence": "ELSE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 25,
+      "sentence": "GO_TO_STEP: REJECT_OFFER",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": REJECT_OFFER\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 32,
+      "sentence": "MESSAGE_CONTENT: \"No financial resources available for this request\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \": \"No financial resources\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 12,
+      "sentence": "NEXT STEP: RECEIVE_HARDWARE_FROM_SUPPLIER",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": RECEIVE_HARDWARE_FROM_S\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 16,
+      "sentence": "FROM OBJECT: IT_DEPARTMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": IT_DEPARTMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 15,
+      "sentence": "TO STATE: HARDWARE_RECEIVED",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": HARDWARE_RECEIVED\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 15,
+      "sentence": "ACTION: DELIVER_ITEMS_TO_LOCATION",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": DELIVER_ITEMS_TO_LOCATI\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 20,
+      "sentence": "CONDITION: {order_accepted, payment_confirmed}",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \": {order_accepted, paymen\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 20,
+      "sentence": "IF TRUE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 25,
+      "sentence": "GO_TO_STEP: FINANCIAL_INVOICE_PROCESSING",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": FINANCIAL_INVOICE_PROCE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 32,
+      "sentence": "MESSAGE_CONTENT: \"Hardware received by IT department\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \": \"Hardware received by I\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 64,
+      "column": 17,
+      "sentence": "ELSE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 65,
+      "column": 25,
+      "sentence": "GO_TO_STEP: REJECT_OFFER",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": REJECT_OFFER\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 66,
+      "column": 32,
+      "sentence": "MESSAGE_CONTENT: \"Order not accepted or payment pending\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \": \"Order not accepted or \"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 67,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 68,
+      "column": 12,
+      "sentence": "NEXT STEP: FINANCE_INVOICE_AND_END_PROCESS",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": FINANCE_INVOICE_AND_END\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 69,
+      "column": 16,
+      "sentence": "FROM OBJECT: FINANCIAL_DEPARTMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": FINANCIAL_DEPARTMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 70,
+      "column": 15,
+      "sentence": "TO STATE: INVOICE_GENERATED",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": INVOICE_GENERATED\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 71,
+      "column": 15,
+      "sentence": "ACTION: PROCESS_FINANCIAL_INVOICE",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": PROCESS_FINANCIAL_INVOI\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 72,
+      "column": 20,
+      "sentence": "CONDITION: {order_accepted, hardware_delivered}",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \": {order_accepted, hardwa\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 73,
+      "column": 20,
+      "sentence": "IF TRUE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 74,
+      "column": 25,
+      "sentence": "GO_TO_STEP: END_PROCESS",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": END_PROCESS\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 75,
+      "column": 32,
+      "sentence": "MESSAGE_CONTENT: \"Invoice processed and process ended\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \": \"Invoice processed and \"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 76,
+      "column": 17,
+      "sentence": "ELSE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 77,
+      "column": 25,
+      "sentence": "GO_TO_STEP: REJECT_OFFER",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": REJECT_OFFER\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 78,
+      "column": 32,
+      "sentence": "MESSAGE_CONTENT: \"Financial invoice not generated yet\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \": \"Financial invoice not \"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 79,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "kind": "repair",
+   "seconds": 5.3,
+   "usage": {
+    "input": 6463,
+    "output": 723,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "BEGIN PROCESS: BUY_NEW_HARDWARE\n  START WITH EVENT: RECEIVE_REQUEST_FOR_HARDWARE\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: REQUEST_RECEIVED\n        ACTION: SEND_EMAIL_NOTIFICATION\n          MESSAGE_CONTENT: \"New request for new hardware received\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: ANALYZE_REQUEST\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: REQUEST_ANALYSIS_COMPLETE\n      INPUT_DATA: {request_id, item_list}\n        ACTION: EVALUATE_APPROVAL_STATUS\n          IF APPROVED:\n            GO_TO_STEP: EDIT_AND_COMPLETE_REQUEST\n          ELSE:\n            GO_TO_STEP: SEND_DENIAL_NOTIFICATION\n              MESSAGE_CONTENT: \"Request denied by IT department\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: SEND_OFFER_FROM_SUPPLIER\n    FROM OBJECT: SUPPLIER\n      TO STATE: OFFER_RECEIVED\n        ACTION: SEND_EMAIL_OFFER\n          MESSAGE_CONTENT: \"Price offer for requested items attached\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: FILL_FORM_AND_SEND_TO_MANAGEMENT\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: FORM_COMPLETED\n        ACTION: CREATE_ORDER_FORM\n          DATA_SOURCE: {offer_details}\n          TARGET_OBJECT: MANAGEMENT\n          MESSAGE_CONTENT: \"Order form submitted for approval\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: MANAGE_APPROVAL_DECISION\n    FROM OBJECT: MANAGEMENT\n      TO STATE: DECISION_MADE\n        ACTION: EVALUATE_REQUEST_STATUS\n          IF APPROVED:\n            GO_TO_STEP: FORWARD_OFFER_TO_FINANCE\n              MESSAGE_CONTENT: \"Request approved, offer forwarded to finance\"\n          ELSE:\n            GO_TO_STEP: DENY_REQUEST\n              MESSAGE_CONTENT: \"Management denies request\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: FINANCIAL_RESOURCES_CHECK\n    FROM OBJECT: FINANCIAL_DEPARTMENT\n      TO STATE: RESOURCES_FOUND\n        ACTION: VERIFY_FINANCIAL_CAPACITY\n          CONDITION: {budget_available, resource_allocated}\n            IF TRUE:\n              GO_TO_STEP: SEND_ORDER_TO_SUPPLIER\n                MESSAGE_CONTENT: \"Financial resources confirmed, order sent to supplier\"\n            ELSE:\n              GO_TO_STEP: REJECT_OFFER\n                MESSAGE_CONTENT: \"No financial resources available for this request\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: RECEIVE_HARDWARE_FROM_SUPPLIER\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: HARDWARE_RECEIVED\n        ACTION: DELIVER_ITEMS_TO_LOCATION\n          CONDITION: {order_accepted, payment_confirmed}\n            IF TRUE:\n              GO_TO_STEP: FINANCIAL_INVOICE_PROCESSING\n                MESSAGE_CONTENT: \"Hardware received by IT department\"\n            ELSE:\n              GO_TO_STEP: REJECT_OFFER\n                MESSAGE_CONTENT: \"Order not accepted or payment pending\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: FINANCE_INVOICE_AND_END_PROCESS\n    FROM OBJECT: FINANCIAL_DEPARTMENT\n      TO STATE: INVOICE_GENERATED\n        ACTION: PROCESS_FINANCIAL_INVOICE\n          CONDITION: {order_accepted, hardware_delivered}\n            IF TRUE:\n              GO_TO_STEP: END_PROCESS\n                MESSAGE_CONTENT: \"Invoice processed and process ended\"\n            ELSE:\n              GO_TO_STEP: REJECT_OFFER\n                MESSAGE_CONTENT: \"Financial invoice not generated yet\"\nEND PROCESS: BUY_NEW_HARDWARE",
+   "opl": "BEGIN PROCESS: BUY_NEW_HARDWARE\n  START WITH EVENT: RECEIVE_REQUEST_FOR_HARDWARE\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: REQUEST_RECEIVED\n        ACTION: SEND_EMAIL_NOTIFICATION\n          MESSAGE_CONTENT: \"New request for new hardware received\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: ANALYZE_REQUEST\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: REQUEST_ANALYSIS_COMPLETE\n      INPUT_DATA: {request_id, item_list}\n        ACTION: EVALUATE_APPROVAL_STATUS\n          IF APPROVED:\n            GO_TO_STEP: EDIT_AND_COMPLETE_REQUEST\n          ELSE:\n            GO_TO_STEP: SEND_DENIAL_NOTIFICATION\n              MESSAGE_CONTENT: \"Request denied by IT department\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: SEND_OFFER_FROM_SUPPLIER\n    FROM OBJECT: SUPPLIER\n      TO STATE: OFFER_RECEIVED\n        ACTION: SEND_EMAIL_OFFER\n          MESSAGE_CONTENT: \"Price offer for requested items attached\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: FILL_FORM_AND_SEND_TO_MANAGEMENT\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: FORM_COMPLETED\n        ACTION: CREATE_ORDER_FORM\n          DATA_SOURCE: {offer_details}\n          TARGET_OBJECT: MANAGEMENT\n          MESSAGE_CONTENT: \"Order form submitted for approval\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: MANAGE_APPROVAL_DECISION\n    FROM OBJECT: MANAGEMENT\n      TO STATE: DECISION_MADE\n        ACTION: EVALUATE_REQUEST_STATUS\n          IF APPROVED:\n            GO_TO_STEP: FORWARD_OFFER_TO_FINANCE\n              MESSAGE_CONTENT: \"Request approved, offer forwarded to finance\"\n          ELSE:\n            GO_TO_STEP: DENY_REQUEST\n              MESSAGE_CONTENT: \"Management denies request\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: FINANCIAL_RESOURCES_CHECK\n    FROM OBJECT: FINANCIAL_DEPARTMENT\n      TO STATE: RESOURCES_FOUND\n        ACTION: VERIFY_FINANCIAL_CAPACITY\n          CONDITION: {budget_available, resource_allocated}\n            IF TRUE:\n              GO_TO_STEP: SEND_ORDER_TO_SUPPLIER\n                MESSAGE_CONTENT: \"Financial resources confirmed, order sent to supplier\"\n            ELSE:\n              GO_TO_STEP: REJECT_OFFER\n                MESSAGE_CONTENT: \"No financial resources available for this request\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: RECEIVE_HARDWARE_FROM_SUPPLIER\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: HARDWARE_RECEIVED\n        ACTION: DELIVER_ITEMS_TO_LOCATION\n          CONDITION: {order_accepted, payment_confirmed}\n            IF TRUE:\n              GO_TO_STEP: FINANCIAL_INVOICE_PROCESSING\n                MESSAGE_CONTENT: \"Hardware received by IT department\"\n            ELSE:\n              GO_TO_STEP: REJECT_OFFER\n                MESSAGE_CONTENT: \"Order not accepted or payment pending\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: FINANCE_INVOICE_AND_END_PROCESS\n    FROM OBJECT: FINANCIAL_DEPARTMENT\n      TO STATE: INVOICE_GENERATED\n        ACTION: PROCESS_FINANCIAL_INVOICE\n          CONDITION: {order_accepted, hardware_delivered}\n            IF TRUE:\n              GO_TO_STEP: END_PROCESS\n                MESSAGE_CONTENT: \"Invoice processed and process ended\"\n            ELSE:\n              GO_TO_STEP: REJECT_OFFER\n                MESSAGE_CONTENT: \"Financial invoice not generated yet\"\nEND PROCESS: BUY_NEW_HARDWARE",
+   "report": {
+    "sentences": 79,
+    "unreadable": 79,
+    "E": 79,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 14,
+      "sentence": "BEGIN PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 14, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 19,
+      "sentence": "START WITH EVENT: RECEIVE_REQUEST_FOR_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \": RECEIVE_REQUEST_FOR_HAR\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 16,
+      "sentence": "FROM OBJECT: IT_DEPARTMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": IT_DEPARTMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 15,
+      "sentence": "TO STATE: REQUEST_RECEIVED",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": REQUEST_RECEIVED\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 15,
+      "sentence": "ACTION: SEND_EMAIL_NOTIFICATION",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": SEND_EMAIL_NOTIFICATION\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 26,
+      "sentence": "MESSAGE_CONTENT: \"New request for new hardware received\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \": \"New request for new ha\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 12,
+      "sentence": "NEXT STEP: ANALYZE_REQUEST",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": ANALYZE_REQUEST\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 16,
+      "sentence": "FROM OBJECT: IT_DEPARTMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": IT_DEPARTMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 15,
+      "sentence": "TO STATE: REQUEST_ANALYSIS_COMPLETE",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": REQUEST_ANALYSIS_COMPLE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 17,
+      "sentence": "INPUT_DATA: {request_id, item_list}",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \": {request_id, item_list}\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 15,
+      "sentence": "ACTION: EVALUATE_APPROVAL_STATUS",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": EVALUATE_APPROVAL_STATU\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 22,
+      "sentence": "IF APPROVED:",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 23,
+      "sentence": "GO_TO_STEP: EDIT_AND_COMPLETE_REQUEST",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \": EDIT_AND_COMPLETE_REQUE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 15,
+      "sentence": "ELSE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 23,
+      "sentence": "GO_TO_STEP: SEND_DENIAL_NOTIFICATION",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \": SEND_DENIAL_NOTIFICATIO\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 30,
+      "sentence": "MESSAGE_CONTENT: \"Request denied by IT department\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \": \"Request denied by IT d\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 12,
+      "sentence": "NEXT STEP: SEND_OFFER_FROM_SUPPLIER",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": SEND_OFFER_FROM_SUPPLIE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 16,
+      "sentence": "FROM OBJECT: SUPPLIER",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": SUPPLIER\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 15,
+      "sentence": "TO STATE: OFFER_RECEIVED",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": OFFER_RECEIVED\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 15,
+      "sentence": "ACTION: SEND_EMAIL_OFFER",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": SEND_EMAIL_OFFER\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 26,
+      "sentence": "MESSAGE_CONTENT: \"Price offer for requested items attached\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \": \"Price offer for reques\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 12,
+      "sentence": "NEXT STEP: FILL_FORM_AND_SEND_TO_MANAGEMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": FILL_FORM_AND_SEND_TO_M\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 16,
+      "sentence": "FROM OBJECT: IT_DEPARTMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": IT_DEPARTMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 15,
+      "sentence": "TO STATE: FORM_COMPLETED",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": FORM_COMPLETED\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 15,
+      "sentence": "ACTION: CREATE_ORDER_FORM",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": CREATE_ORDER_FORM\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 22,
+      "sentence": "DATA_SOURCE: {offer_details}",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": {offer_details}\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 24,
+      "sentence": "TARGET_OBJECT: MANAGEMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \": MANAGEMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 26,
+      "sentence": "MESSAGE_CONTENT: \"Order form submitted for approval\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \": \"Order form submitted f\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 12,
+      "sentence": "NEXT STEP: MANAGE_APPROVAL_DECISION",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": MANAGE_APPROVAL_DECISIO\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 16,
+      "sentence": "FROM OBJECT: MANAGEMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": MANAGEMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 15,
+      "sentence": "TO STATE: DECISION_MADE",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": DECISION_MADE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 15,
+      "sentence": "ACTION: EVALUATE_REQUEST_STATUS",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": EVALUATE_REQUEST_STATUS\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 22,
+      "sentence": "IF APPROVED:",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 23,
+      "sentence": "GO_TO_STEP: FORWARD_OFFER_TO_FINANCE",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \": FORWARD_OFFER_TO_FINANC\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 30,
+      "sentence": "MESSAGE_CONTENT: \"Request approved, offer forwarded to finance\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \": \"Request approved, offe\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 15,
+      "sentence": "ELSE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 23,
+      "sentence": "GO_TO_STEP: DENY_REQUEST",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \": DENY_REQUEST\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 30,
+      "sentence": "MESSAGE_CONTENT: \"Management denies request\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \": \"Management denies requ\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 12,
+      "sentence": "NEXT STEP: FINANCIAL_RESOURCES_CHECK",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": FINANCIAL_RESOURCES_CHE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 16,
+      "sentence": "FROM OBJECT: FINANCIAL_DEPARTMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": FINANCIAL_DEPARTMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 15,
+      "sentence": "TO STATE: RESOURCES_FOUND",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": RESOURCES_FOUND\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 15,
+      "sentence": "ACTION: VERIFY_FINANCIAL_CAPACITY",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": VERIFY_FINANCIAL_CAPACI\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 20,
+      "sentence": "CONDITION: {budget_available, resource_allocated}",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \": {budget_available, reso\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 20,
+      "sentence": "IF TRUE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 25,
+      "sentence": "GO_TO_STEP: SEND_ORDER_TO_SUPPLIER",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": SEND_ORDER_TO_SUPPLIER\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 32,
+      "sentence": "MESSAGE_CONTENT: \"Financial resources confirmed, order sent to supplier\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \": \"Financial resources co\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 17,
+      "sentence": "ELSE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 25,
+      "sentence": "GO_TO_STEP: REJECT_OFFER",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": REJECT_OFFER\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 32,
+      "sentence": "MESSAGE_CONTENT: \"No financial resources available for this request\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \": \"No financial resources\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 12,
+      "sentence": "NEXT STEP: RECEIVE_HARDWARE_FROM_SUPPLIER",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": RECEIVE_HARDWARE_FROM_S\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 16,
+      "sentence": "FROM OBJECT: IT_DEPARTMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": IT_DEPARTMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 15,
+      "sentence": "TO STATE: HARDWARE_RECEIVED",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": HARDWARE_RECEIVED\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 15,
+      "sentence": "ACTION: DELIVER_ITEMS_TO_LOCATION",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": DELIVER_ITEMS_TO_LOCATI\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 20,
+      "sentence": "CONDITION: {order_accepted, payment_confirmed}",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \": {order_accepted, paymen\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 20,
+      "sentence": "IF TRUE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 25,
+      "sentence": "GO_TO_STEP: FINANCIAL_INVOICE_PROCESSING",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": FINANCIAL_INVOICE_PROCE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 32,
+      "sentence": "MESSAGE_CONTENT: \"Hardware received by IT department\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \": \"Hardware received by I\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 64,
+      "column": 17,
+      "sentence": "ELSE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 65,
+      "column": 25,
+      "sentence": "GO_TO_STEP: REJECT_OFFER",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": REJECT_OFFER\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 66,
+      "column": 32,
+      "sentence": "MESSAGE_CONTENT: \"Order not accepted or payment pending\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \": \"Order not accepted or \"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 67,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 68,
+      "column": 12,
+      "sentence": "NEXT STEP: FINANCE_INVOICE_AND_END_PROCESS",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": FINANCE_INVOICE_AND_END\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 69,
+      "column": 16,
+      "sentence": "FROM OBJECT: FINANCIAL_DEPARTMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": FINANCIAL_DEPARTMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 70,
+      "column": 15,
+      "sentence": "TO STATE: INVOICE_GENERATED",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": INVOICE_GENERATED\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 71,
+      "column": 15,
+      "sentence": "ACTION: PROCESS_FINANCIAL_INVOICE",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": PROCESS_FINANCIAL_INVOI\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 72,
+      "column": 20,
+      "sentence": "CONDITION: {order_accepted, hardware_delivered}",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \": {order_accepted, hardwa\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 73,
+      "column": 20,
+      "sentence": "IF TRUE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 74,
+      "column": 25,
+      "sentence": "GO_TO_STEP: END_PROCESS",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": END_PROCESS\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 75,
+      "column": 32,
+      "sentence": "MESSAGE_CONTENT: \"Invoice processed and process ended\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \": \"Invoice processed and \"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 76,
+      "column": 17,
+      "sentence": "ELSE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 77,
+      "column": 25,
+      "sentence": "GO_TO_STEP: REJECT_OFFER",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": REJECT_OFFER\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 78,
+      "column": 32,
+      "sentence": "MESSAGE_CONTENT: \"Financial invoice not generated yet\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \": \"Financial invoice not \"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 79,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "kind": "repair",
+   "seconds": 5.3,
+   "usage": {
+    "input": 6463,
+    "output": 723,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "BEGIN PROCESS: BUY_NEW_HARDWARE\n  START WITH EVENT: RECEIVE_REQUEST_FOR_HARDWARE\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: REQUEST_RECEIVED\n        ACTION: SEND_EMAIL_NOTIFICATION\n          MESSAGE_CONTENT: \"New request for new hardware received\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: ANALYZE_REQUEST\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: REQUEST_ANALYSIS_COMPLETE\n      INPUT_DATA: {request_id, item_list}\n        ACTION: EVALUATE_APPROVAL_STATUS\n          IF APPROVED:\n            GO_TO_STEP: EDIT_AND_COMPLETE_REQUEST\n          ELSE:\n            GO_TO_STEP: SEND_DENIAL_NOTIFICATION\n              MESSAGE_CONTENT: \"Request denied by IT department\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: SEND_OFFER_FROM_SUPPLIER\n    FROM OBJECT: SUPPLIER\n      TO STATE: OFFER_RECEIVED\n        ACTION: SEND_EMAIL_OFFER\n          MESSAGE_CONTENT: \"Price offer for requested items attached\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: FILL_FORM_AND_SEND_TO_MANAGEMENT\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: FORM_COMPLETED\n        ACTION: CREATE_ORDER_FORM\n          DATA_SOURCE: {offer_details}\n          TARGET_OBJECT: MANAGEMENT\n          MESSAGE_CONTENT: \"Order form submitted for approval\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: MANAGE_APPROVAL_DECISION\n    FROM OBJECT: MANAGEMENT\n      TO STATE: DECISION_MADE\n        ACTION: EVALUATE_REQUEST_STATUS\n          IF APPROVED:\n            GO_TO_STEP: FORWARD_OFFER_TO_FINANCE\n              MESSAGE_CONTENT: \"Request approved, offer forwarded to finance\"\n          ELSE:\n            GO_TO_STEP: DENY_REQUEST\n              MESSAGE_CONTENT: \"Management denies request\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: FINANCIAL_RESOURCES_CHECK\n    FROM OBJECT: FINANCIAL_DEPARTMENT\n      TO STATE: RESOURCES_FOUND\n        ACTION: VERIFY_FINANCIAL_CAPACITY\n          CONDITION: {budget_available, resource_allocated}\n            IF TRUE:\n              GO_TO_STEP: SEND_ORDER_TO_SUPPLIER\n                MESSAGE_CONTENT: \"Financial resources confirmed, order sent to supplier\"\n            ELSE:\n              GO_TO_STEP: REJECT_OFFER\n                MESSAGE_CONTENT: \"No financial resources available for this request\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: RECEIVE_HARDWARE_FROM_SUPPLIER\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: HARDWARE_RECEIVED\n        ACTION: DELIVER_ITEMS_TO_LOCATION\n          CONDITION: {order_accepted, payment_confirmed}\n            IF TRUE:\n              GO_TO_STEP: FINANCIAL_INVOICE_PROCESSING\n                MESSAGE_CONTENT: \"Hardware received by IT department\"\n            ELSE:\n              GO_TO_STEP: REJECT_OFFER\n                MESSAGE_CONTENT: \"Order not accepted or payment pending\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: FINANCE_INVOICE_AND_END_PROCESS\n    FROM OBJECT: FINANCIAL_DEPARTMENT\n      TO STATE: INVOICE_GENERATED\n        ACTION: PROCESS_FINANCIAL_INVOICE\n          CONDITION: {order_accepted, hardware_delivered}\n            IF TRUE:\n              GO_TO_STEP: END_PROCESS\n                MESSAGE_CONTENT: \"Invoice processed and process ended\"\n            ELSE:\n              GO_TO_STEP: REJECT_OFFER\n                MESSAGE_CONTENT: \"Financial invoice not generated yet\"\nEND PROCESS: BUY_NEW_HARDWARE",
+   "opl": "BEGIN PROCESS: BUY_NEW_HARDWARE\n  START WITH EVENT: RECEIVE_REQUEST_FOR_HARDWARE\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: REQUEST_RECEIVED\n        ACTION: SEND_EMAIL_NOTIFICATION\n          MESSAGE_CONTENT: \"New request for new hardware received\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: ANALYZE_REQUEST\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: REQUEST_ANALYSIS_COMPLETE\n      INPUT_DATA: {request_id, item_list}\n        ACTION: EVALUATE_APPROVAL_STATUS\n          IF APPROVED:\n            GO_TO_STEP: EDIT_AND_COMPLETE_REQUEST\n          ELSE:\n            GO_TO_STEP: SEND_DENIAL_NOTIFICATION\n              MESSAGE_CONTENT: \"Request denied by IT department\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: SEND_OFFER_FROM_SUPPLIER\n    FROM OBJECT: SUPPLIER\n      TO STATE: OFFER_RECEIVED\n        ACTION: SEND_EMAIL_OFFER\n          MESSAGE_CONTENT: \"Price offer for requested items attached\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: FILL_FORM_AND_SEND_TO_MANAGEMENT\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: FORM_COMPLETED\n        ACTION: CREATE_ORDER_FORM\n          DATA_SOURCE: {offer_details}\n          TARGET_OBJECT: MANAGEMENT\n          MESSAGE_CONTENT: \"Order form submitted for approval\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: MANAGE_APPROVAL_DECISION\n    FROM OBJECT: MANAGEMENT\n      TO STATE: DECISION_MADE\n        ACTION: EVALUATE_REQUEST_STATUS\n          IF APPROVED:\n            GO_TO_STEP: FORWARD_OFFER_TO_FINANCE\n              MESSAGE_CONTENT: \"Request approved, offer forwarded to finance\"\n          ELSE:\n            GO_TO_STEP: DENY_REQUEST\n              MESSAGE_CONTENT: \"Management denies request\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: FINANCIAL_RESOURCES_CHECK\n    FROM OBJECT: FINANCIAL_DEPARTMENT\n      TO STATE: RESOURCES_FOUND\n        ACTION: VERIFY_FINANCIAL_CAPACITY\n          CONDITION: {budget_available, resource_allocated}\n            IF TRUE:\n              GO_TO_STEP: SEND_ORDER_TO_SUPPLIER\n                MESSAGE_CONTENT: \"Financial resources confirmed, order sent to supplier\"\n            ELSE:\n              GO_TO_STEP: REJECT_OFFER\n                MESSAGE_CONTENT: \"No financial resources available for this request\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: RECEIVE_HARDWARE_FROM_SUPPLIER\n    FROM OBJECT: IT_DEPARTMENT\n      TO STATE: HARDWARE_RECEIVED\n        ACTION: DELIVER_ITEMS_TO_LOCATION\n          CONDITION: {order_accepted, payment_confirmed}\n            IF TRUE:\n              GO_TO_STEP: FINANCIAL_INVOICE_PROCESSING\n                MESSAGE_CONTENT: \"Hardware received by IT department\"\n            ELSE:\n              GO_TO_STEP: REJECT_OFFER\n                MESSAGE_CONTENT: \"Order not accepted or payment pending\"\nEND PROCESS: BUY_NEW_HARDWARE\n  NEXT STEP: FINANCE_INVOICE_AND_END_PROCESS\n    FROM OBJECT: FINANCIAL_DEPARTMENT\n      TO STATE: INVOICE_GENERATED\n        ACTION: PROCESS_FINANCIAL_INVOICE\n          CONDITION: {order_accepted, hardware_delivered}\n            IF TRUE:\n              GO_TO_STEP: END_PROCESS\n                MESSAGE_CONTENT: \"Invoice processed and process ended\"\n            ELSE:\n              GO_TO_STEP: REJECT_OFFER\n                MESSAGE_CONTENT: \"Financial invoice not generated yet\"\nEND PROCESS: BUY_NEW_HARDWARE",
+   "report": {
+    "sentences": 79,
+    "unreadable": 79,
+    "E": 79,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 14,
+      "sentence": "BEGIN PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 14, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 19,
+      "sentence": "START WITH EVENT: RECEIVE_REQUEST_FOR_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \": RECEIVE_REQUEST_FOR_HAR\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 16,
+      "sentence": "FROM OBJECT: IT_DEPARTMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": IT_DEPARTMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 15,
+      "sentence": "TO STATE: REQUEST_RECEIVED",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": REQUEST_RECEIVED\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 15,
+      "sentence": "ACTION: SEND_EMAIL_NOTIFICATION",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": SEND_EMAIL_NOTIFICATION\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 26,
+      "sentence": "MESSAGE_CONTENT: \"New request for new hardware received\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \": \"New request for new ha\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 12,
+      "sentence": "NEXT STEP: ANALYZE_REQUEST",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": ANALYZE_REQUEST\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 16,
+      "sentence": "FROM OBJECT: IT_DEPARTMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": IT_DEPARTMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 15,
+      "sentence": "TO STATE: REQUEST_ANALYSIS_COMPLETE",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": REQUEST_ANALYSIS_COMPLE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 17,
+      "sentence": "INPUT_DATA: {request_id, item_list}",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \": {request_id, item_list}\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 15,
+      "sentence": "ACTION: EVALUATE_APPROVAL_STATUS",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": EVALUATE_APPROVAL_STATU\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 22,
+      "sentence": "IF APPROVED:",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 23,
+      "sentence": "GO_TO_STEP: EDIT_AND_COMPLETE_REQUEST",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \": EDIT_AND_COMPLETE_REQUE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 15,
+      "sentence": "ELSE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 23,
+      "sentence": "GO_TO_STEP: SEND_DENIAL_NOTIFICATION",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \": SEND_DENIAL_NOTIFICATIO\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 30,
+      "sentence": "MESSAGE_CONTENT: \"Request denied by IT department\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \": \"Request denied by IT d\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 12,
+      "sentence": "NEXT STEP: SEND_OFFER_FROM_SUPPLIER",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": SEND_OFFER_FROM_SUPPLIE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 16,
+      "sentence": "FROM OBJECT: SUPPLIER",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": SUPPLIER\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 15,
+      "sentence": "TO STATE: OFFER_RECEIVED",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": OFFER_RECEIVED\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 15,
+      "sentence": "ACTION: SEND_EMAIL_OFFER",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": SEND_EMAIL_OFFER\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 26,
+      "sentence": "MESSAGE_CONTENT: \"Price offer for requested items attached\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \": \"Price offer for reques\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 12,
+      "sentence": "NEXT STEP: FILL_FORM_AND_SEND_TO_MANAGEMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": FILL_FORM_AND_SEND_TO_M\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 16,
+      "sentence": "FROM OBJECT: IT_DEPARTMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": IT_DEPARTMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 15,
+      "sentence": "TO STATE: FORM_COMPLETED",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": FORM_COMPLETED\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 15,
+      "sentence": "ACTION: CREATE_ORDER_FORM",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": CREATE_ORDER_FORM\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 22,
+      "sentence": "DATA_SOURCE: {offer_details}",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \": {offer_details}\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 24,
+      "sentence": "TARGET_OBJECT: MANAGEMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \": MANAGEMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 26,
+      "sentence": "MESSAGE_CONTENT: \"Order form submitted for approval\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \": \"Order form submitted f\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 12,
+      "sentence": "NEXT STEP: MANAGE_APPROVAL_DECISION",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": MANAGE_APPROVAL_DECISIO\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 16,
+      "sentence": "FROM OBJECT: MANAGEMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": MANAGEMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 15,
+      "sentence": "TO STATE: DECISION_MADE",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": DECISION_MADE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 15,
+      "sentence": "ACTION: EVALUATE_REQUEST_STATUS",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": EVALUATE_REQUEST_STATUS\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 22,
+      "sentence": "IF APPROVED:",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 23,
+      "sentence": "GO_TO_STEP: FORWARD_OFFER_TO_FINANCE",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \": FORWARD_OFFER_TO_FINANC\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 30,
+      "sentence": "MESSAGE_CONTENT: \"Request approved, offer forwarded to finance\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \": \"Request approved, offe\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 15,
+      "sentence": "ELSE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 23,
+      "sentence": "GO_TO_STEP: DENY_REQUEST",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \": DENY_REQUEST\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 30,
+      "sentence": "MESSAGE_CONTENT: \"Management denies request\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \": \"Management denies requ\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 12,
+      "sentence": "NEXT STEP: FINANCIAL_RESOURCES_CHECK",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": FINANCIAL_RESOURCES_CHE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 16,
+      "sentence": "FROM OBJECT: FINANCIAL_DEPARTMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": FINANCIAL_DEPARTMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 15,
+      "sentence": "TO STATE: RESOURCES_FOUND",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": RESOURCES_FOUND\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 15,
+      "sentence": "ACTION: VERIFY_FINANCIAL_CAPACITY",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": VERIFY_FINANCIAL_CAPACI\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 48,
+      "column": 20,
+      "sentence": "CONDITION: {budget_available, resource_allocated}",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \": {budget_available, reso\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 20,
+      "sentence": "IF TRUE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 25,
+      "sentence": "GO_TO_STEP: SEND_ORDER_TO_SUPPLIER",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": SEND_ORDER_TO_SUPPLIER\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 32,
+      "sentence": "MESSAGE_CONTENT: \"Financial resources confirmed, order sent to supplier\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \": \"Financial resources co\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 17,
+      "sentence": "ELSE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 25,
+      "sentence": "GO_TO_STEP: REJECT_OFFER",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": REJECT_OFFER\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 32,
+      "sentence": "MESSAGE_CONTENT: \"No financial resources available for this request\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \": \"No financial resources\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 12,
+      "sentence": "NEXT STEP: RECEIVE_HARDWARE_FROM_SUPPLIER",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": RECEIVE_HARDWARE_FROM_S\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 16,
+      "sentence": "FROM OBJECT: IT_DEPARTMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": IT_DEPARTMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 15,
+      "sentence": "TO STATE: HARDWARE_RECEIVED",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": HARDWARE_RECEIVED\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 15,
+      "sentence": "ACTION: DELIVER_ITEMS_TO_LOCATION",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": DELIVER_ITEMS_TO_LOCATI\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 20,
+      "sentence": "CONDITION: {order_accepted, payment_confirmed}",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \": {order_accepted, paymen\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 20,
+      "sentence": "IF TRUE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 25,
+      "sentence": "GO_TO_STEP: FINANCIAL_INVOICE_PROCESSING",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": FINANCIAL_INVOICE_PROCE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 32,
+      "sentence": "MESSAGE_CONTENT: \"Hardware received by IT department\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \": \"Hardware received by I\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 64,
+      "column": 17,
+      "sentence": "ELSE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 65,
+      "column": 25,
+      "sentence": "GO_TO_STEP: REJECT_OFFER",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": REJECT_OFFER\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 66,
+      "column": 32,
+      "sentence": "MESSAGE_CONTENT: \"Order not accepted or payment pending\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \": \"Order not accepted or \"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 67,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 68,
+      "column": 12,
+      "sentence": "NEXT STEP: FINANCE_INVOICE_AND_END_PROCESS",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": FINANCE_INVOICE_AND_END\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 69,
+      "column": 16,
+      "sentence": "FROM OBJECT: FINANCIAL_DEPARTMENT",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": FINANCIAL_DEPARTMENT\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 70,
+      "column": 15,
+      "sentence": "TO STATE: INVOICE_GENERATED",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": INVOICE_GENERATED\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 71,
+      "column": 15,
+      "sentence": "ACTION: PROCESS_FINANCIAL_INVOICE",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, near \": PROCESS_FINANCIAL_INVOI\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 72,
+      "column": 20,
+      "sentence": "CONDITION: {order_accepted, hardware_delivered}",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \": {order_accepted, hardwa\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 73,
+      "column": 20,
+      "sentence": "IF TRUE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 74,
+      "column": 25,
+      "sentence": "GO_TO_STEP: END_PROCESS",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": END_PROCESS\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 75,
+      "column": 32,
+      "sentence": "MESSAGE_CONTENT: \"Invoice processed and process ended\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \": \"Invoice processed and \"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 76,
+      "column": 17,
+      "sentence": "ELSE:",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \":\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 77,
+      "column": 25,
+      "sentence": "GO_TO_STEP: REJECT_OFFER",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \": REJECT_OFFER\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 78,
+      "column": 32,
+      "sentence": "MESSAGE_CONTENT: \"Financial invoice not generated yet\"",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \": \"Financial invoice not \"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 79,
+      "column": 12,
+      "sentence": "END PROCESS: BUY_NEW_HARDWARE",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": BUY_NEW_HARDWARE\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  }
+ ],
+ "finished": "2026-12-07T23:41:15",
+ "calls_to_pass": null
+}

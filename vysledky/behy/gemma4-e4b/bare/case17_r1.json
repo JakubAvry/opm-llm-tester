@@ -1,0 +1,2646 @@
+{
+ "model": "gemma4-e4b",
+ "model_id": "google/gemma-4-e4b",
+ "provider": "local",
+ "settings": {},
+ "quant": "Q4_K_M",
+ "load": {
+  "context_length": 32768,
+  "gpu": "auto",
+  "parallel": 1
+ },
+ "style": "bare",
+ "document": "case17",
+ "repetition": 1,
+ "prompt_sha256": "c79c979732b825ac",
+ "validator": "2.0",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "pc1",
+ "started": "2026-12-09T08:16:06",
+ "status": "failed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 16.7,
+   "usage": {
+    "input": 878,
+    "output": 616,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "process SwitchOverProcess\n  start: TriggerSwitchOverRequest(request) -> ReceiveCustomerData()\n  ReceiveCustomerData(): InputReceived(data)\n    -> EnterCustomerDataObject()\n  EnterCustomerDataObject(): Creates(customerDataObject, data)\n    -> CompareWithInternalDatabase(customerDataObject)\n  CompareWithInternalDatabase(customerDataObject):\n    if ErrorFound(comparisonResult) then\n      CorrectErrors(errorList) -> CompareWithInternalDatabase(updatedDataObject)\n    else\n      CheckForExistingCustomer(customerDataObject)\n      if CustomerExists(checkResult) then\n        UseExistingCustomerData() -> PrepareContractDocuments()\n      else\n        CreateNewCustomerObject(customerDataObject) -> UseNewCustomerObject()\n      end if\n  UseExistingCustomerData(): ContinueToPrepareContractDocuments()\n  UseNewCustomerObject(): ContinueToPrepareContractDocuments()\n\n  ContinueToPrepareContractDocuments():\n    GenerateAndCombineData(customerDataObject, otherData) -> PrepareContractDocuments()\n\n  PrepareContractDocuments(): Creates(contractDocuments)\n    -> AutomatedCheckInCIS(contractDocuments)\n  AutomatedCheckInCIS(contractDocuments):\n    if CheckSuccessful(checkResult) then\n      SendConfirmationDocument(confirmationMessage) -> RequestGridOperatorApproval()\n    else\n      AnalyzeAndResolveIssues(failedCheck) -> PrepareContractDocuments()\n\n  SendConfirmationDocument(confirmationMessage): Sends(customer, confirmationMessage)\n  RequestGridOperatorApproval(): SendsAutomatically(CIS, GridOperator)\n  WaitForGridOperatorResponse(responseComment):\n    if SupplierConcurrenceGranted(responseComment) then\n      InformSuppliersAndDemandResolution(suppliers) -> TerminateSalesAgreement(oldSupplier)\n    else\n      CreateCISSContract()\n      -> CustomerReviewContract(cissContract)\n  \n  TerminateSalesAgreement(oldSupplier): SendsMessageTo(oldSupplier, terminationDetails)\n\n  CustomerReviewContract(cissContract):\n    if CustomerAccepts(customerDecision) then\n      WaitPeriodPasses(7_days) -> EndProcess()\n    else\n      // Withdrawal path: Process ends if withdrawal occurs before 7 days\n      EndProcess()\n  \n  WaitPeriodPasses(duration): // Waits until 7 days pass, implicitly counts as acceptance if no action taken\n    ContinueToFinalBilling()\n\n  ContinueToFinalBilling(): // Called either after confirmation or after the 7-day window passes\n    AwaitMeterData(gridOperator)\n    When(meterDataReceivedAndOldSupplierInformed):\n      ComputeFinalBilling(meterData) -> SendFinalBillings()\n\n  SendFinalBillings(): SendsMessage(GridOperator, finalBillingToOldSupplier) AND SendsMessage(oldSupplier, finalBillingToCustomer)\n  ImportMeterData(meterData): Imports(customerServiceSystems, meterData)\n  EndProcess(): CompletesSwitchOverProcess()",
+   "opl": "process SwitchOverProcess\n  start: TriggerSwitchOverRequest(request) -> ReceiveCustomerData()\n  ReceiveCustomerData(): InputReceived(data)\n    -> EnterCustomerDataObject()\n  EnterCustomerDataObject(): Creates(customerDataObject, data)\n    -> CompareWithInternalDatabase(customerDataObject)\n  CompareWithInternalDatabase(customerDataObject):\n    if ErrorFound(comparisonResult) then\n      CorrectErrors(errorList) -> CompareWithInternalDatabase(updatedDataObject)\n    else\n      CheckForExistingCustomer(customerDataObject)\n      if CustomerExists(checkResult) then\n        UseExistingCustomerData() -> PrepareContractDocuments()\n      else\n        CreateNewCustomerObject(customerDataObject) -> UseNewCustomerObject()\n      end if\n  UseExistingCustomerData(): ContinueToPrepareContractDocuments()\n  UseNewCustomerObject(): ContinueToPrepareContractDocuments()\n\n  ContinueToPrepareContractDocuments():\n    GenerateAndCombineData(customerDataObject, otherData) -> PrepareContractDocuments()\n\n  PrepareContractDocuments(): Creates(contractDocuments)\n    -> AutomatedCheckInCIS(contractDocuments)\n  AutomatedCheckInCIS(contractDocuments):\n    if CheckSuccessful(checkResult) then\n      SendConfirmationDocument(confirmationMessage) -> RequestGridOperatorApproval()\n    else\n      AnalyzeAndResolveIssues(failedCheck) -> PrepareContractDocuments()\n\n  SendConfirmationDocument(confirmationMessage): Sends(customer, confirmationMessage)\n  RequestGridOperatorApproval(): SendsAutomatically(CIS, GridOperator)\n  WaitForGridOperatorResponse(responseComment):\n    if SupplierConcurrenceGranted(responseComment) then\n      InformSuppliersAndDemandResolution(suppliers) -> TerminateSalesAgreement(oldSupplier)\n    else\n      CreateCISSContract()\n      -> CustomerReviewContract(cissContract)\n  \n  TerminateSalesAgreement(oldSupplier): SendsMessageTo(oldSupplier, terminationDetails)\n\n  CustomerReviewContract(cissContract):\n    if CustomerAccepts(customerDecision) then\n      WaitPeriodPasses(7_days) -> EndProcess()\n    else\n      // Withdrawal path: Process ends if withdrawal occurs before 7 days\n      EndProcess()\n  \n  WaitPeriodPasses(duration): // Waits until 7 days pass, implicitly counts as acceptance if no action taken\n    ContinueToFinalBilling()\n\n  ContinueToFinalBilling(): // Called either after confirmation or after the 7-day window passes\n    AwaitMeterData(gridOperator)\n    When(meterDataReceivedAndOldSupplierInformed):\n      ComputeFinalBilling(meterData) -> SendFinalBillings()\n\n  SendFinalBillings(): SendsMessage(GridOperator, finalBillingToOldSupplier) AND SendsMessage(oldSupplier, finalBillingToCustomer)\n  ImportMeterData(meterData): Imports(customerServiceSystems, meterData)\n  EndProcess(): CompletesSwitchOverProcess()",
+   "report": {
+    "sentences": 51,
+    "unreadable": 51,
+    "E": 51,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 26,
+      "sentence": "process SwitchOverProcess",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 8,
+      "sentence": "start: TriggerSwitchOverRequest(request) -> ReceiveCustomerData()",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": TriggerSwitchOverReques\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 22,
+      "sentence": "ReceiveCustomerData(): InputReceived(data)",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"(): InputReceived(data)\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 5,
+      "sentence": "-> EnterCustomerDataObject()",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"-> EnterCustomerDataObjec\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 26,
+      "sentence": "EnterCustomerDataObject(): Creates(customerDataObject, data)",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"(): Creates(customerDataO\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 5,
+      "sentence": "-> CompareWithInternalDatabase(customerDataObject)",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"-> CompareWithInternalDat\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 30,
+      "sentence": "CompareWithInternalDatabase(customerDataObject):",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"(customerDataObject):\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 18,
+      "sentence": "if ErrorFound(comparisonResult) then",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \"(comparisonResult) then\"; expected ,, <tag>, and, at, does, exists, handle, handles.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 20,
+      "sentence": "CorrectErrors(errorList) -> CompareWithInternalDatabase(updatedDataObject)",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(errorList) -> CompareWit\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 9,
+      "sentence": "else",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 31,
+      "sentence": "CheckForExistingCustomer(customerDataObject)",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \"(customerDataObject)\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 24,
+      "sentence": "if CustomerExists(checkResult) then",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(checkResult) then\"; expected ,, <tag>, and, at, does, exists, handle, handles.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 32,
+      "sentence": "UseExistingCustomerData() -> PrepareContractDocuments()",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"() -> PrepareContractDocu\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 11,
+      "sentence": "else",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 32,
+      "sentence": "CreateNewCustomerObject(customerDataObject) -> UseNewCustomerObject()",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"(customerDataObject) -> U\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 11,
+      "sentence": "end if",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \"if\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 26,
+      "sentence": "UseExistingCustomerData(): ContinueToPrepareContractDocuments()",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"(): ContinueToPrepareCont\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 23,
+      "sentence": "UseNewCustomerObject(): ContinueToPrepareContractDocuments()",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"(): ContinueToPrepareCont\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 37,
+      "sentence": "ContinueToPrepareContractDocuments():",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"():\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 27,
+      "sentence": "GenerateAndCombineData(customerDataObject, otherData) -> PrepareContractDocuments()",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"(customerDataObject, othe\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 27,
+      "sentence": "PrepareContractDocuments(): Creates(contractDocuments)",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"(): Creates(contractDocum\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 5,
+      "sentence": "-> AutomatedCheckInCIS(contractDocuments)",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"-> AutomatedCheckInCIS(co\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 22,
+      "sentence": "AutomatedCheckInCIS(contractDocuments):",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"(contractDocuments):\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 23,
+      "sentence": "if CheckSuccessful(checkResult) then",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"(checkResult) then\"; expected ,, <tag>, and, at, does, exists, handle, handles.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 31,
+      "sentence": "SendConfirmationDocument(confirmationMessage) -> RequestGridOperatorApproval()",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \"(confirmationMessage) -> \"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 9,
+      "sentence": "else",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 30,
+      "sentence": "AnalyzeAndResolveIssues(failedCheck) -> PrepareContractDocuments()",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"(failedCheck) -> PrepareC\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 27,
+      "sentence": "SendConfirmationDocument(confirmationMessage): Sends(customer, confirmationMessage)",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"(confirmationMessage): Se\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 30,
+      "sentence": "RequestGridOperatorApproval(): SendsAutomatically(CIS, GridOperator)",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"(): SendsAutomatically(CI\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 30,
+      "sentence": "WaitForGridOperatorResponse(responseComment):",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"(responseComment):\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 34,
+      "sentence": "if SupplierConcurrenceGranted(responseComment) then",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \"(responseComment) then\"; expected ,, <tag>, and, at, does, exists, handle, handles.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 41,
+      "sentence": "InformSuppliersAndDemandResolution(suppliers) -> TerminateSalesAgreement(oldSupplier)",
+      "message": "Not a valid OPL sentence: reading stopped at column 41, near \"(suppliers) -> TerminateS\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 9,
+      "sentence": "else",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 25,
+      "sentence": "CreateCISSContract()",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"()\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 7,
+      "sentence": "-> CustomerReviewContract(cissContract)",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"-> CustomerReviewContract\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 26,
+      "sentence": "TerminateSalesAgreement(oldSupplier): SendsMessageTo(oldSupplier, terminationDetails)",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"(oldSupplier): SendsMessa\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 25,
+      "sentence": "CustomerReviewContract(cissContract):",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"(cissContract):\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 23,
+      "sentence": "if CustomerAccepts(customerDecision) then",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"(customerDecision) then\"; expected ,, <tag>, and, at, does, exists, handle, handles.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 23,
+      "sentence": "WaitPeriodPasses(7_days) -> EndProcess()",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"(7_days) -> EndProcess()\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 9,
+      "sentence": "else",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 7,
+      "sentence": "// Withdrawal path: Process ends if withdrawal occurs before 7 days",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \"// Withdrawal path: Proce\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 17,
+      "sentence": "EndProcess()",
+      "message": "Not a valid OPL sentence: reading stopped at column 17, near \"()\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 19,
+      "sentence": "WaitPeriodPasses(duration): // Waits until 7 days pass, implicitly counts as acceptance if no action taken",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"(duration): // Waits unti\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 27,
+      "sentence": "ContinueToFinalBilling()",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"()\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 25,
+      "sentence": "ContinueToFinalBilling(): // Called either after confirmation or after the 7-day window passes",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"(): // Called either afte\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 19,
+      "sentence": "AwaitMeterData(gridOperator)",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"(gridOperator)\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 9,
+      "sentence": "When(meterDataReceivedAndOldSupplierInformed):",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, near \"(meterDataReceivedAndOldS\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 26,
+      "sentence": "ComputeFinalBilling(meterData) -> SendFinalBillings()",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"(meterData) -> SendFinalB\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 20,
+      "sentence": "SendFinalBillings(): SendsMessage(GridOperator, finalBillingToOldSupplier) AND SendsMessage(oldSupplier, finalBillingToCustomer)",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(): SendsMessage(GridOper\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 18,
+      "sentence": "ImportMeterData(meterData): Imports(customerServiceSystems, meterData)",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \"(meterData): Imports(cust\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 59,
+      "column": 13,
+      "sentence": "EndProcess(): CompletesSwitchOverProcess()",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \"(): CompletesSwitchOverPr\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 26.4,
+   "usage": {
+    "input": 5015,
+    "output": 615,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nprocess SwitchOverProcess\n  start: TriggerSwitchOverRequest(request) -> ReceiveCustomerData()\n  ReceiveCustomerData(): InputReceived(data)\n    -> EnterCustomerDataObject(data)\n  EnterCustomerDataObject(data): Creates(customerDataObject, data)\n    -> CompareWithInternalDatabase(customerDataObject)\n  CompareWithInternalDatabase(customerDataObject):\n    if ErrorFound(comparisonResult) then\n      CorrectErrors(errorList) -> CompareWithInternalDatabase(updatedDataObject)\n    else\n      CheckForExistingCustomer(customerDataObject)\n      if CustomerExists(checkResult) then\n        UseExistingCustomerData() -> PrepareContractDocuments()\n      else\n        CreateNewCustomerObject(customerDataObject) -> UseNewCustomerObject()\n      end if\n  UseExistingCustomerData(): ContinueToPrepareContractDocuments()\n  UseNewCustomerObject(): ContinueToPrepareContractDocuments()\n\n  ContinueToPrepareContractDocuments(): GenerateAndCombineData(customerDataObject, otherData) -> PrepareContractDocuments()\n\n  PrepareContractDocuments(): Creates(contractDocuments)\n    -> AutomatedCheckInCIS(contractDocuments)\n  AutomatedCheckInCIS(contractDocuments):\n    if CheckSuccessful(checkResult) then\n      SendConfirmationDocument(confirmationMessage) -> RequestGridOperatorApproval()\n    else\n      AnalyzeAndResolveIssues(failedCheck) -> PrepareContractDocuments()\n\n  SendConfirmationDocument(confirmationMessage): Sends(customer, confirmationMessage)\n  RequestGridOperatorApproval(): SendsAutomatically(CIS, GridOperator)\n  WaitForGridOperatorResponse(responseComment):\n    if SupplierConcurrenceGranted(responseComment) then\n      InformSuppliersAndDemandResolution(suppliers) -> TerminateSalesAgreement(oldSupplier)\n    else\n      CreateCISSContract() -> CustomerReviewContract(cissContract)\n\n  TerminateSalesAgreement(oldSupplier): SendsMessageTo(oldSupplier, terminationDetails)\n\n  CustomerReviewContract(cissContract):\n    if CustomerAccepts(customerDecision) then\n      WaitPeriodPasses(7_days) -> EndProcessConfirmation()\n    else\n      EndProcessWithdrawal()\n\n  WaitPeriodPasses(duration): ContinuesUntil(duration) // Waits until 7 days pass, implicitly counts as acceptance if no action taken\n  \n  EndProcessConfirmation(): ContinueToFinalBilling()\n  EndProcessWithdrawal(): EndsSwitchOverProcess()\n\n\nContinueToFinalBilling(): AwaitMeterData(gridOperator) -> OnMeterDataAvailable(meterData)\n\nOnMeterDataAvailable(meterData): ComputeFinalBilling(meterData) -> SendFinalBillings()\n\nSendFinalBillings(): SendsMessage(GridOperator, finalBillingToOldSupplier) AND SendsMessage(oldSupplier, finalBillingToCustomer)\nImportMeterData(meterData): Imports(customerServiceSystems, meterData)\n\nEndSwitchOverProcess(): CompletesSwitchOverProcess()\n</opl>",
+   "opl": "<opl>\nprocess SwitchOverProcess\n  start: TriggerSwitchOverRequest(request) -> ReceiveCustomerData()\n  ReceiveCustomerData(): InputReceived(data)\n    -> EnterCustomerDataObject(data)\n  EnterCustomerDataObject(data): Creates(customerDataObject, data)\n    -> CompareWithInternalDatabase(customerDataObject)\n  CompareWithInternalDatabase(customerDataObject):\n    if ErrorFound(comparisonResult) then\n      CorrectErrors(errorList) -> CompareWithInternalDatabase(updatedDataObject)\n    else\n      CheckForExistingCustomer(customerDataObject)\n      if CustomerExists(checkResult) then\n        UseExistingCustomerData() -> PrepareContractDocuments()\n      else\n        CreateNewCustomerObject(customerDataObject) -> UseNewCustomerObject()\n      end if\n  UseExistingCustomerData(): ContinueToPrepareContractDocuments()\n  UseNewCustomerObject(): ContinueToPrepareContractDocuments()\n\n  ContinueToPrepareContractDocuments(): GenerateAndCombineData(customerDataObject, otherData) -> PrepareContractDocuments()\n\n  PrepareContractDocuments(): Creates(contractDocuments)\n    -> AutomatedCheckInCIS(contractDocuments)\n  AutomatedCheckInCIS(contractDocuments):\n    if CheckSuccessful(checkResult) then\n      SendConfirmationDocument(confirmationMessage) -> RequestGridOperatorApproval()\n    else\n      AnalyzeAndResolveIssues(failedCheck) -> PrepareContractDocuments()\n\n  SendConfirmationDocument(confirmationMessage): Sends(customer, confirmationMessage)\n  RequestGridOperatorApproval(): SendsAutomatically(CIS, GridOperator)\n  WaitForGridOperatorResponse(responseComment):\n    if SupplierConcurrenceGranted(responseComment) then\n      InformSuppliersAndDemandResolution(suppliers) -> TerminateSalesAgreement(oldSupplier)\n    else\n      CreateCISSContract() -> CustomerReviewContract(cissContract)\n\n  TerminateSalesAgreement(oldSupplier): SendsMessageTo(oldSupplier, terminationDetails)\n\n  CustomerReviewContract(cissContract):\n    if CustomerAccepts(customerDecision) then\n      WaitPeriodPasses(7_days) -> EndProcessConfirmation()\n    else\n      EndProcessWithdrawal()\n\n  WaitPeriodPasses(duration): ContinuesUntil(duration) // Waits until 7 days pass, implicitly counts as acceptance if no action taken\n  \n  EndProcessConfirmation(): ContinueToFinalBilling()\n  EndProcessWithdrawal(): EndsSwitchOverProcess()\n\n\nContinueToFinalBilling(): AwaitMeterData(gridOperator) -> OnMeterDataAvailable(meterData)\n\nOnMeterDataAvailable(meterData): ComputeFinalBilling(meterData) -> SendFinalBillings()\n\nSendFinalBillings(): SendsMessage(GridOperator, finalBillingToOldSupplier) AND SendsMessage(oldSupplier, finalBillingToCustomer)\nImportMeterData(meterData): Imports(customerServiceSystems, meterData)\n\nEndSwitchOverProcess(): CompletesSwitchOverProcess()\n</opl>",
+   "report": {
+    "sentences": 49,
+    "unreadable": 49,
+    "E": 49,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 26,
+      "sentence": "process SwitchOverProcess",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 8,
+      "sentence": "start: TriggerSwitchOverRequest(request) -> ReceiveCustomerData()",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": TriggerSwitchOverReques\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 22,
+      "sentence": "ReceiveCustomerData(): InputReceived(data)",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"(): InputReceived(data)\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 5,
+      "sentence": "-> EnterCustomerDataObject(data)",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"-> EnterCustomerDataObjec\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 26,
+      "sentence": "EnterCustomerDataObject(data): Creates(customerDataObject, data)",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"(data): Creates(customerD\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 5,
+      "sentence": "-> CompareWithInternalDatabase(customerDataObject)",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"-> CompareWithInternalDat\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 30,
+      "sentence": "CompareWithInternalDatabase(customerDataObject):",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"(customerDataObject):\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 18,
+      "sentence": "if ErrorFound(comparisonResult) then",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \"(comparisonResult) then\"; expected ,, <tag>, and, at, does, exists, handle, handles.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 20,
+      "sentence": "CorrectErrors(errorList) -> CompareWithInternalDatabase(updatedDataObject)",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(errorList) -> CompareWit\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 9,
+      "sentence": "else",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 31,
+      "sentence": "CheckForExistingCustomer(customerDataObject)",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \"(customerDataObject)\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 24,
+      "sentence": "if CustomerExists(checkResult) then",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(checkResult) then\"; expected ,, <tag>, and, at, does, exists, handle, handles.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 32,
+      "sentence": "UseExistingCustomerData() -> PrepareContractDocuments()",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"() -> PrepareContractDocu\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 11,
+      "sentence": "else",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 32,
+      "sentence": "CreateNewCustomerObject(customerDataObject) -> UseNewCustomerObject()",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"(customerDataObject) -> U\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 11,
+      "sentence": "end if",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \"if\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 26,
+      "sentence": "UseExistingCustomerData(): ContinueToPrepareContractDocuments()",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"(): ContinueToPrepareCont\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 23,
+      "sentence": "UseNewCustomerObject(): ContinueToPrepareContractDocuments()",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"(): ContinueToPrepareCont\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 37,
+      "sentence": "ContinueToPrepareContractDocuments(): GenerateAndCombineData(customerDataObject, otherData) -> PrepareContractDocuments()",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"(): GenerateAndCombineDat\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 27,
+      "sentence": "PrepareContractDocuments(): Creates(contractDocuments)",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"(): Creates(contractDocum\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 5,
+      "sentence": "-> AutomatedCheckInCIS(contractDocuments)",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"-> AutomatedCheckInCIS(co\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 22,
+      "sentence": "AutomatedCheckInCIS(contractDocuments):",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"(contractDocuments):\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 23,
+      "sentence": "if CheckSuccessful(checkResult) then",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"(checkResult) then\"; expected ,, <tag>, and, at, does, exists, handle, handles.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 31,
+      "sentence": "SendConfirmationDocument(confirmationMessage) -> RequestGridOperatorApproval()",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \"(confirmationMessage) -> \"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 9,
+      "sentence": "else",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 30,
+      "sentence": "AnalyzeAndResolveIssues(failedCheck) -> PrepareContractDocuments()",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"(failedCheck) -> PrepareC\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 27,
+      "sentence": "SendConfirmationDocument(confirmationMessage): Sends(customer, confirmationMessage)",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"(confirmationMessage): Se\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 30,
+      "sentence": "RequestGridOperatorApproval(): SendsAutomatically(CIS, GridOperator)",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"(): SendsAutomatically(CI\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 30,
+      "sentence": "WaitForGridOperatorResponse(responseComment):",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"(responseComment):\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 34,
+      "sentence": "if SupplierConcurrenceGranted(responseComment) then",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \"(responseComment) then\"; expected ,, <tag>, and, at, does, exists, handle, handles.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 41,
+      "sentence": "InformSuppliersAndDemandResolution(suppliers) -> TerminateSalesAgreement(oldSupplier)",
+      "message": "Not a valid OPL sentence: reading stopped at column 41, near \"(suppliers) -> TerminateS\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 9,
+      "sentence": "else",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 25,
+      "sentence": "CreateCISSContract() -> CustomerReviewContract(cissContract)",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"() -> CustomerReviewContr\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 26,
+      "sentence": "TerminateSalesAgreement(oldSupplier): SendsMessageTo(oldSupplier, terminationDetails)",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"(oldSupplier): SendsMessa\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 25,
+      "sentence": "CustomerReviewContract(cissContract):",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"(cissContract):\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 23,
+      "sentence": "if CustomerAccepts(customerDecision) then",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"(customerDecision) then\"; expected ,, <tag>, and, at, does, exists, handle, handles.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 23,
+      "sentence": "WaitPeriodPasses(7_days) -> EndProcessConfirmation()",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"(7_days) -> EndProcessCon\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 9,
+      "sentence": "else",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 27,
+      "sentence": "EndProcessWithdrawal()",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"()\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 19,
+      "sentence": "WaitPeriodPasses(duration): ContinuesUntil(duration) // Waits until 7 days pass, implicitly counts as acceptance if no action taken",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"(duration): ContinuesUnti\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 25,
+      "sentence": "EndProcessConfirmation(): ContinueToFinalBilling()",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"(): ContinueToFinalBillin\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 23,
+      "sentence": "EndProcessWithdrawal(): EndsSwitchOverProcess()",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"(): EndsSwitchOverProcess\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 23,
+      "sentence": "ContinueToFinalBilling(): AwaitMeterData(gridOperator) -> OnMeterDataAvailable(meterData)",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"(): AwaitMeterData(gridOp\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 21,
+      "sentence": "OnMeterDataAvailable(meterData): ComputeFinalBilling(meterData) -> SendFinalBillings()",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"(meterData): ComputeFinal\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 18,
+      "sentence": "SendFinalBillings(): SendsMessage(GridOperator, finalBillingToOldSupplier) AND SendsMessage(oldSupplier, finalBillingToCustomer)",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \"(): SendsMessage(GridOper\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 16,
+      "sentence": "ImportMeterData(meterData): Imports(customerServiceSystems, meterData)",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"(meterData): Imports(cust\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 21,
+      "sentence": "EndSwitchOverProcess(): CompletesSwitchOverProcess()",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"(): CompletesSwitchOverPr\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "kind": "repair",
+   "seconds": 26.5,
+   "usage": {
+    "input": 4918,
+    "output": 600,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nprocess SwitchOverProcess\n  start: InitiateSwitchOverRequest(request) -> ReceiveCustomerData()\n  ReceiveCustomerData(): InputReceived(data)\n    -> EnterCustomerDataObject(data)\n  EnterCustomerDataObject(data): Creates(customerDataObject, data)\n    -> CompareWithInternalDatabase(customerDataObject)\n  CompareWithInternalDatabase(customerDataObject):\n    if ErrorFound(comparisonResult) then\n      CorrectErrors(errorList) -> CompareWithInternalDatabase(updatedDataObject)\n    else\n      CheckForExistingCustomer(customerDataObject)\n      if CustomerExists(checkResult) then\n        UseExistingCustomerData() -> PrepareContractDocuments()\n      else\n        CreateNewCustomerObject(customerDataObject) -> UseNewCustomerObject()\n      end if\n  UseExistingCustomerData(): ContinueToPrepareContractDocuments()\n  UseNewCustomerObject(): ContinueToPrepareContractDocuments()\n\n  ContinueToPrepareContractDocuments(): GenerateAndCombineData(customerDataObject, otherData) -> PrepareContractDocuments()\n\n  PrepareContractDocuments(): Creates(contractDocuments)\n    -> AutomatedCheckInCIS(contractDocuments)\n  AutomatedCheckInCIS(contractDocuments):\n    if CheckSuccessful(checkResult) then\n      SendConfirmationDocument(confirmationMessage) -> RequestGridOperatorApproval()\n    else\n      AnalyzeAndResolveIssues(failedCheck) -> PrepareContractDocuments()\n\n  SendConfirmationDocument(confirmationMessage): Sends(customer, confirmationMessage)\n  RequestGridOperatorApproval(): SendsAutomatically(CIS, GridOperator)\n  WaitForGridOperatorResponse(responseComment):\n    if SupplierConcurrenceGranted(responseComment) then\n      InformSuppliersAndDemandResolution(suppliers) -> TerminateSalesAgreement(oldSupplier)\n    else\n      CreateCISSContract() -> CustomerReviewContract(cissContract)\n\n  TerminateSalesAgreement(oldSupplier): SendsMessageTo(oldSupplier, terminationDetails)\n\n  CustomerReviewContract(cissContract):\n    if CustomerAccepts(customerDecision) then\n      WaitPeriodPasses(7_days) -> EndProcessConfirmation()\n    else\n      EndProcessWithdrawal()\n\n  WaitPeriodPasses(duration): ContinuesUntil(duration) \n  \n  EndProcessConfirmation(): ContinueToFinalBilling()\n  EndProcessWithdrawal(): EndsSwitchOverProcess()\n\n\nContinueToFinalBilling(): AwaitMeterData(gridOperator) -> OnMeterDataAvailable(meterData)\n\nOnMeterDataAvailable(meterData): ComputeFinalBilling(meterData) -> SendFinalBillings()\n\nSendFinalBillings(): SendsMessage(GridOperator, finalBillingToOldSupplier) AND SendsMessage(oldSupplier, finalBillingToCustomer)\nImportMeterData(meterData): Imports(customerServiceSystems, meterData)\n\nEndSwitchOverProcess(): CompletesSwitchOverProcess()\n</opl>",
+   "opl": "<opl>\nprocess SwitchOverProcess\n  start: InitiateSwitchOverRequest(request) -> ReceiveCustomerData()\n  ReceiveCustomerData(): InputReceived(data)\n    -> EnterCustomerDataObject(data)\n  EnterCustomerDataObject(data): Creates(customerDataObject, data)\n    -> CompareWithInternalDatabase(customerDataObject)\n  CompareWithInternalDatabase(customerDataObject):\n    if ErrorFound(comparisonResult) then\n      CorrectErrors(errorList) -> CompareWithInternalDatabase(updatedDataObject)\n    else\n      CheckForExistingCustomer(customerDataObject)\n      if CustomerExists(checkResult) then\n        UseExistingCustomerData() -> PrepareContractDocuments()\n      else\n        CreateNewCustomerObject(customerDataObject) -> UseNewCustomerObject()\n      end if\n  UseExistingCustomerData(): ContinueToPrepareContractDocuments()\n  UseNewCustomerObject(): ContinueToPrepareContractDocuments()\n\n  ContinueToPrepareContractDocuments(): GenerateAndCombineData(customerDataObject, otherData) -> PrepareContractDocuments()\n\n  PrepareContractDocuments(): Creates(contractDocuments)\n    -> AutomatedCheckInCIS(contractDocuments)\n  AutomatedCheckInCIS(contractDocuments):\n    if CheckSuccessful(checkResult) then\n      SendConfirmationDocument(confirmationMessage) -> RequestGridOperatorApproval()\n    else\n      AnalyzeAndResolveIssues(failedCheck) -> PrepareContractDocuments()\n\n  SendConfirmationDocument(confirmationMessage): Sends(customer, confirmationMessage)\n  RequestGridOperatorApproval(): SendsAutomatically(CIS, GridOperator)\n  WaitForGridOperatorResponse(responseComment):\n    if SupplierConcurrenceGranted(responseComment) then\n      InformSuppliersAndDemandResolution(suppliers) -> TerminateSalesAgreement(oldSupplier)\n    else\n      CreateCISSContract() -> CustomerReviewContract(cissContract)\n\n  TerminateSalesAgreement(oldSupplier): SendsMessageTo(oldSupplier, terminationDetails)\n\n  CustomerReviewContract(cissContract):\n    if CustomerAccepts(customerDecision) then\n      WaitPeriodPasses(7_days) -> EndProcessConfirmation()\n    else\n      EndProcessWithdrawal()\n\n  WaitPeriodPasses(duration): ContinuesUntil(duration) \n  \n  EndProcessConfirmation(): ContinueToFinalBilling()\n  EndProcessWithdrawal(): EndsSwitchOverProcess()\n\n\nContinueToFinalBilling(): AwaitMeterData(gridOperator) -> OnMeterDataAvailable(meterData)\n\nOnMeterDataAvailable(meterData): ComputeFinalBilling(meterData) -> SendFinalBillings()\n\nSendFinalBillings(): SendsMessage(GridOperator, finalBillingToOldSupplier) AND SendsMessage(oldSupplier, finalBillingToCustomer)\nImportMeterData(meterData): Imports(customerServiceSystems, meterData)\n\nEndSwitchOverProcess(): CompletesSwitchOverProcess()\n</opl>",
+   "report": {
+    "sentences": 49,
+    "unreadable": 49,
+    "E": 49,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 26,
+      "sentence": "process SwitchOverProcess",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 8,
+      "sentence": "start: InitiateSwitchOverRequest(request) -> ReceiveCustomerData()",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": InitiateSwitchOverReque\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 22,
+      "sentence": "ReceiveCustomerData(): InputReceived(data)",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"(): InputReceived(data)\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 5,
+      "sentence": "-> EnterCustomerDataObject(data)",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"-> EnterCustomerDataObjec\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 26,
+      "sentence": "EnterCustomerDataObject(data): Creates(customerDataObject, data)",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"(data): Creates(customerD\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 5,
+      "sentence": "-> CompareWithInternalDatabase(customerDataObject)",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"-> CompareWithInternalDat\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 30,
+      "sentence": "CompareWithInternalDatabase(customerDataObject):",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"(customerDataObject):\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 18,
+      "sentence": "if ErrorFound(comparisonResult) then",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \"(comparisonResult) then\"; expected ,, <tag>, and, at, does, exists, handle, handles.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 20,
+      "sentence": "CorrectErrors(errorList) -> CompareWithInternalDatabase(updatedDataObject)",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(errorList) -> CompareWit\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 9,
+      "sentence": "else",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 31,
+      "sentence": "CheckForExistingCustomer(customerDataObject)",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \"(customerDataObject)\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 24,
+      "sentence": "if CustomerExists(checkResult) then",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(checkResult) then\"; expected ,, <tag>, and, at, does, exists, handle, handles.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 32,
+      "sentence": "UseExistingCustomerData() -> PrepareContractDocuments()",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"() -> PrepareContractDocu\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 11,
+      "sentence": "else",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 32,
+      "sentence": "CreateNewCustomerObject(customerDataObject) -> UseNewCustomerObject()",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"(customerDataObject) -> U\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 11,
+      "sentence": "end if",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \"if\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 26,
+      "sentence": "UseExistingCustomerData(): ContinueToPrepareContractDocuments()",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"(): ContinueToPrepareCont\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 23,
+      "sentence": "UseNewCustomerObject(): ContinueToPrepareContractDocuments()",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"(): ContinueToPrepareCont\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 37,
+      "sentence": "ContinueToPrepareContractDocuments(): GenerateAndCombineData(customerDataObject, otherData) -> PrepareContractDocuments()",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"(): GenerateAndCombineDat\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 27,
+      "sentence": "PrepareContractDocuments(): Creates(contractDocuments)",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"(): Creates(contractDocum\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 5,
+      "sentence": "-> AutomatedCheckInCIS(contractDocuments)",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"-> AutomatedCheckInCIS(co\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 22,
+      "sentence": "AutomatedCheckInCIS(contractDocuments):",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"(contractDocuments):\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 23,
+      "sentence": "if CheckSuccessful(checkResult) then",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"(checkResult) then\"; expected ,, <tag>, and, at, does, exists, handle, handles.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 31,
+      "sentence": "SendConfirmationDocument(confirmationMessage) -> RequestGridOperatorApproval()",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \"(confirmationMessage) -> \"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 9,
+      "sentence": "else",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 30,
+      "sentence": "AnalyzeAndResolveIssues(failedCheck) -> PrepareContractDocuments()",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"(failedCheck) -> PrepareC\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 27,
+      "sentence": "SendConfirmationDocument(confirmationMessage): Sends(customer, confirmationMessage)",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"(confirmationMessage): Se\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 30,
+      "sentence": "RequestGridOperatorApproval(): SendsAutomatically(CIS, GridOperator)",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"(): SendsAutomatically(CI\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 30,
+      "sentence": "WaitForGridOperatorResponse(responseComment):",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"(responseComment):\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 34,
+      "sentence": "if SupplierConcurrenceGranted(responseComment) then",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \"(responseComment) then\"; expected ,, <tag>, and, at, does, exists, handle, handles.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 41,
+      "sentence": "InformSuppliersAndDemandResolution(suppliers) -> TerminateSalesAgreement(oldSupplier)",
+      "message": "Not a valid OPL sentence: reading stopped at column 41, near \"(suppliers) -> TerminateS\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 9,
+      "sentence": "else",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 25,
+      "sentence": "CreateCISSContract() -> CustomerReviewContract(cissContract)",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"() -> CustomerReviewContr\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 26,
+      "sentence": "TerminateSalesAgreement(oldSupplier): SendsMessageTo(oldSupplier, terminationDetails)",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"(oldSupplier): SendsMessa\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 25,
+      "sentence": "CustomerReviewContract(cissContract):",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"(cissContract):\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 23,
+      "sentence": "if CustomerAccepts(customerDecision) then",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"(customerDecision) then\"; expected ,, <tag>, and, at, does, exists, handle, handles.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 23,
+      "sentence": "WaitPeriodPasses(7_days) -> EndProcessConfirmation()",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"(7_days) -> EndProcessCon\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 9,
+      "sentence": "else",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 27,
+      "sentence": "EndProcessWithdrawal()",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"()\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 19,
+      "sentence": "WaitPeriodPasses(duration): ContinuesUntil(duration)",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"(duration): ContinuesUnti\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 25,
+      "sentence": "EndProcessConfirmation(): ContinueToFinalBilling()",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"(): ContinueToFinalBillin\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 23,
+      "sentence": "EndProcessWithdrawal(): EndsSwitchOverProcess()",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"(): EndsSwitchOverProcess\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 23,
+      "sentence": "ContinueToFinalBilling(): AwaitMeterData(gridOperator) -> OnMeterDataAvailable(meterData)",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"(): AwaitMeterData(gridOp\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 21,
+      "sentence": "OnMeterDataAvailable(meterData): ComputeFinalBilling(meterData) -> SendFinalBillings()",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"(meterData): ComputeFinal\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 18,
+      "sentence": "SendFinalBillings(): SendsMessage(GridOperator, finalBillingToOldSupplier) AND SendsMessage(oldSupplier, finalBillingToCustomer)",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \"(): SendsMessage(GridOper\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 16,
+      "sentence": "ImportMeterData(meterData): Imports(customerServiceSystems, meterData)",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"(meterData): Imports(cust\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 21,
+      "sentence": "EndSwitchOverProcess(): CompletesSwitchOverProcess()",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"(): CompletesSwitchOverPr\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "kind": "repair",
+   "seconds": 26.0,
+   "usage": {
+    "input": 4886,
+    "output": 585,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "process SwitchOverProcess\n  start: InitiateSwitchOverRequest(request) -> ReceiveCustomerData()\n  ReceiveCustomerData(): InputReceived(data) -> EnterCustomerDataObject(data)\n  EnterCustomerDataObject(data): Creates(customerDataObject, data) -> CompareWithInternalDatabase(customerDataObject)\n  CompareWithInternalDatabase(customerDataObject): \n    if ErrorFound(comparisonResult) then\n      CorrectErrors(errorList) -> CompareWithInternalDatabase(updatedDataObject)\n    else\n      CheckForExistingCustomer(customerDataObject)\n      if CustomerExists(checkResult) then\n        UseExistingCustomerData() -> PrepareContractDocuments()\n      else\n        CreateNewCustomerObject(customerDataObject) -> UseNewCustomerObject()\n      end if\n  UseExistingCustomerData(): ContinueToPrepareContractDocuments()\n  UseNewCustomerObject(): ContinueToPrepareContractDocuments()\n\n  ContinueToPrepareContractDocuments(): GenerateAndCombineData(customerDataObject, otherData) -> PrepareContractDocuments()\n\n  PrepareContractDocuments(): Creates(contractDocuments) -> AutomatedCheckInCIS(contractDocuments)\n  AutomatedCheckInCIS(contractDocuments):\n    if CheckSuccessful(checkResult) then\n      SendConfirmationDocument(confirmationMessage) -> RequestGridOperatorApproval()\n    else\n      AnalyzeAndResolveIssues(failedCheck) -> PrepareContractDocuments()\n\n  SendConfirmationDocument(confirmationMessage): Sends(customer, confirmationMessage)\n  RequestGridOperatorApproval(): SendsAutomatically(CIS, GridOperator)\n  WaitForGridOperatorResponse(responseComment):\n    if SupplierConcurrenceGranted(responseComment) then\n      InformSuppliersAndDemandResolution(suppliers) -> TerminateSalesAgreement(oldSupplier)\n    else\n      CreateCISSContract() -> CustomerReviewContract(cissContract)\n\n  TerminateSalesAgreement(oldSupplier): SendsMessageTo(oldSupplier, terminationDetails)\n\n  CustomerReviewContract(cissContract):\n    if CustomerAccepts(customerDecision) then\n      WaitPeriodPasses(7_days) -> EndProcessConfirmation()\n    else\n      EndProcessWithdrawal()\n\n  WaitPeriodPasses(duration): ContinuesUntil(duration) \n\n  EndProcessConfirmation(): ContinueToFinalBilling()\n  EndProcessWithdrawal(): EndsSwitchOverProcess()\n\n\nContinueToFinalBilling(): AwaitMeterData(gridOperator) -> OnMeterDataAvailable(meterData)\n\nOnMeterDataAvailable(meterData): ComputeFinalBilling(meterData) -> SendFinalBillings()\n\nSendFinalBillings(): SendsMessage(GridOperator, finalBillingToOldSupplier) and SendsMessage(oldSupplier, finalBillingToCustomer)\nImportMeterData(meterData): Imports(customerServiceSystems, meterData)\n\nEndSwitchOverProcess(): CompletesSwitchOverProcess()",
+   "opl": "process SwitchOverProcess\n  start: InitiateSwitchOverRequest(request) -> ReceiveCustomerData()\n  ReceiveCustomerData(): InputReceived(data) -> EnterCustomerDataObject(data)\n  EnterCustomerDataObject(data): Creates(customerDataObject, data) -> CompareWithInternalDatabase(customerDataObject)\n  CompareWithInternalDatabase(customerDataObject): \n    if ErrorFound(comparisonResult) then\n      CorrectErrors(errorList) -> CompareWithInternalDatabase(updatedDataObject)\n    else\n      CheckForExistingCustomer(customerDataObject)\n      if CustomerExists(checkResult) then\n        UseExistingCustomerData() -> PrepareContractDocuments()\n      else\n        CreateNewCustomerObject(customerDataObject) -> UseNewCustomerObject()\n      end if\n  UseExistingCustomerData(): ContinueToPrepareContractDocuments()\n  UseNewCustomerObject(): ContinueToPrepareContractDocuments()\n\n  ContinueToPrepareContractDocuments(): GenerateAndCombineData(customerDataObject, otherData) -> PrepareContractDocuments()\n\n  PrepareContractDocuments(): Creates(contractDocuments) -> AutomatedCheckInCIS(contractDocuments)\n  AutomatedCheckInCIS(contractDocuments):\n    if CheckSuccessful(checkResult) then\n      SendConfirmationDocument(confirmationMessage) -> RequestGridOperatorApproval()\n    else\n      AnalyzeAndResolveIssues(failedCheck) -> PrepareContractDocuments()\n\n  SendConfirmationDocument(confirmationMessage): Sends(customer, confirmationMessage)\n  RequestGridOperatorApproval(): SendsAutomatically(CIS, GridOperator)\n  WaitForGridOperatorResponse(responseComment):\n    if SupplierConcurrenceGranted(responseComment) then\n      InformSuppliersAndDemandResolution(suppliers) -> TerminateSalesAgreement(oldSupplier)\n    else\n      CreateCISSContract() -> CustomerReviewContract(cissContract)\n\n  TerminateSalesAgreement(oldSupplier): SendsMessageTo(oldSupplier, terminationDetails)\n\n  CustomerReviewContract(cissContract):\n    if CustomerAccepts(customerDecision) then\n      WaitPeriodPasses(7_days) -> EndProcessConfirmation()\n    else\n      EndProcessWithdrawal()\n\n  WaitPeriodPasses(duration): ContinuesUntil(duration) \n\n  EndProcessConfirmation(): ContinueToFinalBilling()\n  EndProcessWithdrawal(): EndsSwitchOverProcess()\n\n\nContinueToFinalBilling(): AwaitMeterData(gridOperator) -> OnMeterDataAvailable(meterData)\n\nOnMeterDataAvailable(meterData): ComputeFinalBilling(meterData) -> SendFinalBillings()\n\nSendFinalBillings(): SendsMessage(GridOperator, finalBillingToOldSupplier) and SendsMessage(oldSupplier, finalBillingToCustomer)\nImportMeterData(meterData): Imports(customerServiceSystems, meterData)\n\nEndSwitchOverProcess(): CompletesSwitchOverProcess()",
+   "report": {
+    "sentences": 44,
+    "unreadable": 44,
+    "E": 44,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 26,
+      "sentence": "process SwitchOverProcess",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 8,
+      "sentence": "start: InitiateSwitchOverRequest(request) -> ReceiveCustomerData()",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": InitiateSwitchOverReque\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 22,
+      "sentence": "ReceiveCustomerData(): InputReceived(data) -> EnterCustomerDataObject(data)",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"(): InputReceived(data) -\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 26,
+      "sentence": "EnterCustomerDataObject(data): Creates(customerDataObject, data) -> CompareWithInternalDatabase(customerDataObject)",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"(data): Creates(customerD\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 30,
+      "sentence": "CompareWithInternalDatabase(customerDataObject):",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"(customerDataObject):\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 18,
+      "sentence": "if ErrorFound(comparisonResult) then",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \"(comparisonResult) then\"; expected ,, <tag>, and, at, does, exists, handle, handles.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 20,
+      "sentence": "CorrectErrors(errorList) -> CompareWithInternalDatabase(updatedDataObject)",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(errorList) -> CompareWit\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 9,
+      "sentence": "else",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 31,
+      "sentence": "CheckForExistingCustomer(customerDataObject)",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \"(customerDataObject)\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 24,
+      "sentence": "if CustomerExists(checkResult) then",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(checkResult) then\"; expected ,, <tag>, and, at, does, exists, handle, handles.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 32,
+      "sentence": "UseExistingCustomerData() -> PrepareContractDocuments()",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"() -> PrepareContractDocu\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 11,
+      "sentence": "else",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 32,
+      "sentence": "CreateNewCustomerObject(customerDataObject) -> UseNewCustomerObject()",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"(customerDataObject) -> U\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 11,
+      "sentence": "end if",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \"if\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 26,
+      "sentence": "UseExistingCustomerData(): ContinueToPrepareContractDocuments()",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"(): ContinueToPrepareCont\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 23,
+      "sentence": "UseNewCustomerObject(): ContinueToPrepareContractDocuments()",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"(): ContinueToPrepareCont\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 37,
+      "sentence": "ContinueToPrepareContractDocuments(): GenerateAndCombineData(customerDataObject, otherData) -> PrepareContractDocuments()",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"(): GenerateAndCombineDat\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 27,
+      "sentence": "PrepareContractDocuments(): Creates(contractDocuments) -> AutomatedCheckInCIS(contractDocuments)",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"(): Creates(contractDocum\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 22,
+      "sentence": "AutomatedCheckInCIS(contractDocuments):",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"(contractDocuments):\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 23,
+      "sentence": "if CheckSuccessful(checkResult) then",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"(checkResult) then\"; expected ,, <tag>, and, at, does, exists, handle, handles.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 31,
+      "sentence": "SendConfirmationDocument(confirmationMessage) -> RequestGridOperatorApproval()",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \"(confirmationMessage) -> \"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 9,
+      "sentence": "else",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 30,
+      "sentence": "AnalyzeAndResolveIssues(failedCheck) -> PrepareContractDocuments()",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"(failedCheck) -> PrepareC\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 27,
+      "column": 27,
+      "sentence": "SendConfirmationDocument(confirmationMessage): Sends(customer, confirmationMessage)",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"(confirmationMessage): Se\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 30,
+      "sentence": "RequestGridOperatorApproval(): SendsAutomatically(CIS, GridOperator)",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"(): SendsAutomatically(CI\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 30,
+      "sentence": "WaitForGridOperatorResponse(responseComment):",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"(responseComment):\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 34,
+      "sentence": "if SupplierConcurrenceGranted(responseComment) then",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \"(responseComment) then\"; expected ,, <tag>, and, at, does, exists, handle, handles.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 41,
+      "sentence": "InformSuppliersAndDemandResolution(suppliers) -> TerminateSalesAgreement(oldSupplier)",
+      "message": "Not a valid OPL sentence: reading stopped at column 41, near \"(suppliers) -> TerminateS\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 9,
+      "sentence": "else",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 25,
+      "sentence": "CreateCISSContract() -> CustomerReviewContract(cissContract)",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"() -> CustomerReviewContr\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 26,
+      "sentence": "TerminateSalesAgreement(oldSupplier): SendsMessageTo(oldSupplier, terminationDetails)",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"(oldSupplier): SendsMessa\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 37,
+      "column": 25,
+      "sentence": "CustomerReviewContract(cissContract):",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"(cissContract):\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 23,
+      "sentence": "if CustomerAccepts(customerDecision) then",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"(customerDecision) then\"; expected ,, <tag>, and, at, does, exists, handle, handles.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 23,
+      "sentence": "WaitPeriodPasses(7_days) -> EndProcessConfirmation()",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"(7_days) -> EndProcessCon\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 9,
+      "sentence": "else",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 27,
+      "sentence": "EndProcessWithdrawal()",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"()\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 19,
+      "sentence": "WaitPeriodPasses(duration): ContinuesUntil(duration)",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"(duration): ContinuesUnti\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 25,
+      "sentence": "EndProcessConfirmation(): ContinueToFinalBilling()",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"(): ContinueToFinalBillin\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 23,
+      "sentence": "EndProcessWithdrawal(): EndsSwitchOverProcess()",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"(): EndsSwitchOverProcess\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 23,
+      "sentence": "ContinueToFinalBilling(): AwaitMeterData(gridOperator) -> OnMeterDataAvailable(meterData)",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"(): AwaitMeterData(gridOp\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 21,
+      "sentence": "OnMeterDataAvailable(meterData): ComputeFinalBilling(meterData) -> SendFinalBillings()",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"(meterData): ComputeFinal\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 53,
+      "column": 18,
+      "sentence": "SendFinalBillings(): SendsMessage(GridOperator, finalBillingToOldSupplier) and SendsMessage(oldSupplier, finalBillingToCustomer)",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \"(): SendsMessage(GridOper\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 16,
+      "sentence": "ImportMeterData(meterData): Imports(customerServiceSystems, meterData)",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"(meterData): Imports(cust\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 21,
+      "sentence": "EndSwitchOverProcess(): CompletesSwitchOverProcess()",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"(): CompletesSwitchOverPr\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "kind": "repair",
+   "seconds": 25.0,
+   "usage": {
+    "input": 4544,
+    "output": 592,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "<opl>\nprocess SwitchOverProcess\n  start: InitiateSwitchOverRequest(request) -> ReceiveCustomerData()\n  ReceiveCustomerData(): InputReceived(data) -> EnterCustomerDataObject(data)\n  EnterCustomerDataObject(data): Creates(customerDataObject, data) -> CompareWithInternalDatabase(customerDataObject)\n  CompareWithInternalDatabase(customerDataObject): \n    if ErrorFound(comparisonResult) then\n      CorrectErrors(errorList) -> CompareWithInternalDatabase(updatedDataObject)\n    else\n      CheckForExistingCustomer(customerDataObject)\n      if CustomerExists(checkResult) then\n        UseExistingCustomerData() -> PrepareContractDocuments()\n      else\n        CreateNewCustomerObject(customerDataObject) -> UseNewCustomerObject()\n      end if\n  UseExistingCustomerData(): ContinueToPrepareContractDocuments()\n  UseNewCustomerObject(): ContinueToPrepareContractDocuments()\n\n  ContinueToPrepareContractDocuments(): GenerateAndCombineData(customerDataObject, otherData) -> PrepareContractDocuments()\n\n  PrepareContractDocuments(): Creates(contractDocuments) -> AutomatedCheckInCIS(contractDocuments)\n  AutomatedCheckInCIS(contractDocuments):\n    if CheckSuccessful(checkResult) then\n      SendConfirmationDocument(confirmationMessage) -> RequestGridOperatorApproval()\n    else\n      AnalyzeAndResolveIssues(failedCheck) -> PrepareContractDocuments()\n\n  SendConfirmationDocument(confirmationMessage): Sends(customer, confirmationMessage)\n  RequestGridOperatorApproval(): SendsAutomatically(CIS, GridOperator)\n  WaitForGridOperatorResponse(responseComment):\n    if SupplierConcurrenceGranted(responseComment) then\n      InformSuppliersAndDemandResolution(suppliers) -> TerminateSalesAgreement(oldSupplier)\n    else\n      CreateCISSContract() -> CustomerReviewContract(cissContract)\n\n  TerminateSalesAgreement(oldSupplier): SendsMessageTo(oldSupplier, terminationDetails)\n\n  CustomerReviewContract(cissContract):\n    if CustomerAccepts(customerDecision) then\n      WaitPeriodPasses(7_days) -> EndProcessConfirmation()\n    else\n      EndProcessWithdrawal()\n\n  WaitPeriodPasses(duration): ContinuesUntil(duration) \n\n  EndProcessConfirmation(): ContinueToFinalBilling()\n  EndProcessWithdrawal(): EndsSwitchOverProcess()\n\n\nContinueToFinalBilling(): AwaitMeterData(gridOperator) -> OnMeterDataAvailable(meterData)\n\nOnMeterDataAvailable(meterData): ComputeFinalBilling(meterData) -> SendFinalBillings()\n\nSendFinalBillings(): SendsMessage(GridOperator, finalBillingToOldSupplier); SendsMessage(oldSupplier, finalBillingToCustomer)\nImportMeterData(meterData): Imports(customerServiceSystems, meterData)\n\nEndSwitchOverProcess(): CompletesSwitchOverProcess()\n</opl>",
+   "opl": "<opl>\nprocess SwitchOverProcess\n  start: InitiateSwitchOverRequest(request) -> ReceiveCustomerData()\n  ReceiveCustomerData(): InputReceived(data) -> EnterCustomerDataObject(data)\n  EnterCustomerDataObject(data): Creates(customerDataObject, data) -> CompareWithInternalDatabase(customerDataObject)\n  CompareWithInternalDatabase(customerDataObject): \n    if ErrorFound(comparisonResult) then\n      CorrectErrors(errorList) -> CompareWithInternalDatabase(updatedDataObject)\n    else\n      CheckForExistingCustomer(customerDataObject)\n      if CustomerExists(checkResult) then\n        UseExistingCustomerData() -> PrepareContractDocuments()\n      else\n        CreateNewCustomerObject(customerDataObject) -> UseNewCustomerObject()\n      end if\n  UseExistingCustomerData(): ContinueToPrepareContractDocuments()\n  UseNewCustomerObject(): ContinueToPrepareContractDocuments()\n\n  ContinueToPrepareContractDocuments(): GenerateAndCombineData(customerDataObject, otherData) -> PrepareContractDocuments()\n\n  PrepareContractDocuments(): Creates(contractDocuments) -> AutomatedCheckInCIS(contractDocuments)\n  AutomatedCheckInCIS(contractDocuments):\n    if CheckSuccessful(checkResult) then\n      SendConfirmationDocument(confirmationMessage) -> RequestGridOperatorApproval()\n    else\n      AnalyzeAndResolveIssues(failedCheck) -> PrepareContractDocuments()\n\n  SendConfirmationDocument(confirmationMessage): Sends(customer, confirmationMessage)\n  RequestGridOperatorApproval(): SendsAutomatically(CIS, GridOperator)\n  WaitForGridOperatorResponse(responseComment):\n    if SupplierConcurrenceGranted(responseComment) then\n      InformSuppliersAndDemandResolution(suppliers) -> TerminateSalesAgreement(oldSupplier)\n    else\n      CreateCISSContract() -> CustomerReviewContract(cissContract)\n\n  TerminateSalesAgreement(oldSupplier): SendsMessageTo(oldSupplier, terminationDetails)\n\n  CustomerReviewContract(cissContract):\n    if CustomerAccepts(customerDecision) then\n      WaitPeriodPasses(7_days) -> EndProcessConfirmation()\n    else\n      EndProcessWithdrawal()\n\n  WaitPeriodPasses(duration): ContinuesUntil(duration) \n\n  EndProcessConfirmation(): ContinueToFinalBilling()\n  EndProcessWithdrawal(): EndsSwitchOverProcess()\n\n\nContinueToFinalBilling(): AwaitMeterData(gridOperator) -> OnMeterDataAvailable(meterData)\n\nOnMeterDataAvailable(meterData): ComputeFinalBilling(meterData) -> SendFinalBillings()\n\nSendFinalBillings(): SendsMessage(GridOperator, finalBillingToOldSupplier); SendsMessage(oldSupplier, finalBillingToCustomer)\nImportMeterData(meterData): Imports(customerServiceSystems, meterData)\n\nEndSwitchOverProcess(): CompletesSwitchOverProcess()\n</opl>",
+   "report": {
+    "sentences": 46,
+    "unreadable": 46,
+    "E": 46,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 1,
+      "sentence": "<opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"<opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 26,
+      "sentence": "process SwitchOverProcess",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, at the end; expected ,, <tag>, and, at, handle, handles, in, initiates.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 8,
+      "sentence": "start: InitiateSwitchOverRequest(request) -> ReceiveCustomerData()",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": InitiateSwitchOverReque\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 4,
+      "column": 22,
+      "sentence": "ReceiveCustomerData(): InputReceived(data) -> EnterCustomerDataObject(data)",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"(): InputReceived(data) -\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 26,
+      "sentence": "EnterCustomerDataObject(data): Creates(customerDataObject, data) -> CompareWithInternalDatabase(customerDataObject)",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"(data): Creates(customerD\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 30,
+      "sentence": "CompareWithInternalDatabase(customerDataObject):",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"(customerDataObject):\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 18,
+      "sentence": "if ErrorFound(comparisonResult) then",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \"(comparisonResult) then\"; expected ,, <tag>, and, at, does, exists, handle, handles.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 20,
+      "sentence": "CorrectErrors(errorList) -> CompareWithInternalDatabase(updatedDataObject)",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"(errorList) -> CompareWit\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 9,
+      "sentence": "else",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 31,
+      "sentence": "CheckForExistingCustomer(customerDataObject)",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \"(customerDataObject)\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 24,
+      "sentence": "if CustomerExists(checkResult) then",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(checkResult) then\"; expected ,, <tag>, and, at, does, exists, handle, handles.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 32,
+      "sentence": "UseExistingCustomerData() -> PrepareContractDocuments()",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"() -> PrepareContractDocu\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 11,
+      "sentence": "else",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 32,
+      "sentence": "CreateNewCustomerObject(customerDataObject) -> UseNewCustomerObject()",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \"(customerDataObject) -> U\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 15,
+      "column": 11,
+      "sentence": "end if",
+      "message": "Not a valid OPL sentence: reading stopped at column 11, near \"if\"; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 26,
+      "sentence": "UseExistingCustomerData(): ContinueToPrepareContractDocuments()",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"(): ContinueToPrepareCont\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 23,
+      "sentence": "UseNewCustomerObject(): ContinueToPrepareContractDocuments()",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"(): ContinueToPrepareCont\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 37,
+      "sentence": "ContinueToPrepareContractDocuments(): GenerateAndCombineData(customerDataObject, otherData) -> PrepareContractDocuments()",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"(): GenerateAndCombineDat\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 27,
+      "sentence": "PrepareContractDocuments(): Creates(contractDocuments) -> AutomatedCheckInCIS(contractDocuments)",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"(): Creates(contractDocum\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 22,
+      "column": 22,
+      "sentence": "AutomatedCheckInCIS(contractDocuments):",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \"(contractDocuments):\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 23,
+      "sentence": "if CheckSuccessful(checkResult) then",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"(checkResult) then\"; expected ,, <tag>, and, at, does, exists, handle, handles.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 31,
+      "sentence": "SendConfirmationDocument(confirmationMessage) -> RequestGridOperatorApproval()",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, near \"(confirmationMessage) -> \"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 9,
+      "sentence": "else",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 30,
+      "sentence": "AnalyzeAndResolveIssues(failedCheck) -> PrepareContractDocuments()",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"(failedCheck) -> PrepareC\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 27,
+      "sentence": "SendConfirmationDocument(confirmationMessage): Sends(customer, confirmationMessage)",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"(confirmationMessage): Se\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 30,
+      "sentence": "RequestGridOperatorApproval(): SendsAutomatically(CIS, GridOperator)",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"(): SendsAutomatically(CI\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 30,
+      "sentence": "WaitForGridOperatorResponse(responseComment):",
+      "message": "Not a valid OPL sentence: reading stopped at column 30, near \"(responseComment):\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 34,
+      "sentence": "if SupplierConcurrenceGranted(responseComment) then",
+      "message": "Not a valid OPL sentence: reading stopped at column 34, near \"(responseComment) then\"; expected ,, <tag>, and, at, does, exists, handle, handles.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 32,
+      "column": 41,
+      "sentence": "InformSuppliersAndDemandResolution(suppliers) -> TerminateSalesAgreement(oldSupplier)",
+      "message": "Not a valid OPL sentence: reading stopped at column 41, near \"(suppliers) -> TerminateS\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 9,
+      "sentence": "else",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 25,
+      "sentence": "CreateCISSContract() -> CustomerReviewContract(cissContract)",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"() -> CustomerReviewContr\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 26,
+      "sentence": "TerminateSalesAgreement(oldSupplier): SendsMessageTo(oldSupplier, terminationDetails)",
+      "message": "Not a valid OPL sentence: reading stopped at column 26, near \"(oldSupplier): SendsMessa\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 25,
+      "sentence": "CustomerReviewContract(cissContract):",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"(cissContract):\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 23,
+      "sentence": "if CustomerAccepts(customerDecision) then",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"(customerDecision) then\"; expected ,, <tag>, and, at, does, exists, handle, handles.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 23,
+      "sentence": "WaitPeriodPasses(7_days) -> EndProcessConfirmation()",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"(7_days) -> EndProcessCon\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 9,
+      "sentence": "else",
+      "message": "Not a valid OPL sentence: reading stopped at column 9, at the end; expected <Name>.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 42,
+      "column": 27,
+      "sentence": "EndProcessWithdrawal()",
+      "message": "Not a valid OPL sentence: reading stopped at column 27, near \"()\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 19,
+      "sentence": "WaitPeriodPasses(duration): ContinuesUntil(duration)",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, near \"(duration): ContinuesUnti\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 25,
+      "sentence": "EndProcessConfirmation(): ContinueToFinalBilling()",
+      "message": "Not a valid OPL sentence: reading stopped at column 25, near \"(): ContinueToFinalBillin\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 23,
+      "sentence": "EndProcessWithdrawal(): EndsSwitchOverProcess()",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"(): EndsSwitchOverProcess\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 23,
+      "sentence": "ContinueToFinalBilling(): AwaitMeterData(gridOperator) -> OnMeterDataAvailable(meterData)",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \"(): AwaitMeterData(gridOp\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 21,
+      "sentence": "OnMeterDataAvailable(meterData): ComputeFinalBilling(meterData) -> SendFinalBillings()",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"(meterData): ComputeFinal\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 18,
+      "sentence": "SendFinalBillings(): SendsMessage(GridOperator, finalBillingToOldSupplier); SendsMessage(oldSupplier, finalBillingToCustomer)",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \"(): SendsMessage(GridOper\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 16,
+      "sentence": "ImportMeterData(meterData): Imports(customerServiceSystems, meterData)",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \"(meterData): Imports(cust\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 21,
+      "sentence": "EndSwitchOverProcess(): CompletesSwitchOverProcess()",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \"(): CompletesSwitchOverPr\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 1,
+      "sentence": "</opl>",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"</opl>\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  }
+ ],
+ "finished": "2026-12-09T08:18:13",
+ "calls_to_pass": null
+}

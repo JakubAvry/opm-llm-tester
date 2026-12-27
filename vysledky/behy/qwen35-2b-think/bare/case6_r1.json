@@ -1,0 +1,2198 @@
+{
+ "model": "qwen35-2b-think",
+ "model_id": "qwen3.5-2b",
+ "provider": "local",
+ "settings": {
+  "thinking": true
+ },
+ "quant": "Q4_K_M",
+ "load": {
+  "context_length": 32768,
+  "gpu": "auto",
+  "parallel": 1
+ },
+ "style": "bare",
+ "document": "case6",
+ "repetition": 1,
+ "prompt_sha256": "2d783b226902edd4",
+ "validator": "2.0",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "pc1",
+ "started": "2026-12-08T04:53:24",
+ "status": "failed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 120.4,
+   "usage": {
+    "input": 2273,
+    "output": 16000,
+    "cached": 0,
+    "reasoning": 15406
+   },
+   "cost_usd": 0.0,
+   "finish": "length",
+   "error": null,
+   "attempts": 1,
+   "raw": "",
+   "opl": "",
+   "report": {
+    "sentences": 0,
+    "unreadable": 0,
+    "E": 1,
+    "W": 0,
+    "I": 0,
+    "entries": [
+     {
+      "code": "EMPTY",
+      "severity": "E",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "The input contains no OPL sentences.",
+      "iso": "Annex A",
+      "hint": "Check that the right file or text was given; an OPL specification consists of sentences."
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 121.3,
+   "usage": {
+    "input": 2373,
+    "output": 16000,
+    "cached": 0,
+    "reasoning": 14834
+   },
+   "cost_usd": 0.0,
+   "finish": "length",
+   "error": null,
+   "attempts": 1,
+   "raw": "",
+   "opl": "",
+   "report": {
+    "sentences": 0,
+    "unreadable": 0,
+    "E": 1,
+    "W": 0,
+    "I": 0,
+    "entries": [
+     {
+      "code": "EMPTY",
+      "severity": "E",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "The input contains no OPL sentences.",
+      "iso": "Annex A",
+      "hint": "Check that the right file or text was given; an OPL specification consists of sentences."
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "kind": "repair",
+   "seconds": 35.8,
+   "usage": {
+    "input": 2373,
+    "output": 5079,
+    "cached": 0,
+    "reasoning": 3698
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "OPL: Process Claim Handling\nObject Policyholder\nObject Claims Adjuster\nObject Head of Claims\nObject Call centre operator\nObject Client Portal\nObject Claims System\nObject Payment System\nObject Bank system\nObject Data warehouse\nObject Insurance policy\nObject Decision letter\nObject Indemnity payment order\nObject Insurance claim (claim file)\n\nProcess Claim Handling\nTrigger: The policyholder reports damage to the vehicle in the client portal.\nParticipants: Policyholder, claims adjuster.\nSystems: CP, CLS, PS.\nInputs: Insurance policy, damaged vehicle.\nOutputs: Insurance claim (settled), payment order (only for an approved claim), decision letter.\n\nStep 1 – Damage reporting\nPerformed by: policyholder\nSystem: CP\nThe policyholder logs in to the client portal and fills in the damage report form. The report contains a description of the damage (date, place and course of the accident) and photo documentation of the damaged vehicle (at least 3 photos). Submitting the form creates a new insurance claim in the status Reported. Submitting the report automatically starts step 2.\n\nStep 2 – Claim registration\nPerformed by: CLS automatically\nSystem: CLS\nCLS looks up the insurance policy for the report and checks that it is valid (BR-01). If the policy is valid, CLS registers the claim; from then on it is kept in CLS as a claim file. The claim moves to the status Registered.\n\nStep 3 – Damage assessment\nPerformed by: claims adjuster\nSystem: CLS\nThe claims adjuster inspects the damaged vehicle and, based on the inspection, sets the indemnity amount (BR-04). The adjuster records the indemnity amount in the claim file in CLS. The claim moves to the status Assessed.\n\nStep 4 – Claim decision\nPerformed by: claims adjuster\nSystem: CLS\nThe claims adjuster compares the indemnity amount with the terms of the insurance policy (scope of cover, agreed deductible) and either approves or rejects the claim (BR-02). The adjuster records the decision in CLS. The claim moves to the status Approved or Rejected.\n\nStep 5 – Indemnity payment\nPerformed by: PS automatically\nSystem: PS\nCondition: only for a claim in the status Approved; for a rejected claim the step is skipped (BR-03).\nPS creates a payment order for the indemnity amount and sends it to the bank. The claim moves to the status Paid.\n\nStep 6 – Policyholder notification\nPerformed by: CLS automatically\nSystem: CLS, CP\nCLS generates a decision letter: for an approved claim it states the indemnity amount, for a rejected claim the reason for rejection. CLS makes the letter available to the policyholder in the client portal.\n\nBusiness Rules\nBR-01: A claim can be registered only for a valid insurance policy. CLS does not register a report related to an invalid policy (further handling is out of scope).\nBR-02: The claims adjuster rejects the claim if the damage is not covered by the insurance policy or if the indemnity amount does not exceed the agreed deductible. In all other cases the adjuster approves the claim.\nBR-03: Indemnity can be paid only for an approved claim.\nBR-04: The indemnity amount is always set by the claims adjuster; CLS does not calculate it automatically.\n\nClaim Statuses\nStatus Reported: Report submitted from the portal. Set by: step 1. Final status: no.\nStatus Registered: Policy checked, claim kept in CLS as a claim file. Set by: step 2. Final status: no.\nStatus Assessed: Indemnity amount set. Set by: step 3. Final status: no.\nStatus Approved: The adjuster approved the claim. Set by: step 4. Final status: no.\nStatus Rejected: The adjuster rejected the claim. Set by: step 4. Final status: yes.\nStatus Paid: Payment order sent to the bank. Set by: step 5. Final status: yes.\n\nData Entities\nEntity Insurance claim (claim file): Record of the reported damage. Main attributes: damage description, photo documentation, indemnity amount, status.\nEntity Insurance policy: Motor insurance contract for the vehicle. Main attributes: policy number, scope of cover, deductible, status (valid / invalid).\nEntity Payment order: Order to pay the indemnity. Main attributes: amount, payee account, payment reference.\nEntity Decision letter: Notification of the policyholder. Main attributes: outcome, indemnity amount or reason for rejection.\n\nNon-functional Requirements\nNFR-01: Availability of the client portal at least 99.5 % per month.\nNFR-02: Photos max. 10 MB per file, formats JPG, PNG, HEIC.\nNFR-03: Claim data are retained for 10 years after the claim is closed (archiving, GDPR).\nNFR-04: Every change of claim status is written to the CLS audit log.\nNFR-05: Decision on the claim within 15 working days of reporting; payment sent within 2 working days of approval.\n\nOpen Issues\nIssue OI-01: Automatic approval of minor damage up to CZK 20,000 without a vehicle inspection. Status: Considered for phase 2.\nIssue OI-02: Connection to the vehicle register to verify the VIN. Status: Waiting for IT decision.",
+   "opl": "OPL: Process Claim Handling\nObject Policyholder\nObject Claims Adjuster\nObject Head of Claims\nObject Call centre operator\nObject Client Portal\nObject Claims System\nObject Payment System\nObject Bank system\nObject Data warehouse\nObject Insurance policy\nObject Decision letter\nObject Indemnity payment order\nObject Insurance claim (claim file)\n\nProcess Claim Handling\nTrigger: The policyholder reports damage to the vehicle in the client portal.\nParticipants: Policyholder, claims adjuster.\nSystems: CP, CLS, PS.\nInputs: Insurance policy, damaged vehicle.\nOutputs: Insurance claim (settled), payment order (only for an approved claim), decision letter.\n\nStep 1 – Damage reporting\nPerformed by: policyholder\nSystem: CP\nThe policyholder logs in to the client portal and fills in the damage report form. The report contains a description of the damage (date, place and course of the accident) and photo documentation of the damaged vehicle (at least 3 photos). Submitting the form creates a new insurance claim in the status Reported. Submitting the report automatically starts step 2.\n\nStep 2 – Claim registration\nPerformed by: CLS automatically\nSystem: CLS\nCLS looks up the insurance policy for the report and checks that it is valid (BR-01). If the policy is valid, CLS registers the claim; from then on it is kept in CLS as a claim file. The claim moves to the status Registered.\n\nStep 3 – Damage assessment\nPerformed by: claims adjuster\nSystem: CLS\nThe claims adjuster inspects the damaged vehicle and, based on the inspection, sets the indemnity amount (BR-04). The adjuster records the indemnity amount in the claim file in CLS. The claim moves to the status Assessed.\n\nStep 4 – Claim decision\nPerformed by: claims adjuster\nSystem: CLS\nThe claims adjuster compares the indemnity amount with the terms of the insurance policy (scope of cover, agreed deductible) and either approves or rejects the claim (BR-02). The adjuster records the decision in CLS. The claim moves to the status Approved or Rejected.\n\nStep 5 – Indemnity payment\nPerformed by: PS automatically\nSystem: PS\nCondition: only for a claim in the status Approved; for a rejected claim the step is skipped (BR-03).\nPS creates a payment order for the indemnity amount and sends it to the bank. The claim moves to the status Paid.\n\nStep 6 – Policyholder notification\nPerformed by: CLS automatically\nSystem: CLS, CP\nCLS generates a decision letter: for an approved claim it states the indemnity amount, for a rejected claim the reason for rejection. CLS makes the letter available to the policyholder in the client portal.\n\nBusiness Rules\nBR-01: A claim can be registered only for a valid insurance policy. CLS does not register a report related to an invalid policy (further handling is out of scope).\nBR-02: The claims adjuster rejects the claim if the damage is not covered by the insurance policy or if the indemnity amount does not exceed the agreed deductible. In all other cases the adjuster approves the claim.\nBR-03: Indemnity can be paid only for an approved claim.\nBR-04: The indemnity amount is always set by the claims adjuster; CLS does not calculate it automatically.\n\nClaim Statuses\nStatus Reported: Report submitted from the portal. Set by: step 1. Final status: no.\nStatus Registered: Policy checked, claim kept in CLS as a claim file. Set by: step 2. Final status: no.\nStatus Assessed: Indemnity amount set. Set by: step 3. Final status: no.\nStatus Approved: The adjuster approved the claim. Set by: step 4. Final status: no.\nStatus Rejected: The adjuster rejected the claim. Set by: step 4. Final status: yes.\nStatus Paid: Payment order sent to the bank. Set by: step 5. Final status: yes.\n\nData Entities\nEntity Insurance claim (claim file): Record of the reported damage. Main attributes: damage description, photo documentation, indemnity amount, status.\nEntity Insurance policy: Motor insurance contract for the vehicle. Main attributes: policy number, scope of cover, deductible, status (valid / invalid).\nEntity Payment order: Order to pay the indemnity. Main attributes: amount, payee account, payment reference.\nEntity Decision letter: Notification of the policyholder. Main attributes: outcome, indemnity amount or reason for rejection.\n\nNon-functional Requirements\nNFR-01: Availability of the client portal at least 99.5 % per month.\nNFR-02: Photos max. 10 MB per file, formats JPG, PNG, HEIC.\nNFR-03: Claim data are retained for 10 years after the claim is closed (archiving, GDPR).\nNFR-04: Every change of claim status is written to the CLS audit log.\nNFR-05: Decision on the claim within 15 working days of reporting; payment sent within 2 working days of approval.\n\nOpen Issues\nIssue OI-01: Automatic approval of minor damage up to CZK 20,000 without a vehicle inspection. Status: Considered for phase 2.\nIssue OI-02: Connection to the vehicle register to verify the VIN. Status: Waiting for IT decision.",
+   "report": {
+    "sentences": 102,
+    "unreadable": 100,
+    "E": 100,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 4,
+      "sentence": "OPL: Process Claim Handling",
+      "message": "Not a valid OPL sentence: reading stopped at column 4, near \": Process Claim Handling\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 20,
+      "sentence": "Object Policyholder",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 23,
+      "sentence": "Object Claims Adjuster",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 28,
+      "sentence": "Object Call centre operator",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 21,
+      "sentence": "Object Client Portal",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 21,
+      "sentence": "Object Claims System",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 22,
+      "sentence": "Object Payment System",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 19,
+      "sentence": "Object Bank system",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 22,
+      "sentence": "Object Data warehouse",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 24,
+      "sentence": "Object Insurance policy",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 23,
+      "sentence": "Object Decision letter",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 31,
+      "sentence": "Object Indemnity payment order",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 24,
+      "sentence": "Object Insurance claim (claim file)",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(claim file)\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 23,
+      "sentence": "Process Claim Handling",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 8,
+      "sentence": "Trigger: The policyholder reports damage to the vehicle in the client portal",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": The policyholder report\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 13,
+      "sentence": "Participants: Policyholder, claims adjuster",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \": Policyholder, claims ad\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 8,
+      "sentence": "Systems: CP, CLS, PS",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": CP, CLS, PS\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 7,
+      "sentence": "Inputs: Insurance policy, damaged vehicle",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Insurance policy, damag\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 8,
+      "sentence": "Outputs: Insurance claim (settled), payment order (only for an approved claim), decision letter",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": Insurance claim (settle\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 8,
+      "sentence": "Step 1 – Damage reporting",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \"– Damage reporting\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 13,
+      "sentence": "Performed by: policyholder",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \": policyholder\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 7,
+      "sentence": "System: CP",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": CP\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 5,
+      "sentence": "The policyholder logs in to the client portal and fills in the damage report form",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"policyholder logs in to t\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 88,
+      "sentence": "The report contains a description of the damage (date, place and course of the accident) and photo documentation of the damaged vehicle (at least 3 photos)",
+      "message": "Not a valid OPL sentence: reading stopped at column 88, near \"report contains a descrip\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 26,
+      "column": 364,
+      "sentence": "Submitting the report automatically starts step 2",
+      "message": "Name \"report automatically starts step\" in \"Submitting the report automatically starts step 2\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Submitting the Report Automatically Starts Step 2\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 8,
+      "sentence": "Step 2 – Claim registration",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \"– Claim registration\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 13,
+      "sentence": "Performed by: CLS automatically",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \": CLS automatically\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 7,
+      "sentence": "System: CLS",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": CLS\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 78,
+      "sentence": "CLS looks up the insurance policy for the report and checks that it is valid (BR-01)",
+      "message": "Not a valid OPL sentence: reading stopped at column 78, near \"(BR-01)\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-141",
+      "severity": "E",
+      "line": 31,
+      "column": 109,
+      "sentence": "If the policy is valid, CLS registers the claim; from then on it is kept in CLS as a claim file",
+      "message": "Not a valid condition instrument sentence: \"If the policy is valid, CLS registers the claim; from then on it is kept in CLS as a claim file\". Expected \"<Process> occurs if <Instrument> exists, else <Process> is skipped.\" (reading stopped at column 109, near \", CLS registers the claim\"; expected <Name>).",
+      "iso": "9.5.3.2.2",
+      "hint": "Use one of the two forms of 9.5.3.2.2."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 188,
+      "sentence": "The claim moves to the status Registered",
+      "message": "Not a valid OPL sentence: reading stopped at column 188, near \"claim moves to the status\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 8,
+      "sentence": "Step 3 – Damage assessment",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \"– Damage assessment\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 13,
+      "sentence": "Performed by: claims adjuster",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \": claims adjuster\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 7,
+      "sentence": "System: CLS",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": CLS\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 5,
+      "sentence": "The claims adjuster inspects the damaged vehicle and, based on the inspection, sets the indemnity amount (BR-04)",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"claims adjuster inspects \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 119,
+      "sentence": "The adjuster records the indemnity amount in the claim file in CLS",
+      "message": "Not a valid OPL sentence: reading stopped at column 119, near \"adjuster records the inde\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 187,
+      "sentence": "The claim moves to the status Assessed",
+      "message": "Not a valid OPL sentence: reading stopped at column 187, near \"claim moves to the status\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 8,
+      "sentence": "Step 4 – Claim decision",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \"– Claim decision\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 13,
+      "sentence": "Performed by: claims adjuster",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \": claims adjuster\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 7,
+      "sentence": "System: CLS",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": CLS\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 5,
+      "sentence": "The claims adjuster compares the indemnity amount with the terms of the insurance policy (scope of cover, agreed deductible) and either approves or rejects the claim (BR-02)",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"claims adjuster compares \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 180,
+      "sentence": "The adjuster records the decision in CLS",
+      "message": "Not a valid OPL sentence: reading stopped at column 180, near \"adjuster records the deci\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 222,
+      "sentence": "The claim moves to the status Approved or Rejected",
+      "message": "Not a valid OPL sentence: reading stopped at column 222, near \"claim moves to the status\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 8,
+      "sentence": "Step 5 – Indemnity payment",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \"– Indemnity payment\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 13,
+      "sentence": "Performed by: PS automatically",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \": PS automatically\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 7,
+      "sentence": "System: PS",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": PS\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 10,
+      "sentence": "Condition: only for a claim in the status Approved; for a rejected claim the step is skipped (BR-03)",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \": only for a claim in the\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 47,
+      "column": 77,
+      "sentence": "PS creates a payment order for the indemnity amount and sends it to the bank",
+      "message": "Name \"bank\" in \"PS creates a payment order for the indemnity amount and sends it to the bank\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"PS creates a payment order for the indemnity amount and sends it to the Bank\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 83,
+      "sentence": "The claim moves to the status Paid",
+      "message": "Not a valid OPL sentence: reading stopped at column 83, near \"claim moves to the status\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 8,
+      "sentence": "Step 6 – Policyholder notification",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \"– Policyholder notificati\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 13,
+      "sentence": "Performed by: CLS automatically",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \": CLS automatically\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 7,
+      "sentence": "System: CLS, CP",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": CLS, CP\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 32,
+      "sentence": "CLS generates a decision letter: for an approved claim it states the indemnity amount, for a rejected claim the reason for rejection",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \": for an approved claim i\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 52,
+      "column": 206,
+      "sentence": "CLS makes the letter available to the policyholder in the client portal",
+      "message": "Name \"policyholder\" in \"CLS makes the letter available to the policyholder in the client portal\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"CLS makes the letter available to the Policyholder in the client portal\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 15,
+      "sentence": "Business Rules",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 6,
+      "sentence": "BR-01: A claim can be registered only for a valid insurance policy",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \": A claim can be register\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 129,
+      "sentence": "CLS does not register a report related to an invalid policy (further handling is out of scope)",
+      "message": "Not a valid OPL sentence: reading stopped at column 129, near \"(further handling is out \"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 6,
+      "sentence": "BR-02: The claims adjuster rejects the claim if the damage is not covered by the insurance policy or if the indemnity amount does not exceed the agreed deductible",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \": The claims adjuster rej\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 56,
+      "column": 215,
+      "sentence": "In all other cases the adjuster approves the claim",
+      "message": "Name \"claim\" in \"In all other cases the adjuster approves the claim\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"In all other cases the adjuster approves the Claim\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 6,
+      "sentence": "BR-03: Indemnity can be paid only for an approved claim",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \": Indemnity can be paid o\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 6,
+      "sentence": "BR-04: The indemnity amount is always set by the claims adjuster; CLS does not calculate it automatically",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \": The indemnity amount is\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 15,
+      "sentence": "Claim Statuses",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 16,
+      "sentence": "Status Reported: Report submitted from the portal",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": Report submitted from t\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 58,
+      "sentence": "Set by: step 1",
+      "message": "Not a valid OPL sentence: reading stopped at column 58, near \": step 1\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 80,
+      "sentence": "Final status: no",
+      "message": "Not a valid OPL sentence: reading stopped at column 80, near \": no\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 18,
+      "sentence": "Status Registered: Policy checked, claim kept in CLS as a claim file",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \": Policy checked, claim k\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 77,
+      "sentence": "Set by: step 2",
+      "message": "Not a valid OPL sentence: reading stopped at column 77, near \": step 2\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 99,
+      "sentence": "Final status: no",
+      "message": "Not a valid OPL sentence: reading stopped at column 99, near \": no\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 16,
+      "sentence": "Status Assessed: Indemnity amount set",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": Indemnity amount set\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 46,
+      "sentence": "Set by: step 3",
+      "message": "Not a valid OPL sentence: reading stopped at column 46, near \": step 3\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 68,
+      "sentence": "Final status: no",
+      "message": "Not a valid OPL sentence: reading stopped at column 68, near \": no\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 64,
+      "column": 16,
+      "sentence": "Status Approved: The adjuster approved the claim",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": The adjuster approved t\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 64,
+      "column": 57,
+      "sentence": "Set by: step 4",
+      "message": "Not a valid OPL sentence: reading stopped at column 57, near \": step 4\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 64,
+      "column": 79,
+      "sentence": "Final status: no",
+      "message": "Not a valid OPL sentence: reading stopped at column 79, near \": no\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 65,
+      "column": 16,
+      "sentence": "Status Rejected: The adjuster rejected the claim",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": The adjuster rejected t\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 65,
+      "column": 57,
+      "sentence": "Set by: step 4",
+      "message": "Not a valid OPL sentence: reading stopped at column 57, near \": step 4\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 65,
+      "column": 79,
+      "sentence": "Final status: yes",
+      "message": "Not a valid OPL sentence: reading stopped at column 79, near \": yes\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 66,
+      "column": 12,
+      "sentence": "Status Paid: Payment order sent to the bank",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": Payment order sent to t\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 66,
+      "column": 52,
+      "sentence": "Set by: step 5",
+      "message": "Not a valid OPL sentence: reading stopped at column 52, near \": step 5\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 66,
+      "column": 74,
+      "sentence": "Final status: yes",
+      "message": "Not a valid OPL sentence: reading stopped at column 74, near \": yes\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 68,
+      "column": 14,
+      "sentence": "Data Entities",
+      "message": "Not a valid OPL sentence: reading stopped at column 14, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 69,
+      "column": 24,
+      "sentence": "Entity Insurance claim (claim file): Record of the reported damage",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(claim file): Record of t\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 69,
+      "column": 84,
+      "sentence": "Main attributes: damage description, photo documentation, indemnity amount, status",
+      "message": "Not a valid OPL sentence: reading stopped at column 84, near \": damage description, pho\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 70,
+      "column": 24,
+      "sentence": "Entity Insurance policy: Motor insurance contract for the vehicle",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \": Motor insurance contrac\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 70,
+      "column": 83,
+      "sentence": "Main attributes: policy number, scope of cover, deductible, status (valid / invalid)",
+      "message": "Not a valid OPL sentence: reading stopped at column 83, near \": policy number, scope of\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 71,
+      "column": 21,
+      "sentence": "Entity Payment order: Order to pay the indemnity",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \": Order to pay the indemn\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 71,
+      "column": 66,
+      "sentence": "Main attributes: amount, payee account, payment reference",
+      "message": "Not a valid OPL sentence: reading stopped at column 66, near \": amount, payee account, \"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 72,
+      "column": 23,
+      "sentence": "Entity Decision letter: Notification of the policyholder",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \": Notification of the pol\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 72,
+      "column": 74,
+      "sentence": "Main attributes: outcome, indemnity amount or reason for rejection",
+      "message": "Not a valid OPL sentence: reading stopped at column 74, near \": outcome, indemnity amou\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 74,
+      "column": 28,
+      "sentence": "Non-functional Requirements",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 75,
+      "column": 7,
+      "sentence": "NFR-01: Availability of the client portal at least 99.5 % per month",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Availability of the cli\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 76,
+      "column": 7,
+      "sentence": "NFR-02: Photos max. 10 MB per file, formats JPG, PNG, HEIC",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Photos max. 10 MB per f\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 77,
+      "column": 7,
+      "sentence": "NFR-03: Claim data are retained for 10 years after the claim is closed (archiving, GDPR)",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Claim data are retained\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 78,
+      "column": 7,
+      "sentence": "NFR-04: Every change of claim status is written to the CLS audit log",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Every change of claim s\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 79,
+      "column": 7,
+      "sentence": "NFR-05: Decision on the claim within 15 working days of reporting; payment sent within 2 working days of approval",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Decision on the claim w\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 81,
+      "column": 12,
+      "sentence": "Open Issues",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 82,
+      "column": 12,
+      "sentence": "Issue OI-01: Automatic approval of minor damage up to CZK 20,000 without a vehicle inspection",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": Automatic approval of m\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 82,
+      "column": 102,
+      "sentence": "Status: Considered for phase 2",
+      "message": "Not a valid OPL sentence: reading stopped at column 102, near \": Considered for phase 2\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 83,
+      "column": 12,
+      "sentence": "Issue OI-02: Connection to the vehicle register to verify the VIN",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": Connection to the vehic\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 83,
+      "column": 74,
+      "sentence": "Status: Waiting for IT decision",
+      "message": "Not a valid OPL sentence: reading stopped at column 74, near \": Waiting for IT decision\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "kind": "repair",
+   "seconds": 55.9,
+   "usage": {
+    "input": 10663,
+    "output": 4831,
+    "cached": 0,
+    "reasoning": 3593
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "OPL: Process Claim Handling\nObject Policyholder\nObject Claims Adjuster\nObject Head of Claims\nObject Call centre operator\nObject Client Portal\nObject Claims System\nObject Payment System\nObject Bank system\nObject Data warehouse\nObject Insurance policy\nObject Decision letter\nObject Indemnity payment order\nObject Insurance claim (claim file)\n\nProcess Claim Handling\nTrigger: The policyholder reports damage to the vehicle in the client portal.\nParticipants: Policyholder, claims adjuster.\nSystems: CP, CLS, PS.\nInputs: Insurance policy, damaged vehicle.\nOutputs: Insurance claim (settled), payment order (only for an approved claim), decision letter.\n\nStep 1 – Damage reporting\nPerformed by: Policyholder\nSystem: Client Portal\nThe policyholder logs in to the client portal and fills in the damage report form. The report contains a description of the damage (date, place and course of the accident) and photo documentation of the damaged vehicle (at least 3 photos). Submitting the report automatically starts step 2.\n\nStep 2 – Claim registration\nPerformed by: Claims System automatically\nSystem: Claims System\nCLS looks up the insurance policy for the report and checks that it is valid (BR-01). If the policy is valid, CLS registers the claim; from then on it is kept in CLS as a claim file. The claim moves to the status Registered.\n\nStep 3 – Damage assessment\nPerformed by: Claims Adjuster\nSystem: Claims System\nThe claims adjuster inspects the damaged vehicle and, based on the inspection, sets the indemnity amount (BR-04). The adjuster records the indemnity amount in the claim file in CLS. The claim moves to the status Assessed.\n\nStep 4 – Claim decision\nPerformed by: Claims Adjuster\nSystem: Claims System\nThe claims adjuster compares the indemnity amount with the terms of the insurance policy (scope of cover, agreed deductible) and either approves or rejects the claim (BR-02). The adjuster records the decision in CLS. The claim moves to the status Approved or Rejected.\n\nStep 5 – Indemnity payment\nPerformed by: Payment System automatically\nSystem: Payment System\nCondition: only for a claim in the status Approved; for a rejected claim the step is skipped (BR-03).\nPS creates a payment order for the indemnity amount and sends it to the Bank. The claim moves to the status Paid.\n\nStep 6 – Policyholder notification\nPerformed by: Claims System automatically\nSystem: Claims System, Client Portal\nCLS generates a decision letter: for an approved claim it states the indemnity amount, for a rejected claim the reason for rejection. CLS makes the letter available to the Policyholder in the client portal.\n\nBusiness Rules\nBR-01: A claim can be registered only for a valid insurance policy. CLS does not register a report related to an invalid policy (further handling is out of scope).\nBR-02: The claims adjuster rejects the claim if the damage is not covered by the insurance policy or if the indemnity amount does not exceed the agreed deductible. In all other cases the adjuster approves the Claim.\nBR-03: Indemnity can be paid only for an approved claim.\nBR-04: The indemnity amount is always set by the claims adjuster; CLS does not calculate it automatically.\n\nClaim Statuses\nStatus Reported: Report submitted from the portal. Set by: step 1. Final status: no.\nStatus Registered: Policy checked, claim kept in CLS as a claim file. Set by: step 2. Final status: no.\nStatus Assessed: Indemnity amount set. Set by: step 3. Final status: no.\nStatus Approved: The adjuster approved the claim. Set by: step 4. Final status: no.\nStatus Rejected: The adjuster rejected the claim. Set by: step 4. Final status: yes.\nStatus Paid: Payment order sent to the Bank. Set by: step 5. Final status: yes.\n\nData Entities\nEntity Insurance claim (claim file): Record of the reported damage. Main attributes: damage description, photo documentation, indemnity amount, status.\nEntity Insurance policy: Motor insurance contract for the vehicle. Main attributes: policy number, scope of cover, deductible, status (valid / invalid).\nEntity Payment order: Order to pay the indemnity. Main attributes: amount, payee account, payment reference.\nEntity Decision letter: Notification of the Policyholder. Main attributes: outcome, indemnity amount or reason for rejection.\n\nNon-functional Requirements\nNFR-01: Availability of the Client Portal at least 99.5 % per month.\nNFR-02: Photos max. 10 MB per file, formats JPG, PNG, HEIC.\nNFR-03: Claim data are retained for 10 years after the claim is closed (archiving, GDPR).\nNFR-04: Every change of claim status is written to the CLS audit log.\nNFR-05: Decision on the claim within 15 working days of reporting; payment sent within 2 working days of approval.\n\nOpen Issues\nIssue OI-01: Automatic approval of minor damage up to CZK 20,000 without a vehicle inspection. Status: Considered for phase 2.\nIssue OI-02: Connection to the vehicle register to verify the VIN. Status: Waiting for IT decision.",
+   "opl": "OPL: Process Claim Handling\nObject Policyholder\nObject Claims Adjuster\nObject Head of Claims\nObject Call centre operator\nObject Client Portal\nObject Claims System\nObject Payment System\nObject Bank system\nObject Data warehouse\nObject Insurance policy\nObject Decision letter\nObject Indemnity payment order\nObject Insurance claim (claim file)\n\nProcess Claim Handling\nTrigger: The policyholder reports damage to the vehicle in the client portal.\nParticipants: Policyholder, claims adjuster.\nSystems: CP, CLS, PS.\nInputs: Insurance policy, damaged vehicle.\nOutputs: Insurance claim (settled), payment order (only for an approved claim), decision letter.\n\nStep 1 – Damage reporting\nPerformed by: Policyholder\nSystem: Client Portal\nThe policyholder logs in to the client portal and fills in the damage report form. The report contains a description of the damage (date, place and course of the accident) and photo documentation of the damaged vehicle (at least 3 photos). Submitting the report automatically starts step 2.\n\nStep 2 – Claim registration\nPerformed by: Claims System automatically\nSystem: Claims System\nCLS looks up the insurance policy for the report and checks that it is valid (BR-01). If the policy is valid, CLS registers the claim; from then on it is kept in CLS as a claim file. The claim moves to the status Registered.\n\nStep 3 – Damage assessment\nPerformed by: Claims Adjuster\nSystem: Claims System\nThe claims adjuster inspects the damaged vehicle and, based on the inspection, sets the indemnity amount (BR-04). The adjuster records the indemnity amount in the claim file in CLS. The claim moves to the status Assessed.\n\nStep 4 – Claim decision\nPerformed by: Claims Adjuster\nSystem: Claims System\nThe claims adjuster compares the indemnity amount with the terms of the insurance policy (scope of cover, agreed deductible) and either approves or rejects the claim (BR-02). The adjuster records the decision in CLS. The claim moves to the status Approved or Rejected.\n\nStep 5 – Indemnity payment\nPerformed by: Payment System automatically\nSystem: Payment System\nCondition: only for a claim in the status Approved; for a rejected claim the step is skipped (BR-03).\nPS creates a payment order for the indemnity amount and sends it to the Bank. The claim moves to the status Paid.\n\nStep 6 – Policyholder notification\nPerformed by: Claims System automatically\nSystem: Claims System, Client Portal\nCLS generates a decision letter: for an approved claim it states the indemnity amount, for a rejected claim the reason for rejection. CLS makes the letter available to the Policyholder in the client portal.\n\nBusiness Rules\nBR-01: A claim can be registered only for a valid insurance policy. CLS does not register a report related to an invalid policy (further handling is out of scope).\nBR-02: The claims adjuster rejects the claim if the damage is not covered by the insurance policy or if the indemnity amount does not exceed the agreed deductible. In all other cases the adjuster approves the Claim.\nBR-03: Indemnity can be paid only for an approved claim.\nBR-04: The indemnity amount is always set by the claims adjuster; CLS does not calculate it automatically.\n\nClaim Statuses\nStatus Reported: Report submitted from the portal. Set by: step 1. Final status: no.\nStatus Registered: Policy checked, claim kept in CLS as a claim file. Set by: step 2. Final status: no.\nStatus Assessed: Indemnity amount set. Set by: step 3. Final status: no.\nStatus Approved: The adjuster approved the claim. Set by: step 4. Final status: no.\nStatus Rejected: The adjuster rejected the claim. Set by: step 4. Final status: yes.\nStatus Paid: Payment order sent to the Bank. Set by: step 5. Final status: yes.\n\nData Entities\nEntity Insurance claim (claim file): Record of the reported damage. Main attributes: damage description, photo documentation, indemnity amount, status.\nEntity Insurance policy: Motor insurance contract for the vehicle. Main attributes: policy number, scope of cover, deductible, status (valid / invalid).\nEntity Payment order: Order to pay the indemnity. Main attributes: amount, payee account, payment reference.\nEntity Decision letter: Notification of the Policyholder. Main attributes: outcome, indemnity amount or reason for rejection.\n\nNon-functional Requirements\nNFR-01: Availability of the Client Portal at least 99.5 % per month.\nNFR-02: Photos max. 10 MB per file, formats JPG, PNG, HEIC.\nNFR-03: Claim data are retained for 10 years after the claim is closed (archiving, GDPR).\nNFR-04: Every change of claim status is written to the CLS audit log.\nNFR-05: Decision on the claim within 15 working days of reporting; payment sent within 2 working days of approval.\n\nOpen Issues\nIssue OI-01: Automatic approval of minor damage up to CZK 20,000 without a vehicle inspection. Status: Considered for phase 2.\nIssue OI-02: Connection to the vehicle register to verify the VIN. Status: Waiting for IT decision.",
+   "report": {
+    "sentences": 101,
+    "unreadable": 97,
+    "E": 97,
+    "W": 0,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 1,
+      "column": 4,
+      "sentence": "OPL: Process Claim Handling",
+      "message": "Not a valid OPL sentence: reading stopped at column 4, near \": Process Claim Handling\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 2,
+      "column": 20,
+      "sentence": "Object Policyholder",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 3,
+      "column": 23,
+      "sentence": "Object Claims Adjuster",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 5,
+      "column": 28,
+      "sentence": "Object Call centre operator",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 6,
+      "column": 21,
+      "sentence": "Object Client Portal",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 7,
+      "column": 21,
+      "sentence": "Object Claims System",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 8,
+      "column": 22,
+      "sentence": "Object Payment System",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 9,
+      "column": 19,
+      "sentence": "Object Bank system",
+      "message": "Not a valid OPL sentence: reading stopped at column 19, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 22,
+      "sentence": "Object Data warehouse",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 11,
+      "column": 24,
+      "sentence": "Object Insurance policy",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 12,
+      "column": 23,
+      "sentence": "Object Decision letter",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 13,
+      "column": 31,
+      "sentence": "Object Indemnity payment order",
+      "message": "Not a valid OPL sentence: reading stopped at column 31, at the end; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 14,
+      "column": 24,
+      "sentence": "Object Insurance claim (claim file)",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(claim file)\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 16,
+      "column": 23,
+      "sentence": "Process Claim Handling",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 17,
+      "column": 8,
+      "sentence": "Trigger: The policyholder reports damage to the vehicle in the client portal",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": The policyholder report\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 18,
+      "column": 13,
+      "sentence": "Participants: Policyholder, claims adjuster",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \": Policyholder, claims ad\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 19,
+      "column": 8,
+      "sentence": "Systems: CP, CLS, PS",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": CP, CLS, PS\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 20,
+      "column": 7,
+      "sentence": "Inputs: Insurance policy, damaged vehicle",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Insurance policy, damag\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 21,
+      "column": 8,
+      "sentence": "Outputs: Insurance claim (settled), payment order (only for an approved claim), decision letter",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \": Insurance claim (settle\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 23,
+      "column": 8,
+      "sentence": "Step 1 – Damage reporting",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \"– Damage reporting\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 24,
+      "column": 13,
+      "sentence": "Performed by: Policyholder",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \": Policyholder\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 25,
+      "column": 7,
+      "sentence": "System: Client Portal",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Client Portal\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 5,
+      "sentence": "The policyholder logs in to the client portal and fills in the damage report form",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"policyholder logs in to t\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 26,
+      "column": 88,
+      "sentence": "The report contains a description of the damage (date, place and course of the accident) and photo documentation of the damaged vehicle (at least 3 photos)",
+      "message": "Not a valid OPL sentence: reading stopped at column 88, near \"report contains a descrip\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 26,
+      "column": 290,
+      "sentence": "Submitting the report automatically starts step 2",
+      "message": "Name \"report automatically starts step\" in \"Submitting the report automatically starts step 2\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Submitting the Report Automatically Starts Step 2\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 28,
+      "column": 8,
+      "sentence": "Step 2 – Claim registration",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \"– Claim registration\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 29,
+      "column": 13,
+      "sentence": "Performed by: Claims System automatically",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \": Claims System automatic\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 30,
+      "column": 7,
+      "sentence": "System: Claims System",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Claims System\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 78,
+      "sentence": "CLS looks up the insurance policy for the report and checks that it is valid (BR-01)",
+      "message": "Not a valid OPL sentence: reading stopped at column 78, near \"(BR-01)\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-141",
+      "severity": "E",
+      "line": 31,
+      "column": 109,
+      "sentence": "If the policy is valid, CLS registers the claim; from then on it is kept in CLS as a claim file",
+      "message": "Not a valid condition instrument sentence: \"If the policy is valid, CLS registers the claim; from then on it is kept in CLS as a claim file\". Expected \"<Process> occurs if <Instrument> exists, else <Process> is skipped.\" (reading stopped at column 109, near \", CLS registers the claim\"; expected <Name>).",
+      "iso": "9.5.3.2.2",
+      "hint": "Use one of the two forms of 9.5.3.2.2."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 31,
+      "column": 188,
+      "sentence": "The claim moves to the status Registered",
+      "message": "Not a valid OPL sentence: reading stopped at column 188, near \"claim moves to the status\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 33,
+      "column": 8,
+      "sentence": "Step 3 – Damage assessment",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \"– Damage assessment\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 34,
+      "column": 13,
+      "sentence": "Performed by: Claims Adjuster",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \": Claims Adjuster\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 35,
+      "column": 7,
+      "sentence": "System: Claims System",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Claims System\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 5,
+      "sentence": "The claims adjuster inspects the damaged vehicle and, based on the inspection, sets the indemnity amount (BR-04)",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"claims adjuster inspects \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 119,
+      "sentence": "The adjuster records the indemnity amount in the claim file in CLS",
+      "message": "Not a valid OPL sentence: reading stopped at column 119, near \"adjuster records the inde\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 36,
+      "column": 187,
+      "sentence": "The claim moves to the status Assessed",
+      "message": "Not a valid OPL sentence: reading stopped at column 187, near \"claim moves to the status\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 38,
+      "column": 8,
+      "sentence": "Step 4 – Claim decision",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \"– Claim decision\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 39,
+      "column": 13,
+      "sentence": "Performed by: Claims Adjuster",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \": Claims Adjuster\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 40,
+      "column": 7,
+      "sentence": "System: Claims System",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Claims System\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 5,
+      "sentence": "The claims adjuster compares the indemnity amount with the terms of the insurance policy (scope of cover, agreed deductible) and either approves or rejects the claim (BR-02)",
+      "message": "Not a valid OPL sentence: reading stopped at column 5, near \"claims adjuster compares \"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 180,
+      "sentence": "The adjuster records the decision in CLS",
+      "message": "Not a valid OPL sentence: reading stopped at column 180, near \"adjuster records the deci\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 41,
+      "column": 222,
+      "sentence": "The claim moves to the status Approved or Rejected",
+      "message": "Not a valid OPL sentence: reading stopped at column 222, near \"claim moves to the status\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 43,
+      "column": 8,
+      "sentence": "Step 5 – Indemnity payment",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \"– Indemnity payment\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 44,
+      "column": 13,
+      "sentence": "Performed by: Payment System automatically",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \": Payment System automati\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 45,
+      "column": 7,
+      "sentence": "System: Payment System",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Payment System\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 46,
+      "column": 10,
+      "sentence": "Condition: only for a claim in the status Approved; for a rejected claim the step is skipped (BR-03)",
+      "message": "Not a valid OPL sentence: reading stopped at column 10, near \": only for a claim in the\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 47,
+      "column": 83,
+      "sentence": "The claim moves to the status Paid",
+      "message": "Not a valid OPL sentence: reading stopped at column 83, near \"claim moves to the status\"; expected expected, maximal, minimal.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 49,
+      "column": 8,
+      "sentence": "Step 6 – Policyholder notification",
+      "message": "Not a valid OPL sentence: reading stopped at column 8, near \"– Policyholder notificati\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 50,
+      "column": 13,
+      "sentence": "Performed by: Claims System automatically",
+      "message": "Not a valid OPL sentence: reading stopped at column 13, near \": Claims System automatic\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 51,
+      "column": 7,
+      "sentence": "System: Claims System, Client Portal",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Claims System, Client P\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 52,
+      "column": 32,
+      "sentence": "CLS generates a decision letter: for an approved claim it states the indemnity amount, for a rejected claim the reason for rejection",
+      "message": "Not a valid OPL sentence: reading stopped at column 32, near \": for an approved claim i\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 54,
+      "column": 15,
+      "sentence": "Business Rules",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 6,
+      "sentence": "BR-01: A claim can be registered only for a valid insurance policy",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \": A claim can be register\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 55,
+      "column": 129,
+      "sentence": "CLS does not register a report related to an invalid policy (further handling is out of scope)",
+      "message": "Not a valid OPL sentence: reading stopped at column 129, near \"(further handling is out \"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 56,
+      "column": 6,
+      "sentence": "BR-02: The claims adjuster rejects the claim if the damage is not covered by the insurance policy or if the indemnity amount does not exceed the agreed deductible",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \": The claims adjuster rej\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 57,
+      "column": 6,
+      "sentence": "BR-03: Indemnity can be paid only for an approved claim",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \": Indemnity can be paid o\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 58,
+      "column": 6,
+      "sentence": "BR-04: The indemnity amount is always set by the claims adjuster; CLS does not calculate it automatically",
+      "message": "Not a valid OPL sentence: reading stopped at column 6, near \": The indemnity amount is\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 60,
+      "column": 15,
+      "sentence": "Claim Statuses",
+      "message": "Not a valid OPL sentence: reading stopped at column 15, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 16,
+      "sentence": "Status Reported: Report submitted from the portal",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": Report submitted from t\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 58,
+      "sentence": "Set by: step 1",
+      "message": "Not a valid OPL sentence: reading stopped at column 58, near \": step 1\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 61,
+      "column": 80,
+      "sentence": "Final status: no",
+      "message": "Not a valid OPL sentence: reading stopped at column 80, near \": no\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 18,
+      "sentence": "Status Registered: Policy checked, claim kept in CLS as a claim file",
+      "message": "Not a valid OPL sentence: reading stopped at column 18, near \": Policy checked, claim k\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 77,
+      "sentence": "Set by: step 2",
+      "message": "Not a valid OPL sentence: reading stopped at column 77, near \": step 2\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 62,
+      "column": 99,
+      "sentence": "Final status: no",
+      "message": "Not a valid OPL sentence: reading stopped at column 99, near \": no\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 16,
+      "sentence": "Status Assessed: Indemnity amount set",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": Indemnity amount set\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 46,
+      "sentence": "Set by: step 3",
+      "message": "Not a valid OPL sentence: reading stopped at column 46, near \": step 3\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 63,
+      "column": 68,
+      "sentence": "Final status: no",
+      "message": "Not a valid OPL sentence: reading stopped at column 68, near \": no\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 64,
+      "column": 16,
+      "sentence": "Status Approved: The adjuster approved the claim",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": The adjuster approved t\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 64,
+      "column": 57,
+      "sentence": "Set by: step 4",
+      "message": "Not a valid OPL sentence: reading stopped at column 57, near \": step 4\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 64,
+      "column": 79,
+      "sentence": "Final status: no",
+      "message": "Not a valid OPL sentence: reading stopped at column 79, near \": no\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 65,
+      "column": 16,
+      "sentence": "Status Rejected: The adjuster rejected the claim",
+      "message": "Not a valid OPL sentence: reading stopped at column 16, near \": The adjuster rejected t\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 65,
+      "column": 57,
+      "sentence": "Set by: step 4",
+      "message": "Not a valid OPL sentence: reading stopped at column 57, near \": step 4\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 65,
+      "column": 79,
+      "sentence": "Final status: yes",
+      "message": "Not a valid OPL sentence: reading stopped at column 79, near \": yes\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 66,
+      "column": 12,
+      "sentence": "Status Paid: Payment order sent to the Bank",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": Payment order sent to t\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 66,
+      "column": 52,
+      "sentence": "Set by: step 5",
+      "message": "Not a valid OPL sentence: reading stopped at column 52, near \": step 5\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 66,
+      "column": 74,
+      "sentence": "Final status: yes",
+      "message": "Not a valid OPL sentence: reading stopped at column 74, near \": yes\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 68,
+      "column": 14,
+      "sentence": "Data Entities",
+      "message": "Not a valid OPL sentence: reading stopped at column 14, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 69,
+      "column": 24,
+      "sentence": "Entity Insurance claim (claim file): Record of the reported damage",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \"(claim file): Record of t\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 69,
+      "column": 84,
+      "sentence": "Main attributes: damage description, photo documentation, indemnity amount, status",
+      "message": "Not a valid OPL sentence: reading stopped at column 84, near \": damage description, pho\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 70,
+      "column": 24,
+      "sentence": "Entity Insurance policy: Motor insurance contract for the vehicle",
+      "message": "Not a valid OPL sentence: reading stopped at column 24, near \": Motor insurance contrac\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 70,
+      "column": 83,
+      "sentence": "Main attributes: policy number, scope of cover, deductible, status (valid / invalid)",
+      "message": "Not a valid OPL sentence: reading stopped at column 83, near \": policy number, scope of\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 71,
+      "column": 21,
+      "sentence": "Entity Payment order: Order to pay the indemnity",
+      "message": "Not a valid OPL sentence: reading stopped at column 21, near \": Order to pay the indemn\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 71,
+      "column": 66,
+      "sentence": "Main attributes: amount, payee account, payment reference",
+      "message": "Not a valid OPL sentence: reading stopped at column 66, near \": amount, payee account, \"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 72,
+      "column": 23,
+      "sentence": "Entity Decision letter: Notification of the Policyholder",
+      "message": "Not a valid OPL sentence: reading stopped at column 23, near \": Notification of the Pol\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 72,
+      "column": 74,
+      "sentence": "Main attributes: outcome, indemnity amount or reason for rejection",
+      "message": "Not a valid OPL sentence: reading stopped at column 74, near \": outcome, indemnity amou\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 74,
+      "column": 28,
+      "sentence": "Non-functional Requirements",
+      "message": "Not a valid OPL sentence: reading stopped at column 28, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 75,
+      "column": 7,
+      "sentence": "NFR-01: Availability of the Client Portal at least 99.5 % per month",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Availability of the Cli\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 76,
+      "column": 7,
+      "sentence": "NFR-02: Photos max. 10 MB per file, formats JPG, PNG, HEIC",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Photos max. 10 MB per f\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 77,
+      "column": 7,
+      "sentence": "NFR-03: Claim data are retained for 10 years after the claim is closed (archiving, GDPR)",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Claim data are retained\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 78,
+      "column": 7,
+      "sentence": "NFR-04: Every change of claim status is written to the CLS audit log",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Every change of claim s\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 79,
+      "column": 7,
+      "sentence": "NFR-05: Decision on the claim within 15 working days of reporting; payment sent within 2 working days of approval",
+      "message": "Not a valid OPL sentence: reading stopped at column 7, near \": Decision on the claim w\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 81,
+      "column": 12,
+      "sentence": "Open Issues",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, at the end; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 82,
+      "column": 12,
+      "sentence": "Issue OI-01: Automatic approval of minor damage up to CZK 20,000 without a vehicle inspection",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": Automatic approval of m\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 82,
+      "column": 102,
+      "sentence": "Status: Considered for phase 2",
+      "message": "Not a valid OPL sentence: reading stopped at column 102, near \": Considered for phase 2\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 83,
+      "column": 12,
+      "sentence": "Issue OI-02: Connection to the vehicle register to verify the VIN",
+      "message": "Not a valid OPL sentence: reading stopped at column 12, near \": Connection to the vehic\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 83,
+      "column": 74,
+      "sentence": "Status: Waiting for IT decision",
+      "message": "Not a valid OPL sentence: reading stopped at column 74, near \": Waiting for IT decision\"; expected ,, <tag>, affects, and, are, at, can, changes.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "kind": "repair",
+   "seconds": 145.6,
+   "usage": {
+    "input": 10377,
+    "output": 16000,
+    "cached": 0,
+    "reasoning": 15771
+   },
+   "cost_usd": 0.0,
+   "finish": "length",
+   "error": null,
+   "attempts": 1,
+   "raw": "",
+   "opl": "",
+   "report": {
+    "sentences": 0,
+    "unreadable": 0,
+    "E": 1,
+    "W": 0,
+    "I": 0,
+    "entries": [
+     {
+      "code": "EMPTY",
+      "severity": "E",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "The input contains no OPL sentences.",
+      "iso": "Annex A",
+      "hint": "Check that the right file or text was given; an OPL specification consists of sentences."
+     }
+    ]
+   }
+  }
+ ],
+ "finished": "2026-12-08T05:01:30",
+ "calls_to_pass": null
+}

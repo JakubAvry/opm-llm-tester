@@ -1,0 +1,916 @@
+{
+ "model": "gemini4h",
+ "model_id": "gemini-4-hydrogen",
+ "provider": "google",
+ "settings": {
+  "thinking_level": "medium"
+ },
+ "quant": null,
+ "load": null,
+ "style": "bare",
+ "document": "case16",
+ "repetition": 1,
+ "prompt_sha256": "48c47d4079719418",
+ "validator": "2.0.2",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "pc1",
+ "started": "2026-12-11T22:01:02",
+ "status": "passed",
+ "calls": [
+  {
+   "seconds": 21.1,
+   "usage": {
+    "input": 639,
+    "output": 5616,
+    "cached": 0,
+    "reasoning": 4395
+   },
+   "finish": "STOP",
+   "attempts": 1,
+   "raw": "ACME AG consists of Secretariat, Accounting Employee, Cost Center Manager, Commercial Manager, Board, Central Inbox, Internal Mail, Signature File, and ACME Financial Accounting.\nInvoice consists of Invoice Item and Bill Amount.\nInvoice exhibits Invoice Format.\nInvoice Format can be paper or fax.\nBill Amount can be up to EUR 20 or above EUR 20.\nInvoice can be incoming, received, visually inspected, or at accounting.\nInvoice Instance can be open or closed.\nInvoice Copy can be at accounting, in internal mail, at cost center manager, at commercial manager, or at board.\nDocket consists of Cost Center, Cost Center Manager, AP Status, and Explanatory Statement.\nAP Status can be pending, partially AP, all AP, or rejected.\nInvoice Content can be accurate or inconsistent.\nCommercial Audit Result can be pending, approved, or with complaint.\nPayment Instruction can be unissued or issued.\nCommunication Channel can be Telephone or E-mail.\n\nInvoice Processing zooms into Receiving and Inspecting Invoice, Registering Invoice and Preparing Docket, Reviewing Invoice Positions, Performing Commercial Audit and Board Check, and Finalizing Payment.\n\nReceiving and Inspecting Invoice zooms into Receiving Invoice, Visually Inspecting Invoice, and Forwarding Invoice to Accounting.\nSecretariat handles Receiving Invoice.\nReceiving Invoice requires Central Inbox and Invoice Format.\nReceiving Invoice changes Invoice from incoming to received.\nSecretariat handles Visually Inspecting Invoice.\nVisually Inspecting Invoice changes Invoice from received to visually inspected.\nSecretariat handles Forwarding Invoice to Accounting.\nForwarding Invoice to Accounting changes Invoice from visually inspected to at accounting.\n\nRegistering Invoice and Preparing Docket zooms into Identifying Charging Supplier, Creating Invoice Instance, Checking Invoice Items, and Preparing Docket.\nAccounting Employee handles Identifying Charging Supplier.\nIdentifying Charging Supplier requires ACME Financial Accounting and at accounting Invoice.\nIdentifying Charging Supplier yields Supplier.\nAccounting Employee handles Creating Invoice Instance.\nCreating Invoice Instance requires ACME Financial Accounting and Supplier.\nCreating Invoice Instance yields open Invoice Instance.\nAccounting Employee handles Checking Invoice Items.\nChecking Invoice Items requires Invoice Item and Cost Center.\nAccounting Employee handles Preparing Docket.\nPreparing Docket requires Invoice and Cost Center.\nPreparing Docket yields Docket and Invoice Copy.\n\nReviewing Invoice Positions zooms into Sending to Cost Center Manager, Reviewing Content for Accuracy, Marking Accurate Position, Passing to Next Cost Center Manager, Rejecting AP, Clarifying Inconsistency, and Sending Back to Accounting.\nSending to Cost Center Manager requires Internal Mail.\nSending to Cost Center Manager changes Invoice Copy from at accounting to in internal mail and then to at cost center manager.\nSending to Cost Center Manager requires pending Docket.\nCost Center Manager handles Reviewing Content for Accuracy.\nReviewing Content for Accuracy requires at cost center manager Invoice Copy and Docket.\nReviewing Content for Accuracy affects Invoice Content.\nCost Center Manager handles Marking Accurate Position.\nMarking Accurate Position occurs if Invoice Content is accurate.\nMarking Accurate Position changes AP Status from pending to partially AP or all AP.\nCost Center Manager handles Returning to Internal Mail.\nReturning to Internal Mail changes Invoice Copy from at cost center manager to in internal mail.\nPassing to Next Cost Center Manager requires Internal Mail.\nPassing to Next Cost Center Manager occurs if AP Status is partially AP.\nPassing to Next Cost Center Manager changes Invoice Copy from in internal mail to at cost center manager.\nCost Center Manager handles Rejecting AP.\nRejecting AP occurs if Invoice Content is inconsistent.\nRejecting AP changes AP Status to rejected.\nRejecting AP yields Explanatory Statement.\nCost Center Manager handles Returning Directly to Accounting.\nReturning Directly to Accounting occurs if AP Status is rejected.\nReturning Directly to Accounting changes Invoice Copy from at cost center manager to at accounting.\nAccounting Employee handles Clarifying Inconsistency.\nClarifying Inconsistency occurs if AP Status is rejected.\nClarifying Inconsistency requires Explanatory Statement, Supplier, and Communication Channel.\nClarifying Inconsistency changes Invoice Content from inconsistent to accurate.\nClarifying Inconsistency invokes Consulting Cost Center Manager.\nAccounting Employee handles Consulting Cost Center Manager.\nConsulting Cost Center Manager requires Cost Center Manager and Communication Channel.\nSending Back to Accounting requires Internal Mail.\nSending Back to Accounting occurs if AP Status is all AP.\nSending Back to Accounting changes Invoice Copy from in internal mail to at accounting.\n\nPerforming Commercial Audit and Board Check zooms into Forwarding to Commercial Manager, Auditing Commercially, Resolving Commercial Complaint, Checking by Board, and Returning Signature File to Accounting.\nAccounting Employee handles Forwarding to Commercial Manager.\nForwarding to Commercial Manager occurs if AP Status is all AP.\nForwarding to Commercial Manager changes Invoice Copy from at accounting to at commercial manager.\nCommercial Manager handles Auditing Commercially.\nAuditing Commercially requires at commercial manager Invoice Copy and Docket.\nAuditing Commercially changes Commercial Audit Result from pending to approved or with complaint.\nAccounting Employee handles Resolving Commercial Complaint.\nResolving Commercial Complaint occurs if Commercial Audit Result is with complaint.\nResolving Commercial Complaint requires Supplier.\nResolving Commercial Complaint changes Commercial Audit Result from with complaint to approved.\nBoard handles Checking by Board.\nChecking by Board occurs if Bill Amount is above EUR 20 and Commercial Audit Result is approved.\nChecking by Board requires Invoice Copy and Docket.\nChecking by Board changes Invoice Copy from at commercial manager to at board.\nReturning Signature File to Accounting requires Signature File.\nReturning Signature File to Accounting changes Invoice Copy to at accounting.\n\nFinalizing Payment zooms into Giving Payment Instructions and Closing Invoice Instance.\nAccounting Employee handles Giving Payment Instructions.\nGiving Payment Instructions occurs if Commercial Audit Result is approved.\nGiving Payment Instructions requires at accounting Invoice Copy and Docket.\nGiving Payment Instructions changes Payment Instruction from unissued to issued.\nAccounting Employee handles Closing Invoice Instance.\nClosing Invoice Instance requires ACME Financial Accounting and issued Payment Instruction.\nClosing Invoice Instance changes Invoice Instance from open to closed.",
+   "opl": "ACME AG consists of Secretariat, Accounting Employee, Cost Center Manager, Commercial Manager, Board, Central Inbox, Internal Mail, Signature File, and ACME Financial Accounting.\nInvoice consists of Invoice Item and Bill Amount.\nInvoice exhibits Invoice Format.\nInvoice Format can be paper or fax.\nBill Amount can be up to EUR 20 or above EUR 20.\nInvoice can be incoming, received, visually inspected, or at accounting.\nInvoice Instance can be open or closed.\nInvoice Copy can be at accounting, in internal mail, at cost center manager, at commercial manager, or at board.\nDocket consists of Cost Center, Cost Center Manager, AP Status, and Explanatory Statement.\nAP Status can be pending, partially AP, all AP, or rejected.\nInvoice Content can be accurate or inconsistent.\nCommercial Audit Result can be pending, approved, or with complaint.\nPayment Instruction can be unissued or issued.\nCommunication Channel can be Telephone or E-mail.\n\nInvoice Processing zooms into Receiving and Inspecting Invoice, Registering Invoice and Preparing Docket, Reviewing Invoice Positions, Performing Commercial Audit and Board Check, and Finalizing Payment.\n\nReceiving and Inspecting Invoice zooms into Receiving Invoice, Visually Inspecting Invoice, and Forwarding Invoice to Accounting.\nSecretariat handles Receiving Invoice.\nReceiving Invoice requires Central Inbox and Invoice Format.\nReceiving Invoice changes Invoice from incoming to received.\nSecretariat handles Visually Inspecting Invoice.\nVisually Inspecting Invoice changes Invoice from received to visually inspected.\nSecretariat handles Forwarding Invoice to Accounting.\nForwarding Invoice to Accounting changes Invoice from visually inspected to at accounting.\n\nRegistering Invoice and Preparing Docket zooms into Identifying Charging Supplier, Creating Invoice Instance, Checking Invoice Items, and Preparing Docket.\nAccounting Employee handles Identifying Charging Supplier.\nIdentifying Charging Supplier requires ACME Financial Accounting and at accounting Invoice.\nIdentifying Charging Supplier yields Supplier.\nAccounting Employee handles Creating Invoice Instance.\nCreating Invoice Instance requires ACME Financial Accounting and Supplier.\nCreating Invoice Instance yields open Invoice Instance.\nAccounting Employee handles Checking Invoice Items.\nChecking Invoice Items requires Invoice Item and Cost Center.\nAccounting Employee handles Preparing Docket.\nPreparing Docket requires Invoice and Cost Center.\nPreparing Docket yields Docket and Invoice Copy.\n\nReviewing Invoice Positions zooms into Sending to Cost Center Manager, Reviewing Content for Accuracy, Marking Accurate Position, Passing to Next Cost Center Manager, Rejecting AP, Clarifying Inconsistency, and Sending Back to Accounting.\nSending to Cost Center Manager requires Internal Mail.\nSending to Cost Center Manager changes Invoice Copy from at accounting to in internal mail and then to at cost center manager.\nSending to Cost Center Manager requires pending Docket.\nCost Center Manager handles Reviewing Content for Accuracy.\nReviewing Content for Accuracy requires at cost center manager Invoice Copy and Docket.\nReviewing Content for Accuracy affects Invoice Content.\nCost Center Manager handles Marking Accurate Position.\nMarking Accurate Position occurs if Invoice Content is accurate.\nMarking Accurate Position changes AP Status from pending to partially AP or all AP.\nCost Center Manager handles Returning to Internal Mail.\nReturning to Internal Mail changes Invoice Copy from at cost center manager to in internal mail.\nPassing to Next Cost Center Manager requires Internal Mail.\nPassing to Next Cost Center Manager occurs if AP Status is partially AP.\nPassing to Next Cost Center Manager changes Invoice Copy from in internal mail to at cost center manager.\nCost Center Manager handles Rejecting AP.\nRejecting AP occurs if Invoice Content is inconsistent.\nRejecting AP changes AP Status to rejected.\nRejecting AP yields Explanatory Statement.\nCost Center Manager handles Returning Directly to Accounting.\nReturning Directly to Accounting occurs if AP Status is rejected.\nReturning Directly to Accounting changes Invoice Copy from at cost center manager to at accounting.\nAccounting Employee handles Clarifying Inconsistency.\nClarifying Inconsistency occurs if AP Status is rejected.\nClarifying Inconsistency requires Explanatory Statement, Supplier, and Communication Channel.\nClarifying Inconsistency changes Invoice Content from inconsistent to accurate.\nClarifying Inconsistency invokes Consulting Cost Center Manager.\nAccounting Employee handles Consulting Cost Center Manager.\nConsulting Cost Center Manager requires Cost Center Manager and Communication Channel.\nSending Back to Accounting requires Internal Mail.\nSending Back to Accounting occurs if AP Status is all AP.\nSending Back to Accounting changes Invoice Copy from in internal mail to at accounting.\n\nPerforming Commercial Audit and Board Check zooms into Forwarding to Commercial Manager, Auditing Commercially, Resolving Commercial Complaint, Checking by Board, and Returning Signature File to Accounting.\nAccounting Employee handles Forwarding to Commercial Manager.\nForwarding to Commercial Manager occurs if AP Status is all AP.\nForwarding to Commercial Manager changes Invoice Copy from at accounting to at commercial manager.\nCommercial Manager handles Auditing Commercially.\nAuditing Commercially requires at commercial manager Invoice Copy and Docket.\nAuditing Commercially changes Commercial Audit Result from pending to approved or with complaint.\nAccounting Employee handles Resolving Commercial Complaint.\nResolving Commercial Complaint occurs if Commercial Audit Result is with complaint.\nResolving Commercial Complaint requires Supplier.\nResolving Commercial Complaint changes Commercial Audit Result from with complaint to approved.\nBoard handles Checking by Board.\nChecking by Board occurs if Bill Amount is above EUR 20 and Commercial Audit Result is approved.\nChecking by Board requires Invoice Copy and Docket.\nChecking by Board changes Invoice Copy from at commercial manager to at board.\nReturning Signature File to Accounting requires Signature File.\nReturning Signature File to Accounting changes Invoice Copy to at accounting.\n\nFinalizing Payment zooms into Giving Payment Instructions and Closing Invoice Instance.\nAccounting Employee handles Giving Payment Instructions.\nGiving Payment Instructions occurs if Commercial Audit Result is approved.\nGiving Payment Instructions requires at accounting Invoice Copy and Docket.\nGiving Payment Instructions changes Payment Instruction from unissued to issued.\nAccounting Employee handles Closing Invoice Instance.\nClosing Invoice Instance requires ACME Financial Accounting and issued Payment Instruction.\nClosing Invoice Instance changes Invoice Instance from open to closed.",
+   "n": 1,
+   "kind": "generate",
+   "cost_usd": 0.0,
+   "error": null,
+   "reused_from": "vysledky/behy/gemini4h/bare/case16_r1.json",
+   "cost_usd_original": 0.043078,
+   "validator_original": "2.0",
+   "report": {
+    "sentences": 92,
+    "unreadable": 42,
+    "E": 44,
+    "W": 16,
+    "I": 3,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-8-002, OPM-9-036) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-B-006",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "ACME AG consists of Secretariat, Accounting Employee, Cost Center Manager, Commercial Manager, Board, Central Inbox, Internal Mail, Signature File, and ACME Financial Accounting",
+      "message": "\"Cost Center Manager\" is refined in more than one context (ACME AG, Docket).",
+      "iso": "B",
+      "hint": "Check that this is intended; otherwise use separate objects (e.g. \"Size of Clock Set\")."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 5,
+      "column": 33,
+      "sentence": "Bill Amount can be up to EUR 20 or above EUR 20",
+      "message": "State \"EUR\" in \"Bill Amount can be up to EUR 20 or above EUR 20\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"Bill Amount can be up to eur 20 or above EUR 20\"."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 10,
+      "column": 37,
+      "sentence": "AP Status can be pending, partially AP, all AP, or rejected",
+      "message": "Not a valid OPL sentence: reading stopped at column 37, near \"AP, all AP, or rejected\"; expected ,, and, or.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 14,
+      "column": 40,
+      "sentence": "Communication Channel can be Telephone or E-mail",
+      "message": "State \"Telephone, E-mail\" in \"Communication Channel can be Telephone or E-mail\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"Communication Channel can be telephone or e-mail\"."
+     },
+     {
+      "code": "OPM-14-035",
+      "severity": "E",
+      "line": 16,
+      "column": 65,
+      "sentence": "Invoice Processing zooms into Receiving and Inspecting Invoice, Registering Invoice and Preparing Docket, Reviewing Invoice Positions, Performing Commercial Audit and Board Check, and Finalizing Payment",
+      "message": "Not a valid in-zoom sentence: \"Invoice Processing zooms into Receiving and Inspecting Invoice, Registering Invoice and Preparing Docket, Reviewing Invoice Positions, Performing Commercial Audit and Board Check, and Finalizing Payment\" (reading stopped at column 65, near \"Registering Invoice and P\"; expected as, in).",
+      "iso": "14.2.1.3",
+      "hint": "List the subprocesses in their order and end with \", in that sequence\"."
+     },
+     {
+      "code": "OPM-14-035",
+      "severity": "E",
+      "line": 18,
+      "column": 34,
+      "sentence": "Receiving and Inspecting Invoice zooms into Receiving Invoice, Visually Inspecting Invoice, and Forwarding Invoice to Accounting",
+      "message": "Not a valid in-zoom sentence: \"Receiving and Inspecting Invoice zooms into Receiving Invoice, Visually Inspecting Invoice, and Forwarding Invoice to Accounting\" (reading stopped at column 34, near \"zooms into Receiving Invo\"; expected ,, are, at, handle, handles, in, of).",
+      "iso": "14.2.1.3",
+      "hint": "List the subprocesses in their order and end with \", in that sequence\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 19,
+      "column": 1,
+      "sentence": "Secretariat handles Receiving Invoice",
+      "message": "Process name \"Receiving Invoice\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 22,
+      "column": 1,
+      "sentence": "Secretariat handles Visually Inspecting Invoice",
+      "message": "Process name \"Visually Inspecting Invoice\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-9-031",
+      "severity": "E",
+      "line": 24,
+      "column": 40,
+      "sentence": "Secretariat handles Forwarding Invoice to Accounting",
+      "message": "Not a valid agent sentence: \"Secretariat handles Forwarding Invoice to Accounting\". Expected \"<Agent> handles <Process>.\" (reading stopped at column 40, near \"to Accounting\"; expected ,, and, at, if, in, of).",
+      "iso": "9.2.2",
+      "hint": "The agent is the subject; the process it handles follows \"handles\"."
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 25,
+      "column": 34,
+      "sentence": "Forwarding Invoice to Accounting changes Invoice from visually inspected to at accounting",
+      "message": "Not a valid change sentence: \"Forwarding Invoice to Accounting changes Invoice from visually inspected to at accounting\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 34, near \"changes Invoice from visu\"; expected ,, at, in, of).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 27,
+      "column": 42,
+      "sentence": "Registering Invoice and Preparing Docket zooms into Identifying Charging Supplier, Creating Invoice Instance, Checking Invoice Items, and Preparing Docket",
+      "message": "Name \"Registering Invoice and Preparing Docket\" in \"Registering Invoice and Preparing Docket zooms into Identifying Charging Supplier, Creating Invoice Instance, Checking Invoice Items, and Preparing Docket\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Registering Invoice And Preparing Docket zooms into Identifying Charging Supplier, Creating Invoice Instance, Checking Invoice Items, and Preparing Docket\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 28,
+      "column": 1,
+      "sentence": "Accounting Employee handles Identifying Charging Supplier",
+      "message": "Process name \"Identifying Charging Supplier\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 31,
+      "column": 1,
+      "sentence": "Accounting Employee handles Creating Invoice Instance",
+      "message": "Process name \"Creating Invoice Instance\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 34,
+      "column": 1,
+      "sentence": "Accounting Employee handles Checking Invoice Items",
+      "message": "Process name \"Checking Invoice Items\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 36,
+      "column": 1,
+      "sentence": "Accounting Employee handles Preparing Docket",
+      "message": "Process name \"Preparing Docket\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-14-035",
+      "severity": "E",
+      "line": 40,
+      "column": 48,
+      "sentence": "Reviewing Invoice Positions zooms into Sending to Cost Center Manager, Reviewing Content for Accuracy, Marking Accurate Position, Passing to Next Cost Center Manager, Rejecting AP, Clarifying Inconsistency, and Sending Back to Accounting",
+      "message": "Not a valid in-zoom sentence: \"Reviewing Invoice Positions zooms into Sending to Cost Center Manager, Reviewing Content for Accuracy, Marking Accurate Position, Passing to Next Cost Center Manager, Rejecting AP, Clarifying Inconsistency, and Sending Back to Accounting\" (reading stopped at column 48, near \"to Cost Center Manager, R\"; expected ,, and, at, in, of).",
+      "iso": "14.2.1.3",
+      "hint": "List the subprocesses in their order and end with \", in that sequence\"."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 41,
+      "column": 32,
+      "sentence": "Sending to Cost Center Manager requires Internal Mail",
+      "message": "State \"Cost Center Manager\" in \"Sending to Cost Center Manager requires Internal Mail\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"Sending to cost center manager requires Internal Mail\"."
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 42,
+      "column": 32,
+      "sentence": "Sending to Cost Center Manager changes Invoice Copy from at accounting to in internal mail and then to at cost center manager",
+      "message": "Not a valid change sentence: \"Sending to Cost Center Manager changes Invoice Copy from at accounting to in internal mail and then to at cost center manager\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 32, near \"changes Invoice Copy from\"; expected ,, at, in, of).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 43,
+      "column": 32,
+      "sentence": "Sending to Cost Center Manager requires pending Docket",
+      "message": "State \"Cost Center Manager\" in \"Sending to Cost Center Manager requires pending Docket\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"Sending to cost center manager requires pending Docket\"."
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 44,
+      "column": 47,
+      "sentence": "Cost Center Manager handles Reviewing Content for Accuracy",
+      "message": "Name \"for\" in \"Cost Center Manager handles Reviewing Content for Accuracy\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Cost Center Manager handles Reviewing Content For Accuracy\"."
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 45,
+      "column": 32,
+      "sentence": "Reviewing Content for Accuracy requires at cost center manager Invoice Copy and Docket",
+      "message": "Name \"for Accuracy requires at cost center manager\" in \"Reviewing Content for Accuracy requires at cost center manager Invoice Copy and Docket\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Reviewing Content For Accuracy requires at Cost Center Manager Invoice Copy and Docket\"."
+     },
+     {
+      "code": "OPM-7-004",
+      "severity": "E",
+      "line": 46,
+      "column": 32,
+      "sentence": "Reviewing Content for Accuracy affects Invoice Content",
+      "message": "Name \"for\" in \"Reviewing Content for Accuracy affects Invoice Content\": each word of a thing name starts with a capital letter.",
+      "iso": "7.1.2",
+      "hint": "Write \"Reviewing Content For Accuracy affects Invoice Content\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 47,
+      "column": 1,
+      "sentence": "Cost Center Manager handles Marking Accurate Position",
+      "message": "Process name \"Marking Accurate Position\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-9-160",
+      "severity": "E",
+      "line": 48,
+      "column": 64,
+      "sentence": "Marking Accurate Position occurs if Invoice Content is accurate",
+      "message": "Not a valid condition instrument sentence: \"Marking Accurate Position occurs if Invoice Content is accurate\". Expected \"<Process> occurs if <Instrument> is <state>, otherwise <Process> is skipped.\" (reading stopped at column 64, at the end; expected ,).",
+      "iso": "9.5.3.4.2",
+      "hint": "Use one of the two forms of 9.5.3.4.2."
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 49,
+      "column": 71,
+      "sentence": "Marking Accurate Position changes AP Status from pending to partially AP or all AP",
+      "message": "Not a valid change sentence: \"Marking Accurate Position changes AP Status from pending to partially AP or all AP\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 71, near \"AP or all AP\"; expected ,, and, or, to).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "OPM-9-031",
+      "severity": "E",
+      "line": 50,
+      "column": 39,
+      "sentence": "Cost Center Manager handles Returning to Internal Mail",
+      "message": "Not a valid agent sentence: \"Cost Center Manager handles Returning to Internal Mail\". Expected \"<Agent> handles <Process>.\" (reading stopped at column 39, near \"to Internal Mail\"; expected ,, and, at, if, in, of).",
+      "iso": "9.2.2",
+      "hint": "The agent is the subject; the process it handles follows \"handles\"."
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 51,
+      "column": 28,
+      "sentence": "Returning to Internal Mail changes Invoice Copy from at cost center manager to in internal mail",
+      "message": "Not a valid change sentence: \"Returning to Internal Mail changes Invoice Copy from at cost center manager to in internal mail\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 28, near \"changes Invoice Copy from\"; expected ,, at, in, of).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 52,
+      "column": 37,
+      "sentence": "Passing to Next Cost Center Manager requires Internal Mail",
+      "message": "State \"Next Cost Center Manager\" in \"Passing to Next Cost Center Manager requires Internal Mail\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"Passing to next cost center manager requires Internal Mail\"."
+     },
+     {
+      "code": "OPM-9-160",
+      "severity": "E",
+      "line": 53,
+      "column": 37,
+      "sentence": "Passing to Next Cost Center Manager occurs if AP Status is partially AP",
+      "message": "Not a valid condition instrument sentence: \"Passing to Next Cost Center Manager occurs if AP Status is partially AP\". Expected \"<Process> occurs if <Instrument> is <state>, otherwise <Process> is skipped.\" (reading stopped at column 37, near \"occurs if AP Status is pa\"; expected ,, at, in, of).",
+      "iso": "9.5.3.4.2",
+      "hint": "Use one of the two forms of 9.5.3.4.2."
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 54,
+      "column": 37,
+      "sentence": "Passing to Next Cost Center Manager changes Invoice Copy from in internal mail to at cost center manager",
+      "message": "Not a valid change sentence: \"Passing to Next Cost Center Manager changes Invoice Copy from in internal mail to at cost center manager\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 37, near \"changes Invoice Copy from\"; expected ,, at, in, of).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 55,
+      "column": 1,
+      "sentence": "Cost Center Manager handles Rejecting AP",
+      "message": "Process name \"Rejecting AP\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-9-160",
+      "severity": "E",
+      "line": 56,
+      "column": 55,
+      "sentence": "Rejecting AP occurs if Invoice Content is inconsistent",
+      "message": "Not a valid condition instrument sentence: \"Rejecting AP occurs if Invoice Content is inconsistent\". Expected \"<Process> occurs if <Instrument> is <state>, otherwise <Process> is skipped.\" (reading stopped at column 55, at the end; expected ,).",
+      "iso": "9.5.3.4.2",
+      "hint": "Use one of the two forms of 9.5.3.4.2."
+     },
+     {
+      "code": "OPM-9-031",
+      "severity": "E",
+      "line": 59,
+      "column": 48,
+      "sentence": "Cost Center Manager handles Returning Directly to Accounting",
+      "message": "Not a valid agent sentence: \"Cost Center Manager handles Returning Directly to Accounting\". Expected \"<Agent> handles <Process>.\" (reading stopped at column 48, near \"to Accounting\"; expected ,, and, at, if, in, of).",
+      "iso": "9.2.2",
+      "hint": "The agent is the subject; the process it handles follows \"handles\"."
+     },
+     {
+      "code": "OPM-9-160",
+      "severity": "E",
+      "line": 60,
+      "column": 34,
+      "sentence": "Returning Directly to Accounting occurs if AP Status is rejected",
+      "message": "Not a valid condition instrument sentence: \"Returning Directly to Accounting occurs if AP Status is rejected\". Expected \"<Process> occurs if <Instrument> is <state>, otherwise <Process> is skipped.\" (reading stopped at column 34, near \"occurs if AP Status is re\"; expected ,, at, in, of).",
+      "iso": "9.5.3.4.2",
+      "hint": "Use one of the two forms of 9.5.3.4.2."
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 61,
+      "column": 34,
+      "sentence": "Returning Directly to Accounting changes Invoice Copy from at cost center manager to at accounting",
+      "message": "Not a valid change sentence: \"Returning Directly to Accounting changes Invoice Copy from at cost center manager to at accounting\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 34, near \"changes Invoice Copy from\"; expected ,, at, in, of).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 62,
+      "column": 1,
+      "sentence": "Accounting Employee handles Clarifying Inconsistency",
+      "message": "Process name \"Clarifying Inconsistency\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-9-160",
+      "severity": "E",
+      "line": 63,
+      "column": 57,
+      "sentence": "Clarifying Inconsistency occurs if AP Status is rejected",
+      "message": "Not a valid condition instrument sentence: \"Clarifying Inconsistency occurs if AP Status is rejected\". Expected \"<Process> occurs if <Instrument> is <state>, otherwise <Process> is skipped.\" (reading stopped at column 57, at the end; expected ,).",
+      "iso": "9.5.3.4.2",
+      "hint": "Use one of the two forms of 9.5.3.4.2."
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 66,
+      "column": 1,
+      "sentence": "Clarifying Inconsistency invokes Consulting Cost Center Manager",
+      "message": "\"Consulting Cost Center Manager\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Consulting Cost Center Manager\" creates, uses up or changes, e.g. \"Consulting Cost Center Manager yields <Object>.\""
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 66,
+      "column": 1,
+      "sentence": "Clarifying Inconsistency invokes Consulting Cost Center Manager",
+      "message": "Process name \"Consulting Cost Center Manager\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 69,
+      "column": 28,
+      "sentence": "Sending Back to Accounting requires Internal Mail",
+      "message": "State \"Accounting\" in \"Sending Back to Accounting requires Internal Mail\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"Sending Back to accounting requires Internal Mail\"."
+     },
+     {
+      "code": "OPM-9-160",
+      "severity": "E",
+      "line": 70,
+      "column": 28,
+      "sentence": "Sending Back to Accounting occurs if AP Status is all AP",
+      "message": "Not a valid condition instrument sentence: \"Sending Back to Accounting occurs if AP Status is all AP\". Expected \"<Process> occurs if <Instrument> is <state>, otherwise <Process> is skipped.\" (reading stopped at column 28, near \"occurs if AP Status is al\"; expected ,, at, in, of).",
+      "iso": "9.5.3.4.2",
+      "hint": "Use one of the two forms of 9.5.3.4.2."
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 71,
+      "column": 28,
+      "sentence": "Sending Back to Accounting changes Invoice Copy from in internal mail to at accounting",
+      "message": "Not a valid change sentence: \"Sending Back to Accounting changes Invoice Copy from in internal mail to at accounting\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 28, near \"changes Invoice Copy from\"; expected ,, at, in, of).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "OPM-14-035",
+      "severity": "E",
+      "line": 73,
+      "column": 45,
+      "sentence": "Performing Commercial Audit and Board Check zooms into Forwarding to Commercial Manager, Auditing Commercially, Resolving Commercial Complaint, Checking by Board, and Returning Signature File to Accounting",
+      "message": "Not a valid in-zoom sentence: \"Performing Commercial Audit and Board Check zooms into Forwarding to Commercial Manager, Auditing Commercially, Resolving Commercial Complaint, Checking by Board, and Returning Signature File to Accounting\" (reading stopped at column 45, near \"zooms into Forwarding to \"; expected ,, are, at, handle, handles, in, of).",
+      "iso": "14.2.1.3",
+      "hint": "List the subprocesses in their order and end with \", in that sequence\"."
+     },
+     {
+      "code": "OPM-9-031",
+      "severity": "E",
+      "line": 74,
+      "column": 40,
+      "sentence": "Accounting Employee handles Forwarding to Commercial Manager",
+      "message": "Not a valid agent sentence: \"Accounting Employee handles Forwarding to Commercial Manager\". Expected \"<Agent> handles <Process>.\" (reading stopped at column 40, near \"to Commercial Manager\"; expected ,, and, at, if, in, of).",
+      "iso": "9.2.2",
+      "hint": "The agent is the subject; the process it handles follows \"handles\"."
+     },
+     {
+      "code": "OPM-9-160",
+      "severity": "E",
+      "line": 75,
+      "column": 34,
+      "sentence": "Forwarding to Commercial Manager occurs if AP Status is all AP",
+      "message": "Not a valid condition instrument sentence: \"Forwarding to Commercial Manager occurs if AP Status is all AP\". Expected \"<Process> occurs if <Instrument> is <state>, otherwise <Process> is skipped.\" (reading stopped at column 34, near \"occurs if AP Status is al\"; expected ,, at, in, of).",
+      "iso": "9.5.3.4.2",
+      "hint": "Use one of the two forms of 9.5.3.4.2."
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 76,
+      "column": 34,
+      "sentence": "Forwarding to Commercial Manager changes Invoice Copy from at accounting to at commercial manager",
+      "message": "Not a valid change sentence: \"Forwarding to Commercial Manager changes Invoice Copy from at accounting to at commercial manager\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 34, near \"changes Invoice Copy from\"; expected ,, at, in, of).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 77,
+      "column": 1,
+      "sentence": "Commercial Manager handles Auditing Commercially",
+      "message": "Process name \"Auditing Commercially\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 80,
+      "column": 1,
+      "sentence": "Accounting Employee handles Resolving Commercial Complaint",
+      "message": "Process name \"Resolving Commercial Complaint\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-9-160",
+      "severity": "E",
+      "line": 81,
+      "column": 83,
+      "sentence": "Resolving Commercial Complaint occurs if Commercial Audit Result is with complaint",
+      "message": "Not a valid condition instrument sentence: \"Resolving Commercial Complaint occurs if Commercial Audit Result is with complaint\". Expected \"<Process> occurs if <Instrument> is <state>, otherwise <Process> is skipped.\" (reading stopped at column 83, at the end; expected ,).",
+      "iso": "9.5.3.4.2",
+      "hint": "Use one of the two forms of 9.5.3.4.2."
+     },
+     {
+      "code": "OPM-9-031",
+      "severity": "E",
+      "line": 84,
+      "column": 24,
+      "sentence": "Board handles Checking by Board",
+      "message": "Not a valid agent sentence: \"Board handles Checking by Board\". Expected \"<Agent> handles <Process>.\" (reading stopped at column 24, near \"by Board\"; expected ,, and, at, if, in, of).",
+      "iso": "9.2.2",
+      "hint": "The agent is the subject; the process it handles follows \"handles\"."
+     },
+     {
+      "code": "OPM-9-160",
+      "severity": "E",
+      "line": 85,
+      "column": 19,
+      "sentence": "Checking by Board occurs if Bill Amount is above EUR 20 and Commercial Audit Result is approved",
+      "message": "Not a valid condition instrument sentence: \"Checking by Board occurs if Bill Amount is above EUR 20 and Commercial Audit Result is approved\". Expected \"<Process> occurs if <Instrument> is <state>, otherwise <Process> is skipped.\" (reading stopped at column 19, near \"occurs if Bill Amount is \"; expected ,, at, in, of).",
+      "iso": "9.5.3.4.2",
+      "hint": "Use one of the two forms of 9.5.3.4.2."
+     },
+     {
+      "code": "OPM-9-035",
+      "severity": "E",
+      "line": 86,
+      "column": 19,
+      "sentence": "Checking by Board requires Invoice Copy and Docket",
+      "message": "Not a valid instrument sentence: \"Checking by Board requires Invoice Copy and Docket\". Expected \"<Process> requires <Instrument>.\" (reading stopped at column 19, near \"requires Invoice Copy and\"; expected ,, at, in, of).",
+      "iso": "9.2.3",
+      "hint": "The process is the subject; the instrument follows \"requires\"."
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 87,
+      "column": 19,
+      "sentence": "Checking by Board changes Invoice Copy from at commercial manager to at board",
+      "message": "Not a valid change sentence: \"Checking by Board changes Invoice Copy from at commercial manager to at board\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 19, near \"changes Invoice Copy from\"; expected ,, at, in, of).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "OPM-7-021",
+      "severity": "E",
+      "line": 88,
+      "column": 40,
+      "sentence": "Returning Signature File to Accounting requires Signature File",
+      "message": "State \"Accounting\" in \"Returning Signature File to Accounting requires Signature File\" is capitalised; states are written in lower case.",
+      "iso": "7.3.5.2",
+      "hint": "Write \"Returning Signature File to accounting requires Signature File\"."
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 89,
+      "column": 40,
+      "sentence": "Returning Signature File to Accounting changes Invoice Copy to at accounting",
+      "message": "Not a valid change sentence: \"Returning Signature File to Accounting changes Invoice Copy to at accounting\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 40, near \"changes Invoice Copy to a\"; expected ,, at, in, of).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "OPM-14-035",
+      "severity": "E",
+      "line": 91,
+      "column": 1,
+      "sentence": "Finalizing Payment zooms into Giving Payment Instructions and Closing Invoice Instance",
+      "message": "Not a valid in-zoom sentence: \"Finalizing Payment zooms into Giving Payment Instructions and Closing Invoice Instance\" (the list does not end with \", in that sequence\", so it states no order; parallel ones are written \"zooms into parallel A and B\").",
+      "iso": "14.2.1.3",
+      "hint": "List the subprocesses in their order and end with \", in that sequence\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 91,
+      "column": 1,
+      "sentence": "Finalizing Payment zooms into Giving Payment Instructions and Closing Invoice Instance",
+      "message": "Process name \"Finalizing Payment\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 92,
+      "column": 1,
+      "sentence": "Accounting Employee handles Giving Payment Instructions",
+      "message": "Process name \"Giving Payment Instructions\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-9-160",
+      "severity": "E",
+      "line": 93,
+      "column": 74,
+      "sentence": "Giving Payment Instructions occurs if Commercial Audit Result is approved",
+      "message": "Not a valid condition instrument sentence: \"Giving Payment Instructions occurs if Commercial Audit Result is approved\". Expected \"<Process> occurs if <Instrument> is <state>, otherwise <Process> is skipped.\" (reading stopped at column 74, at the end; expected ,).",
+      "iso": "9.5.3.4.2",
+      "hint": "Use one of the two forms of 9.5.3.4.2."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 96,
+      "column": 1,
+      "sentence": "Accounting Employee handles Closing Invoice Instance",
+      "message": "Process name \"Closing Invoice Instance\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 24.3,
+   "usage": {
+    "input": 6195,
+    "output": 6593,
+    "cached": 0,
+    "reasoning": 5325
+   },
+   "cost_usd": 0.05874,
+   "finish": "STOP",
+   "error": null,
+   "attempts": 1,
+   "raw": "ACME AG consists of Secretariat, Accounting Employee, Cost Center Manager, Commercial Manager, Board, Central Inbox, Internal Mail, Signature File, and ACME Financial Accounting.\nInvoice consists of Invoice Item and Bill Amount.\nInvoice exhibits Invoice Format.\nInvoice Format can be paper or fax.\nBill Amount can be up to 20 eur or above 20 eur.\nInvoice can be incoming, received, visually inspected, or at accounting.\nInvoice Instance can be open or closed.\nInvoice Copy can be at accounting, in internal mail, at cost center manager, at commercial manager, or at board.\nDocket consists of Cost Center, Cost Center Manager, AP Status, and Explanatory Statement.\nAP Status can be pending, partially approved, all approved, or rejected.\nInvoice Content can be accurate or inconsistent.\nCommercial Audit Result can be pending, approved, or with complaint.\nPayment Instruction can be unissued or issued.\nCommunication Channel can be telephone or e-mail.\n\nInvoice Processing zooms into Invoice Reception, Invoice Registration, Position Reviewing, Commercial Auditing Phase, and Payment Finalization, in that sequence.\n\nInvoice Reception zooms into Invoice Receiving, Invoice Visual Inspection, and Accounting Forwarding, in that sequence.\nSecretariat handles Invoice Receiving.\nInvoice Receiving requires Central Inbox and Invoice Format.\nInvoice Receiving changes Invoice from incoming to received.\nSecretariat handles Invoice Visual Inspection.\nInvoice Visual Inspection changes Invoice from received to visually inspected.\nSecretariat handles Accounting Forwarding.\nAccounting Forwarding changes Invoice from visually inspected to at accounting.\n\nInvoice Registration zooms into Supplier Identifying, Invoice Instance Creating, Invoice Item Checking, and Docket Preparing, in that sequence.\nAccounting Employee handles Supplier Identifying.\nSupplier Identifying requires ACME Financial Accounting and at accounting Invoice.\nSupplier Identifying yields Supplier.\nAccounting Employee handles Invoice Instance Creating.\nInvoice Instance Creating requires ACME Financial Accounting and Supplier.\nInvoice Instance Creating yields open Invoice Instance.\nAccounting Employee handles Invoice Item Checking.\nInvoice Item Checking requires Invoice Item.\nInvoice Item Checking yields Cost Center.\nAccounting Employee handles Docket Preparing.\nDocket Preparing requires Invoice and Cost Center.\nDocket Preparing yields Docket and at accounting Invoice Copy.\n\nPosition Reviewing zooms into Cost Center Sending, Content Accuracy Reviewing, Accurate Position Marking, Internal Mail Returning, Next Manager Passing, Final Position Approving, AP Rejecting, Direct Accounting Returning, Inconsistency Clarifying, Cost Center Consulting, and Accounting Returning, in that sequence.\nCost Center Sending requires Internal Mail and pending AP Status.\nCost Center Sending changes Invoice Copy from at accounting to at cost center manager.\nCost Center Manager handles Content Accuracy Reviewing.\nContent Accuracy Reviewing requires at cost center manager Invoice Copy and Docket.\nContent Accuracy Reviewing affects Invoice Content.\nCost Center Manager handles Accurate Position Marking.\nAccurate Position Marking occurs if Invoice Content is accurate, otherwise Accurate Position Marking is skipped.\nAccurate Position Marking changes AP Status from pending to partially approved.\nCost Center Manager handles Internal Mail Returning.\nInternal Mail Returning changes Invoice Copy from at cost center manager to in internal mail.\nNext Manager Passing requires Internal Mail.\nNext Manager Passing occurs if AP Status is partially approved, otherwise Next Manager Passing is skipped.\nNext Manager Passing changes Invoice Copy from in internal mail to at cost center manager.\nCost Center Manager handles Final Position Approving.\nFinal Position Approving occurs if Invoice Content is accurate, otherwise Final Position Approving is skipped.\nFinal Position Approving changes AP Status from partially approved to all approved.\nCost Center Manager handles AP Rejecting.\nAP Rejecting occurs if Invoice Content is inconsistent, otherwise AP Rejecting is skipped.\nAP Rejecting changes AP Status from pending to rejected.\nAP Rejecting yields Explanatory Statement.\nCost Center Manager handles Direct Accounting Returning.\nDirect Accounting Returning occurs if AP Status is rejected, otherwise Direct Accounting Returning is skipped.\nDirect Accounting Returning changes Invoice Copy from at cost center manager to at accounting.\nAccounting Employee handles Inconsistency Clarifying.\nInconsistency Clarifying occurs if AP Status is rejected, otherwise Inconsistency Clarifying is skipped.\nInconsistency Clarifying requires Explanatory Statement, Supplier, and Communication Channel.\nInconsistency Clarifying changes Invoice Content from inconsistent to accurate.\nInconsistency Clarifying invokes Cost Center Consulting.\nAccounting Employee handles Cost Center Consulting.\nCost Center Consulting requires Cost Center Manager and Communication Channel.\nCost Center Consulting affects Explanatory Statement.\nAccounting Returning requires Internal Mail.\nAccounting Returning occurs if AP Status is all approved, otherwise Accounting Returning is skipped.\nAccounting Returning changes Invoice Copy from in internal mail to at accounting.\n\nCommercial Auditing Phase zooms into Commercial Manager Forwarding, Commercial Auditing, Commercial Complaint Resolving, Board Checking, and Signature File Returning, in that sequence.\nAccounting Employee handles Commercial Manager Forwarding.\nCommercial Manager Forwarding occurs if AP Status is all approved, otherwise Commercial Manager Forwarding is skipped.\nCommercial Manager Forwarding changes Invoice Copy from at accounting to at commercial manager.\nCommercial Manager handles Commercial Auditing.\nCommercial Auditing requires at commercial manager Invoice Copy and Docket.\nCommercial Auditing affects Commercial Audit Result.\nAccounting Employee handles Commercial Complaint Resolving.\nCommercial Complaint Resolving occurs if Commercial Audit Result is with complaint, otherwise Commercial Complaint Resolving is skipped.\nCommercial Complaint Resolving requires Supplier.\nCommercial Complaint Resolving changes Commercial Audit Result from with complaint to approved.\nBoard handles Board Checking.\nBoard Checking occurs if Bill Amount is above 20 eur, otherwise Board Checking is skipped.\nBoard Checking requires approved Commercial Audit Result, Invoice Copy, and Docket.\nBoard Checking changes Invoice Copy from at commercial manager to at board.\nSignature File Returning requires Signature File.\nSignature File Returning affects Invoice Copy.\n\nPayment Finalization zooms into Payment Instructing and Invoice Instance Closing, in that sequence.\nAccounting Employee handles Payment Instructing.\nPayment Instructing occurs if Commercial Audit Result is approved, otherwise Payment Instructing is skipped.\nPayment Instructing requires at accounting Invoice Copy and Docket.\nPayment Instructing changes Payment Instruction from unissued to issued.\nAccounting Employee handles Invoice Instance Closing.\nInvoice Instance Closing requires ACME Financial Accounting and issued Payment Instruction.\nInvoice Instance Closing changes Invoice Instance from open to closed.",
+   "opl": "ACME AG consists of Secretariat, Accounting Employee, Cost Center Manager, Commercial Manager, Board, Central Inbox, Internal Mail, Signature File, and ACME Financial Accounting.\nInvoice consists of Invoice Item and Bill Amount.\nInvoice exhibits Invoice Format.\nInvoice Format can be paper or fax.\nBill Amount can be up to 20 eur or above 20 eur.\nInvoice can be incoming, received, visually inspected, or at accounting.\nInvoice Instance can be open or closed.\nInvoice Copy can be at accounting, in internal mail, at cost center manager, at commercial manager, or at board.\nDocket consists of Cost Center, Cost Center Manager, AP Status, and Explanatory Statement.\nAP Status can be pending, partially approved, all approved, or rejected.\nInvoice Content can be accurate or inconsistent.\nCommercial Audit Result can be pending, approved, or with complaint.\nPayment Instruction can be unissued or issued.\nCommunication Channel can be telephone or e-mail.\n\nInvoice Processing zooms into Invoice Reception, Invoice Registration, Position Reviewing, Commercial Auditing Phase, and Payment Finalization, in that sequence.\n\nInvoice Reception zooms into Invoice Receiving, Invoice Visual Inspection, and Accounting Forwarding, in that sequence.\nSecretariat handles Invoice Receiving.\nInvoice Receiving requires Central Inbox and Invoice Format.\nInvoice Receiving changes Invoice from incoming to received.\nSecretariat handles Invoice Visual Inspection.\nInvoice Visual Inspection changes Invoice from received to visually inspected.\nSecretariat handles Accounting Forwarding.\nAccounting Forwarding changes Invoice from visually inspected to at accounting.\n\nInvoice Registration zooms into Supplier Identifying, Invoice Instance Creating, Invoice Item Checking, and Docket Preparing, in that sequence.\nAccounting Employee handles Supplier Identifying.\nSupplier Identifying requires ACME Financial Accounting and at accounting Invoice.\nSupplier Identifying yields Supplier.\nAccounting Employee handles Invoice Instance Creating.\nInvoice Instance Creating requires ACME Financial Accounting and Supplier.\nInvoice Instance Creating yields open Invoice Instance.\nAccounting Employee handles Invoice Item Checking.\nInvoice Item Checking requires Invoice Item.\nInvoice Item Checking yields Cost Center.\nAccounting Employee handles Docket Preparing.\nDocket Preparing requires Invoice and Cost Center.\nDocket Preparing yields Docket and at accounting Invoice Copy.\n\nPosition Reviewing zooms into Cost Center Sending, Content Accuracy Reviewing, Accurate Position Marking, Internal Mail Returning, Next Manager Passing, Final Position Approving, AP Rejecting, Direct Accounting Returning, Inconsistency Clarifying, Cost Center Consulting, and Accounting Returning, in that sequence.\nCost Center Sending requires Internal Mail and pending AP Status.\nCost Center Sending changes Invoice Copy from at accounting to at cost center manager.\nCost Center Manager handles Content Accuracy Reviewing.\nContent Accuracy Reviewing requires at cost center manager Invoice Copy and Docket.\nContent Accuracy Reviewing affects Invoice Content.\nCost Center Manager handles Accurate Position Marking.\nAccurate Position Marking occurs if Invoice Content is accurate, otherwise Accurate Position Marking is skipped.\nAccurate Position Marking changes AP Status from pending to partially approved.\nCost Center Manager handles Internal Mail Returning.\nInternal Mail Returning changes Invoice Copy from at cost center manager to in internal mail.\nNext Manager Passing requires Internal Mail.\nNext Manager Passing occurs if AP Status is partially approved, otherwise Next Manager Passing is skipped.\nNext Manager Passing changes Invoice Copy from in internal mail to at cost center manager.\nCost Center Manager handles Final Position Approving.\nFinal Position Approving occurs if Invoice Content is accurate, otherwise Final Position Approving is skipped.\nFinal Position Approving changes AP Status from partially approved to all approved.\nCost Center Manager handles AP Rejecting.\nAP Rejecting occurs if Invoice Content is inconsistent, otherwise AP Rejecting is skipped.\nAP Rejecting changes AP Status from pending to rejected.\nAP Rejecting yields Explanatory Statement.\nCost Center Manager handles Direct Accounting Returning.\nDirect Accounting Returning occurs if AP Status is rejected, otherwise Direct Accounting Returning is skipped.\nDirect Accounting Returning changes Invoice Copy from at cost center manager to at accounting.\nAccounting Employee handles Inconsistency Clarifying.\nInconsistency Clarifying occurs if AP Status is rejected, otherwise Inconsistency Clarifying is skipped.\nInconsistency Clarifying requires Explanatory Statement, Supplier, and Communication Channel.\nInconsistency Clarifying changes Invoice Content from inconsistent to accurate.\nInconsistency Clarifying invokes Cost Center Consulting.\nAccounting Employee handles Cost Center Consulting.\nCost Center Consulting requires Cost Center Manager and Communication Channel.\nCost Center Consulting affects Explanatory Statement.\nAccounting Returning requires Internal Mail.\nAccounting Returning occurs if AP Status is all approved, otherwise Accounting Returning is skipped.\nAccounting Returning changes Invoice Copy from in internal mail to at accounting.\n\nCommercial Auditing Phase zooms into Commercial Manager Forwarding, Commercial Auditing, Commercial Complaint Resolving, Board Checking, and Signature File Returning, in that sequence.\nAccounting Employee handles Commercial Manager Forwarding.\nCommercial Manager Forwarding occurs if AP Status is all approved, otherwise Commercial Manager Forwarding is skipped.\nCommercial Manager Forwarding changes Invoice Copy from at accounting to at commercial manager.\nCommercial Manager handles Commercial Auditing.\nCommercial Auditing requires at commercial manager Invoice Copy and Docket.\nCommercial Auditing affects Commercial Audit Result.\nAccounting Employee handles Commercial Complaint Resolving.\nCommercial Complaint Resolving occurs if Commercial Audit Result is with complaint, otherwise Commercial Complaint Resolving is skipped.\nCommercial Complaint Resolving requires Supplier.\nCommercial Complaint Resolving changes Commercial Audit Result from with complaint to approved.\nBoard handles Board Checking.\nBoard Checking occurs if Bill Amount is above 20 eur, otherwise Board Checking is skipped.\nBoard Checking requires approved Commercial Audit Result, Invoice Copy, and Docket.\nBoard Checking changes Invoice Copy from at commercial manager to at board.\nSignature File Returning requires Signature File.\nSignature File Returning affects Invoice Copy.\n\nPayment Finalization zooms into Payment Instructing and Invoice Instance Closing, in that sequence.\nAccounting Employee handles Payment Instructing.\nPayment Instructing occurs if Commercial Audit Result is approved, otherwise Payment Instructing is skipped.\nPayment Instructing requires at accounting Invoice Copy and Docket.\nPayment Instructing changes Payment Instruction from unissued to issued.\nAccounting Employee handles Invoice Instance Closing.\nInvoice Instance Closing requires ACME Financial Accounting and issued Payment Instruction.\nInvoice Instance Closing changes Invoice Instance from open to closed.",
+   "report": {
+    "sentences": 96,
+    "unreadable": 0,
+    "E": 2,
+    "W": 6,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-B-006",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "ACME AG consists of Secretariat, Accounting Employee, Cost Center Manager, Commercial Manager, Board, Central Inbox, Internal Mail, Signature File, and ACME Financial Accounting",
+      "message": "\"Cost Center Manager\" is refined in more than one context (ACME AG, Docket).",
+      "iso": "B",
+      "hint": "Check that this is intended; otherwise use separate objects (e.g. \"Size of Clock Set\")."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 16,
+      "column": 1,
+      "sentence": "Invoice Processing zooms into Invoice Reception, Invoice Registration, Position Reviewing, Commercial Auditing Phase, and Payment Finalization, in that sequence",
+      "message": "Process name \"Commercial Auditing Phase\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 16,
+      "column": 1,
+      "sentence": "Invoice Processing zooms into Invoice Reception, Invoice Registration, Position Reviewing, Commercial Auditing Phase, and Payment Finalization, in that sequence",
+      "message": "Process name \"Invoice Reception\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 16,
+      "column": 1,
+      "sentence": "Invoice Processing zooms into Invoice Reception, Invoice Registration, Position Reviewing, Commercial Auditing Phase, and Payment Finalization, in that sequence",
+      "message": "Process name \"Invoice Registration\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 16,
+      "column": 1,
+      "sentence": "Invoice Processing zooms into Invoice Reception, Invoice Registration, Position Reviewing, Commercial Auditing Phase, and Payment Finalization, in that sequence",
+      "message": "Process name \"Payment Finalization\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 22,
+      "column": 1,
+      "sentence": "Secretariat handles Invoice Visual Inspection",
+      "message": "Process name \"Invoice Visual Inspection\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 87,
+      "column": 1,
+      "sentence": "Commercial Complaint Resolving changes Commercial Audit Result from with complaint to approved",
+      "message": "\"Commercial Audit Result\" is linked to \"Commercial Complaint Resolving\" twice (instrument in line 85, effect in line 87); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only affects it: \"Commercial Complaint Resolving affects Commercial Audit Result.\" (with \"changes ... from ... to ...\" only between declared states of the object)."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 91,
+      "column": 1,
+      "sentence": "Board Checking changes Invoice Copy from at commercial manager to at board",
+      "message": "\"Invoice Copy\" is linked to \"Board Checking\" twice (instrument in line 90, effect in line 91); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only affects it: \"Board Checking affects Invoice Copy.\" (with \"changes ... from ... to ...\" only between declared states of the object)."
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "kind": "repair",
+   "seconds": 9.8,
+   "usage": {
+    "input": 2133,
+    "output": 2938,
+    "cached": 0,
+    "reasoning": 1696
+   },
+   "cost_usd": 0.025234,
+   "finish": "STOP",
+   "error": null,
+   "attempts": 1,
+   "raw": "ACME AG consists of Secretariat, Accounting Employee, Cost Center Manager, Commercial Manager, Board, Central Inbox, Internal Mail, Signature File, and ACME Financial Accounting.\nInvoice consists of Invoice Item and Bill Amount.\nInvoice exhibits Invoice Format.\nInvoice Format can be paper or fax.\nBill Amount can be up to 20 eur or above 20 eur.\nInvoice can be incoming, received, visually inspected, or at accounting.\nInvoice Instance can be open or closed.\nInvoice Copy can be at accounting, in internal mail, at cost center manager, at commercial manager, or at board.\nDocket consists of Cost Center, Cost Center Manager, AP Status, and Explanatory Statement.\nAP Status can be pending, partially approved, all approved, or rejected.\nInvoice Content can be accurate or inconsistent.\nCommercial Audit Result can be pending, approved, or with complaint.\nPayment Instruction can be unissued or issued.\nCommunication Channel can be telephone or e-mail.\n\nInvoice Processing zooms into Invoice Reception, Invoice Registration, Position Reviewing, Commercial Auditing Phase, and Payment Finalization, in that sequence.\n\nInvoice Reception zooms into Invoice Receiving, Invoice Visual Inspection, and Accounting Forwarding, in that sequence.\nSecretariat handles Invoice Receiving.\nInvoice Receiving requires Central Inbox and Invoice Format.\nInvoice Receiving changes Invoice from incoming to received.\nSecretariat handles Invoice Visual Inspection.\nInvoice Visual Inspection changes Invoice from received to visually inspected.\nSecretariat handles Accounting Forwarding.\nAccounting Forwarding changes Invoice from visually inspected to at accounting.\n\nInvoice Registration zooms into Supplier Identifying, Invoice Instance Creating, Invoice Item Checking, and Docket Preparing, in that sequence.\nAccounting Employee handles Supplier Identifying.\nSupplier Identifying requires ACME Financial Accounting and at accounting Invoice.\nSupplier Identifying yields Supplier.\nAccounting Employee handles Invoice Instance Creating.\nInvoice Instance Creating requires ACME Financial Accounting and Supplier.\nInvoice Instance Creating yields open Invoice Instance.\nAccounting Employee handles Invoice Item Checking.\nInvoice Item Checking requires Invoice Item.\nInvoice Item Checking yields Cost Center.\nAccounting Employee handles Docket Preparing.\nDocket Preparing requires Invoice and Cost Center.\nDocket Preparing yields Docket and at accounting Invoice Copy.\n\nPosition Reviewing zooms into Cost Center Sending, Content Accuracy Reviewing, Accurate Position Marking, Internal Mail Returning, Next Manager Passing, Final Position Approving, AP Rejecting, Direct Accounting Returning, Inconsistency Clarifying, Cost Center Consulting, and Accounting Returning, in that sequence.\nCost Center Sending requires Internal Mail and pending AP Status.\nCost Center Sending changes Invoice Copy from at accounting to at cost center manager.\nCost Center Manager handles Content Accuracy Reviewing.\nContent Accuracy Reviewing requires at cost center manager Invoice Copy and Docket.\nContent Accuracy Reviewing affects Invoice Content.\nCost Center Manager handles Accurate Position Marking.\nAccurate Position Marking occurs if Invoice Content is accurate, otherwise Accurate Position Marking is skipped.\nAccurate Position Marking changes AP Status from pending to partially approved.\nCost Center Manager handles Internal Mail Returning.\nInternal Mail Returning changes Invoice Copy from at cost center manager to in internal mail.\nNext Manager Passing requires Internal Mail.\nNext Manager Passing occurs if AP Status is partially approved, otherwise Next Manager Passing is skipped.\nNext Manager Passing changes Invoice Copy from in internal mail to at cost center manager.\nCost Center Manager handles Final Position Approving.\nFinal Position Approving occurs if Invoice Content is accurate, otherwise Final Position Approving is skipped.\nFinal Position Approving changes AP Status from partially approved to all approved.\nCost Center Manager handles AP Rejecting.\nAP Rejecting occurs if Invoice Content is inconsistent, otherwise AP Rejecting is skipped.\nAP Rejecting changes AP Status from pending to rejected.\nAP Rejecting yields Explanatory Statement.\nCost Center Manager handles Direct Accounting Returning.\nDirect Accounting Returning occurs if AP Status is rejected, otherwise Direct Accounting Returning is skipped.\nDirect Accounting Returning changes Invoice Copy from at cost center manager to at accounting.\nAccounting Employee handles Inconsistency Clarifying.\nInconsistency Clarifying occurs if AP Status is rejected, otherwise Inconsistency Clarifying is skipped.\nInconsistency Clarifying requires Explanatory Statement, Supplier, and Communication Channel.\nInconsistency Clarifying changes Invoice Content from inconsistent to accurate.\nInconsistency Clarifying invokes Cost Center Consulting.\nAccounting Employee handles Cost Center Consulting.\nCost Center Consulting requires Cost Center Manager and Communication Channel.\nCost Center Consulting affects Explanatory Statement.\nAccounting Returning requires Internal Mail.\nAccounting Returning occurs if AP Status is all approved, otherwise Accounting Returning is skipped.\nAccounting Returning changes Invoice Copy from in internal mail to at accounting.\n\nCommercial Auditing Phase zooms into Commercial Manager Forwarding, Commercial Auditing, Commercial Complaint Resolving, Board Checking, and Signature File Returning, in that sequence.\nAccounting Employee handles Commercial Manager Forwarding.\nCommercial Manager Forwarding occurs if AP Status is all approved, otherwise Commercial Manager Forwarding is skipped.\nCommercial Manager Forwarding changes Invoice Copy from at accounting to at commercial manager.\nCommercial Manager handles Commercial Auditing.\nCommercial Auditing requires at commercial manager Invoice Copy and Docket.\nCommercial Auditing affects Commercial Audit Result.\nAccounting Employee handles Commercial Complaint Resolving.\nCommercial Complaint Resolving requires Supplier.\nCommercial Complaint Resolving changes Commercial Audit Result from with complaint to approved.\nBoard handles Board Checking.\nBoard Checking occurs if Bill Amount is above 20 eur, otherwise Board Checking is skipped.\nBoard Checking requires approved Commercial Audit Result and Docket.\nBoard Checking changes Invoice Copy from at commercial manager to at board.\nSignature File Returning requires Signature File.\nSignature File Returning affects Invoice Copy.\n\nPayment Finalization zooms into Payment Instructing and Invoice Instance Closing, in that sequence.\nAccounting Employee handles Payment Instructing.\nPayment Instructing occurs if Commercial Audit Result is approved, otherwise Payment Instructing is skipped.\nPayment Instructing requires at accounting Invoice Copy and Docket.\nPayment Instructing changes Payment Instruction from unissued to issued.\nAccounting Employee handles Invoice Instance Closing.\nInvoice Instance Closing requires ACME Financial Accounting and issued Payment Instruction.\nInvoice Instance Closing changes Invoice Instance from open to closed.",
+   "opl": "ACME AG consists of Secretariat, Accounting Employee, Cost Center Manager, Commercial Manager, Board, Central Inbox, Internal Mail, Signature File, and ACME Financial Accounting.\nInvoice consists of Invoice Item and Bill Amount.\nInvoice exhibits Invoice Format.\nInvoice Format can be paper or fax.\nBill Amount can be up to 20 eur or above 20 eur.\nInvoice can be incoming, received, visually inspected, or at accounting.\nInvoice Instance can be open or closed.\nInvoice Copy can be at accounting, in internal mail, at cost center manager, at commercial manager, or at board.\nDocket consists of Cost Center, Cost Center Manager, AP Status, and Explanatory Statement.\nAP Status can be pending, partially approved, all approved, or rejected.\nInvoice Content can be accurate or inconsistent.\nCommercial Audit Result can be pending, approved, or with complaint.\nPayment Instruction can be unissued or issued.\nCommunication Channel can be telephone or e-mail.\n\nInvoice Processing zooms into Invoice Reception, Invoice Registration, Position Reviewing, Commercial Auditing Phase, and Payment Finalization, in that sequence.\n\nInvoice Reception zooms into Invoice Receiving, Invoice Visual Inspection, and Accounting Forwarding, in that sequence.\nSecretariat handles Invoice Receiving.\nInvoice Receiving requires Central Inbox and Invoice Format.\nInvoice Receiving changes Invoice from incoming to received.\nSecretariat handles Invoice Visual Inspection.\nInvoice Visual Inspection changes Invoice from received to visually inspected.\nSecretariat handles Accounting Forwarding.\nAccounting Forwarding changes Invoice from visually inspected to at accounting.\n\nInvoice Registration zooms into Supplier Identifying, Invoice Instance Creating, Invoice Item Checking, and Docket Preparing, in that sequence.\nAccounting Employee handles Supplier Identifying.\nSupplier Identifying requires ACME Financial Accounting and at accounting Invoice.\nSupplier Identifying yields Supplier.\nAccounting Employee handles Invoice Instance Creating.\nInvoice Instance Creating requires ACME Financial Accounting and Supplier.\nInvoice Instance Creating yields open Invoice Instance.\nAccounting Employee handles Invoice Item Checking.\nInvoice Item Checking requires Invoice Item.\nInvoice Item Checking yields Cost Center.\nAccounting Employee handles Docket Preparing.\nDocket Preparing requires Invoice and Cost Center.\nDocket Preparing yields Docket and at accounting Invoice Copy.\n\nPosition Reviewing zooms into Cost Center Sending, Content Accuracy Reviewing, Accurate Position Marking, Internal Mail Returning, Next Manager Passing, Final Position Approving, AP Rejecting, Direct Accounting Returning, Inconsistency Clarifying, Cost Center Consulting, and Accounting Returning, in that sequence.\nCost Center Sending requires Internal Mail and pending AP Status.\nCost Center Sending changes Invoice Copy from at accounting to at cost center manager.\nCost Center Manager handles Content Accuracy Reviewing.\nContent Accuracy Reviewing requires at cost center manager Invoice Copy and Docket.\nContent Accuracy Reviewing affects Invoice Content.\nCost Center Manager handles Accurate Position Marking.\nAccurate Position Marking occurs if Invoice Content is accurate, otherwise Accurate Position Marking is skipped.\nAccurate Position Marking changes AP Status from pending to partially approved.\nCost Center Manager handles Internal Mail Returning.\nInternal Mail Returning changes Invoice Copy from at cost center manager to in internal mail.\nNext Manager Passing requires Internal Mail.\nNext Manager Passing occurs if AP Status is partially approved, otherwise Next Manager Passing is skipped.\nNext Manager Passing changes Invoice Copy from in internal mail to at cost center manager.\nCost Center Manager handles Final Position Approving.\nFinal Position Approving occurs if Invoice Content is accurate, otherwise Final Position Approving is skipped.\nFinal Position Approving changes AP Status from partially approved to all approved.\nCost Center Manager handles AP Rejecting.\nAP Rejecting occurs if Invoice Content is inconsistent, otherwise AP Rejecting is skipped.\nAP Rejecting changes AP Status from pending to rejected.\nAP Rejecting yields Explanatory Statement.\nCost Center Manager handles Direct Accounting Returning.\nDirect Accounting Returning occurs if AP Status is rejected, otherwise Direct Accounting Returning is skipped.\nDirect Accounting Returning changes Invoice Copy from at cost center manager to at accounting.\nAccounting Employee handles Inconsistency Clarifying.\nInconsistency Clarifying occurs if AP Status is rejected, otherwise Inconsistency Clarifying is skipped.\nInconsistency Clarifying requires Explanatory Statement, Supplier, and Communication Channel.\nInconsistency Clarifying changes Invoice Content from inconsistent to accurate.\nInconsistency Clarifying invokes Cost Center Consulting.\nAccounting Employee handles Cost Center Consulting.\nCost Center Consulting requires Cost Center Manager and Communication Channel.\nCost Center Consulting affects Explanatory Statement.\nAccounting Returning requires Internal Mail.\nAccounting Returning occurs if AP Status is all approved, otherwise Accounting Returning is skipped.\nAccounting Returning changes Invoice Copy from in internal mail to at accounting.\n\nCommercial Auditing Phase zooms into Commercial Manager Forwarding, Commercial Auditing, Commercial Complaint Resolving, Board Checking, and Signature File Returning, in that sequence.\nAccounting Employee handles Commercial Manager Forwarding.\nCommercial Manager Forwarding occurs if AP Status is all approved, otherwise Commercial Manager Forwarding is skipped.\nCommercial Manager Forwarding changes Invoice Copy from at accounting to at commercial manager.\nCommercial Manager handles Commercial Auditing.\nCommercial Auditing requires at commercial manager Invoice Copy and Docket.\nCommercial Auditing affects Commercial Audit Result.\nAccounting Employee handles Commercial Complaint Resolving.\nCommercial Complaint Resolving requires Supplier.\nCommercial Complaint Resolving changes Commercial Audit Result from with complaint to approved.\nBoard handles Board Checking.\nBoard Checking occurs if Bill Amount is above 20 eur, otherwise Board Checking is skipped.\nBoard Checking requires approved Commercial Audit Result and Docket.\nBoard Checking changes Invoice Copy from at commercial manager to at board.\nSignature File Returning requires Signature File.\nSignature File Returning affects Invoice Copy.\n\nPayment Finalization zooms into Payment Instructing and Invoice Instance Closing, in that sequence.\nAccounting Employee handles Payment Instructing.\nPayment Instructing occurs if Commercial Audit Result is approved, otherwise Payment Instructing is skipped.\nPayment Instructing requires at accounting Invoice Copy and Docket.\nPayment Instructing changes Payment Instruction from unissued to issued.\nAccounting Employee handles Invoice Instance Closing.\nInvoice Instance Closing requires ACME Financial Accounting and issued Payment Instruction.\nInvoice Instance Closing changes Invoice Instance from open to closed.",
+   "report": {
+    "sentences": 95,
+    "unreadable": 0,
+    "E": 0,
+    "W": 6,
+    "I": 2,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-B-006",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "ACME AG consists of Secretariat, Accounting Employee, Cost Center Manager, Commercial Manager, Board, Central Inbox, Internal Mail, Signature File, and ACME Financial Accounting",
+      "message": "\"Cost Center Manager\" is refined in more than one context (ACME AG, Docket).",
+      "iso": "B",
+      "hint": "Check that this is intended; otherwise use separate objects (e.g. \"Size of Clock Set\")."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 16,
+      "column": 1,
+      "sentence": "Invoice Processing zooms into Invoice Reception, Invoice Registration, Position Reviewing, Commercial Auditing Phase, and Payment Finalization, in that sequence",
+      "message": "Process name \"Commercial Auditing Phase\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 16,
+      "column": 1,
+      "sentence": "Invoice Processing zooms into Invoice Reception, Invoice Registration, Position Reviewing, Commercial Auditing Phase, and Payment Finalization, in that sequence",
+      "message": "Process name \"Invoice Reception\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 16,
+      "column": 1,
+      "sentence": "Invoice Processing zooms into Invoice Reception, Invoice Registration, Position Reviewing, Commercial Auditing Phase, and Payment Finalization, in that sequence",
+      "message": "Process name \"Invoice Registration\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 16,
+      "column": 1,
+      "sentence": "Invoice Processing zooms into Invoice Reception, Invoice Registration, Position Reviewing, Commercial Auditing Phase, and Payment Finalization, in that sequence",
+      "message": "Process name \"Payment Finalization\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 22,
+      "column": 1,
+      "sentence": "Secretariat handles Invoice Visual Inspection",
+      "message": "Process name \"Invoice Visual Inspection\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     }
+    ]
+   }
+  }
+ ],
+ "feedback": "errors",
+ "finished": "2026-12-11T22:02:32",
+ "calls_to_pass": 3
+}

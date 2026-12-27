@@ -1,0 +1,1216 @@
+{
+ "model": "qwen35-9b",
+ "model_id": "qwen3.5-9b",
+ "provider": "local",
+ "settings": {},
+ "quant": "Q4_K_M",
+ "load": {
+  "context_length": 32768,
+  "gpu": "auto",
+  "parallel": 1
+ },
+ "style": "metamodel",
+ "document": "case19",
+ "repetition": 1,
+ "prompt_sha256": "0df2b559a8524215",
+ "validator": "2.0",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "pc1",
+ "started": "2026-12-09T11:41:02",
+ "status": "failed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 11.9,
+   "usage": {
+    "input": 9443,
+    "output": 117,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Manager handles Lead Processing.\nSales Assistant handles Calling Customers.\nLead Processing requires CRM System.\nCalling Customers requires Telephone.\nLead Processing yields exactly one of Qualified Lead and Unqualified Lead.\nQualified Lead can be qualified or unqualified.\nState qualified is initial.\nUnqualified Lead can be qualified or unqualified.\nState unqualified is initial.\nLead Processing changes Qualified Lead from qualified to processed.\nLead Processing consumes Unqualified Lead.\nCalling Customers occurs if Contact Person exists, in which case Calling Customers calls Contact Person, otherwise Calling Customers is skipped.",
+   "opl": "Manager handles Lead Processing.\nSales Assistant handles Calling Customers.\nLead Processing requires CRM System.\nCalling Customers requires Telephone.\nLead Processing yields exactly one of Qualified Lead and Unqualified Lead.\nQualified Lead can be qualified or unqualified.\nState qualified is initial.\nUnqualified Lead can be qualified or unqualified.\nState unqualified is initial.\nLead Processing changes Qualified Lead from qualified to processed.\nLead Processing consumes Unqualified Lead.\nCalling Customers occurs if Contact Person exists, in which case Calling Customers calls Contact Person, otherwise Calling Customers is skipped.",
+   "report": {
+    "sentences": 12,
+    "unreadable": 1,
+    "E": 4,
+    "W": 1,
+    "I": 5,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-8-002) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Sales Assistant handles Calling Customers",
+      "message": "Process name \"Calling Customers\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 7,
+      "column": 1,
+      "sentence": "State qualified is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 9,
+      "column": 1,
+      "sentence": "State unqualified is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 10,
+      "column": 1,
+      "sentence": "Lead Processing changes Qualified Lead from qualified to processed",
+      "message": "\"Qualified Lead\" is linked to \"Lead Processing\" twice (result in line 5, effect in line 10); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only \"changes\" it."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 10,
+      "column": 1,
+      "sentence": "Lead Processing changes Qualified Lead from qualified to processed",
+      "message": "State not possible: \"Lead Processing changes Qualified Lead from qualified to processed\" uses the state \"processed\", which is not a declared state of \"Qualified Lead\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"Qualified Lead can be ... or processed.\") or use one of the declared states of \"Qualified Lead\": qualified, unqualified."
+     },
+     {
+      "code": "OPM-14-081",
+      "severity": "E",
+      "line": 11,
+      "column": 1,
+      "sentence": "Lead Processing consumes Unqualified Lead",
+      "message": "Contradicting facts: \"Lead Processing yields exactly one of Qualified Lead and Unqualified Lead\" (line 5) and \"Lead Processing consumes Unqualified Lead\" (line 11).",
+      "iso": "14.2.3",
+      "hint": "Keep the one that holds; if the object is consumed and created again, the process affects it."
+     },
+     {
+      "code": "OPM-9-141",
+      "severity": "E",
+      "line": 12,
+      "column": 84,
+      "sentence": "Calling Customers occurs if Contact Person exists, in which case Calling Customers calls Contact Person, otherwise Calling Customers is skipped",
+      "message": "Not a valid condition instrument sentence: \"Calling Customers occurs if Contact Person exists, in which case Calling Customers calls Contact Person, otherwise Calling Customers is skipped\". Expected \"<Process> occurs if <Instrument> exists, else <Process> is skipped.\" (reading stopped at column 84, near \"calls Contact Person, oth\"; expected affects, changes, consumes, in, is, of).",
+      "iso": "9.5.3.2.2",
+      "hint": "Use one of the two forms of 9.5.3.2.2."
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 26.4,
+   "usage": {
+    "input": 10104,
+    "output": 216,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Manager is a physical and systemic object.\nSales Assistant is a physical and systemic object.\nCRM System is an informatical and systemic object.\nTelephone is a physical and environmental object.\nLead is a physical and systemic object.\nContact Person is a physical and environmental object.\nQualified Lead is a physical and systemic object.\nUnqualified Lead is a physical and systemic object.\nLead Processing is a physical and systemic process.\nCalling Customers is a physical and systemic process.\nManager handles Lead Processing.\nSales Assistant handles Calling Customers.\nLead Processing requires CRM System.\nCalling Customers requires Telephone.\nLead Processing yields exactly one of Qualified Lead and Unqualified Lead.\nQualified Lead can be qualified or unqualified.\nState qualified is initial.\nUnqualified Lead can be qualified or unqualified.\nState unqualified is initial.\nLead Processing changes Qualified Lead from qualified to processed.\nLead Processing consumes Unqualified Lead.\nCalling Customers occurs if Contact Person exists, in which case Calling Customers calls Contact Person, otherwise Calling Customers is skipped.",
+   "opl": "Manager is a physical and systemic object.\nSales Assistant is a physical and systemic object.\nCRM System is an informatical and systemic object.\nTelephone is a physical and environmental object.\nLead is a physical and systemic object.\nContact Person is a physical and environmental object.\nQualified Lead is a physical and systemic object.\nUnqualified Lead is a physical and systemic object.\nLead Processing is a physical and systemic process.\nCalling Customers is a physical and systemic process.\nManager handles Lead Processing.\nSales Assistant handles Calling Customers.\nLead Processing requires CRM System.\nCalling Customers requires Telephone.\nLead Processing yields exactly one of Qualified Lead and Unqualified Lead.\nQualified Lead can be qualified or unqualified.\nState qualified is initial.\nUnqualified Lead can be qualified or unqualified.\nState unqualified is initial.\nLead Processing changes Qualified Lead from qualified to processed.\nLead Processing consumes Unqualified Lead.\nCalling Customers occurs if Contact Person exists, in which case Calling Customers calls Contact Person, otherwise Calling Customers is skipped.",
+   "report": {
+    "sentences": 22,
+    "unreadable": 1,
+    "E": 4,
+    "W": 15,
+    "I": 5,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-8-002) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "Manager is a physical and systemic object",
+      "message": "\"Manager is a physical and systemic object\" states the default affiliation of \"Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "Manager is a physical and systemic object",
+      "message": "\"Manager is a physical and systemic object\" states the default essence of \"Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Sales Assistant is a physical and systemic object",
+      "message": "\"Sales Assistant is a physical and systemic object\" states the default affiliation of \"Sales Assistant\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Sales Assistant is a physical and systemic object",
+      "message": "\"Sales Assistant is a physical and systemic object\" states the default essence of \"Sales Assistant\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "CRM System is an informatical and systemic object",
+      "message": "\"CRM System is an informatical and systemic object\" states the default affiliation of \"CRM System\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Telephone is a physical and environmental object",
+      "message": "\"Telephone is a physical and environmental object\" states the default essence of \"Telephone\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Qualified Lead is a physical and systemic object",
+      "message": "\"Qualified Lead is a physical and systemic object\" states the default affiliation of \"Qualified Lead\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Qualified Lead is a physical and systemic object",
+      "message": "\"Qualified Lead is a physical and systemic object\" states the default essence of \"Qualified Lead\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Unqualified Lead is a physical and systemic object",
+      "message": "\"Unqualified Lead is a physical and systemic object\" states the default affiliation of \"Unqualified Lead\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Unqualified Lead is a physical and systemic object",
+      "message": "\"Unqualified Lead is a physical and systemic object\" states the default essence of \"Unqualified Lead\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Lead Processing is a physical and systemic process",
+      "message": "\"Lead Processing is a physical and systemic process\" states the default affiliation of \"Lead Processing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Lead Processing is a physical and systemic process",
+      "message": "\"Lead Processing is a physical and systemic process\" states the default essence of \"Lead Processing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Calling Customers is a physical and systemic process",
+      "message": "\"Calling Customers is a physical and systemic process\" states the default affiliation of \"Calling Customers\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Calling Customers is a physical and systemic process",
+      "message": "\"Calling Customers is a physical and systemic process\" states the default essence of \"Calling Customers\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 12,
+      "column": 1,
+      "sentence": "Sales Assistant handles Calling Customers",
+      "message": "Process name \"Calling Customers\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 17,
+      "column": 1,
+      "sentence": "State qualified is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 19,
+      "column": 1,
+      "sentence": "State unqualified is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 20,
+      "column": 1,
+      "sentence": "Lead Processing changes Qualified Lead from qualified to processed",
+      "message": "\"Qualified Lead\" is linked to \"Lead Processing\" twice (result in line 15, effect in line 20); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only \"changes\" it."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 20,
+      "column": 1,
+      "sentence": "Lead Processing changes Qualified Lead from qualified to processed",
+      "message": "State not possible: \"Lead Processing changes Qualified Lead from qualified to processed\" uses the state \"processed\", which is not a declared state of \"Qualified Lead\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"Qualified Lead can be ... or processed.\") or use one of the declared states of \"Qualified Lead\": qualified, unqualified."
+     },
+     {
+      "code": "OPM-14-081",
+      "severity": "E",
+      "line": 21,
+      "column": 1,
+      "sentence": "Lead Processing consumes Unqualified Lead",
+      "message": "Contradicting facts: \"Lead Processing yields exactly one of Qualified Lead and Unqualified Lead\" (line 15) and \"Lead Processing consumes Unqualified Lead\" (line 21).",
+      "iso": "14.2.3",
+      "hint": "Keep the one that holds; if the object is consumed and created again, the process affects it."
+     },
+     {
+      "code": "OPM-9-141",
+      "severity": "E",
+      "line": 22,
+      "column": 84,
+      "sentence": "Calling Customers occurs if Contact Person exists, in which case Calling Customers calls Contact Person, otherwise Calling Customers is skipped",
+      "message": "Not a valid condition instrument sentence: \"Calling Customers occurs if Contact Person exists, in which case Calling Customers calls Contact Person, otherwise Calling Customers is skipped\". Expected \"<Process> occurs if <Instrument> exists, else <Process> is skipped.\" (reading stopped at column 84, near \"calls Contact Person, oth\"; expected affects, changes, consumes, in, is, of).",
+      "iso": "9.5.3.2.2",
+      "hint": "Use one of the two forms of 9.5.3.2.2."
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "kind": "repair",
+   "seconds": 27.4,
+   "usage": {
+    "input": 10205,
+    "output": 216,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Manager is a physical and systemic object.\nSales Assistant is a physical and systemic object.\nCRM System is an informatical and systemic object.\nTelephone is a physical and environmental object.\nLead is a physical and systemic object.\nContact Person is a physical and environmental object.\nQualified Lead is a physical and systemic object.\nUnqualified Lead is a physical and systemic object.\nLead Processing is a physical and systemic process.\nCalling Customers is a physical and systemic process.\nManager handles Lead Processing.\nSales Assistant handles Calling Customers.\nLead Processing requires CRM System.\nCalling Customers requires Telephone.\nLead Processing yields exactly one of Qualified Lead and Unqualified Lead.\nQualified Lead can be qualified or unqualified.\nState qualified is initial.\nUnqualified Lead can be qualified or unqualified.\nState unqualified is initial.\nLead Processing changes Qualified Lead from qualified to processed.\nLead Processing affects Unqualified Lead.\nCalling Customers occurs if Contact Person exists, in which case Calling Customers calls Contact Person, otherwise Calling Customers is skipped.",
+   "opl": "Manager is a physical and systemic object.\nSales Assistant is a physical and systemic object.\nCRM System is an informatical and systemic object.\nTelephone is a physical and environmental object.\nLead is a physical and systemic object.\nContact Person is a physical and environmental object.\nQualified Lead is a physical and systemic object.\nUnqualified Lead is a physical and systemic object.\nLead Processing is a physical and systemic process.\nCalling Customers is a physical and systemic process.\nManager handles Lead Processing.\nSales Assistant handles Calling Customers.\nLead Processing requires CRM System.\nCalling Customers requires Telephone.\nLead Processing yields exactly one of Qualified Lead and Unqualified Lead.\nQualified Lead can be qualified or unqualified.\nState qualified is initial.\nUnqualified Lead can be qualified or unqualified.\nState unqualified is initial.\nLead Processing changes Qualified Lead from qualified to processed.\nLead Processing affects Unqualified Lead.\nCalling Customers occurs if Contact Person exists, in which case Calling Customers calls Contact Person, otherwise Calling Customers is skipped.",
+   "report": {
+    "sentences": 22,
+    "unreadable": 1,
+    "E": 4,
+    "W": 15,
+    "I": 5,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-8-002) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "Manager is a physical and systemic object",
+      "message": "\"Manager is a physical and systemic object\" states the default affiliation of \"Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "Manager is a physical and systemic object",
+      "message": "\"Manager is a physical and systemic object\" states the default essence of \"Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Sales Assistant is a physical and systemic object",
+      "message": "\"Sales Assistant is a physical and systemic object\" states the default affiliation of \"Sales Assistant\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Sales Assistant is a physical and systemic object",
+      "message": "\"Sales Assistant is a physical and systemic object\" states the default essence of \"Sales Assistant\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "CRM System is an informatical and systemic object",
+      "message": "\"CRM System is an informatical and systemic object\" states the default affiliation of \"CRM System\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Telephone is a physical and environmental object",
+      "message": "\"Telephone is a physical and environmental object\" states the default essence of \"Telephone\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Qualified Lead is a physical and systemic object",
+      "message": "\"Qualified Lead is a physical and systemic object\" states the default affiliation of \"Qualified Lead\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Qualified Lead is a physical and systemic object",
+      "message": "\"Qualified Lead is a physical and systemic object\" states the default essence of \"Qualified Lead\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Unqualified Lead is a physical and systemic object",
+      "message": "\"Unqualified Lead is a physical and systemic object\" states the default affiliation of \"Unqualified Lead\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Unqualified Lead is a physical and systemic object",
+      "message": "\"Unqualified Lead is a physical and systemic object\" states the default essence of \"Unqualified Lead\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Lead Processing is a physical and systemic process",
+      "message": "\"Lead Processing is a physical and systemic process\" states the default affiliation of \"Lead Processing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Lead Processing is a physical and systemic process",
+      "message": "\"Lead Processing is a physical and systemic process\" states the default essence of \"Lead Processing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Calling Customers is a physical and systemic process",
+      "message": "\"Calling Customers is a physical and systemic process\" states the default affiliation of \"Calling Customers\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Calling Customers is a physical and systemic process",
+      "message": "\"Calling Customers is a physical and systemic process\" states the default essence of \"Calling Customers\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 12,
+      "column": 1,
+      "sentence": "Sales Assistant handles Calling Customers",
+      "message": "Process name \"Calling Customers\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 17,
+      "column": 1,
+      "sentence": "State qualified is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 19,
+      "column": 1,
+      "sentence": "State unqualified is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 20,
+      "column": 1,
+      "sentence": "Lead Processing changes Qualified Lead from qualified to processed",
+      "message": "\"Qualified Lead\" is linked to \"Lead Processing\" twice (result in line 15, effect in line 20); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only \"changes\" it."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 20,
+      "column": 1,
+      "sentence": "Lead Processing changes Qualified Lead from qualified to processed",
+      "message": "State not possible: \"Lead Processing changes Qualified Lead from qualified to processed\" uses the state \"processed\", which is not a declared state of \"Qualified Lead\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"Qualified Lead can be ... or processed.\") or use one of the declared states of \"Qualified Lead\": qualified, unqualified."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 21,
+      "column": 1,
+      "sentence": "Lead Processing affects Unqualified Lead",
+      "message": "\"Unqualified Lead\" is linked to \"Lead Processing\" twice (result in line 15, effect in line 21); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only \"changes\" it."
+     },
+     {
+      "code": "OPM-9-141",
+      "severity": "E",
+      "line": 22,
+      "column": 84,
+      "sentence": "Calling Customers occurs if Contact Person exists, in which case Calling Customers calls Contact Person, otherwise Calling Customers is skipped",
+      "message": "Not a valid condition instrument sentence: \"Calling Customers occurs if Contact Person exists, in which case Calling Customers calls Contact Person, otherwise Calling Customers is skipped\". Expected \"<Process> occurs if <Instrument> exists, else <Process> is skipped.\" (reading stopped at column 84, near \"calls Contact Person, oth\"; expected affects, changes, consumes, in, is, of).",
+      "iso": "9.5.3.2.2",
+      "hint": "Use one of the two forms of 9.5.3.2.2."
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "kind": "repair",
+   "seconds": 27.5,
+   "usage": {
+    "input": 10227,
+    "output": 216,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Manager is a physical and systemic object.\nSales Assistant is a physical and systemic object.\nCRM System is an informatical and systemic object.\nTelephone is a physical and environmental object.\nLead is a physical and systemic object.\nContact Person is a physical and environmental object.\nQualified Lead is a physical and systemic object.\nUnqualified Lead is a physical and systemic object.\nLead Processing is a physical and systemic process.\nCalling Customers is a physical and systemic process.\nManager handles Lead Processing.\nSales Assistant handles Calling Customers.\nLead Processing requires CRM System.\nCalling Customers requires Telephone.\nLead Processing yields exactly one of Qualified Lead and Unqualified Lead.\nQualified Lead can be qualified or unqualified.\nState qualified is initial.\nUnqualified Lead can be qualified or unqualified.\nState unqualified is initial.\nLead Processing changes Qualified Lead from qualified to processed.\nLead Processing affects Unqualified Lead.\nCalling Customers occurs if Contact Person exists, in which case Calling Customers calls Contact Person, otherwise Calling Customers is skipped.",
+   "opl": "Manager is a physical and systemic object.\nSales Assistant is a physical and systemic object.\nCRM System is an informatical and systemic object.\nTelephone is a physical and environmental object.\nLead is a physical and systemic object.\nContact Person is a physical and environmental object.\nQualified Lead is a physical and systemic object.\nUnqualified Lead is a physical and systemic object.\nLead Processing is a physical and systemic process.\nCalling Customers is a physical and systemic process.\nManager handles Lead Processing.\nSales Assistant handles Calling Customers.\nLead Processing requires CRM System.\nCalling Customers requires Telephone.\nLead Processing yields exactly one of Qualified Lead and Unqualified Lead.\nQualified Lead can be qualified or unqualified.\nState qualified is initial.\nUnqualified Lead can be qualified or unqualified.\nState unqualified is initial.\nLead Processing changes Qualified Lead from qualified to processed.\nLead Processing affects Unqualified Lead.\nCalling Customers occurs if Contact Person exists, in which case Calling Customers calls Contact Person, otherwise Calling Customers is skipped.",
+   "report": {
+    "sentences": 22,
+    "unreadable": 1,
+    "E": 4,
+    "W": 15,
+    "I": 5,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-8-002) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "Manager is a physical and systemic object",
+      "message": "\"Manager is a physical and systemic object\" states the default affiliation of \"Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "Manager is a physical and systemic object",
+      "message": "\"Manager is a physical and systemic object\" states the default essence of \"Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Sales Assistant is a physical and systemic object",
+      "message": "\"Sales Assistant is a physical and systemic object\" states the default affiliation of \"Sales Assistant\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Sales Assistant is a physical and systemic object",
+      "message": "\"Sales Assistant is a physical and systemic object\" states the default essence of \"Sales Assistant\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "CRM System is an informatical and systemic object",
+      "message": "\"CRM System is an informatical and systemic object\" states the default affiliation of \"CRM System\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Telephone is a physical and environmental object",
+      "message": "\"Telephone is a physical and environmental object\" states the default essence of \"Telephone\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Qualified Lead is a physical and systemic object",
+      "message": "\"Qualified Lead is a physical and systemic object\" states the default affiliation of \"Qualified Lead\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Qualified Lead is a physical and systemic object",
+      "message": "\"Qualified Lead is a physical and systemic object\" states the default essence of \"Qualified Lead\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Unqualified Lead is a physical and systemic object",
+      "message": "\"Unqualified Lead is a physical and systemic object\" states the default affiliation of \"Unqualified Lead\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Unqualified Lead is a physical and systemic object",
+      "message": "\"Unqualified Lead is a physical and systemic object\" states the default essence of \"Unqualified Lead\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Lead Processing is a physical and systemic process",
+      "message": "\"Lead Processing is a physical and systemic process\" states the default affiliation of \"Lead Processing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Lead Processing is a physical and systemic process",
+      "message": "\"Lead Processing is a physical and systemic process\" states the default essence of \"Lead Processing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Calling Customers is a physical and systemic process",
+      "message": "\"Calling Customers is a physical and systemic process\" states the default affiliation of \"Calling Customers\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Calling Customers is a physical and systemic process",
+      "message": "\"Calling Customers is a physical and systemic process\" states the default essence of \"Calling Customers\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 12,
+      "column": 1,
+      "sentence": "Sales Assistant handles Calling Customers",
+      "message": "Process name \"Calling Customers\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 17,
+      "column": 1,
+      "sentence": "State qualified is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 19,
+      "column": 1,
+      "sentence": "State unqualified is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 20,
+      "column": 1,
+      "sentence": "Lead Processing changes Qualified Lead from qualified to processed",
+      "message": "\"Qualified Lead\" is linked to \"Lead Processing\" twice (result in line 15, effect in line 20); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only \"changes\" it."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 20,
+      "column": 1,
+      "sentence": "Lead Processing changes Qualified Lead from qualified to processed",
+      "message": "State not possible: \"Lead Processing changes Qualified Lead from qualified to processed\" uses the state \"processed\", which is not a declared state of \"Qualified Lead\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"Qualified Lead can be ... or processed.\") or use one of the declared states of \"Qualified Lead\": qualified, unqualified."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 21,
+      "column": 1,
+      "sentence": "Lead Processing affects Unqualified Lead",
+      "message": "\"Unqualified Lead\" is linked to \"Lead Processing\" twice (result in line 15, effect in line 21); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only \"changes\" it."
+     },
+     {
+      "code": "OPM-9-141",
+      "severity": "E",
+      "line": 22,
+      "column": 84,
+      "sentence": "Calling Customers occurs if Contact Person exists, in which case Calling Customers calls Contact Person, otherwise Calling Customers is skipped",
+      "message": "Not a valid condition instrument sentence: \"Calling Customers occurs if Contact Person exists, in which case Calling Customers calls Contact Person, otherwise Calling Customers is skipped\". Expected \"<Process> occurs if <Instrument> exists, else <Process> is skipped.\" (reading stopped at column 84, near \"calls Contact Person, oth\"; expected affects, changes, consumes, in, is, of).",
+      "iso": "9.5.3.2.2",
+      "hint": "Use one of the two forms of 9.5.3.2.2."
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "kind": "repair",
+   "seconds": 17.0,
+   "usage": {
+    "input": 10227,
+    "output": 216,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Manager is a physical and systemic object.\nSales Assistant is a physical and systemic object.\nCRM System is an informatical and systemic object.\nTelephone is a physical and environmental object.\nLead is a physical and systemic object.\nContact Person is a physical and environmental object.\nQualified Lead is a physical and systemic object.\nUnqualified Lead is a physical and systemic object.\nLead Processing is a physical and systemic process.\nCalling Customers is a physical and systemic process.\nManager handles Lead Processing.\nSales Assistant handles Calling Customers.\nLead Processing requires CRM System.\nCalling Customers requires Telephone.\nLead Processing yields exactly one of Qualified Lead and Unqualified Lead.\nQualified Lead can be qualified or unqualified.\nState qualified is initial.\nUnqualified Lead can be qualified or unqualified.\nState unqualified is initial.\nLead Processing changes Qualified Lead from qualified to processed.\nLead Processing affects Unqualified Lead.\nCalling Customers occurs if Contact Person exists, in which case Calling Customers calls Contact Person, otherwise Calling Customers is skipped.",
+   "opl": "Manager is a physical and systemic object.\nSales Assistant is a physical and systemic object.\nCRM System is an informatical and systemic object.\nTelephone is a physical and environmental object.\nLead is a physical and systemic object.\nContact Person is a physical and environmental object.\nQualified Lead is a physical and systemic object.\nUnqualified Lead is a physical and systemic object.\nLead Processing is a physical and systemic process.\nCalling Customers is a physical and systemic process.\nManager handles Lead Processing.\nSales Assistant handles Calling Customers.\nLead Processing requires CRM System.\nCalling Customers requires Telephone.\nLead Processing yields exactly one of Qualified Lead and Unqualified Lead.\nQualified Lead can be qualified or unqualified.\nState qualified is initial.\nUnqualified Lead can be qualified or unqualified.\nState unqualified is initial.\nLead Processing changes Qualified Lead from qualified to processed.\nLead Processing affects Unqualified Lead.\nCalling Customers occurs if Contact Person exists, in which case Calling Customers calls Contact Person, otherwise Calling Customers is skipped.",
+   "report": {
+    "sentences": 22,
+    "unreadable": 1,
+    "E": 4,
+    "W": 15,
+    "I": 5,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-8-002) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "Manager is a physical and systemic object",
+      "message": "\"Manager is a physical and systemic object\" states the default affiliation of \"Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "Manager is a physical and systemic object",
+      "message": "\"Manager is a physical and systemic object\" states the default essence of \"Manager\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Sales Assistant is a physical and systemic object",
+      "message": "\"Sales Assistant is a physical and systemic object\" states the default affiliation of \"Sales Assistant\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Sales Assistant is a physical and systemic object",
+      "message": "\"Sales Assistant is a physical and systemic object\" states the default essence of \"Sales Assistant\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "CRM System is an informatical and systemic object",
+      "message": "\"CRM System is an informatical and systemic object\" states the default affiliation of \"CRM System\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Telephone is a physical and environmental object",
+      "message": "\"Telephone is a physical and environmental object\" states the default essence of \"Telephone\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Qualified Lead is a physical and systemic object",
+      "message": "\"Qualified Lead is a physical and systemic object\" states the default affiliation of \"Qualified Lead\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Qualified Lead is a physical and systemic object",
+      "message": "\"Qualified Lead is a physical and systemic object\" states the default essence of \"Qualified Lead\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Unqualified Lead is a physical and systemic object",
+      "message": "\"Unqualified Lead is a physical and systemic object\" states the default affiliation of \"Unqualified Lead\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Unqualified Lead is a physical and systemic object",
+      "message": "\"Unqualified Lead is a physical and systemic object\" states the default essence of \"Unqualified Lead\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Lead Processing is a physical and systemic process",
+      "message": "\"Lead Processing is a physical and systemic process\" states the default affiliation of \"Lead Processing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Lead Processing is a physical and systemic process",
+      "message": "\"Lead Processing is a physical and systemic process\" states the default essence of \"Lead Processing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Calling Customers is a physical and systemic process",
+      "message": "\"Calling Customers is a physical and systemic process\" states the default affiliation of \"Calling Customers\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Calling Customers is a physical and systemic process",
+      "message": "\"Calling Customers is a physical and systemic process\" states the default essence of \"Calling Customers\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 12,
+      "column": 1,
+      "sentence": "Sales Assistant handles Calling Customers",
+      "message": "Process name \"Calling Customers\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 17,
+      "column": 1,
+      "sentence": "State qualified is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 19,
+      "column": 1,
+      "sentence": "State unqualified is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 20,
+      "column": 1,
+      "sentence": "Lead Processing changes Qualified Lead from qualified to processed",
+      "message": "\"Qualified Lead\" is linked to \"Lead Processing\" twice (result in line 15, effect in line 20); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only \"changes\" it."
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 20,
+      "column": 1,
+      "sentence": "Lead Processing changes Qualified Lead from qualified to processed",
+      "message": "State not possible: \"Lead Processing changes Qualified Lead from qualified to processed\" uses the state \"processed\", which is not a declared state of \"Qualified Lead\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"Qualified Lead can be ... or processed.\") or use one of the declared states of \"Qualified Lead\": qualified, unqualified."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 21,
+      "column": 1,
+      "sentence": "Lead Processing affects Unqualified Lead",
+      "message": "\"Unqualified Lead\" is linked to \"Lead Processing\" twice (result in line 15, effect in line 21); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only \"changes\" it."
+     },
+     {
+      "code": "OPM-9-141",
+      "severity": "E",
+      "line": 22,
+      "column": 84,
+      "sentence": "Calling Customers occurs if Contact Person exists, in which case Calling Customers calls Contact Person, otherwise Calling Customers is skipped",
+      "message": "Not a valid condition instrument sentence: \"Calling Customers occurs if Contact Person exists, in which case Calling Customers calls Contact Person, otherwise Calling Customers is skipped\". Expected \"<Process> occurs if <Instrument> exists, else <Process> is skipped.\" (reading stopped at column 84, near \"calls Contact Person, oth\"; expected affects, changes, consumes, in, is, of).",
+      "iso": "9.5.3.2.2",
+      "hint": "Use one of the two forms of 9.5.3.2.2."
+     }
+    ]
+   }
+  }
+ ],
+ "finished": "2026-12-09T11:42:56",
+ "calls_to_pass": null
+}

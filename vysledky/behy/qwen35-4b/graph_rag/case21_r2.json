@@ -1,0 +1,2206 @@
+{
+ "model": "qwen35-4b",
+ "model_id": "qwen3.5-4b",
+ "provider": "local",
+ "settings": {},
+ "quant": "Q4_K_M",
+ "load": {
+  "context_length": 32768,
+  "gpu": "auto",
+  "parallel": 1
+ },
+ "style": "graph_rag",
+ "document": "case21",
+ "repetition": 2,
+ "prompt_sha256": "33f6340a04105c6f",
+ "validator": "2.0",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "pc1",
+ "started": "2026-12-09T19:59:50",
+ "status": "failed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 19.2,
+   "usage": {
+    "input": 4832,
+    "output": 441,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Payment Office is a physical and systemic object.\nAccounts Receivable Department is a physical and systemic object.\nRegistry Office is a physical and systemic object.\nClient is an environmental and systemic object.\nVendor is an environmental and systemic object.\nPaper Invoice is a physical and systemic object.\nPayment Report is an informatical and systemic object.\nMonthly Invoice is an informatical and systemic object.\nPayment Generating is a physical and systemic process.\nReport Sending is a physical and systemic process.\nInvoice Charging is a physical and systemic process.\nInvoicing Notification is a physical and systemic process.\nArchive Selection is a physical and systemic process.\nPayment Tracking is a physical and systemic process.\n\nPayment Office handles Payment Generating.\nPayment Office handles Report Sending.\nAccounts Receivable Department handles Invoice Charging.\nRegistry Office handles Archive Selection.\nRegistry Office handles Payment Tracking.\nPayment Generating yields Payment Report.\nReport Sending requires Client at state active.\nReport Sending yields Paper Invoice.\nInvoice Charging consumes Monthly Invoice.\nInvoice Charging yields exactly one of Monthly Invoice or Paper Invoice.\nInvoicing Notification requires Monthly Invoice and Paper Invoice.\nArchive Selection requires Paper Invoice.\nArchive Selection changes Paper Invoice from paid to archived.\n\nPayment Generating occurs if Payment Report is not generated, in which case Payment Generating generates Payment Report, otherwise Payment Generating is skipped.\nReport Sending occurs if Payment Report exists, in which case Report Sending sends Payment Report and Paper Invoice, otherwise Report Sending is skipped.\nInvoice Charging requires Monthly Invoice at state uncharged.\nInvoicing Notification requires exactly one of Monthly Invoice or Paper Invoice at state charged.\nArchive Selection occurs if Paper Invoice is paid, in which case Archive Selection archives Paper Invoice, otherwise Archive Selection is skipped.\n\nPayment Generating from Payment Office zooms in SD1 into Report Sending and Invoice Charging, which occur in that time sequence.\nReport Sending from Report Sending zooms in SD1 into Invoicing Notification, which occurs in that time sequence.\nInvoice Charging from Invoice Charging zooms in SD1 into Invoicing Notification, which occurs in that time sequence.\n\nState uncharged is initial.",
+   "opl": "Payment Office is a physical and systemic object.\nAccounts Receivable Department is a physical and systemic object.\nRegistry Office is a physical and systemic object.\nClient is an environmental and systemic object.\nVendor is an environmental and systemic object.\nPaper Invoice is a physical and systemic object.\nPayment Report is an informatical and systemic object.\nMonthly Invoice is an informatical and systemic object.\nPayment Generating is a physical and systemic process.\nReport Sending is a physical and systemic process.\nInvoice Charging is a physical and systemic process.\nInvoicing Notification is a physical and systemic process.\nArchive Selection is a physical and systemic process.\nPayment Tracking is a physical and systemic process.\n\nPayment Office handles Payment Generating.\nPayment Office handles Report Sending.\nAccounts Receivable Department handles Invoice Charging.\nRegistry Office handles Archive Selection.\nRegistry Office handles Payment Tracking.\nPayment Generating yields Payment Report.\nReport Sending requires Client at state active.\nReport Sending yields Paper Invoice.\nInvoice Charging consumes Monthly Invoice.\nInvoice Charging yields exactly one of Monthly Invoice or Paper Invoice.\nInvoicing Notification requires Monthly Invoice and Paper Invoice.\nArchive Selection requires Paper Invoice.\nArchive Selection changes Paper Invoice from paid to archived.\n\nPayment Generating occurs if Payment Report is not generated, in which case Payment Generating generates Payment Report, otherwise Payment Generating is skipped.\nReport Sending occurs if Payment Report exists, in which case Report Sending sends Payment Report and Paper Invoice, otherwise Report Sending is skipped.\nInvoice Charging requires Monthly Invoice at state uncharged.\nInvoicing Notification requires exactly one of Monthly Invoice or Paper Invoice at state charged.\nArchive Selection occurs if Paper Invoice is paid, in which case Archive Selection archives Paper Invoice, otherwise Archive Selection is skipped.\n\nPayment Generating from Payment Office zooms in SD1 into Report Sending and Invoice Charging, which occur in that time sequence.\nReport Sending from Report Sending zooms in SD1 into Invoicing Notification, which occurs in that time sequence.\nInvoice Charging from Invoice Charging zooms in SD1 into Invoicing Notification, which occurs in that time sequence.\n\nState uncharged is initial.",
+   "report": {
+    "sentences": 36,
+    "unreadable": 6,
+    "E": 12,
+    "W": 26,
+    "I": 7,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-8-002, OPM-9-036) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "Payment Office is a physical and systemic object",
+      "message": "\"Payment Office is a physical and systemic object\" states the default affiliation of \"Payment Office\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "Payment Office is a physical and systemic object",
+      "message": "\"Payment Office is a physical and systemic object\" states the default essence of \"Payment Office\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Accounts Receivable Department is a physical and systemic object",
+      "message": "\"Accounts Receivable Department is a physical and systemic object\" states the default affiliation of \"Accounts Receivable Department\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Accounts Receivable Department is a physical and systemic object",
+      "message": "\"Accounts Receivable Department is a physical and systemic object\" states the default essence of \"Accounts Receivable Department\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Registry Office is a physical and systemic object",
+      "message": "\"Registry Office is a physical and systemic object\" states the default affiliation of \"Registry Office\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Registry Office is a physical and systemic object",
+      "message": "\"Registry Office is a physical and systemic object\" states the default essence of \"Registry Office\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Client is an environmental and systemic object",
+      "message": "\"Client is an environmental and systemic object\" states the default affiliation of \"Client\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Paper Invoice is a physical and systemic object",
+      "message": "\"Paper Invoice is a physical and systemic object\" states the default affiliation of \"Paper Invoice\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Paper Invoice is a physical and systemic object",
+      "message": "\"Paper Invoice is a physical and systemic object\" states the default essence of \"Paper Invoice\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Payment Report is an informatical and systemic object",
+      "message": "\"Payment Report is an informatical and systemic object\" states the default affiliation of \"Payment Report\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Monthly Invoice is an informatical and systemic object",
+      "message": "\"Monthly Invoice is an informatical and systemic object\" states the default affiliation of \"Monthly Invoice\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Payment Generating is a physical and systemic process",
+      "message": "\"Payment Generating is a physical and systemic process\" states the default affiliation of \"Payment Generating\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Payment Generating is a physical and systemic process",
+      "message": "\"Payment Generating is a physical and systemic process\" states the default essence of \"Payment Generating\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Report Sending is a physical and systemic process",
+      "message": "\"Report Sending is a physical and systemic process\" states the default affiliation of \"Report Sending\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Report Sending is a physical and systemic process",
+      "message": "\"Report Sending is a physical and systemic process\" states the default essence of \"Report Sending\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Invoice Charging is a physical and systemic process",
+      "message": "\"Invoice Charging is a physical and systemic process\" states the default affiliation of \"Invoice Charging\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Invoice Charging is a physical and systemic process",
+      "message": "\"Invoice Charging is a physical and systemic process\" states the default essence of \"Invoice Charging\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 12,
+      "column": 1,
+      "sentence": "Invoicing Notification is a physical and systemic process",
+      "message": "\"Invoicing Notification is a physical and systemic process\" states the default affiliation of \"Invoicing Notification\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 12,
+      "column": 1,
+      "sentence": "Invoicing Notification is a physical and systemic process",
+      "message": "\"Invoicing Notification is a physical and systemic process\" states the default essence of \"Invoicing Notification\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 13,
+      "column": 1,
+      "sentence": "Archive Selection is a physical and systemic process",
+      "message": "\"Archive Selection is a physical and systemic process\" states the default affiliation of \"Archive Selection\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 13,
+      "column": 1,
+      "sentence": "Archive Selection is a physical and systemic process",
+      "message": "\"Archive Selection is a physical and systemic process\" states the default essence of \"Archive Selection\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 14,
+      "column": 1,
+      "sentence": "Payment Tracking is a physical and systemic process",
+      "message": "\"Payment Tracking is a physical and systemic process\" states the default affiliation of \"Payment Tracking\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 14,
+      "column": 1,
+      "sentence": "Payment Tracking is a physical and systemic process",
+      "message": "\"Payment Tracking is a physical and systemic process\" states the default essence of \"Payment Tracking\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 19,
+      "column": 1,
+      "sentence": "Registry Office handles Archive Selection",
+      "message": "Process name \"Archive Selection\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 20,
+      "column": 1,
+      "sentence": "Registry Office handles Payment Tracking",
+      "message": "\"Payment Tracking\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Payment Tracking\" creates, uses up or changes, e.g. \"Payment Tracking yields <Object>.\""
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 22,
+      "column": 1,
+      "sentence": "Report Sending requires Client at state active",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 22,
+      "column": 1,
+      "sentence": "Report Sending requires Client at state active",
+      "message": "State not possible: \"Report Sending requires Client at state active\" uses the state \"active\", which is not a declared state of \"Client\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"Client can be ... or active.\") or use one of the declared states of \"Client\": none declared."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 25,
+      "column": 1,
+      "sentence": "Invoice Charging yields exactly one of Monthly Invoice or Paper Invoice",
+      "message": "\"Monthly Invoice\" is linked to \"Invoice Charging\" twice (consumption in line 24, result in line 25, instrument in line 32); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only \"changes\" it."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 26,
+      "column": 1,
+      "sentence": "Invoicing Notification requires Monthly Invoice and Paper Invoice",
+      "message": "Process name \"Invoicing Notification\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 28,
+      "column": 1,
+      "sentence": "Archive Selection changes Paper Invoice from paid to archived",
+      "message": "\"Paper Invoice\" is linked to \"Archive Selection\" twice (instrument in line 27, effect in line 28); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only \"changes\" it."
+     },
+     {
+      "code": "OPM-9-141",
+      "severity": "E",
+      "line": 30,
+      "column": 96,
+      "sentence": "Payment Generating occurs if Payment Report is not generated, in which case Payment Generating generates Payment Report, otherwise Payment Generating is skipped",
+      "message": "Not a valid condition instrument sentence: \"Payment Generating occurs if Payment Report is not generated, in which case Payment Generating generates Payment Report, otherwise Payment Generating is skipped\". Expected \"<Process> occurs if <Instrument> exists, else <Process> is skipped.\" (reading stopped at column 96, near \"generates Payment Report,\"; expected affects, changes, consumes, in, is, of).",
+      "iso": "9.5.3.2.2",
+      "hint": "Use one of the two forms of 9.5.3.2.2."
+     },
+     {
+      "code": "OPM-9-141",
+      "severity": "E",
+      "line": 31,
+      "column": 78,
+      "sentence": "Report Sending occurs if Payment Report exists, in which case Report Sending sends Payment Report and Paper Invoice, otherwise Report Sending is skipped",
+      "message": "Not a valid condition instrument sentence: \"Report Sending occurs if Payment Report exists, in which case Report Sending sends Payment Report and Paper Invoice, otherwise Report Sending is skipped\". Expected \"<Process> occurs if <Instrument> exists, else <Process> is skipped.\" (reading stopped at column 78, near \"sends Payment Report and \"; expected affects, changes, consumes, in, is, of).",
+      "iso": "9.5.3.2.2",
+      "hint": "Use one of the two forms of 9.5.3.2.2."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 32,
+      "column": 1,
+      "sentence": "Invoice Charging requires Monthly Invoice at state uncharged",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-036",
+      "severity": "E",
+      "line": 32,
+      "column": 1,
+      "sentence": "Invoice Charging requires Monthly Invoice at state uncharged",
+      "message": "State not possible: \"Invoice Charging requires Monthly Invoice at state uncharged\" uses the state \"uncharged\", which is not a declared state of \"Monthly Invoice\".",
+      "iso": "9.3.1",
+      "hint": "Declare it (\"Monthly Invoice can be ... or uncharged.\") or use one of the declared states of \"Monthly Invoice\": none declared."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 33,
+      "column": 1,
+      "sentence": "Invoicing Notification requires exactly one of Monthly Invoice or Paper Invoice at state charged",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 33,
+      "column": 1,
+      "sentence": "Invoicing Notification requires exactly one of Monthly Invoice or Paper Invoice at state charged",
+      "message": "\"Paper Invoice\" is linked to \"Invoicing Notification\" twice (instrument in line 26, instrument in line 33); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only \"changes\" it."
+     },
+     {
+      "code": "OPM-9-141",
+      "severity": "E",
+      "line": 34,
+      "column": 84,
+      "sentence": "Archive Selection occurs if Paper Invoice is paid, in which case Archive Selection archives Paper Invoice, otherwise Archive Selection is skipped",
+      "message": "Not a valid condition instrument sentence: \"Archive Selection occurs if Paper Invoice is paid, in which case Archive Selection archives Paper Invoice, otherwise Archive Selection is skipped\". Expected \"<Process> occurs if <Instrument> exists, else <Process> is skipped.\" (reading stopped at column 84, near \"archives Paper Invoice, o\"; expected affects, changes, consumes, in, is, of).",
+      "iso": "9.5.3.2.2",
+      "hint": "Use one of the two forms of 9.5.3.2.2."
+     },
+     {
+      "code": "OPM-14-035",
+      "severity": "E",
+      "line": 36,
+      "column": 40,
+      "sentence": "Payment Generating from Payment Office zooms in SD1 into Report Sending and Invoice Charging, which occur in that time sequence",
+      "message": "Not a valid in-zoom sentence: \"Payment Generating from Payment Office zooms in SD1 into Report Sending and Invoice Charging, which occur in that time sequence\" (reading stopped at column 40, near \"zooms in SD1 into Report \"; expected ,, at, in, of).",
+      "iso": "14.2.1.3",
+      "hint": "List the subprocesses in their order and end with \", in that sequence\"."
+     },
+     {
+      "code": "OPM-14-035",
+      "severity": "E",
+      "line": 37,
+      "column": 36,
+      "sentence": "Report Sending from Report Sending zooms in SD1 into Invoicing Notification, which occurs in that time sequence",
+      "message": "Not a valid in-zoom sentence: \"Report Sending from Report Sending zooms in SD1 into Invoicing Notification, which occurs in that time sequence\" (reading stopped at column 36, near \"zooms in SD1 into Invoici\"; expected ,, at, in, of).",
+      "iso": "14.2.1.3",
+      "hint": "List the subprocesses in their order and end with \", in that sequence\"."
+     },
+     {
+      "code": "OPM-14-035",
+      "severity": "E",
+      "line": 38,
+      "column": 40,
+      "sentence": "Invoice Charging from Invoice Charging zooms in SD1 into Invoicing Notification, which occurs in that time sequence",
+      "message": "Not a valid in-zoom sentence: \"Invoice Charging from Invoice Charging zooms in SD1 into Invoicing Notification, which occurs in that time sequence\" (reading stopped at column 40, near \"zooms in SD1 into Invoici\"; expected ,, at, in, of).",
+      "iso": "14.2.1.3",
+      "hint": "List the subprocesses in their order and end with \", in that sequence\"."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 40,
+      "column": 1,
+      "sentence": "State uncharged is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPC-003",
+      "severity": "W",
+      "line": 40,
+      "column": 1,
+      "sentence": "State uncharged is initial",
+      "message": "\"State uncharged is initial\": no state sentence of an object stands before it, so the state has no object; the state mark is ignored.",
+      "iso": "-",
+      "hint": "Put the sentence after the state sentence of its object (\"<Object> can be ...\"), or write the form of the norm: \"State <s> of <Object> is initial.\""
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 19.0,
+   "usage": {
+    "input": 6887,
+    "output": 419,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Payment Office is a physical and systemic object.\nAccounts Receivable Department is a physical and systemic object.\nRegistry Office is a physical and systemic object.\nClient is an environmental and systemic object.\nVendor is an environmental and systemic object.\nPaper Invoice is a physical and systemic object.\nPayment Report is an informatical and systemic object.\nMonthly Invoice is an informatical and systemic object.\nPayment Generating is a physical and systemic process.\nReport Sending is a physical and systemic process.\nInvoice Charging is a physical and systemic process.\nInvoicing Notification is a physical and systemic process.\nArchive Selection is a physical and systemic process.\nPayment Tracking is a physical and systemic process.\n\nPayment Office handles Payment Generating.\nPayment Office handles Report Sending.\nAccounts Receivable Department handles Invoice Charging.\nRegistry Office handles Archive Selection.\nRegistry Office handles Payment Tracking.\nPayment Generating yields Payment Report.\nReport Sending requires Client.\nReport Sending yields Paper Invoice.\nInvoice Charging consumes Monthly Invoice.\nInvoicing Notification changes Monthly Invoice from uncharged to charged.\nArchive Selection requires Paper Invoice at state paid.\nArchive Selection changes Paper Invoice from paid to archived.\n\nState uncharged is initial.\nPayment Generating occurs if Payment Report exists, else Payment Generating is skipped.\nReport Sending occurs if Payment Report exists, in which case Report Sending yields Paper Invoice and Monthly Invoice is changed to charged, otherwise Report Sending is skipped.\nInvoice Charging requires exactly one of Monthly Invoice or Paper Invoice at state uncharged.\nInvoicing Notification occurs if exactly one of Monthly Invoice or Paper Invoice is at state charged, else Invoicing Notification is skipped.\nArchive Selection occurs if Paper Invoice exists and is at state paid, in which case Archive Selection changes Paper Invoice from paid to archived, otherwise Archive Selection is skipped.\n\nPayment Generating from SD zooms in SD1 into Report Sending and Invoice Charging, which occur in that sequence.\nReport Sending from SD zooms in SD1 into Invoicing Notification, which occurs in that sequence.",
+   "opl": "Payment Office is a physical and systemic object.\nAccounts Receivable Department is a physical and systemic object.\nRegistry Office is a physical and systemic object.\nClient is an environmental and systemic object.\nVendor is an environmental and systemic object.\nPaper Invoice is a physical and systemic object.\nPayment Report is an informatical and systemic object.\nMonthly Invoice is an informatical and systemic object.\nPayment Generating is a physical and systemic process.\nReport Sending is a physical and systemic process.\nInvoice Charging is a physical and systemic process.\nInvoicing Notification is a physical and systemic process.\nArchive Selection is a physical and systemic process.\nPayment Tracking is a physical and systemic process.\n\nPayment Office handles Payment Generating.\nPayment Office handles Report Sending.\nAccounts Receivable Department handles Invoice Charging.\nRegistry Office handles Archive Selection.\nRegistry Office handles Payment Tracking.\nPayment Generating yields Payment Report.\nReport Sending requires Client.\nReport Sending yields Paper Invoice.\nInvoice Charging consumes Monthly Invoice.\nInvoicing Notification changes Monthly Invoice from uncharged to charged.\nArchive Selection requires Paper Invoice at state paid.\nArchive Selection changes Paper Invoice from paid to archived.\n\nState uncharged is initial.\nPayment Generating occurs if Payment Report exists, else Payment Generating is skipped.\nReport Sending occurs if Payment Report exists, in which case Report Sending yields Paper Invoice and Monthly Invoice is changed to charged, otherwise Report Sending is skipped.\nInvoice Charging requires exactly one of Monthly Invoice or Paper Invoice at state uncharged.\nInvoicing Notification occurs if exactly one of Monthly Invoice or Paper Invoice is at state charged, else Invoicing Notification is skipped.\nArchive Selection occurs if Paper Invoice exists and is at state paid, in which case Archive Selection changes Paper Invoice from paid to archived, otherwise Archive Selection is skipped.\n\nPayment Generating from SD zooms in SD1 into Report Sending and Invoice Charging, which occur in that sequence.\nReport Sending from SD zooms in SD1 into Invoicing Notification, which occurs in that sequence.",
+   "report": {
+    "sentences": 34,
+    "unreadable": 5,
+    "E": 9,
+    "W": 26,
+    "I": 6,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-9-036) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "Payment Office is a physical and systemic object",
+      "message": "\"Payment Office is a physical and systemic object\" states the default affiliation of \"Payment Office\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "Payment Office is a physical and systemic object",
+      "message": "\"Payment Office is a physical and systemic object\" states the default essence of \"Payment Office\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Accounts Receivable Department is a physical and systemic object",
+      "message": "\"Accounts Receivable Department is a physical and systemic object\" states the default affiliation of \"Accounts Receivable Department\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Accounts Receivable Department is a physical and systemic object",
+      "message": "\"Accounts Receivable Department is a physical and systemic object\" states the default essence of \"Accounts Receivable Department\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Registry Office is a physical and systemic object",
+      "message": "\"Registry Office is a physical and systemic object\" states the default affiliation of \"Registry Office\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Registry Office is a physical and systemic object",
+      "message": "\"Registry Office is a physical and systemic object\" states the default essence of \"Registry Office\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Client is an environmental and systemic object",
+      "message": "\"Client is an environmental and systemic object\" states the default affiliation of \"Client\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Paper Invoice is a physical and systemic object",
+      "message": "\"Paper Invoice is a physical and systemic object\" states the default affiliation of \"Paper Invoice\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Paper Invoice is a physical and systemic object",
+      "message": "\"Paper Invoice is a physical and systemic object\" states the default essence of \"Paper Invoice\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Payment Report is an informatical and systemic object",
+      "message": "\"Payment Report is an informatical and systemic object\" states the default affiliation of \"Payment Report\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Monthly Invoice is an informatical and systemic object",
+      "message": "\"Monthly Invoice is an informatical and systemic object\" states the default affiliation of \"Monthly Invoice\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Payment Generating is a physical and systemic process",
+      "message": "\"Payment Generating is a physical and systemic process\" states the default affiliation of \"Payment Generating\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Payment Generating is a physical and systemic process",
+      "message": "\"Payment Generating is a physical and systemic process\" states the default essence of \"Payment Generating\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Report Sending is a physical and systemic process",
+      "message": "\"Report Sending is a physical and systemic process\" states the default affiliation of \"Report Sending\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Report Sending is a physical and systemic process",
+      "message": "\"Report Sending is a physical and systemic process\" states the default essence of \"Report Sending\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Invoice Charging is a physical and systemic process",
+      "message": "\"Invoice Charging is a physical and systemic process\" states the default affiliation of \"Invoice Charging\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Invoice Charging is a physical and systemic process",
+      "message": "\"Invoice Charging is a physical and systemic process\" states the default essence of \"Invoice Charging\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 12,
+      "column": 1,
+      "sentence": "Invoicing Notification is a physical and systemic process",
+      "message": "\"Invoicing Notification is a physical and systemic process\" states the default affiliation of \"Invoicing Notification\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 12,
+      "column": 1,
+      "sentence": "Invoicing Notification is a physical and systemic process",
+      "message": "\"Invoicing Notification is a physical and systemic process\" states the default essence of \"Invoicing Notification\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 13,
+      "column": 1,
+      "sentence": "Archive Selection is a physical and systemic process",
+      "message": "\"Archive Selection is a physical and systemic process\" states the default affiliation of \"Archive Selection\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 13,
+      "column": 1,
+      "sentence": "Archive Selection is a physical and systemic process",
+      "message": "\"Archive Selection is a physical and systemic process\" states the default essence of \"Archive Selection\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 14,
+      "column": 1,
+      "sentence": "Payment Tracking is a physical and systemic process",
+      "message": "\"Payment Tracking is a physical and systemic process\" states the default affiliation of \"Payment Tracking\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 14,
+      "column": 1,
+      "sentence": "Payment Tracking is a physical and systemic process",
+      "message": "\"Payment Tracking is a physical and systemic process\" states the default essence of \"Payment Tracking\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 19,
+      "column": 1,
+      "sentence": "Registry Office handles Archive Selection",
+      "message": "Process name \"Archive Selection\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 20,
+      "column": 1,
+      "sentence": "Registry Office handles Payment Tracking",
+      "message": "\"Payment Tracking\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Payment Tracking\" creates, uses up or changes, e.g. \"Payment Tracking yields <Object>.\""
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 25,
+      "column": 1,
+      "sentence": "Invoicing Notification changes Monthly Invoice from uncharged to charged",
+      "message": "Process name \"Invoicing Notification\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 26,
+      "column": 1,
+      "sentence": "Archive Selection requires Paper Invoice at state paid",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 27,
+      "column": 1,
+      "sentence": "Archive Selection changes Paper Invoice from paid to archived",
+      "message": "\"Paper Invoice\" is linked to \"Archive Selection\" twice (instrument in line 26, effect in line 27); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only \"changes\" it."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 29,
+      "column": 1,
+      "sentence": "State uncharged is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPC-003",
+      "severity": "W",
+      "line": 29,
+      "column": 1,
+      "sentence": "State uncharged is initial",
+      "message": "\"State uncharged is initial\": no state sentence of an object stands before it, so the state has no object; the state mark is ignored.",
+      "iso": "-",
+      "hint": "Put the sentence after the state sentence of its object (\"<Object> can be ...\"), or write the form of the norm: \"State <s> of <Object> is initial.\""
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 30,
+      "column": 1,
+      "sentence": "Payment Generating occurs if Payment Report exists, else Payment Generating is skipped",
+      "message": "\"Payment Report\" is linked to \"Payment Generating\" twice (result in line 21, instrument in line 30); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only \"changes\" it."
+     },
+     {
+      "code": "OPM-8-013",
+      "severity": "E",
+      "line": 31,
+      "column": 78,
+      "sentence": "Report Sending occurs if Payment Report exists, in which case Report Sending yields Paper Invoice and Monthly Invoice is changed to charged, otherwise Report Sending is skipped",
+      "message": "\"Report Sending occurs if Payment Report exists, in which case Report Sending yields Paper Invoice and Monthly Invoice is changed to charged, otherwise Report Sending is skipped\": a result link cannot carry an event or a condition.",
+      "iso": "8.2.3",
+      "hint": "Put the event or condition on a link into the process, not on what it yields."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 32,
+      "column": 1,
+      "sentence": "Invoice Charging requires exactly one of Monthly Invoice or Paper Invoice at state uncharged",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 32,
+      "column": 1,
+      "sentence": "Invoice Charging requires exactly one of Monthly Invoice or Paper Invoice at state uncharged",
+      "message": "\"Monthly Invoice\" is linked to \"Invoice Charging\" twice (consumption in line 24, instrument in line 32); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only \"changes\" it."
+     },
+     {
+      "code": "OPM-9-141",
+      "severity": "E",
+      "line": 33,
+      "column": 65,
+      "sentence": "Invoicing Notification occurs if exactly one of Monthly Invoice or Paper Invoice is at state charged, else Invoicing Notification is skipped",
+      "message": "Not a valid condition instrument sentence: \"Invoicing Notification occurs if exactly one of Monthly Invoice or Paper Invoice is at state charged, else Invoicing Notification is skipped\". Expected \"<Process> occurs if <Instrument> exists, else <Process> is skipped.\" (reading stopped at column 65, near \"or Paper Invoice is at st\"; expected ,, at, in, of).",
+      "iso": "9.5.3.2.2",
+      "hint": "Use one of the two forms of 9.5.3.2.2."
+     },
+     {
+      "code": "OPM-9-147",
+      "severity": "E",
+      "line": 34,
+      "column": 50,
+      "sentence": "Archive Selection occurs if Paper Invoice exists and is at state paid, in which case Archive Selection changes Paper Invoice from paid to archived, otherwise Archive Selection is skipped",
+      "message": "Not a valid condition change sentence: \"Archive Selection occurs if Paper Invoice exists and is at state paid, in which case Archive Selection changes Paper Invoice from paid to archived, otherwise Archive Selection is skipped\". Expected \"<Process> occurs if <Object> is <state>, in which case <Process> changes <Object> from <state> to <state>, otherwise <Process> is skipped.\" (reading stopped at column 50, near \"and is at state paid, in \"; expected ,).",
+      "iso": "9.5.3.3.2",
+      "hint": "Use one of the two forms of 9.5.3.3.2; the condition state is the \"from\" state."
+     },
+     {
+      "code": "OPM-14-035",
+      "severity": "E",
+      "line": 36,
+      "column": 103,
+      "sentence": "Payment Generating from SD zooms in SD1 into Report Sending and Invoice Charging, which occur in that sequence",
+      "message": "Not a valid in-zoom sentence: \"Payment Generating from SD zooms in SD1 into Report Sending and Invoice Charging, which occur in that sequence\" (reading stopped at column 103, near \"sequence\"; expected time).",
+      "iso": "14.2.1.3",
+      "hint": "List the subprocesses in their order and end with \", in that sequence\"."
+     },
+     {
+      "code": "OPM-14-035",
+      "severity": "E",
+      "line": 37,
+      "column": 72,
+      "sentence": "Report Sending from SD zooms in SD1 into Invoicing Notification, which occurs in that sequence",
+      "message": "Not a valid in-zoom sentence: \"Report Sending from SD zooms in SD1 into Invoicing Notification, which occurs in that sequence\" (reading stopped at column 72, near \"occurs in that sequence\"; expected occur).",
+      "iso": "14.2.1.3",
+      "hint": "List the subprocesses in their order and end with \", in that sequence\"."
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "kind": "repair",
+   "seconds": 16.5,
+   "usage": {
+    "input": 6501,
+    "output": 408,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Payment Office is a physical and systemic object.\nAccounts Receivable Department is a physical and systemic object.\nRegistry Office is a physical and systemic object.\nClient is an environmental and systemic object.\nVendor is an environmental and systemic object.\nPaper Invoice is a physical and systemic object.\nPayment Report is an informatical and systemic object.\nMonthly Invoice is an informatical and systemic object.\nPayment Generating is a physical and systemic process.\nReport Sending is a physical and systemic process.\nInvoice Charging is a physical and systemic process.\nInvoicing Notification is a physical and systemic process.\nArchive Selection is a physical and systemic process.\nPayment Tracking is a physical and systemic process.\n\nPayment Office handles Payment Generating.\nPayment Office handles Report Sending.\nAccounts Receivable Department handles Invoice Charging.\nRegistry Office handles Archive Selection.\nRegistry Office handles Payment Tracking.\nPayment Generating yields Payment Report.\nReport Sending requires Client.\nInvoice Charging consumes Monthly Invoice.\nInvoicing Notification changes Monthly Invoice from uncharged to charged.\nArchive Selection requires Paper Invoice at state paid.\nArchive Selection changes Paper Invoice from paid to archived.\n\nState uncharged is initial.\nPayment Generating occurs if Payment Report exists, else Payment Generating is skipped.\nReport Sending occurs if Payment Report exists, in which case Report Sending yields Paper Invoice and Monthly Invoice is changed to charged, otherwise Report Sending is skipped.\nInvoice Charging requires exactly one of Monthly Invoice or Paper Invoice at state uncharged.\nInvoicing Notification occurs if exactly one of Monthly Invoice or Paper Invoice is at state charged, else Invoicing Notification is skipped.\nArchive Selection occurs if Paper Invoice is paid, in which case Archive Selection changes Paper Invoice from paid to archived, otherwise Archive Selection is skipped.\n\nPayment Generating from SD zooms in SD1 into Report Sending and Invoice Charging, which occur in that sequence.\nReport Sending from SD zooms in SD1 into Invoicing Notification, which occurs in that sequence.",
+   "opl": "Payment Office is a physical and systemic object.\nAccounts Receivable Department is a physical and systemic object.\nRegistry Office is a physical and systemic object.\nClient is an environmental and systemic object.\nVendor is an environmental and systemic object.\nPaper Invoice is a physical and systemic object.\nPayment Report is an informatical and systemic object.\nMonthly Invoice is an informatical and systemic object.\nPayment Generating is a physical and systemic process.\nReport Sending is a physical and systemic process.\nInvoice Charging is a physical and systemic process.\nInvoicing Notification is a physical and systemic process.\nArchive Selection is a physical and systemic process.\nPayment Tracking is a physical and systemic process.\n\nPayment Office handles Payment Generating.\nPayment Office handles Report Sending.\nAccounts Receivable Department handles Invoice Charging.\nRegistry Office handles Archive Selection.\nRegistry Office handles Payment Tracking.\nPayment Generating yields Payment Report.\nReport Sending requires Client.\nInvoice Charging consumes Monthly Invoice.\nInvoicing Notification changes Monthly Invoice from uncharged to charged.\nArchive Selection requires Paper Invoice at state paid.\nArchive Selection changes Paper Invoice from paid to archived.\n\nState uncharged is initial.\nPayment Generating occurs if Payment Report exists, else Payment Generating is skipped.\nReport Sending occurs if Payment Report exists, in which case Report Sending yields Paper Invoice and Monthly Invoice is changed to charged, otherwise Report Sending is skipped.\nInvoice Charging requires exactly one of Monthly Invoice or Paper Invoice at state uncharged.\nInvoicing Notification occurs if exactly one of Monthly Invoice or Paper Invoice is at state charged, else Invoicing Notification is skipped.\nArchive Selection occurs if Paper Invoice is paid, in which case Archive Selection changes Paper Invoice from paid to archived, otherwise Archive Selection is skipped.\n\nPayment Generating from SD zooms in SD1 into Report Sending and Invoice Charging, which occur in that sequence.\nReport Sending from SD zooms in SD1 into Invoicing Notification, which occurs in that sequence.",
+   "report": {
+    "sentences": 33,
+    "unreadable": 4,
+    "E": 8,
+    "W": 26,
+    "I": 6,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-8-002, OPM-9-036) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "Payment Office is a physical and systemic object",
+      "message": "\"Payment Office is a physical and systemic object\" states the default affiliation of \"Payment Office\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "Payment Office is a physical and systemic object",
+      "message": "\"Payment Office is a physical and systemic object\" states the default essence of \"Payment Office\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Accounts Receivable Department is a physical and systemic object",
+      "message": "\"Accounts Receivable Department is a physical and systemic object\" states the default affiliation of \"Accounts Receivable Department\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Accounts Receivable Department is a physical and systemic object",
+      "message": "\"Accounts Receivable Department is a physical and systemic object\" states the default essence of \"Accounts Receivable Department\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Registry Office is a physical and systemic object",
+      "message": "\"Registry Office is a physical and systemic object\" states the default affiliation of \"Registry Office\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Registry Office is a physical and systemic object",
+      "message": "\"Registry Office is a physical and systemic object\" states the default essence of \"Registry Office\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Client is an environmental and systemic object",
+      "message": "\"Client is an environmental and systemic object\" states the default affiliation of \"Client\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Paper Invoice is a physical and systemic object",
+      "message": "\"Paper Invoice is a physical and systemic object\" states the default affiliation of \"Paper Invoice\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Paper Invoice is a physical and systemic object",
+      "message": "\"Paper Invoice is a physical and systemic object\" states the default essence of \"Paper Invoice\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Payment Report is an informatical and systemic object",
+      "message": "\"Payment Report is an informatical and systemic object\" states the default affiliation of \"Payment Report\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Monthly Invoice is an informatical and systemic object",
+      "message": "\"Monthly Invoice is an informatical and systemic object\" states the default affiliation of \"Monthly Invoice\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Payment Generating is a physical and systemic process",
+      "message": "\"Payment Generating is a physical and systemic process\" states the default affiliation of \"Payment Generating\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Payment Generating is a physical and systemic process",
+      "message": "\"Payment Generating is a physical and systemic process\" states the default essence of \"Payment Generating\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Report Sending is a physical and systemic process",
+      "message": "\"Report Sending is a physical and systemic process\" states the default affiliation of \"Report Sending\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Report Sending is a physical and systemic process",
+      "message": "\"Report Sending is a physical and systemic process\" states the default essence of \"Report Sending\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Invoice Charging is a physical and systemic process",
+      "message": "\"Invoice Charging is a physical and systemic process\" states the default affiliation of \"Invoice Charging\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Invoice Charging is a physical and systemic process",
+      "message": "\"Invoice Charging is a physical and systemic process\" states the default essence of \"Invoice Charging\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 12,
+      "column": 1,
+      "sentence": "Invoicing Notification is a physical and systemic process",
+      "message": "\"Invoicing Notification is a physical and systemic process\" states the default affiliation of \"Invoicing Notification\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 12,
+      "column": 1,
+      "sentence": "Invoicing Notification is a physical and systemic process",
+      "message": "\"Invoicing Notification is a physical and systemic process\" states the default essence of \"Invoicing Notification\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 13,
+      "column": 1,
+      "sentence": "Archive Selection is a physical and systemic process",
+      "message": "\"Archive Selection is a physical and systemic process\" states the default affiliation of \"Archive Selection\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 13,
+      "column": 1,
+      "sentence": "Archive Selection is a physical and systemic process",
+      "message": "\"Archive Selection is a physical and systemic process\" states the default essence of \"Archive Selection\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 14,
+      "column": 1,
+      "sentence": "Payment Tracking is a physical and systemic process",
+      "message": "\"Payment Tracking is a physical and systemic process\" states the default affiliation of \"Payment Tracking\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 14,
+      "column": 1,
+      "sentence": "Payment Tracking is a physical and systemic process",
+      "message": "\"Payment Tracking is a physical and systemic process\" states the default essence of \"Payment Tracking\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 19,
+      "column": 1,
+      "sentence": "Registry Office handles Archive Selection",
+      "message": "Process name \"Archive Selection\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 20,
+      "column": 1,
+      "sentence": "Registry Office handles Payment Tracking",
+      "message": "\"Payment Tracking\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Payment Tracking\" creates, uses up or changes, e.g. \"Payment Tracking yields <Object>.\""
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 24,
+      "column": 1,
+      "sentence": "Invoicing Notification changes Monthly Invoice from uncharged to charged",
+      "message": "Process name \"Invoicing Notification\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 25,
+      "column": 1,
+      "sentence": "Archive Selection requires Paper Invoice at state paid",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 26,
+      "column": 1,
+      "sentence": "Archive Selection changes Paper Invoice from paid to archived",
+      "message": "\"Paper Invoice\" is linked to \"Archive Selection\" twice (instrument in line 25, effect in line 26, effect in line 33); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only \"changes\" it."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 28,
+      "column": 1,
+      "sentence": "State uncharged is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPC-003",
+      "severity": "W",
+      "line": 28,
+      "column": 1,
+      "sentence": "State uncharged is initial",
+      "message": "\"State uncharged is initial\": no state sentence of an object stands before it, so the state has no object; the state mark is ignored.",
+      "iso": "-",
+      "hint": "Put the sentence after the state sentence of its object (\"<Object> can be ...\"), or write the form of the norm: \"State <s> of <Object> is initial.\""
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 29,
+      "column": 1,
+      "sentence": "Payment Generating occurs if Payment Report exists, else Payment Generating is skipped",
+      "message": "\"Payment Report\" is linked to \"Payment Generating\" twice (result in line 21, instrument in line 29); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only \"changes\" it."
+     },
+     {
+      "code": "OPM-8-013",
+      "severity": "E",
+      "line": 30,
+      "column": 78,
+      "sentence": "Report Sending occurs if Payment Report exists, in which case Report Sending yields Paper Invoice and Monthly Invoice is changed to charged, otherwise Report Sending is skipped",
+      "message": "\"Report Sending occurs if Payment Report exists, in which case Report Sending yields Paper Invoice and Monthly Invoice is changed to charged, otherwise Report Sending is skipped\": a result link cannot carry an event or a condition.",
+      "iso": "8.2.3",
+      "hint": "Put the event or condition on a link into the process, not on what it yields."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 31,
+      "column": 1,
+      "sentence": "Invoice Charging requires exactly one of Monthly Invoice or Paper Invoice at state uncharged",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 31,
+      "column": 1,
+      "sentence": "Invoice Charging requires exactly one of Monthly Invoice or Paper Invoice at state uncharged",
+      "message": "\"Monthly Invoice\" is linked to \"Invoice Charging\" twice (consumption in line 23, instrument in line 31); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only \"changes\" it."
+     },
+     {
+      "code": "OPM-9-141",
+      "severity": "E",
+      "line": 32,
+      "column": 65,
+      "sentence": "Invoicing Notification occurs if exactly one of Monthly Invoice or Paper Invoice is at state charged, else Invoicing Notification is skipped",
+      "message": "Not a valid condition instrument sentence: \"Invoicing Notification occurs if exactly one of Monthly Invoice or Paper Invoice is at state charged, else Invoicing Notification is skipped\". Expected \"<Process> occurs if <Instrument> exists, else <Process> is skipped.\" (reading stopped at column 65, near \"or Paper Invoice is at st\"; expected ,, at, in, of).",
+      "iso": "9.5.3.2.2",
+      "hint": "Use one of the two forms of 9.5.3.2.2."
+     },
+     {
+      "code": "OPM-14-035",
+      "severity": "E",
+      "line": 35,
+      "column": 103,
+      "sentence": "Payment Generating from SD zooms in SD1 into Report Sending and Invoice Charging, which occur in that sequence",
+      "message": "Not a valid in-zoom sentence: \"Payment Generating from SD zooms in SD1 into Report Sending and Invoice Charging, which occur in that sequence\" (reading stopped at column 103, near \"sequence\"; expected time).",
+      "iso": "14.2.1.3",
+      "hint": "List the subprocesses in their order and end with \", in that sequence\"."
+     },
+     {
+      "code": "OPM-14-035",
+      "severity": "E",
+      "line": 36,
+      "column": 72,
+      "sentence": "Report Sending from SD zooms in SD1 into Invoicing Notification, which occurs in that sequence",
+      "message": "Not a valid in-zoom sentence: \"Report Sending from SD zooms in SD1 into Invoicing Notification, which occurs in that sequence\" (reading stopped at column 72, near \"occurs in that sequence\"; expected occur).",
+      "iso": "14.2.1.3",
+      "hint": "List the subprocesses in their order and end with \", in that sequence\"."
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "kind": "repair",
+   "seconds": 15.2,
+   "usage": {
+    "input": 6301,
+    "output": 404,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Payment Office is a physical and systemic object.\nAccounts Receivable Department is a physical and systemic object.\nRegistry Office is a physical and systemic object.\nClient is an environmental and systemic object.\nVendor is an environmental and systemic object.\nPaper Invoice is a physical and systemic object.\nMonthly Invoice is an informatical and systemic object.\nPayment Report is an informatical and systemic object.\nPayment Generating is a physical and systemic process.\nReport Sending is a physical and systemic process.\nInvoice Charging is a physical and systemic process.\nInvoicing Notification is a physical and systemic process.\nArchive Selection is a physical and systemic process.\nPayment Tracking is a physical and systemic process.\n\nPayment Office handles Payment Generating.\nPayment Office handles Report Sending.\nAccounts Receivable Department handles Invoice Charging.\nRegistry Office handles Archive Selection.\nRegistry Office handles Payment Tracking.\nPayment Generating yields Payment Report.\nReport Sending requires Client.\nInvoice Charging consumes Monthly Invoice.\nInvoicing Notification changes Monthly Invoice from uncharged to charged.\nArchive Selection requires Paper Invoice at state paid.\nArchive Selection changes Paper Invoice from paid to archived.\n\nState uncharged is initial.\nPayment Generating occurs if Payment Report exists, else Payment Generating is skipped.\nReport Sending occurs if Payment Report exists, in which case Report Sending yields Paper Invoice and Monthly Invoice is changed to charged, otherwise Report Sending is skipped.\nInvoice Charging requires exactly one of Monthly Invoice or Paper Invoice at state uncharged.\nInvoicing Notification occurs if exactly one of Monthly Invoice or Paper Invoice is at state charged, else Invoicing Notification is skipped.\nArchive Selection occurs if Paper Invoice is paid, in which case Archive Selection changes Paper Invoice from paid to archived, otherwise Archive Selection is skipped.\n\nPayment Generating from SD zooms in SD1 into Report Sending and Invoice Charging, in that sequence.\nReport Sending from SD zooms in SD1 into Invoicing Notification, in that sequence.",
+   "opl": "Payment Office is a physical and systemic object.\nAccounts Receivable Department is a physical and systemic object.\nRegistry Office is a physical and systemic object.\nClient is an environmental and systemic object.\nVendor is an environmental and systemic object.\nPaper Invoice is a physical and systemic object.\nMonthly Invoice is an informatical and systemic object.\nPayment Report is an informatical and systemic object.\nPayment Generating is a physical and systemic process.\nReport Sending is a physical and systemic process.\nInvoice Charging is a physical and systemic process.\nInvoicing Notification is a physical and systemic process.\nArchive Selection is a physical and systemic process.\nPayment Tracking is a physical and systemic process.\n\nPayment Office handles Payment Generating.\nPayment Office handles Report Sending.\nAccounts Receivable Department handles Invoice Charging.\nRegistry Office handles Archive Selection.\nRegistry Office handles Payment Tracking.\nPayment Generating yields Payment Report.\nReport Sending requires Client.\nInvoice Charging consumes Monthly Invoice.\nInvoicing Notification changes Monthly Invoice from uncharged to charged.\nArchive Selection requires Paper Invoice at state paid.\nArchive Selection changes Paper Invoice from paid to archived.\n\nState uncharged is initial.\nPayment Generating occurs if Payment Report exists, else Payment Generating is skipped.\nReport Sending occurs if Payment Report exists, in which case Report Sending yields Paper Invoice and Monthly Invoice is changed to charged, otherwise Report Sending is skipped.\nInvoice Charging requires exactly one of Monthly Invoice or Paper Invoice at state uncharged.\nInvoicing Notification occurs if exactly one of Monthly Invoice or Paper Invoice is at state charged, else Invoicing Notification is skipped.\nArchive Selection occurs if Paper Invoice is paid, in which case Archive Selection changes Paper Invoice from paid to archived, otherwise Archive Selection is skipped.\n\nPayment Generating from SD zooms in SD1 into Report Sending and Invoice Charging, in that sequence.\nReport Sending from SD zooms in SD1 into Invoicing Notification, in that sequence.",
+   "report": {
+    "sentences": 33,
+    "unreadable": 2,
+    "E": 6,
+    "W": 26,
+    "I": 8,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-14-094, OPM-9-036) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "Payment Office is a physical and systemic object",
+      "message": "\"Payment Office is a physical and systemic object\" states the default affiliation of \"Payment Office\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "Payment Office is a physical and systemic object",
+      "message": "\"Payment Office is a physical and systemic object\" states the default essence of \"Payment Office\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Accounts Receivable Department is a physical and systemic object",
+      "message": "\"Accounts Receivable Department is a physical and systemic object\" states the default affiliation of \"Accounts Receivable Department\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Accounts Receivable Department is a physical and systemic object",
+      "message": "\"Accounts Receivable Department is a physical and systemic object\" states the default essence of \"Accounts Receivable Department\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Registry Office is a physical and systemic object",
+      "message": "\"Registry Office is a physical and systemic object\" states the default affiliation of \"Registry Office\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Registry Office is a physical and systemic object",
+      "message": "\"Registry Office is a physical and systemic object\" states the default essence of \"Registry Office\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Client is an environmental and systemic object",
+      "message": "\"Client is an environmental and systemic object\" states the default affiliation of \"Client\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Paper Invoice is a physical and systemic object",
+      "message": "\"Paper Invoice is a physical and systemic object\" states the default affiliation of \"Paper Invoice\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Paper Invoice is a physical and systemic object",
+      "message": "\"Paper Invoice is a physical and systemic object\" states the default essence of \"Paper Invoice\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Monthly Invoice is an informatical and systemic object",
+      "message": "\"Monthly Invoice is an informatical and systemic object\" states the default affiliation of \"Monthly Invoice\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Payment Report is an informatical and systemic object",
+      "message": "\"Payment Report is an informatical and systemic object\" states the default affiliation of \"Payment Report\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Payment Generating is a physical and systemic process",
+      "message": "\"Payment Generating is a physical and systemic process\" states the default affiliation of \"Payment Generating\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Payment Generating is a physical and systemic process",
+      "message": "\"Payment Generating is a physical and systemic process\" states the default essence of \"Payment Generating\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Report Sending is a physical and systemic process",
+      "message": "\"Report Sending is a physical and systemic process\" states the default affiliation of \"Report Sending\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Report Sending is a physical and systemic process",
+      "message": "\"Report Sending is a physical and systemic process\" states the default essence of \"Report Sending\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Invoice Charging is a physical and systemic process",
+      "message": "\"Invoice Charging is a physical and systemic process\" states the default affiliation of \"Invoice Charging\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Invoice Charging is a physical and systemic process",
+      "message": "\"Invoice Charging is a physical and systemic process\" states the default essence of \"Invoice Charging\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 12,
+      "column": 1,
+      "sentence": "Invoicing Notification is a physical and systemic process",
+      "message": "\"Invoicing Notification is a physical and systemic process\" states the default affiliation of \"Invoicing Notification\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 12,
+      "column": 1,
+      "sentence": "Invoicing Notification is a physical and systemic process",
+      "message": "\"Invoicing Notification is a physical and systemic process\" states the default essence of \"Invoicing Notification\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 13,
+      "column": 1,
+      "sentence": "Archive Selection is a physical and systemic process",
+      "message": "\"Archive Selection is a physical and systemic process\" states the default affiliation of \"Archive Selection\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 13,
+      "column": 1,
+      "sentence": "Archive Selection is a physical and systemic process",
+      "message": "\"Archive Selection is a physical and systemic process\" states the default essence of \"Archive Selection\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 14,
+      "column": 1,
+      "sentence": "Payment Tracking is a physical and systemic process",
+      "message": "\"Payment Tracking is a physical and systemic process\" states the default affiliation of \"Payment Tracking\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 14,
+      "column": 1,
+      "sentence": "Payment Tracking is a physical and systemic process",
+      "message": "\"Payment Tracking is a physical and systemic process\" states the default essence of \"Payment Tracking\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 19,
+      "column": 1,
+      "sentence": "Registry Office handles Archive Selection",
+      "message": "Process name \"Archive Selection\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 20,
+      "column": 1,
+      "sentence": "Registry Office handles Payment Tracking",
+      "message": "\"Payment Tracking\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Payment Tracking\" creates, uses up or changes, e.g. \"Payment Tracking yields <Object>.\""
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 24,
+      "column": 1,
+      "sentence": "Invoicing Notification changes Monthly Invoice from uncharged to charged",
+      "message": "Process name \"Invoicing Notification\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 25,
+      "column": 1,
+      "sentence": "Archive Selection requires Paper Invoice at state paid",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 26,
+      "column": 1,
+      "sentence": "Archive Selection changes Paper Invoice from paid to archived",
+      "message": "\"Paper Invoice\" is linked to \"Archive Selection\" twice (instrument in line 25, effect in line 26, effect in line 33); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only \"changes\" it."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 28,
+      "column": 1,
+      "sentence": "State uncharged is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPC-003",
+      "severity": "W",
+      "line": 28,
+      "column": 1,
+      "sentence": "State uncharged is initial",
+      "message": "\"State uncharged is initial\": no state sentence of an object stands before it, so the state has no object; the state mark is ignored.",
+      "iso": "-",
+      "hint": "Put the sentence after the state sentence of its object (\"<Object> can be ...\"), or write the form of the norm: \"State <s> of <Object> is initial.\""
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 29,
+      "column": 1,
+      "sentence": "Payment Generating occurs if Payment Report exists, else Payment Generating is skipped",
+      "message": "\"Payment Report\" is linked to \"Payment Generating\" twice (result in line 21, instrument in line 29); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only \"changes\" it."
+     },
+     {
+      "code": "OPM-8-013",
+      "severity": "E",
+      "line": 30,
+      "column": 78,
+      "sentence": "Report Sending occurs if Payment Report exists, in which case Report Sending yields Paper Invoice and Monthly Invoice is changed to charged, otherwise Report Sending is skipped",
+      "message": "\"Report Sending occurs if Payment Report exists, in which case Report Sending yields Paper Invoice and Monthly Invoice is changed to charged, otherwise Report Sending is skipped\": a result link cannot carry an event or a condition.",
+      "iso": "8.2.3",
+      "hint": "Put the event or condition on a link into the process, not on what it yields."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 31,
+      "column": 1,
+      "sentence": "Invoice Charging requires exactly one of Monthly Invoice or Paper Invoice at state uncharged",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 31,
+      "column": 1,
+      "sentence": "Invoice Charging requires exactly one of Monthly Invoice or Paper Invoice at state uncharged",
+      "message": "\"Monthly Invoice\" is linked to \"Invoice Charging\" twice (consumption in line 23, instrument in line 31); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only \"changes\" it."
+     },
+     {
+      "code": "OPM-9-141",
+      "severity": "E",
+      "line": 32,
+      "column": 65,
+      "sentence": "Invoicing Notification occurs if exactly one of Monthly Invoice or Paper Invoice is at state charged, else Invoicing Notification is skipped",
+      "message": "Not a valid condition instrument sentence: \"Invoicing Notification occurs if exactly one of Monthly Invoice or Paper Invoice is at state charged, else Invoicing Notification is skipped\". Expected \"<Process> occurs if <Instrument> exists, else <Process> is skipped.\" (reading stopped at column 65, near \"or Paper Invoice is at st\"; expected ,, at, in, of).",
+      "iso": "9.5.3.2.2",
+      "hint": "Use one of the two forms of 9.5.3.2.2."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 35,
+      "column": 1,
+      "sentence": "Payment Generating from SD zooms in SD1 into Report Sending and Invoice Charging, in that sequence",
+      "message": "Form found only in Annex A; the clause text of the norm writes it differently.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 36,
+      "column": 1,
+      "sentence": "Report Sending from SD zooms in SD1 into Invoicing Notification, in that sequence",
+      "message": "Form found only in Annex A; the clause text of the norm writes it differently.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "kind": "repair",
+   "seconds": 14.0,
+   "usage": {
+    "input": 6053,
+    "output": 415,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Payment Office is a physical and systemic object.\nAccounts Receivable Department is a physical and systemic object.\nRegistry Office is a physical and systemic object.\nClient is an environmental and systemic object.\nVendor is an environmental and systemic object.\nPaper Invoice is a physical and systemic object.\nMonthly Invoice is an informatical and systemic object.\nPayment Report is an informatical and systemic object.\nPayment Generating is a physical and systemic process.\nReport Sending is a physical and systemic process.\nInvoice Charging is a physical and systemic process.\nInvoicing Notification is a physical and systemic process.\nArchive Selection is a physical and systemic process.\nPayment Tracking is a physical and systemic process.\n\nPayment Office handles Payment Generating.\nPayment Office handles Report Sending.\nAccounts Receivable Department handles Invoice Charging.\nRegistry Office handles Archive Selection.\nRegistry Office handles Payment Tracking.\nPayment Generating yields Payment Report.\nReport Sending requires Client.\nInvoice Charging consumes Monthly Invoice.\nInvoicing Notification changes Monthly Invoice from uncharged to charged.\nArchive Selection requires Paper Invoice at state paid.\n\nState uncharged is initial.\nPayment Generating occurs if Payment Report exists, else Payment Generating is skipped.\nReport Sending occurs if Payment Report exists, in which case Report Sending yields Paper Invoice and Monthly Invoice is changed to charged, otherwise Report Sending is skipped.\nInvoice Charging occurs if exactly one of Monthly Invoice or Paper Invoice is at state uncharged, in which case Invoice Charging changes Monthly Invoice from uncharged to charged, otherwise Invoice Charging is skipped.\nInvoicing Notification occurs if exactly one of Monthly Invoice or Paper Invoice is at state charged, else Invoicing Notification is skipped.\nArchive Selection occurs if Paper Invoice is paid, in which case Archive Selection changes Paper Invoice from paid to archived, otherwise Archive Selection is skipped.\n\nPayment Generating from SD zooms in SD1 into Report Sending and Invoice Charging, in that sequence.\nReport Sending from SD zooms in SD1 into Invoicing Notification, in that sequence.",
+   "opl": "Payment Office is a physical and systemic object.\nAccounts Receivable Department is a physical and systemic object.\nRegistry Office is a physical and systemic object.\nClient is an environmental and systemic object.\nVendor is an environmental and systemic object.\nPaper Invoice is a physical and systemic object.\nMonthly Invoice is an informatical and systemic object.\nPayment Report is an informatical and systemic object.\nPayment Generating is a physical and systemic process.\nReport Sending is a physical and systemic process.\nInvoice Charging is a physical and systemic process.\nInvoicing Notification is a physical and systemic process.\nArchive Selection is a physical and systemic process.\nPayment Tracking is a physical and systemic process.\n\nPayment Office handles Payment Generating.\nPayment Office handles Report Sending.\nAccounts Receivable Department handles Invoice Charging.\nRegistry Office handles Archive Selection.\nRegistry Office handles Payment Tracking.\nPayment Generating yields Payment Report.\nReport Sending requires Client.\nInvoice Charging consumes Monthly Invoice.\nInvoicing Notification changes Monthly Invoice from uncharged to charged.\nArchive Selection requires Paper Invoice at state paid.\n\nState uncharged is initial.\nPayment Generating occurs if Payment Report exists, else Payment Generating is skipped.\nReport Sending occurs if Payment Report exists, in which case Report Sending yields Paper Invoice and Monthly Invoice is changed to charged, otherwise Report Sending is skipped.\nInvoice Charging occurs if exactly one of Monthly Invoice or Paper Invoice is at state uncharged, in which case Invoice Charging changes Monthly Invoice from uncharged to charged, otherwise Invoice Charging is skipped.\nInvoicing Notification occurs if exactly one of Monthly Invoice or Paper Invoice is at state charged, else Invoicing Notification is skipped.\nArchive Selection occurs if Paper Invoice is paid, in which case Archive Selection changes Paper Invoice from paid to archived, otherwise Archive Selection is skipped.\n\nPayment Generating from SD zooms in SD1 into Report Sending and Invoice Charging, in that sequence.\nReport Sending from SD zooms in SD1 into Invoicing Notification, in that sequence.",
+   "report": {
+    "sentences": 32,
+    "unreadable": 3,
+    "E": 6,
+    "W": 26,
+    "I": 7,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "Rules about a missing fact (OPM-14-094, OPM-9-036) are not reported for things named in unreadable sentences.",
+      "iso": "Annex A",
+      "hint": "Correct the unreadable sentences first."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "Payment Office is a physical and systemic object",
+      "message": "\"Payment Office is a physical and systemic object\" states the default affiliation of \"Payment Office\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "Payment Office is a physical and systemic object",
+      "message": "\"Payment Office is a physical and systemic object\" states the default essence of \"Payment Office\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Accounts Receivable Department is a physical and systemic object",
+      "message": "\"Accounts Receivable Department is a physical and systemic object\" states the default affiliation of \"Accounts Receivable Department\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Accounts Receivable Department is a physical and systemic object",
+      "message": "\"Accounts Receivable Department is a physical and systemic object\" states the default essence of \"Accounts Receivable Department\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Registry Office is a physical and systemic object",
+      "message": "\"Registry Office is a physical and systemic object\" states the default affiliation of \"Registry Office\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Registry Office is a physical and systemic object",
+      "message": "\"Registry Office is a physical and systemic object\" states the default essence of \"Registry Office\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Client is an environmental and systemic object",
+      "message": "\"Client is an environmental and systemic object\" states the default affiliation of \"Client\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Paper Invoice is a physical and systemic object",
+      "message": "\"Paper Invoice is a physical and systemic object\" states the default affiliation of \"Paper Invoice\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Paper Invoice is a physical and systemic object",
+      "message": "\"Paper Invoice is a physical and systemic object\" states the default essence of \"Paper Invoice\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Monthly Invoice is an informatical and systemic object",
+      "message": "\"Monthly Invoice is an informatical and systemic object\" states the default affiliation of \"Monthly Invoice\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Payment Report is an informatical and systemic object",
+      "message": "\"Payment Report is an informatical and systemic object\" states the default affiliation of \"Payment Report\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Payment Generating is a physical and systemic process",
+      "message": "\"Payment Generating is a physical and systemic process\" states the default affiliation of \"Payment Generating\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 9,
+      "column": 1,
+      "sentence": "Payment Generating is a physical and systemic process",
+      "message": "\"Payment Generating is a physical and systemic process\" states the default essence of \"Payment Generating\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Report Sending is a physical and systemic process",
+      "message": "\"Report Sending is a physical and systemic process\" states the default affiliation of \"Report Sending\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Report Sending is a physical and systemic process",
+      "message": "\"Report Sending is a physical and systemic process\" states the default essence of \"Report Sending\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Invoice Charging is a physical and systemic process",
+      "message": "\"Invoice Charging is a physical and systemic process\" states the default affiliation of \"Invoice Charging\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 11,
+      "column": 1,
+      "sentence": "Invoice Charging is a physical and systemic process",
+      "message": "\"Invoice Charging is a physical and systemic process\" states the default essence of \"Invoice Charging\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 12,
+      "column": 1,
+      "sentence": "Invoicing Notification is a physical and systemic process",
+      "message": "\"Invoicing Notification is a physical and systemic process\" states the default affiliation of \"Invoicing Notification\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 12,
+      "column": 1,
+      "sentence": "Invoicing Notification is a physical and systemic process",
+      "message": "\"Invoicing Notification is a physical and systemic process\" states the default essence of \"Invoicing Notification\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 13,
+      "column": 1,
+      "sentence": "Archive Selection is a physical and systemic process",
+      "message": "\"Archive Selection is a physical and systemic process\" states the default affiliation of \"Archive Selection\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 13,
+      "column": 1,
+      "sentence": "Archive Selection is a physical and systemic process",
+      "message": "\"Archive Selection is a physical and systemic process\" states the default essence of \"Archive Selection\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 14,
+      "column": 1,
+      "sentence": "Payment Tracking is a physical and systemic process",
+      "message": "\"Payment Tracking is a physical and systemic process\" states the default affiliation of \"Payment Tracking\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 14,
+      "column": 1,
+      "sentence": "Payment Tracking is a physical and systemic process",
+      "message": "\"Payment Tracking is a physical and systemic process\" states the default essence of \"Payment Tracking\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"physical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 19,
+      "column": 1,
+      "sentence": "Registry Office handles Archive Selection",
+      "message": "Process name \"Archive Selection\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-8-002",
+      "severity": "E",
+      "line": 20,
+      "column": 1,
+      "sentence": "Registry Office handles Payment Tracking",
+      "message": "\"Payment Tracking\" does not transform anything: it neither consumes, yields nor affects an object.",
+      "iso": "8.1.2",
+      "hint": "Add what \"Payment Tracking\" creates, uses up or changes, e.g. \"Payment Tracking yields <Object>.\""
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 24,
+      "column": 1,
+      "sentence": "Invoicing Notification changes Monthly Invoice from uncharged to charged",
+      "message": "Process name \"Invoicing Notification\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 25,
+      "column": 1,
+      "sentence": "Archive Selection requires Paper Invoice at state paid",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 27,
+      "column": 1,
+      "sentence": "State uncharged is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPC-003",
+      "severity": "W",
+      "line": 27,
+      "column": 1,
+      "sentence": "State uncharged is initial",
+      "message": "\"State uncharged is initial\": no state sentence of an object stands before it, so the state has no object; the state mark is ignored.",
+      "iso": "-",
+      "hint": "Put the sentence after the state sentence of its object (\"<Object> can be ...\"), or write the form of the norm: \"State <s> of <Object> is initial.\""
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 28,
+      "column": 1,
+      "sentence": "Payment Generating occurs if Payment Report exists, else Payment Generating is skipped",
+      "message": "\"Payment Report\" is linked to \"Payment Generating\" twice (result in line 21, instrument in line 28); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only \"changes\" it."
+     },
+     {
+      "code": "OPM-8-013",
+      "severity": "E",
+      "line": 29,
+      "column": 78,
+      "sentence": "Report Sending occurs if Payment Report exists, in which case Report Sending yields Paper Invoice and Monthly Invoice is changed to charged, otherwise Report Sending is skipped",
+      "message": "\"Report Sending occurs if Payment Report exists, in which case Report Sending yields Paper Invoice and Monthly Invoice is changed to charged, otherwise Report Sending is skipped\": a result link cannot carry an event or a condition.",
+      "iso": "8.2.3",
+      "hint": "Put the event or condition on a link into the process, not on what it yields."
+     },
+     {
+      "code": "OPM-9-147",
+      "severity": "E",
+      "line": 30,
+      "column": 59,
+      "sentence": "Invoice Charging occurs if exactly one of Monthly Invoice or Paper Invoice is at state uncharged, in which case Invoice Charging changes Monthly Invoice from uncharged to charged, otherwise Invoice Charging is skipped",
+      "message": "Not a valid condition change sentence: \"Invoice Charging occurs if exactly one of Monthly Invoice or Paper Invoice is at state uncharged, in which case Invoice Charging changes Monthly Invoice from uncharged to charged, otherwise Invoice Charging is skipped\". Expected \"<Process> occurs if <Object> is <state>, in which case <Process> changes <Object> from <state> to <state>, otherwise <Process> is skipped.\" (reading stopped at column 59, near \"or Paper Invoice is at st\"; expected ,, at, in, of).",
+      "iso": "9.5.3.3.2",
+      "hint": "Use one of the two forms of 9.5.3.3.2; the condition state is the \"from\" state."
+     },
+     {
+      "code": "OPM-9-141",
+      "severity": "E",
+      "line": 31,
+      "column": 65,
+      "sentence": "Invoicing Notification occurs if exactly one of Monthly Invoice or Paper Invoice is at state charged, else Invoicing Notification is skipped",
+      "message": "Not a valid condition instrument sentence: \"Invoicing Notification occurs if exactly one of Monthly Invoice or Paper Invoice is at state charged, else Invoicing Notification is skipped\". Expected \"<Process> occurs if <Instrument> exists, else <Process> is skipped.\" (reading stopped at column 65, near \"or Paper Invoice is at st\"; expected ,, at, in, of).",
+      "iso": "9.5.3.2.2",
+      "hint": "Use one of the two forms of 9.5.3.2.2."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 32,
+      "column": 1,
+      "sentence": "Archive Selection occurs if Paper Invoice is paid, in which case Archive Selection changes Paper Invoice from paid to archived, otherwise Archive Selection is skipped",
+      "message": "\"Paper Invoice\" is linked to \"Archive Selection\" twice (instrument in line 25, effect in line 32); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only \"changes\" it."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 34,
+      "column": 1,
+      "sentence": "Payment Generating from SD zooms in SD1 into Report Sending and Invoice Charging, in that sequence",
+      "message": "Form found only in Annex A; the clause text of the norm writes it differently.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 35,
+      "column": 1,
+      "sentence": "Report Sending from SD zooms in SD1 into Invoicing Notification, in that sequence",
+      "message": "Form found only in Annex A; the clause text of the norm writes it differently.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  }
+ ],
+ "finished": "2026-12-09T20:01:24",
+ "calls_to_pass": null
+}

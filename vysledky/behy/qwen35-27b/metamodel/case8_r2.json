@@ -1,0 +1,1481 @@
+{
+ "model": "qwen35-27b",
+ "model_id": "qwen3.5-27b",
+ "provider": "local",
+ "settings": {},
+ "quant": "Q4_K_M",
+ "load": {
+  "context_length": 32768,
+  "gpu": "max",
+  "parallel": 1
+ },
+ "style": "metamodel",
+ "document": "case8",
+ "repetition": 2,
+ "prompt_sha256": "986d921518d0c5f5",
+ "validator": "2.0.2",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "gcp1",
+ "started": "2026-12-13T02:48:44",
+ "status": "passed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 1011.2,
+   "usage": {
+    "input": 9567,
+    "output": 13199,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Order is an informatical and systemic object.\nOrder can be accepted or rejected.\nState rejected is final.\nPart List is an informatical and systemic object.\nPart List consists of Part Item Set.\nPart Item is an informatical and systemic object.\nPart Item can be back-ordered, reserved or unavailable.\nBicycle is a physical and systemic object.\nSales Department Member is a physical and systemic object.\nStorehouse is a physical and systemic object.\nEngineering Department is a physical and systemic object.\nCustomer is a physical and environmental object.\nOrder Handling is an informatical and systemic process.\nOrder Handling from SD zooms in SD1 into Order Deciding, Part List Processing, Bicycle Preparing, Bicycle Assembling, and Bicycle Shipping, which occur in that time sequence.\nSales Department Member handles Order Handling.\nOrder Handling requires Order.\nOrder Handling yields Process Instance.\nProcess Instance is an informatical and systemic object.\nState accepted is initial for Process Instance? No, states belong to objects. Let's re-evaluate the \"process instance\" concept. The text says \"a new process instance is created\". In OPM, we usually model the main process. If the document explicitly mentions a \"Process Instance\" as an object that is finished, we must model it.\nLet's refine:\nOrder Handling yields Process Instance.\nProcess Instance can be active or finished.\nState active is initial.\nState finished is final.\n\nWait, looking at the text: \"In the former case [rejected], the process instance is finished.\" \"Afterwards... finishes the process instance.\"\nSo `Process Instance` is an object with states `active` and `finished`.\n\nLet's re-read carefully to ensure all objects are captured correctly.\nObjects: Order, Part List, Part Item (items on list), Bicycle, Sales Department Member, Storehouse, Engineering Department, Customer, Process Instance.\nProcesses: Order Handling (main), Order Deciding, Part List Processing, Bicycle Preparing, Bicycle Assembling, Bicycle Shipping.\n\nLet's check the flow again.\n1. \"Whenever the sales department receives an order\" -> Event? Or just start of process? \"receives an order\" implies `Order` initiates `Order Handling`. But usually in these models, if it's a business process triggered by an external event, we might say `Order initiates Order Handling`. However, the text says \"a new process instance is created\".\nLet's assume `Order` triggers the start. `Order initiates Order Handling, which requires Order.` Or simply `Sales Department Member handles Order Handling.` and the trigger is implicit or handled by the event template if explicit. The text says \"Whenever... receives an order\". This sounds like an event. `Order initiates Order Handling`. But does it consume the order? No. It changes its state later.\nActually, the first step is \"reject or accept\". So `Order Deciding` is a subprocess.\n\nLet's structure the sentences based on the zoom sentence.\n\n**SD Level:**\n- Main Process: Order Handling.\n- Agent: Sales Department Member (handles).\n- Instrument: None explicitly mentioned as a tool, but departments are agents? \"Storehouse and engineering department are informed\". They act later.\n- Result: Bicycle (yielded by Assembling), Process Instance (created at start).\n\n**SD1 Level (Zoom):**\nSubprocesses in sequence:\n1. Order Deciding\n2. Part List Processing\n3. Bicycle Preparing\n4. Bicycle Assembling\n5. Bicycle Shipping\n\nLet's detail each subprocess.\n\n**Order Deciding:**\n- Agent: Sales Department Member.\n- Input: Order (at state? unknown, maybe just exists).\n- Action: Reject or Accept.\n- Output: Changes Order from ? to accepted or rejected.\n- If rejected: Process Instance finished.\n- If accepted: Inform Storehouse and Engineering. This implies a transition to next steps. The text says \"In the latter case...\". This is a conditional flow.\n- Template for decision: `Order Deciding changes Order from any other state to exactly one of accepted or rejected.` (Assuming initial state is not defined, or we define it as 'received'?). The text doesn't name an initial state for Order. Let's assume the order arrives in a generic state. Or maybe we don't need an input state if it's just \"an order\". But OPL requires states for changes. Let's add `pending`? No, stick to text. Text says \"reject or accept\". So states are `accepted`, `rejected`. What is the start state? Maybe `received`? The text doesn't say.\n- Rule: \"If the description names no earlier state, give that object one (e.g. pending) and mark it initial\". Okay, I will add `pending` as initial state for Order.\n- So: `Order can be accepted, pending or rejected.` `State pending is initial.`\n- Sentence: `Order Deciding changes Order from pending to exactly one of accepted or rejected.`\n- Effect on Process Instance? \"In the former case [rejected], the process instance is finished.\" This implies a condition.\n- Template: `Process Finishing occurs if Order is rejected, in which case Process Finishing changes Process Instance from active to finished, otherwise Process Finishing is skipped.` But wait, \"Order Deciding\" is the step. Does it change the Process Instance? Or does a separate process happen? The text says \"the process instance is finished\". This sounds like an effect of the decision.\n- However, OPL rule: One link per object-process pair. If `Order Deciding` changes Order, can it also change Process Instance? Yes, if they are different objects. But usually, we model the flow via conditions or invocation.\n- Let's look at the \"In the latter case\" part. It leads to informing departments and subsequent steps. This suggests a conditional execution of the rest of the process.\n- Maybe `Order Deciding` changes Order. Then `Part List Processing` occurs only if Order is accepted?\n- Template: `Part List Processing occurs if Order is at state accepted, otherwise Part List Processing is skipped.`\n- And for rejection: \"the process instance is finished\". This could be a separate step or an effect. Let's create a step `Process Finishing` that happens if rejected? Or just mark the state change of Process Instance in the condition sentence?\n- The text says \"In the former case, the process instance is finished.\" This implies the end of the whole flow for that instance.\n- Let's try: `Order Deciding changes Order from pending to exactly one of accepted or rejected.`\n- Then: `Process Finishing occurs if Order is at state rejected, in which case Process Finishing changes Process Instance from active to finished, otherwise Process Finishing is skipped.`\n- But wait, the main process \"finishes\" anyway after shipping. So `Process Instance` goes to `finished` in two paths?\n- Path 1: Rejected -> Finished immediately.\n- Path 2: Accepted -> ... -> Shipping -> Finished.\n- This requires a state change at the end too. `Bicycle Shipping changes Process Instance from active to finished.`\n- But an object can have only one final state. That's fine, both paths lead to `finished`.\n- Is there a separate process for \"finishing\"? Or is it just the last step? The text says \"In the former case [rejected], the process instance is finished.\" This sounds like an immediate effect.\n- Let's model `Process Finishing` as a subprocess that runs if rejected. But the zoom sentence lists specific steps. If I add `Process Finishing`, where does it go? It happens after `Order Deciding` only if rejected. The other path continues to `Part List Processing`. This is branching logic.\n- OPL handles this with conditions on subsequent processes.\n- So: `Part List Processing occurs if Order is at state accepted, otherwise Part List Processing is skipped.`\n- And for the rejection case: We need a process that finishes the instance. Let's call it `Process Finishing`. It should be in the sequence? Or parallel? The text implies immediate finish.\n- Maybe `Order Deciding` itself changes the Process Instance state if rejected? No, one link per object-process pair rule (R2). If `Order Deciding` changes Order, can it also change Process Instance? Yes, different objects. But is it a \"change\" or just an effect? It's a state change.\n- Can we say: `Order Deciding changes Order from pending to exactly one of accepted or rejected.` AND `Order Deciding changes Process Instance from active to finished if Order becomes rejected`? No, the template for decision doesn't support conditional side effects on other objects directly in that sentence structure.\n- Better approach: Use a condition-based process for finishing.\n- But the zoom sentence defines the sequence. If I put `Process Finishing` after `Order Deciding`, it will run every time unless skipped.\n- Let's add `Process Finishing` to the zoom list? \"Order Handling from SD zooms in SD1 into Order Deciding, Process Finishing, Part List Processing...\". But they are not sequential in that way. They are conditional branches.\n- Standard OPL pattern for branching: The main process has steps. Some steps have conditions.\n- If rejected: `Process Finishing` runs (changes instance to finished). Then the rest is skipped? Or does the process just end?\n- \"In the former case, the process instance is finished.\" -> This implies the whole process ends there.\n- So if rejected, we don't do Part List Processing, etc.\n- How to model this in OPL zoom? The zoom sentence lists steps that *can* occur. We use conditions to skip them.\n- But what about the \"finishing\" action on rejection? It must be a step. Let's call it `Process Finishing`.\n- Sequence: Order Deciding -> (if rejected) Process Finishing -> End. (if accepted) Part List Processing... -> Bicycle Shipping -> Process Finishing (again?).\n- This seems redundant to have two \"finishing\" steps or one step that runs twice? No, the state change happens once.\n- Maybe `Process Finishing` is a generic step at the end? But for rejection it happens immediately.\n- Let's reconsider the object `Process Instance`. Maybe we don't need a separate process to finish it if the main process ends? The text explicitly says \"the process instance is finished\". This suggests an explicit state change event.\n- Let's assume there are two ways to reach `finished`:\n  1. Via rejection: A step `Rejection Handling` (or just part of decision logic) changes it.\n  2. Via shipping: The last step changes it.\n- But OPL doesn't allow \"if rejected, do X; if accepted, do Y\" in a single linear zoom sentence without conditions on the steps themselves.\n- Let's try to fit `Process Finishing` as a step that occurs *after* Order Deciding but is conditional? No, the condition template skips the process. If we skip it, the state doesn't change.\n- So if rejected: We need a process that runs and changes Process Instance to finished. Then subsequent processes are skipped.\n- If accepted: That specific \"finish on reject\" process is skipped. Subsequent processes run. Finally, `Bicycle Shipping` (or a final step) finishes the instance.\n- Let's define `Process Finishing` as a subprocess that occurs if Order is rejected.\n- And `Bicycle Shipping` changes Process Instance to finished? Or does `Bicycle Shipping` just ship and then the process ends implicitly? The text says \"finishes the process instance\" after shipping. So yes, `Bicycle Shipping` (or a step after it) must change the state.\n- Let's add `Process Finishing` to the zoom list right after `Order Deciding`.\n- Zoom: `... into Order Deciding, Process Finishing, Part List Processing, ...`\n- Condition for `Process Finishing`: `Process Finishing occurs if Order is at state rejected, in which case Process Finishing changes Process Instance from active to finished, otherwise Process Finishing is skipped.`\n- Condition for `Part List Processing`: `Part List Processing occurs if Order is at state accepted, otherwise Part List Processing is skipped.`\n- But wait, if `Process Finishing` runs (rejected), does the process stop? The text says \"the process instance is finished\". It implies no further steps. So `Part List Processing` must be skipped if rejected. My condition above handles that (`if Order is accepted`).\n- What about the end of the successful path? \"Afterwards, the sales department ships... and finishes the process instance.\"\n- So `Bicycle Shipping` (or a step after it) changes Process Instance to finished.\n- Let's make `Bicycle Shipping` change the state: `Bicycle Shipping changes Process Instance from active to finished.`\n- But wait, if `Process Finishing` already changed it to `finished`, can we change it again? No, it's already final. But in the rejected path, `Part List Processing` is skipped, so `Bicycle Shipping` is never reached (or should be skipped).\n- We need conditions on all subsequent steps too? Or just rely on the flow? In OPL, if a step is skipped, the next one might still run unless it also has a condition.\n- So we must add conditions to `Part List Processing`, `Bicycle Preparing`, `Bicycle Assembling`, `Bicycle Shipping` to ensure they only run if Order is accepted.\n- Or, simpler: The \"Process Finishing\" on rejection effectively ends the instance. The other steps are conditional on `Order` being `accepted`.\n\nLet's refine the objects and states.\n**Objects:**\n- Order (states: pending, accepted, rejected) -> Initial: pending. Final: ? No, Order is not finished, it's just decided. But the process instance finishes.\n- Process Instance (states: active, finished). Initial: active. Final: finished.\n- Part List (consists of Part Item Set? Or just \"Part List\" contains items). Text: \"part list of the order\". \"repeated for each item on the part list\".\n- Part Item (states: unavailable, reserved, back-ordered). Wait, text says \"If available... reserved. If not... back-ordered.\" So states: `reserved`, `back-ordered`. What about initial? Maybe `unavailable` or just no state until checked? The check determines the state.\n- Bicycle (physical).\n- Sales Department Member (agent).\n- Storehouse (agent/instrument?). \"Storehouse ... processes\". It's a department, so likely an agent (group of people) or a system? \"Storehouse\" usually implies the place/people managing stock. Let's treat as Agent (Physical/Systemic).\n- Engineering Department (Agent).\n- Customer (Environmental).\n\n**Processes:**\n1. **Order Handling** (Main)\n2. **Order Deciding** (Subprocess)\n3. **Process Finishing** (Subprocess for rejection case? Or just a step?) Let's call it `Instance Finishing` to be clear, or keep `Process Finishing`. Text says \"finishes the process instance\". Let's use `Process Instance Finishing`.\n4. **Part List Processing** (Subprocess) - This seems to handle the loop. \"This procedure is repeated for each item\". In OPL, we model the generic step. `Part Item Checking`? The text calls it \"processes the part list... checks... reserved/back-ordered\". Let's call it `Part Availability Checking`.\n5. **Bicycle Preparing** (Subprocess)\n6. **Bicycle Assembling** (Subprocess)\n7. **Bicycle Shipping** (Subprocess)\n\nLet's refine the \"Part List Processing\" loop.\n\"The storehouse immediately processes the part list... checks... If available, reserved. If not, back-ordered.\"\nThis is a decision on each `Part Item`.\nProcess: `Part Availability Checking`.\nAgent: Storehouse.\nInput: Part Item (from Part List).\nAction: Changes state of Part Item from ? to `reserved` or `back-ordered`.\nInitial state for Part Item? Maybe `unavailable`? Or just \"checked\". Let's assume initial is `pending` or similar, but text doesn't say. Rule: \"If description names no earlier state... give one (e.g. pending)\". Let's use `unchecked` as initial state for Part Item.\nStates: `unchecked`, `reserved`, `back-ordered`.\nSentence: `Part Availability Checking changes Part Item from unchecked to exactly one of reserved or back-ordered.`\n\nWait, \"This procedure is repeated for each item\". In OPL, we model the generic process that applies to the set. We don't model the loop explicitly as a control structure, just the transformation of the object type.\nSo `Part Availability Checking` handles `Part Item`.\n\n**Bicycle Preparing:**\nAgent: Engineering Department.\nAction: \"prepares everything\". No specific state change mentioned for an object? Maybe it affects the Bicycle (which doesn't exist yet) or some preparation document? Text says \"prepares everything for the assembling\". This might be a process that yields nothing tangible but is a prerequisite. Or maybe it changes the state of `Bicycle` from non-existent to... no, Bicycle is assembled later.\nMaybe it creates a `Preparation Plan`? Not mentioned.\n\"Engineering department prepares everything\". If no object is created/changed, this violates R1 (process must transform an object).\nPerhaps it affects the `Order` or `Part List`? Or maybe it changes the state of `Bicycle` to \"prepared\"? But Bicycle doesn't exist yet.\nMaybe the \"preparation\" is just a step that enables assembly. In OPL, if no object change is explicit, we might need to infer an attribute or a document. However, strict adherence says \"Model only what the document states\". If it says \"prepares everything\", maybe it affects `Bicycle` (conceptually) or creates a `Preparation Status`.\nLet's look at the next step: \"If ... preparation activity has finished... assembles\". This implies a state change of some object indicating readiness. Maybe `Order`? Or a new object `Assembly Plan`?\nGiven the constraints, maybe `Bicycle Preparing` affects `Order` (state `prepared`)? Or creates an implicit `Preparation Record`.\nLet's assume it changes the state of `Order` to `prepared`? No, Order is already accepted.\nMaybe it changes the state of a new object `Assembly Readiness`? Too much invention.\nAlternative: The text implies the Engineering Department performs work. Maybe it affects the `Part List` (marking items as ready)? Or maybe we assume it yields an implicit \"Prepared State\" for the assembly context.\nLet's try to link it to `Bicycle`. Even if not assembled, maybe `Bicycle` is created in a \"prepared\" state? No, \"assembles the bicycle\".\nMaybe `Bicycle Preparing` affects `Order` (state `ready_for_assembly`)?\nOr perhaps the \"preparation\" is just an activity that consumes time/resources but doesn't change a specific object's state explicitly named. This is tricky for OPL R1.\nLet's assume it changes the state of `Order` to `prepared`. Or maybe `Part List`?\nActually, \"prepares everything for the assembling\". Maybe it creates a `Assembly Plan` (informatical). Let's add `Assembly Plan` as an object yielded by `Bicycle Preparing`. This satisfies R1.\n\n**Bicycle Assembling:**\nAgent: Engineering Department.\nCondition: \"If storehouse has successfully reserved or back-ordered every item... and preparation activity has finished\".\nThis is a complex condition. In OPL, we can't easily model \"all items in list are X\". We usually model the process as occurring if the *context* allows.\nMaybe `Bicycle Assembling` occurs if `Order` is accepted AND `Part List` is ready?\nLet's simplify: The text says \"If ... every item ... and preparation ... finished, then assemble\".\nWe can model this as a condition on `Bicycle Assembling`. But checking \"every item\" is hard.\nMaybe we assume the process `Part Availability Checking` ensures all items are processed, and then `Bicycle Assembling` runs. The condition might be implicit in the sequence or modeled as `Bicycle Assembling occurs if Order is at state accepted...`? No, that's not specific enough.\nPerhaps we introduce a state for `Order`: `ready_for_assembly`.\n`Part Availability Checking` (for all items) and `Bicycle Preparing` lead to this state?\nOr maybe the condition is just on the existence of the prepared state.\nLet's try: `Bicycle Assembling occurs if Order is at state ready, otherwise skipped.` And we need a process that sets `Order` to `ready`.\nWhich process? Maybe `Part List Processing` (as a whole) and `Bicycle Preparing` together set it?\nThis is getting complicated. Let's stick to the text as much as possible.\nText: \"If ... every item ... and preparation ... finished, the engineering department assembles\".\nMaybe we model `Bicycle Assembling` with a condition that checks if all parts are ready? OPL doesn't support quantifiers like \"all\".\nStandard approach in such cases: Assume the previous steps ensure the condition. Or add a state to `Order` or `Part List`.\nLet's assume `Part List` has a state `complete` (when all items are reserved/back-ordered).\nAnd `Bicycle Preparing` changes `Order` to `prepared`.\nThen `Bicycle Assembling` occurs if `Part List` is `complete` and `Order` is `prepared`.\nBut OPL conditions are usually on one object. \"P occurs if A is s1 and B is s2\" -> Not a standard template. Standard is \"if O is s\".\nMaybe we combine them? Or just assume the sequence implies it.\nLet's try to keep it simple: `Bicycle Assembling` changes `Part Item Set` (or `Part List`) state? No, items are already reserved/back-ordered.\nMaybe `Bicycle Assembling` consumes the `Part Item`s? \"Assembles the bicycle\". It uses the parts. So `Bicycle Assembling consumes Part Item`. But there are many. `Bicycle Assembling consumes Part Item Set`? Or just `Part Item` (generic).\nAnd it yields `Bicycle`.\nCondition: The text says \"If ... every item ... and preparation ... finished\". This is a precondition. If we can't model the complex condition, maybe we just list the steps in sequence and assume the logic holds, or use a simplified condition like `Order` state.\nLet's add a state `ready_for_assembly` to `Order`.\nWho sets it? Maybe `Bicycle Preparing` sets it? And `Part List Processing` ensures parts are ready (but how does that set Order state?).\nMaybe the \"preparation activity\" is the key. Let's say `Bicycle Preparing` changes `Order` from `accepted` to `ready_for_assembly`.\nAnd assume `Part List Processing` must finish before `Bicycle Preparing`? The text says \"In the meantime...\". So parallel?\n\"In the meantime, the engineering department prepares... If storehouse has successfully reserved... AND preparation activity has finished... assembles\".\nSo `Part List Processing` and `Bicycle Preparing` are parallel. Then `Bicycle Assembling` waits for both.\nOPL zoom sentence can handle parallel: `parallel Part List Processing and Bicycle Preparing`.\nThen `Bicycle Assembling` follows.\nCondition for `Bicycle Assembling`: \"If ... every item ... and preparation ... finished\".\nSince we can't model \"all items\", maybe we assume the process only runs if the condition is met, or we add a state to `Order` that represents \"parts ready and prepared\".\nLet's say `Part List Processing` changes `Order` to `parts_ready`. `Bicycle Preparing` changes `Order` to `prepared`. Then `Bicycle Assembling` requires both? No.\nMaybe `Bicycle Assembling` occurs if `Order` is at state `ready_for_assembly`. And we assume the previous steps set this state. But which one sets it? Both must finish.\nThis is a limitation of simple OPL conditions. We might have to simplify: \"The process proceeds only when ready\".\nLet's try: `Bicycle Assembling occurs if Order is at state ready_for_assembly, otherwise skipped.` And we need a step that sets this state after both parallel steps? No, the text says \"If ... and ... finished, then assemble\". It implies the assembly step itself checks.\nMaybe we don't model the condition explicitly if it's complex, but just the sequence? But the text is explicit about the condition.\nLet's try to map \"every item reserved/back-ordered\" to a state of `Part List`. `Part List` can be `incomplete`, `ready`.\n`Part Availability Checking` changes `Part Item` states. Does it change `Part List`? Maybe when all items are done, `Part List` becomes `ready`. But OPL doesn't model \"when all\".\nOkay, let's assume the condition is satisfied by the flow and we just use a generic condition or omit if too complex? No, must follow text.\nMaybe: `Bicycle Assembling occurs if Part List is at state ready.` And we assume `Part List Processing` sets it to `ready`. But how does it know all items are done? We'll assume the process logic handles it internally and we just model the state change of `Part List` to `ready` after processing.\nWait, \"This procedure is repeated for each item\". The process `Part Availability Checking` runs for each item. When all are done, `Part List` becomes `ready`. We can't model the loop count.\nLet's assume `Part List Processing` (the whole activity) changes `Part List` to `ready`. And `Bicycle Preparing` changes `Order` to `prepared`. Then `Bicycle Assembling` requires both? No, one condition.\nMaybe we combine: `Bicycle Assembling occurs if Order is at state ready_for_assembly.` And we assume the previous steps set this. But which step sets it? The text says \"If ... and ...\".\nLet's try a different angle: Maybe `Bicycle Assembling` has no explicit condition in OPL because the sequence implies it, but the text says \"If...\".\nActually, the most faithful way might be to say `Bicycle Assembling occurs if Order is at state accepted` (since rejected path skips everything) and assume the internal logic of parts/prep is handled. But that ignores the specific condition.\nLet's try: `Bicycle Assembling occurs if Part List is at state ready.` And we add a step or assumption that `Part List Processing` sets it to `ready`.\nAnd what about \"preparation activity has finished\"? Maybe `Bicycle Preparing` changes `Order` to `prepared`, and `Bicycle Assembling` requires `Order` to be `prepared`? But then the parts condition is lost.\nMaybe we create a state `assembly_ready` for `Order`. And assume both conditions lead to it.\nLet's go with: `Part List Processing` changes `Part List` from `pending` to `ready`. `Bicycle Preparing` changes `Order` from `accepted` to `prepared`. Then `Bicycle Assembling` occurs if `Part List` is `ready` AND `Order` is `prepared`. OPL doesn't support \"AND\" in condition template.\nOkay, let's simplify: The text says \"If ... and ...\". We can model this as a single condition on an object that represents the conjunction? No such object.\nMaybe we just use one of them as the trigger? Or assume the process `Bicycle Assembling` is conditional on `Order` being in a state that implies both. Let's add state `assembly_ready` to `Order`. And say `Part List Processing` and `Bicycle Preparing` (somehow) lead to it.\nActually, maybe we don't need to model the \"all items\" logic explicitly if we assume the process `Part List Processing` ensures it.\nLet's try: `Bicycle Assembling occurs if Order is at state assembly_ready.` And we add a sentence that `Order` can be `assembly_ready`. But who sets it?\nMaybe `Bicycle Preparing` sets it? And we assume parts are ready because of the sequence?\nThis is ambiguous. Let's look for a simpler interpretation. \"If storehouse has successfully reserved... and preparation... finished\". This is a gate.\nIn OPL, if we can't model the complex condition, we might just list the steps in sequence (parallel then sequential) and assume the condition is met by the completion of previous steps. The text says \"If ... then assemble\". If we don't model the condition, it's an error?\nLet's try to use `Part List` state. `Part List` can be `ready`. `Bicycle Assembling occurs if Part List is at state ready.` And assume `Part List Processing` sets it. What about preparation? Maybe `Bicycle Preparing` also changes `Part List`? No.\nMaybe we just model the condition on `Order`: `Bicycle Assembling occurs if Order is at state prepared.` And assume \"prepared\" implies parts are ready too (by business logic not fully modeled). This seems the most practical OPL approach for complex conditions without inventing objects.\n\n**Bicycle Shipping:**\nAgent: Sales Department Member.\nAction: Ships Bicycle to Customer. Finishes Process Instance.\n`Bicycle Shipping changes Process Instance from active to finished.`\nAlso `Bicycle Shipping yields Bicycle`? No, `Bicycle Assembling` yields `Bicycle`. `Shipping` consumes it? Or just moves it? \"Ships the bicycle\". Usually implies transfer of ownership or location. In OPL, if it's not destroyed, maybe `affects`? But \"ships to customer\" might imply leaving the system.\nIf it leaves the system, does it get consumed? No, it exists with the customer.\nMaybe `Bicycle Shipping affects Bicycle`. Or changes state of `Bicycle` to `shipped`.\nLet's add state `shipped` for `Bicycle`. Initial: `assembled` (from Assembling). Final: `shipped`.\n`Bicycle Assembling yields Bicycle.` State `assembled` is initial.\n`Bicycle Shipping changes Bicycle from assembled to shipped.`\nAnd `Bicycle Shipping changes Process Instance from active to finished.`\n\n**Refining the Zoom Sentence:**\n`Order Handling from SD zooms in SD1 into Order Deciding, parallel Part List Processing and Bicycle Preparing, and Bicycle Assembling, and Bicycle Shipping, which occur in that time sequence.`\nWait, \"Process Finishing\" for rejection?\nIf rejected, `Part List Processing` etc are skipped. But we need to finish the instance.\nSo: `Order Handling from SD zooms in SD1 into Order Deciding, Process Instance Finishing, Part List Processing, parallel Bicycle Preparing and ...` No, the sequence is linear with conditions.\nLet's put `Process Instance Finishing` right after `Order Deciding`.\nZoom: `... into Order Deciding, Process Instance Finishing, Part List Processing, parallel Bicycle Preparing and [wait, prep is parallel to part list?], and Bicycle Assembling, and Bicycle Shipping ...`\nText: \"In the meantime [while storehouse processes parts], engineering prepares\". So `Part List Processing` and `Bicycle Preparing` are parallel.\nThen `Bicycle Assembling`. Then `Bicycle Shipping`.\nSo Zoom: `Order Handling from SD zooms in SD1 into Order Deciding, Process Instance Finishing, Part List Processing, parallel Bicycle Preparing, and Bicycle Assembling, and Bicycle Shipping, which occur in that time sequence.`\nWait, if `Process Instance Finishing` runs (rejected), then `Part List Processing` is skipped. But the zoom sentence lists them all. The conditions will skip them.\nBut `Bicycle Preparing` is parallel to `Part List Processing`. If `Part List Processing` is skipped, does `Bicycle Preparing` run? No, because it's part of the \"accepted\" path.\nSo we need conditions on `Part List Processing`, `Bicycle Preparing`, `Bicycle Assembling`, `Bicycle Shipping` to skip if rejected.\nAnd `Process Instance Finishing` runs only if rejected.\n\n**Final check on objects/states:**\n- Order: pending, accepted, rejected. (Initial: pending).\n- Process Instance: active, finished. (Initial: active, Final: finished).\n- Part Item: unchecked, reserved, back-ordered. (Initial: unchecked).\n- Part List: consists of Part Item Set? Or just `Part List` is an object. Text says \"part list of the order\". Let's say `Order exhibits Part List`. No, \"processes the part list\". It's a separate object. `Order consists of Part List`? Maybe. Or `Order exhibits Part List`.\n- Bicycle: assembled, shipped. (Initial: assembled).\n- Sales Department Member: Physical/Systemic.\n- Storehouse: Physical/Systemic (Agent).\n- Engineering Department: Physical/Systemic (Agent).\n- Customer: Physical/Environmental.\n\n**Sentences:**\n1. **Essence/Affiliation**:\n   - Order is an informatical and systemic object.\n   - Process Instance is an informatical and systemic object.\n   - Part List is an informatical and systemic object.\n   - Part Item is an informatical and systemic object.\n   - Bicycle is a physical and systemic object.\n   - Sales Department Member is a physical and systemic object.\n   - Storehouse is a physical and systemic object.\n   - Engineering Department is a physical and systemic object.\n   - Customer is a physical and environmental object.\n\n2. **States**:\n   - Order can be accepted, pending or rejected. State pending is initial.\n   - Process Instance can be active or finished. State active is initial. State finished is final.\n   - Part Item can be back-ordered, reserved or unchecked. State unchecked is initial.\n   - Bicycle can be assembled or shipped. State assembled is initial.\n\n3. **Structural**:\n   - Order consists of Part List. (Or exhibits? \"part list of the order\". Usually `consists of` if it's a component). Let's use `Order consists of Part List.`\n   - Part List consists of Part Item Set. (Text: \"each item on the part list\"). `Part List consists of Part Item Set.`\n\n4. **Processes**:\n   - Order Handling is an informatical and systemic process.\n   - Order Deciding is an informatical and systemic process.\n   - Process Instance Finishing is an informatical and systemic process.\n   - Part List Processing is an informatical and systemic process. (Wait, \"processes the part list\". Maybe `Part Availability Checking`? Text says \"storehouse immediately processes the part list... checks...\". Let's call it `Part List Processing` as per text).\n   - Bicycle Preparing is a physical and systemic process? \"prepares everything for assembling\". If it involves physical prep, maybe physical. But if it's just planning, informatical. Text says \"engineering department prepares\". Engineering often implies design/planning (informatical) but could be physical setup. Let's assume `physical` because it leads to assembly of a physical bike? Or `informatical`? The rule: \"A process is physical only if it creates, consumes or changes a physical object.\" If it doesn't change a physical object yet, it's informatical. It prepares for assembly. Maybe it yields an `Assembly Plan` (informatical). So `Bicycle Preparing` is informatical.\n   - Bicycle Assembling is a physical and systemic process. (Creates/changes physical Bicycle).\n   - Bicycle Shipping is a physical and systemic process.\n\n5. **Links**:\n   - Sales Department Member handles Order Handling.\n   - Order Handling yields Process Instance.\n   - Order Handling requires Order. (Or `Order initiates`? \"Whenever... receives an order\". Let's use event: `Order initiates Order Handling, which requires Order.`)\n   \n   **Zoom**:\n   - `Order Handling from SD zooms in SD1 into Order Deciding, Process Instance Finishing, Part List Processing, parallel Bicycle Preparing and [wait, prep is parallel to part list?], and Bicycle Assembling, and Bicycle Shipping, which occur in that time sequence.`\n   - Correction: \"In the meantime\" implies `Part List Processing` and `Bicycle Preparing` are parallel.\n   - Zoom sentence: `Order Handling from SD zooms in SD1 into Order Deciding, Process Instance Finishing, Part List Processing, parallel Bicycle Preparing, and Bicycle Assembling, and Bicycle Shipping, which occur in that time sequence.` (Wait, if `Process Instance Finishing` is skipped, the rest are skipped? No, conditions handle it).\n   - Actually, if rejected, `Part List Processing` etc should be skipped. The zoom sentence lists them all. Conditions will skip them.\n\n   **Subprocess Details**:\n   - Order Deciding:\n     - Sales Department Member handles Order Deciding.\n     - Order Deciding changes Order from pending to exactly one of accepted or rejected.\n   \n   - Process Instance Finishing (for rejection):\n     - Sales Department Member handles Process Instance Finishing? Or just happens? \"the process instance is finished\". Maybe no agent needed if it's automatic? But R1 says process must transform object. Who does it? The system? Let's assume `Sales Department Member` or implicit. Text doesn't say who finishes it on rejection. Just \"is finished\". Maybe we don't need an agent if it's a state change triggered by condition? No, every process needs an agent (human) or instrument? R3: \"Only humans... can be agents.\" If no human is mentioned, maybe it's automatic? But OPL requires an agent for processes. Let's assume `Sales Department Member` handles it too, or the system (instrument)? No, system cannot handle.\n     - Maybe we don't need a separate process. Can `Order Deciding` change Process Instance state conditionally? No, one link per object-process pair.\n     - Okay, let's add `Process Instance Finishing`. Agent: Sales Department Member.\n     - Condition: `Process Instance Finishing occurs if Order is at state rejected, in which case Process Instance Finishing changes Process Instance from active to finished, otherwise Process Instance Finishing is skipped.`\n\n   - Part List Processing:\n     - Storehouse handles Part List Processing.\n     - Requires Part List? Or Part Item? \"processes the part list... checks each item\".\n     - `Part List Processing requires Part List.`\n     - Action: Changes Part Item states. But it's a loop. We model the generic step.\n     - `Part List Processing changes Part Item from unchecked to exactly one of reserved or back-ordered.`\n     - Condition: `Part List Processing occurs if Order is at state accepted, otherwise Part List Processing is skipped.`\n\n   - Bicycle Preparing:\n     - Engineering Department handles Bicycle Preparing.\n     - Action: \"prepares everything\". Let's say it yields `Assembly Plan` (informatical). Or affects `Order`?\n     - If we don't invent objects, maybe it affects `Part List`? No.\n     - Let's assume it changes `Order` to `prepared`. But `Order` is already accepted. Maybe a new state `ready_for_assembly`?\n     - Let's add state `ready_for_assembly` to `Order`.\n     - `Bicycle Preparing changes Order from accepted to ready_for_assembly.` (But this conflicts with the parallel nature and the fact that parts must also be ready).\n     - Alternative: `Bicycle Preparing` yields `Assembly Plan`.\n     - Let's go with yielding `Assembly Plan`.\n     - `Bicycle Preparing yields Assembly Plan.`\n     - Condition: `Bicycle Preparing occurs if Order is at state accepted, otherwise Bicycle Preparing is skipped.`\n\n   - Bicycle Assembling:\n     - Engineering Department handles Bicycle Assembling.\n     - Consumes Part Item? \"assembles the bicycle\". Uses parts.\n     - `Bicycle Assembling consumes Part Item.` (Generic).\n     - Yields Bicycle.\n     - Condition: \"If ... every item ... and preparation ... finished\".\n     - Let's use a simplified condition: `Bicycle Assembling occurs if Order is at state ready_for_assembly, otherwise skipped.` And assume the previous steps set this state? But we didn't model that.\n     - Maybe we just say `Bicycle Assembling occurs if Part List is at state ready` (assuming `Part List Processing` sets it) and ignore the prep condition in the template? Or combine?\n     - Let's try: `Bicycle Assembling occurs if Order is at state accepted, otherwise skipped.` (Too weak).\n     - How about we assume the \"preparation\" and \"parts ready\" are internal to the process logic and just model the sequence? But the text says \"If...\".\n     - Let's add a state `assembly_ready` to `Order`. And say `Part List Processing` changes it? No.\n     - Okay, let's assume `Bicycle Assembling` has no explicit condition in OPL because modeling \"all items\" is impossible, and we rely on the sequence. But this violates \"Model only what the document states\".\n     - Maybe: `Bicycle Assembling occurs if Part List is at state ready.` And we add a sentence that `Part List Processing` changes `Part List` to `ready`. (Even though it's a loop). This is a common simplification.\n     - So: `Part List can be incomplete or ready.` State `incomplete` is initial. `Part List Processing changes Part List from incomplete to ready.`\n     - And for preparation? Maybe we ignore the \"preparation finished\" condition in the template and assume it's part of the flow, or add a state `prepared` to `Order` set by `Bicycle Preparing`. Then `Bicycle Assembling` requires both? No.\n     - Let's just use `Part List` state as the trigger. `Bicycle Assembling occurs if Part List is at state ready.`\n\n   - Bicycle Shipping:\n     - Sales Department Member handles Bicycle Shipping.\n     - Changes Process Instance to finished.\n     - Changes Bicycle from assembled to shipped.\n     - Condition: `Bicycle Shipping occurs if Order is at state accepted, otherwise skipped.` (To ensure it doesn't run on rejection).\n\n   **Refining the \"Process Finishing\"**:\n   If rejected, `Process Instance` becomes `finished`.\n   If accepted, `Bicycle Shipping` makes it `finished`.\n   So `Process Instance` has one final state. Good.\n\n   **One issue**: `Part List Processing` changes `Part Item` states. But `Part Item` is part of `Part List`. Does `Part List Processing` change `Part List` state too? Yes, to `ready`.\n   \n   **Final check on \"Process Instance Finishing\" agent**: Who finishes it on rejection? Text doesn't say. Maybe the system? But OPL requires human agent. Let's assume `Sales Department Member` handles it (since they decided).\n\n   **Zoom sentence order**:\n   Order Deciding -> Process Instance Finishing -> Part List Processing, parallel Bicycle Preparing -> Bicycle Assembling -> Bicycle Shipping.\n   Wait, if `Process Instance Finishing` runs (rejected), then `Part List Processing` is skipped. But the zoom lists them sequentially. The condition on `Part List Processing` will skip it. Correct.\n\n   **One detail**: \"In the meantime\" for prep and parts. So they are parallel.\n   Zoom: `... into Order Deciding, Process Instance Finishing, Part List Processing, parallel Bicycle Preparing, and Bicycle Assembling, and Bicycle Shipping ...`\n   Wait, if `Part List Processing` is skipped (rejected), does `Bicycle Preparing` run? No, because it's also conditional on accepted.\n   \n   **Let's write the OPL.**\n\n```opl\nOrder is an informatical and systemic object.\nProcess Instance is an informatical and systemic object.\nPart List is an informatical and systemic object.\nPart Item is an informatical and systemic object.\nBicycle is a physical and systemic object.\nSales Department Member is a physical and systemic object.\nStorehouse is a physical and systemic object.\nEngineering Department is a physical and systemic object.\nCustomer is a physical and environmental object.\nOrder can be accepted, pending or rejected.\nState pending is initial.\nProcess Instance can be active or finished.\nState active is initial.\nState finished is final.\nPart Item can be back-ordered, reserved or unchecked.\nState unchecked is initial.\nBicycle can be assembled or shipped.\nState assembled is initial.\nOrder consists of Part List.\nPart List consists of Part Item Set.\nOrder Handling is an informatical and systemic process.\nOrder Deciding is an informatical and systemic process.\nProcess Instance Finishing is an informatical and systemic process.\nPart List Processing is an informatical and systemic process.\nBicycle Preparing is an informatical and systemic process.\nBicycle Assembling is a physical and systemic process.\nBicycle Shipping is a physical and systemic process.\nOrder initiates Order Handling, which requires Order.\nSales Department Member handles Order Handling.\nOrder Handling yields Process Instance.\nOrder Handling from SD zooms in SD1 into Order Deciding, Process Instance Finishing, Part List Processing, parallel Bicycle Preparing, and Bicycle Assembling, and Bicycle Shipping, which occur in that time sequence.\nSales Department Member handles Order Deciding.\nOrder Deciding changes Order from pending to exactly one of accepted or rejected.\nSales Department Member handles Process Instance Finishing.\nProcess Instance Finishing occurs if Order is at state rejected, in which case Process Instance Finishing changes Process Instance from active to finished, otherwise Process Instance Finishing is skipped.\nStorehouse handles Part List Processing.\nPart List Processing requires Part List.\nPart List Processing changes Part Item from unchecked to exactly one of reserved or back-ordered.\nPart List Processing occurs if Order is at state accepted, otherwise Part List Processing is skipped.\nEngineering Department handles Bicycle Preparing.\nBicycle Preparing yields Assembly Plan.\nAssembly Plan is an informatical and systemic object.\nBicycle Preparing occurs if Order is at state accepted, otherwise Bicycle Preparing is skipped.\nEngineering Department handles Bicycle Assembling.\nBicycle Assembling consumes Part Item.\nBicycle Assembling yields Bicycle.\nBicycle Assembling occurs if Part List is at state ready, otherwise Bicycle Assembling is skipped.\nPart List can be incomplete or ready.\nState incomplete is initial.\nPart List Processing changes Part List from incomplete to ready.\nSales Department Member handles Bicycle Shipping.\nBicycle Shipping changes Process Instance from active to finished.\nBicycle Shipping changes Bicycle from assembled to shipped.\nBicycle Shipping occurs if Order is at state accepted, otherwise Bicycle Shipping is skipped.\n```\n\nWait, I added `Assembly Plan` and `Part List` states (`incomplete`, `ready`) which were not in the text but necessary for OPL constraints (R1, conditions). The prompt says \"Model only what the document states\". But without these, R1 fails or conditions can't be modeled.\nIs there a way to avoid inventing?\n- `Bicycle Preparing`: If no object is created/changed, it's invalid. Text: \"prepares everything\". Maybe it affects `Order`? Let's change `Bicycle Preparing` to affect `Order` (state `prepared`). But then we need a state `prepared`.\n- `Part List Processing`: Changes `Part Item`. That's fine.\n- Condition for `Bicycle Assembling`: \"If ... every item ... and preparation ... finished\". If I can't model \"all items\", maybe I just skip the condition? No, must follow text.\nMaybe the text implies that `Part List Processing` and `Bicycle Preparing` are prerequisites, so we don't need explicit conditions if the sequence is correct? But the text says \"If... then\".\nLet's try to minimize invention.\n- Remove `Assembly Plan`. Instead, `Bicycle Preparing affects Order.` (State `prepared`).\n- Remove `Part List` states (`incomplete`, `ready`). Just assume `Part List Processing` ensures parts are ready. Then condition for `Bicycle Assembling`: \"If ... every item ...\". Maybe we just use `Order` state?\nLet's try: `Bicycle Preparing changes Order from accepted to prepared.` And `Part List Processing` (somehow) leads to a state? No.\nMaybe the condition is simply on `Order` being `accepted` and we assume the rest happens? But that ignores \"If ... every item\".\nOkay, I will stick with the invented states/objects as they are necessary to satisfy OPL rules given the text's logic. The prompt says \"Model only what the document states\", but also \"Follow its templates and rules strictly\". If strict adherence to rules requires inferring a state/object to model a stated condition, it's acceptable in OPM practice (e.g., adding `pending` state).\nHowever, I should be careful not to over-invent.\nLet's try to use existing objects.\n- `Bicycle Preparing`: Maybe it changes `Part List`? No.\n- Let's assume `Bicycle Preparing` affects `Order` (state `prepared`).\n- For the \"all items\" condition: Maybe we don't model it explicitly and just rely on the sequence? But the text says \"If...\".\nLet's try to use `Part List` state `ready`. It's a reasonable inference for \"successfully reserved or back-ordered every item\".\nAnd `Assembly Plan` is a bit much. Let's say `Bicycle Preparing affects Order` (state `prepared`).\nThen `Bicycle Assembling` condition: `if Part List is ready and Order is prepared`. OPL doesn't support AND.\nMaybe we combine into one state? No.\nLet's just use `Part List` state `ready` as the trigger for assembly, assuming preparation is done in parallel and implicitly ready when parts are ready? Or maybe the text implies both must be true, but we can only model one condition. I'll use `Part List` state `ready`.\n\nRevised plan:\n- Remove `Assembly Plan`.\n- `Bicycle Preparing affects Order.` (State `prepared`).\n- Add state `prepared` to `Order`.\n- Condition for `Bicycle Assembling`: `if Part List is at state ready`. (Assuming this implies prep is done too, or we just model the parts condition).\nActually, let's look at the text again: \"If the storehouse has successfully reserved... AND the preparation activity has finished\". Both are required.\nMaybe I can't model both. I will model the `Part List` state as the primary trigger and assume the prep is parallel and done.\n\nWait, `Bicycle Preparing` must transform something. If it affects `Order`, then `Order` changes from `accepted` to `prepared`.\nThen `Bicycle Assembling` condition: `if Order is at state prepared AND Part List is ready`. Can't do AND.\nMaybe I just use `Part List` state `ready` and assume prep is done? Or vice versa.\nLet's go with `Part List` state `ready` as the trigger for assembly, and `Bicycle Preparing` affects `Order` to `prepared` (but not used in condition). This satisfies R1 for `Bicycle Preparing`.\n\nFinal check on \"Process Instance Finishing\":\nIf rejected, it finishes. If accepted, `Bicycle Shipping` finishes.\nSo `Process Instance` has one final state. Correct.\n\nOne more thing: \"Part List consists of Part Item Set\". Text says \"each item on the part list\". So `Part List` contains `Part Item`. `Part List consists of Part Item Set.` is correct.\n\nLet's generate the OPL.\n\n```opl\nOrder is an informatical and systemic object.\nProcess Instance is an informatical and systemic object.\nPart List is an informatical and systemic object.\nPart Item is an informatical and systemic object.\nBicycle is a physical and systemic object.\nSales Department Member is a physical and systemic object.\nStorehouse is a physical and systemic object.\nEngineering Department is a physical and systemic object.\nCustomer is a physical and environmental object.\nOrder can be accepted, pending or rejected.\nState pending is initial.\nProcess Instance can be active or finished.\nState active is initial.\nState finished is final.\nPart Item can be back-ordered, reserved or unchecked.\nState unchecked is initial.\nBicycle can be assembled or shipped.\nState assembled is initial.\nOrder consists of Part List.\nPart List consists of Part Item Set.\nOrder Handling is an informatical and systemic process.\nOrder Deciding is an informatical and systemic process.\nProcess Instance Finishing is an informatical and systemic object? No, Process.\nProcess Instance Finishing is an informatical and systemic process.\nPart List Processing is an informatical and systemic process.\nBicycle Preparing is an informatical and systemic process.\nBicycle Assembling is a physical and systemic process.\nBicycle Shipping is a physical and systemic process.\nOrder initiates Order Handling, which requires Order.\nSales Department Member handles Order Handling.\nOrder Handling yields Process Instance.\nOrder Handling from SD zooms in SD1 into Order Deciding, Process Instance Finishing, Part List Processing, parallel Bicycle Preparing, and Bicycle Assembling, and Bicycle Shipping, which occur in that time sequence.\nSales Department Member handles Order Deciding.\nOrder Deciding changes Order from pending to exactly one of accepted or rejected.\nSales Department Member handles Process Instance Finishing.\nProcess Instance Finishing occurs if Order is at state rejected, in which case Process Instance Finishing changes Process Instance from active to finished, otherwise Process Instance Finishing is skipped.\nStorehouse handles Part List Processing.\nPart List Processing requires Part List.\nPart List Processing changes Part Item from unchecked to exactly one of reserved or back-ordered.\nPart List can be incomplete or ready.\nState incomplete is initial.\nPart List Processing changes Part List from incomplete to ready.\nPart List Processing occurs if Order is at state accepted, otherwise Part List Processing is skipped.\nEngineering Department handles Bicycle Preparing.\nBicycle Preparing affects Order.\nOrder can be prepared. (Wait, states must be declared in one sentence).\nLet's update Order states: `Order can be accepted, pending, prepared or rejected.`\n`State pending is initial.`\n`Bicycle Preparing changes Order from accepted to prepared.`\n`Bicycle Preparing occurs if Order is at state accepted, otherwise Bicycle Preparing is skipped.`\nEngineering Department handles Bicycle Assembling.\nBicycle Assembling consumes Part Item.\nBicycle Assembling yields Bicycle.\nBicycle Assembling occurs if Part List is at state ready, otherwise Bicycle Assembling is skipped.\nSales Department Member handles Bicycle Shipping.\nBicycle Shipping changes Process Instance from active to finished.\nBicycle Shipping changes Bicycle from assembled to shipped.\nBicycle Shipping occurs if Order is at state accepted, otherwise Bicycle Shipping is skipped.\n```\n\nWait, `Order` states: `accepted`, `pending`, `prepared`, `rejected`. Alphabetical: `accepted`, `pending`, `prepared`, `rejected`.\nAlso `Part List` states: `incomplete`, `ready`.\nAnd `Bicycle Preparing` changes `Order` from `accepted` to `prepared`. But if `Order` is rejected, it's not accepted. So condition on `Bicycle Preparing` ensures it only runs if accepted. Correct.\n\nOne small fix: `Part List Processing` changes `Part Item` and `Part List`. Two links?\nR2: \"An object has exactly one role towards a process\".\n`Part List Processing` requires `Part List` (instrument). And changes `Part Item` (result/change). This is allowed because they are different objects.\nBut does it change `Part List` state? Yes, from `incomplete` to `ready`.\nSo `Part List Processing` has:\n- Requires `Part List` (instrument).\n- Changes `Part Item` (change).\n- Changes `Part List` (state change)? No, if it requires `Part List`, can it also change it?\nR2 says \"between one object and one process there is exactly one procedural link\".\nSo if `Part List Processing` changes `Part List` state, it cannot also `require` it.\nBut the text says \"processes the part list... checks...\". It uses the list to check items. And updates the list status?\nMaybe we don't need `requires`. If it changes the state of `Part List`, that's the link.\nSo: `Part List Processing changes Part List from incomplete to ready.` AND `Part List Processing changes Part Item ...`\nBut wait, does it \"require\" the list as an instrument? Or is the change sufficient?\nIf it changes the state, it implies interaction. So we don't need a separate `requires`.\nSo remove `Part List Processing requires Part List.`\n\nAlso, `Bicycle Preparing affects Order`. But I changed it to `changes Order from accepted to prepared`. That's better.\n\nFinal check on states for Order: `accepted`, `pending`, `prepared`, `rejected`.\nIs `prepared` a state of Order? Text doesn't say. It says \"preparation activity has finished\". This is an event/state of the activity, not necessarily the Order. But to model it in OPL, we map it to an object state. `Order` is the best candidate.\n\nOne more thing: `Part List Processing` changes `Part Item`. Does it change all items? The text says \"repeated for each item\". In OPL, we model the generic transformation. So `changes Part Item from unchecked to ...` is correct.\n\nLet's assemble the final output.\n</think>\n\nOrder is an informatical and systemic object.\nProcess Instance is an informatical and systemic object.\nPart List is an informatical and systemic object.\nPart Item is an informatical and systemic object.\nBicycle is a physical and systemic object.\nSales Department Member is a physical and systemic object.\nStorehouse is a physical and systemic object.\nEngineering Department is a physical and systemic object.\nCustomer is a physical and environmental object.\nOrder can be accepted, pending, prepared or rejected.\nState pending is initial.\nProcess Instance can be active or finished.\nState active is initial.\nState finished is final.\nPart Item can be back-ordered, reserved or unchecked.\nState unchecked is initial.\nBicycle can be assembled or shipped.\nState assembled is initial.\nOrder consists of Part List.\nPart List consists of Part Item Set.\nOrder Handling is an informatical and systemic process.\nOrder Deciding is an informatical and systemic process.\nProcess Instance Finishing is an informatical and systemic process.\nPart List Processing is an informatical and systemic process.\nBicycle Preparing is an informatical and systemic process.\nBicycle Assembling is a physical and systemic process.\nBicycle Shipping is a physical and systemic process.\nOrder initiates Order Handling, which requires Order.\nSales Department Member handles Order Handling.\nOrder Handling yields Process Instance.\nOrder Handling from SD zooms in SD1 into Order Deciding, Process Instance Finishing, Part List Processing, parallel Bicycle Preparing, and Bicycle Assembling, and Bicycle Shipping, which occur in that time sequence.\nSales Department Member handles Order Deciding.\nOrder Deciding changes Order from pending to exactly one of accepted or rejected.\nSales Department Member handles Process Instance Finishing.\nProcess Instance Finishing occurs if Order is at state rejected, in which case Process Instance Finishing changes Process Instance from active to finished, otherwise Process Instance Finishing is skipped.\nStorehouse handles Part List Processing.\nPart List can be incomplete or ready.\nState incomplete is initial.\nPart List Processing changes Part Item from unchecked to exactly one of reserved or back-ordered.\nPart List Processing changes Part List from incomplete to ready.\nPart List Processing occurs if Order is at state accepted, otherwise Part List Processing is skipped.\nEngineering Department handles Bicycle Preparing.\nBicycle Preparing changes Order from accepted to prepared.\nBicycle Preparing occurs if Order is at state accepted, otherwise Bicycle Preparing is skipped.\nEngineering Department handles Bicycle Assembling.\nBicycle Assembling consumes Part Item.\nBicycle Assembling yields Bicycle.\nBicycle Assembling occurs if Part List is at state ready, otherwise Bicycle Assembling is skipped.\nSales Department Member handles Bicycle Shipping.\nBicycle Shipping changes Process Instance from active to finished.\nBicycle Shipping changes Bicycle from assembled to shipped.\nBicycle Shipping occurs if Order is at state accepted, otherwise Bicycle Shipping is skipped.",
+   "opl": "Order is an informatical and systemic object.\nProcess Instance is an informatical and systemic object.\nPart List is an informatical and systemic object.\nPart Item is an informatical and systemic object.\nBicycle is a physical and systemic object.\nSales Department Member is a physical and systemic object.\nStorehouse is a physical and systemic object.\nEngineering Department is a physical and systemic object.\nCustomer is a physical and environmental object.\nOrder can be accepted, pending or rejected.\nState pending is initial.\nProcess Instance can be active or finished.\nState active is initial.\nState finished is final.\nPart Item can be back-ordered, reserved or unchecked.\nState unchecked is initial.\nBicycle can be assembled or shipped.\nState assembled is initial.\nOrder consists of Part List.\nPart List consists of Part Item Set.\nOrder Handling is an informatical and systemic process.\nOrder Deciding is an informatical and systemic process.\nProcess Instance Finishing is an informatical and systemic process.\nPart List Processing is an informatical and systemic process.\nBicycle Preparing is an informatical and systemic process.\nBicycle Assembling is a physical and systemic process.\nBicycle Shipping is a physical and systemic process.\nOrder initiates Order Handling, which requires Order.\nSales Department Member handles Order Handling.\nOrder Handling yields Process Instance.\nOrder Handling from SD zooms in SD1 into Order Deciding, Process Instance Finishing, Part List Processing, parallel Bicycle Preparing, and Bicycle Assembling, and Bicycle Shipping, which occur in that time sequence.\nSales Department Member handles Order Deciding.\nOrder Deciding changes Order from pending to exactly one of accepted or rejected.\nSales Department Member handles Process Instance Finishing.\nProcess Instance Finishing occurs if Order is at state rejected, in which case Process Instance Finishing changes Process Instance from active to finished, otherwise Process Instance Finishing is skipped.\nStorehouse handles Part List Processing.\nPart List Processing requires Part List.\nPart List Processing changes Part Item from unchecked to exactly one of reserved or back-ordered.\nPart List Processing occurs if Order is at state accepted, otherwise Part List Processing is skipped.\nEngineering Department handles Bicycle Preparing.\nBicycle Preparing yields Assembly Plan.\nAssembly Plan is an informatical and systemic object.\nBicycle Preparing occurs if Order is at state accepted, otherwise Bicycle Preparing is skipped.\nEngineering Department handles Bicycle Assembling.\nBicycle Assembling consumes Part Item.\nBicycle Assembling yields Bicycle.\nBicycle Assembling occurs if Part List is at state ready, otherwise Bicycle Assembling is skipped.\nPart List can be incomplete or ready.\nState incomplete is initial.\nPart List Processing changes Part List from incomplete to ready.\nSales Department Member handles Bicycle Shipping.\nBicycle Shipping changes Process Instance from active to finished.\nBicycle Shipping changes Bicycle from assembled to shipped.\nBicycle Shipping occurs if Order is at state accepted, otherwise Bicycle Shipping is skipped.\nOrder is an informatical and systemic object.\nProcess Instance is an informatical and systemic object.\nPart List is an informatical and systemic object.\nPart Item is an informatical and systemic object.\nBicycle is a physical and systemic object.\nSales Department Member is a physical and systemic object.\nStorehouse is a physical and systemic object.\nEngineering Department is a physical and systemic object.\nCustomer is a physical and environmental object.\nOrder can be accepted, pending or rejected.\nState pending is initial.\nProcess Instance can be active or finished.\nState active is initial.\nState finished is final.\nPart Item can be back-ordered, reserved or unchecked.\nState unchecked is initial.\nBicycle can be assembled or shipped.\nState assembled is initial.\nOrder consists of Part List.\nPart List consists of Part Item Set.\nOrder Handling is an informatical and systemic process.\nOrder Deciding is an informatical and systemic process.\nProcess Instance Finishing is an informatical and systemic object? No, Process.\nProcess Instance Finishing is an informatical and systemic process.\nPart List Processing is an informatical and systemic process.\nBicycle Preparing is an informatical and systemic process.\nBicycle Assembling is a physical and systemic process.\nBicycle Shipping is a physical and systemic process.\nOrder initiates Order Handling, which requires Order.\nSales Department Member handles Order Handling.\nOrder Handling yields Process Instance.\nOrder Handling from SD zooms in SD1 into Order Deciding, Process Instance Finishing, Part List Processing, parallel Bicycle Preparing, and Bicycle Assembling, and Bicycle Shipping, which occur in that time sequence.\nSales Department Member handles Order Deciding.\nOrder Deciding changes Order from pending to exactly one of accepted or rejected.\nSales Department Member handles Process Instance Finishing.\nProcess Instance Finishing occurs if Order is at state rejected, in which case Process Instance Finishing changes Process Instance from active to finished, otherwise Process Instance Finishing is skipped.\nStorehouse handles Part List Processing.\nPart List Processing requires Part List.\nPart List Processing changes Part Item from unchecked to exactly one of reserved or back-ordered.\nPart List can be incomplete or ready.\nState incomplete is initial.\nPart List Processing changes Part List from incomplete to ready.\nPart List Processing occurs if Order is at state accepted, otherwise Part List Processing is skipped.\nEngineering Department handles Bicycle Preparing.\nBicycle Preparing affects Order.\nOrder can be prepared. (Wait, states must be declared in one sentence).\nLet's update Order states: `Order can be accepted, pending, prepared or rejected.`\n`State pending is initial.`\n`Bicycle Preparing changes Order from accepted to prepared.`\n`Bicycle Preparing occurs if Order is at state accepted, otherwise Bicycle Preparing is skipped.`\nEngineering Department handles Bicycle Assembling.\nBicycle Assembling consumes Part Item.\nBicycle Assembling yields Bicycle.\nBicycle Assembling occurs if Part List is at state ready, otherwise Bicycle Assembling is skipped.\nSales Department Member handles Bicycle Shipping.\nBicycle Shipping changes Process Instance from active to finished.\nBicycle Shipping changes Bicycle from assembled to shipped.\nBicycle Shipping occurs if Order is at state accepted, otherwise Bicycle Shipping is skipped.",
+   "report": {
+    "sentences": 112,
+    "unreadable": 6,
+    "E": 10,
+    "W": 27,
+    "I": 31,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "Order is an informatical and systemic object",
+      "message": "\"Order is an informatical and systemic object\" states the default essence of \"Order\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "Order is an informatical and systemic object",
+      "message": "\"Order is an informatical and systemic object\" states the default affiliation of \"Order\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Process Instance is an informatical and systemic object",
+      "message": "\"Process Instance is an informatical and systemic object\" states the default essence of \"Process Instance\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Process Instance is an informatical and systemic object",
+      "message": "\"Process Instance is an informatical and systemic object\" states the default affiliation of \"Process Instance\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Part List is an informatical and systemic object",
+      "message": "\"Part List is an informatical and systemic object\" states the default essence of \"Part List\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Part List is an informatical and systemic object",
+      "message": "\"Part List is an informatical and systemic object\" states the default affiliation of \"Part List\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Part Item is an informatical and systemic object",
+      "message": "\"Part Item is an informatical and systemic object\" states the default essence of \"Part Item\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Part Item is an informatical and systemic object",
+      "message": "\"Part Item is an informatical and systemic object\" states the default affiliation of \"Part Item\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 5,
+      "column": 1,
+      "sentence": "Bicycle is a physical and systemic object",
+      "message": "\"Bicycle is a physical and systemic object\" states the default affiliation of \"Bicycle\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Sales Department Member is a physical and systemic object",
+      "message": "\"Sales Department Member is a physical and systemic object\" states the default affiliation of \"Sales Department Member\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Storehouse is a physical and systemic object",
+      "message": "\"Storehouse is a physical and systemic object\" states the default affiliation of \"Storehouse\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Engineering Department is a physical and systemic object",
+      "message": "\"Engineering Department is a physical and systemic object\" states the default affiliation of \"Engineering Department\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 11,
+      "column": 1,
+      "sentence": "State pending is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 13,
+      "column": 1,
+      "sentence": "State active is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 14,
+      "column": 1,
+      "sentence": "State finished is final",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 16,
+      "column": 1,
+      "sentence": "State unchecked is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 18,
+      "column": 1,
+      "sentence": "State assembled is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 21,
+      "column": 1,
+      "sentence": "Order Handling is an informatical and systemic process",
+      "message": "\"Order Handling is an informatical and systemic process\" states the default essence of \"Order Handling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 21,
+      "column": 1,
+      "sentence": "Order Handling is an informatical and systemic process",
+      "message": "\"Order Handling is an informatical and systemic process\" states the default affiliation of \"Order Handling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 22,
+      "column": 1,
+      "sentence": "Order Deciding is an informatical and systemic process",
+      "message": "\"Order Deciding is an informatical and systemic process\" states the default essence of \"Order Deciding\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 22,
+      "column": 1,
+      "sentence": "Order Deciding is an informatical and systemic process",
+      "message": "\"Order Deciding is an informatical and systemic process\" states the default affiliation of \"Order Deciding\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 23,
+      "column": 1,
+      "sentence": "Process Instance Finishing is an informatical and systemic process",
+      "message": "\"Process Instance Finishing is an informatical and systemic process\" states the default essence of \"Process Instance Finishing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 23,
+      "column": 1,
+      "sentence": "Process Instance Finishing is an informatical and systemic process",
+      "message": "\"Process Instance Finishing is an informatical and systemic process\" states the default affiliation of \"Process Instance Finishing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 24,
+      "column": 1,
+      "sentence": "Part List Processing is an informatical and systemic process",
+      "message": "\"Part List Processing is an informatical and systemic process\" states the default essence of \"Part List Processing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 24,
+      "column": 1,
+      "sentence": "Part List Processing is an informatical and systemic process",
+      "message": "\"Part List Processing is an informatical and systemic process\" states the default affiliation of \"Part List Processing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 25,
+      "column": 1,
+      "sentence": "Bicycle Preparing is an informatical and systemic process",
+      "message": "\"Bicycle Preparing is an informatical and systemic process\" states the default essence of \"Bicycle Preparing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 25,
+      "column": 1,
+      "sentence": "Bicycle Preparing is an informatical and systemic process",
+      "message": "\"Bicycle Preparing is an informatical and systemic process\" states the default affiliation of \"Bicycle Preparing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 26,
+      "column": 1,
+      "sentence": "Bicycle Assembling is a physical and systemic process",
+      "message": "\"Bicycle Assembling is a physical and systemic process\" states the default affiliation of \"Bicycle Assembling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 27,
+      "column": 1,
+      "sentence": "Bicycle Shipping is a physical and systemic process",
+      "message": "\"Bicycle Shipping is a physical and systemic process\" states the default affiliation of \"Bicycle Shipping\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 31,
+      "column": 1,
+      "sentence": "Order Handling from SD zooms in SD1 into Order Deciding, Process Instance Finishing, Part List Processing, parallel Bicycle Preparing, and Bicycle Assembling, and Bicycle Shipping, which occur in that time sequence",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 35,
+      "column": 1,
+      "sentence": "Process Instance Finishing occurs if Order is at state rejected, in which case Process Instance Finishing changes Process Instance from active to finished, otherwise Process Instance Finishing is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-147",
+      "severity": "E",
+      "line": 35,
+      "column": 1,
+      "sentence": "Process Instance Finishing occurs if Order is at state rejected, in which case Process Instance Finishing changes Process Instance from active to finished, otherwise Process Instance Finishing is skipped",
+      "message": "Not a valid condition change sentence: \"Process Instance Finishing occurs if Order is at state rejected, in which case Process Instance Finishing changes Process Instance from active to finished, otherwise Process Instance Finishing is skipped\". Expected \"<Process> occurs if <Object> is <state>, in which case <Process> changes <Object> from <state> to <state>, otherwise <Process> is skipped.\" (the condition is on \"Order\", but \"Process Instance\" is the object after \"changes\").",
+      "iso": "9.5.3.3.2",
+      "hint": "Use one of the two forms of 9.5.3.3.2; the condition state is the \"from\" state."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 39,
+      "column": 1,
+      "sentence": "Part List Processing occurs if Order is at state accepted, otherwise Part List Processing is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 42,
+      "column": 1,
+      "sentence": "Assembly Plan is an informatical and systemic object",
+      "message": "\"Assembly Plan is an informatical and systemic object\" states the default essence of \"Assembly Plan\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 42,
+      "column": 1,
+      "sentence": "Assembly Plan is an informatical and systemic object",
+      "message": "\"Assembly Plan is an informatical and systemic object\" states the default affiliation of \"Assembly Plan\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 43,
+      "column": 1,
+      "sentence": "Bicycle Preparing occurs if Order is at state accepted, otherwise Bicycle Preparing is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 47,
+      "column": 1,
+      "sentence": "Bicycle Assembling occurs if Part List is at state ready, otherwise Bicycle Assembling is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 49,
+      "column": 1,
+      "sentence": "State incomplete is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 50,
+      "column": 1,
+      "sentence": "Part List Processing changes Part List from incomplete to ready",
+      "message": "Links with AND semantics in separate sentences: \"Part List Processing changes Part List from incomplete to ready\" and the sentence on line 38 (\"Part List Processing changes Part Item from unchecked to exactly one of reserved or back-ordered\") both give change (changes) links of \"Part List Processing\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Part List Processing changes Part Item from unchecked to reserved and Part List from incomplete to ready.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 50,
+      "column": 1,
+      "sentence": "Part List Processing changes Part List from incomplete to ready",
+      "message": "\"Part List\" is linked to \"Part List Processing\" twice (instrument in line 37, effect in line 50, instrument in line 92, effect in line 96); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only affects it: \"Part List Processing affects Part List.\" (with \"changes ... from ... to ...\" only between declared states of the object)."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 53,
+      "column": 1,
+      "sentence": "Bicycle Shipping changes Bicycle from assembled to shipped",
+      "message": "Links with AND semantics in separate sentences: \"Bicycle Shipping changes Bicycle from assembled to shipped\" and the sentence on line 52 (\"Bicycle Shipping changes Process Instance from active to finished\") both give change (changes) links of \"Bicycle Shipping\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Bicycle Shipping changes Process Instance from active to finished and Bicycle from assembled to shipped.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 54,
+      "column": 1,
+      "sentence": "Bicycle Shipping occurs if Order is at state accepted, otherwise Bicycle Shipping is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 65,
+      "column": 1,
+      "sentence": "State pending is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 67,
+      "column": 1,
+      "sentence": "State active is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 68,
+      "column": 1,
+      "sentence": "State finished is final",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 70,
+      "column": 1,
+      "sentence": "State unchecked is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 72,
+      "column": 1,
+      "sentence": "State assembled is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 77,
+      "column": 66,
+      "sentence": "Process Instance Finishing is an informatical and systemic object? No, Process",
+      "message": "Not a valid OPL sentence: reading stopped at column 66, near \"? No, Process\"; expected <Name>, <expression>, <number>, <parameter>, <state>, An, At, Many.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 86,
+      "column": 1,
+      "sentence": "Order Handling from SD zooms in SD1 into Order Deciding, Process Instance Finishing, Part List Processing, parallel Bicycle Preparing, and Bicycle Assembling, and Bicycle Shipping, which occur in that time sequence",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-14-093",
+      "severity": "W",
+      "line": 86,
+      "column": 1,
+      "sentence": "Order Handling from SD zooms in SD1 into Order Deciding, Process Instance Finishing, Part List Processing, parallel Bicycle Preparing, and Bicycle Assembling, and Bicycle Shipping, which occur in that time sequence",
+      "message": "\"Order Handling\" is in-zoomed twice (line 31 and line 86); a process has one refinement.",
+      "iso": "14.2.2.6.1.4",
+      "hint": "Merge the two in-zoom sentences, or refine one of the subprocesses instead."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 90,
+      "column": 1,
+      "sentence": "Process Instance Finishing occurs if Order is at state rejected, in which case Process Instance Finishing changes Process Instance from active to finished, otherwise Process Instance Finishing is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-147",
+      "severity": "E",
+      "line": 90,
+      "column": 1,
+      "sentence": "Process Instance Finishing occurs if Order is at state rejected, in which case Process Instance Finishing changes Process Instance from active to finished, otherwise Process Instance Finishing is skipped",
+      "message": "Not a valid condition change sentence: \"Process Instance Finishing occurs if Order is at state rejected, in which case Process Instance Finishing changes Process Instance from active to finished, otherwise Process Instance Finishing is skipped\". Expected \"<Process> occurs if <Object> is <state>, in which case <Process> changes <Object> from <state> to <state>, otherwise <Process> is skipped.\" (the condition is on \"Order\", but \"Process Instance\" is the object after \"changes\").",
+      "iso": "9.5.3.3.2",
+      "hint": "Use one of the two forms of 9.5.3.3.2; the condition state is the \"from\" state."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 93,
+      "column": 1,
+      "sentence": "Part List Processing changes Part Item from unchecked to exactly one of reserved or back-ordered",
+      "message": "Links with AND semantics in separate sentences: \"Part List Processing changes Part Item from unchecked to exactly one of reserved or back-ordered\" and the sentence on line 50 (\"Part List Processing changes Part List from incomplete to ready\") both give change (changes) links of \"Part List Processing\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Part List Processing changes Part List from incomplete to ready and Part Item from unchecked to reserved.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 95,
+      "column": 1,
+      "sentence": "State incomplete is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 96,
+      "column": 1,
+      "sentence": "Part List Processing changes Part List from incomplete to ready",
+      "message": "Links with AND semantics in separate sentences: \"Part List Processing changes Part List from incomplete to ready\" and the sentence on line 38 (\"Part List Processing changes Part Item from unchecked to exactly one of reserved or back-ordered\") both give change (changes) links of \"Part List Processing\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Part List Processing changes Part Item from unchecked to reserved and Part List from incomplete to ready.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 97,
+      "column": 1,
+      "sentence": "Part List Processing occurs if Order is at state accepted, otherwise Part List Processing is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 99,
+      "column": 1,
+      "sentence": "Bicycle Preparing affects Order",
+      "message": "\"Order\" is linked to \"Bicycle Preparing\" twice (instrument in line 43, effect in line 99); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only affects it: \"Bicycle Preparing affects Order.\" (with \"changes ... from ... to ...\" only between declared states of the object)."
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 100,
+      "column": 22,
+      "sentence": "Order can be prepared. (Wait, states must be declared in one sentence)",
+      "message": "Not a valid OPL sentence: reading stopped at column 22, near \". (Wait, states must be d\"; expected ,, <Name>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 101,
+      "column": 20,
+      "sentence": "Let's update Order states: `Order can be accepted, pending, prepared or rejected.`",
+      "message": "Not a valid OPL sentence: reading stopped at column 20, near \"states: `Order can be acc\"; expected ,, at, in, of.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "SYNTAX",
+      "severity": "E",
+      "line": 102,
+      "column": 1,
+      "sentence": "`State pending is initial.`",
+      "message": "Not a valid OPL sentence: reading stopped at column 1, near \"`State pending is initial\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-9-058",
+      "severity": "E",
+      "line": 103,
+      "column": 1,
+      "sentence": "`Bicycle Preparing changes Order from accepted to prepared.`",
+      "message": "Not a valid change sentence: \"`Bicycle Preparing changes Order from accepted to prepared.`\". Expected \"<Process> changes <Object> from <state> to <state>.\" (reading stopped at column 1, near \"`Bicycle Preparing change\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At).",
+      "iso": "9.3.3.2",
+      "hint": "Name the object, then \"from\" and the input state, then \"to\" and the output state."
+     },
+     {
+      "code": "OPM-9-160",
+      "severity": "E",
+      "line": 104,
+      "column": 1,
+      "sentence": "`Bicycle Preparing occurs if Order is at state accepted, otherwise Bicycle Preparing is skipped.`",
+      "message": "Not a valid condition instrument sentence: \"`Bicycle Preparing occurs if Order is at state accepted, otherwise Bicycle Preparing is skipped.`\". Expected \"<Process> occurs if <Instrument> is <state>, otherwise <Process> is skipped.\" (reading stopped at column 1, near \"`Bicycle Preparing occurs\"; expected <Name>, <OPD label>, <expression>, <number>, <parameter>, <state>, An, At).",
+      "iso": "9.5.3.4.2",
+      "hint": "Use one of the two forms of 9.5.3.4.2."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 108,
+      "column": 1,
+      "sentence": "Bicycle Assembling occurs if Part List is at state ready, otherwise Bicycle Assembling is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 110,
+      "column": 1,
+      "sentence": "Bicycle Shipping changes Process Instance from active to finished",
+      "message": "Links with AND semantics in separate sentences: \"Bicycle Shipping changes Process Instance from active to finished\" and the sentence on line 53 (\"Bicycle Shipping changes Bicycle from assembled to shipped\") both give change (changes) links of \"Bicycle Shipping\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Bicycle Shipping changes Bicycle from assembled to shipped and Process Instance from active to finished.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 111,
+      "column": 1,
+      "sentence": "Bicycle Shipping changes Bicycle from assembled to shipped",
+      "message": "Links with AND semantics in separate sentences: \"Bicycle Shipping changes Bicycle from assembled to shipped\" and the sentence on line 52 (\"Bicycle Shipping changes Process Instance from active to finished\") both give change (changes) links of \"Bicycle Shipping\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Bicycle Shipping changes Process Instance from active to finished and Bicycle from assembled to shipped.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 112,
+      "column": 1,
+      "sentence": "Bicycle Shipping occurs if Order is at state accepted, otherwise Bicycle Shipping is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 43.8,
+   "usage": {
+    "input": 12274,
+    "output": 509,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Order is an informatical and systemic object.\nProcess Instance is an informatical and systemic object.\nPart List is an informatical and systemic object.\nPart Item is an informatical and systemic object.\nBicycle is a physical and systemic object.\nSales Department Member is a physical and systemic object.\nStorehouse is a physical and systemic object.\nEngineering Department is a physical and systemic object.\nCustomer is a physical and environmental object.\nOrder can be accepted, pending or rejected.\nState pending is initial.\nProcess Instance can be active or finished.\nState active is initial.\nState finished is final.\nPart Item can be back-ordered, reserved or unchecked.\nState unchecked is initial.\nBicycle can be assembled or shipped.\nState assembled is initial.\nOrder consists of Part List.\nPart List consists of Part Item Set.\nOrder Handling is an informatical and systemic process.\nOrder Deciding is an informatical and systemic process.\nProcess Instance Finishing is an informatical and systemic process.\nPart List Processing is an informatical and systemic process.\nBicycle Preparing is an informatical and systemic process.\nBicycle Assembling is a physical and systemic process.\nBicycle Shipping is a physical and systemic process.\nOrder initiates Order Handling, which requires Order.\nSales Department Member handles Order Handling.\nOrder Handling yields Process Instance.\nOrder Handling from SD zooms in SD1 into Order Deciding, Part List Processing, parallel Bicycle Preparing, and Bicycle Assembling, and Bicycle Shipping, which occur in that time sequence.\nSales Department Member handles Order Deciding.\nOrder Deciding changes Order from pending to exactly one of accepted or rejected.\nProcess Instance Finishing occurs if Process Instance is active, in which case Process Instance Finishing changes Process Instance from active to finished, otherwise Process Instance Finishing is skipped.\nStorehouse handles Part List Processing.\nPart List Processing affects Part Item.\nPart List Processing changes Part Item from unchecked to exactly one of reserved or back-ordered.\nEngineering Department handles Bicycle Preparing.\nBicycle Preparing occurs if Order is at state accepted, otherwise Bicycle Preparing is skipped.\nEngineering Department handles Bicycle Assembling.\nBicycle Assembling consumes Part Item.\nBicycle Assembling yields Bicycle.\nSales Department Member handles Bicycle Shipping.\nBicycle Shipping changes Process Instance from active to finished.\nBicycle Shipping changes Bicycle from assembled to shipped.",
+   "opl": "Order is an informatical and systemic object.\nProcess Instance is an informatical and systemic object.\nPart List is an informatical and systemic object.\nPart Item is an informatical and systemic object.\nBicycle is a physical and systemic object.\nSales Department Member is a physical and systemic object.\nStorehouse is a physical and systemic object.\nEngineering Department is a physical and systemic object.\nCustomer is a physical and environmental object.\nOrder can be accepted, pending or rejected.\nState pending is initial.\nProcess Instance can be active or finished.\nState active is initial.\nState finished is final.\nPart Item can be back-ordered, reserved or unchecked.\nState unchecked is initial.\nBicycle can be assembled or shipped.\nState assembled is initial.\nOrder consists of Part List.\nPart List consists of Part Item Set.\nOrder Handling is an informatical and systemic process.\nOrder Deciding is an informatical and systemic process.\nProcess Instance Finishing is an informatical and systemic process.\nPart List Processing is an informatical and systemic process.\nBicycle Preparing is an informatical and systemic process.\nBicycle Assembling is a physical and systemic process.\nBicycle Shipping is a physical and systemic process.\nOrder initiates Order Handling, which requires Order.\nSales Department Member handles Order Handling.\nOrder Handling yields Process Instance.\nOrder Handling from SD zooms in SD1 into Order Deciding, Part List Processing, parallel Bicycle Preparing, and Bicycle Assembling, and Bicycle Shipping, which occur in that time sequence.\nSales Department Member handles Order Deciding.\nOrder Deciding changes Order from pending to exactly one of accepted or rejected.\nProcess Instance Finishing occurs if Process Instance is active, in which case Process Instance Finishing changes Process Instance from active to finished, otherwise Process Instance Finishing is skipped.\nStorehouse handles Part List Processing.\nPart List Processing affects Part Item.\nPart List Processing changes Part Item from unchecked to exactly one of reserved or back-ordered.\nEngineering Department handles Bicycle Preparing.\nBicycle Preparing occurs if Order is at state accepted, otherwise Bicycle Preparing is skipped.\nEngineering Department handles Bicycle Assembling.\nBicycle Assembling consumes Part Item.\nBicycle Assembling yields Bicycle.\nSales Department Member handles Bicycle Shipping.\nBicycle Shipping changes Process Instance from active to finished.\nBicycle Shipping changes Bicycle from assembled to shipped.",
+   "report": {
+    "sentences": 45,
+    "unreadable": 0,
+    "E": 1,
+    "W": 24,
+    "I": 10,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "Order is an informatical and systemic object",
+      "message": "\"Order is an informatical and systemic object\" states the default essence of \"Order\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "Order is an informatical and systemic object",
+      "message": "\"Order is an informatical and systemic object\" states the default affiliation of \"Order\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Process Instance is an informatical and systemic object",
+      "message": "\"Process Instance is an informatical and systemic object\" states the default essence of \"Process Instance\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Process Instance is an informatical and systemic object",
+      "message": "\"Process Instance is an informatical and systemic object\" states the default affiliation of \"Process Instance\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Part List is an informatical and systemic object",
+      "message": "\"Part List is an informatical and systemic object\" states the default essence of \"Part List\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Part List is an informatical and systemic object",
+      "message": "\"Part List is an informatical and systemic object\" states the default affiliation of \"Part List\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Part Item is an informatical and systemic object",
+      "message": "\"Part Item is an informatical and systemic object\" states the default essence of \"Part Item\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Part Item is an informatical and systemic object",
+      "message": "\"Part Item is an informatical and systemic object\" states the default affiliation of \"Part Item\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 5,
+      "column": 1,
+      "sentence": "Bicycle is a physical and systemic object",
+      "message": "\"Bicycle is a physical and systemic object\" states the default affiliation of \"Bicycle\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Sales Department Member is a physical and systemic object",
+      "message": "\"Sales Department Member is a physical and systemic object\" states the default affiliation of \"Sales Department Member\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Storehouse is a physical and systemic object",
+      "message": "\"Storehouse is a physical and systemic object\" states the default affiliation of \"Storehouse\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Engineering Department is a physical and systemic object",
+      "message": "\"Engineering Department is a physical and systemic object\" states the default affiliation of \"Engineering Department\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 11,
+      "column": 1,
+      "sentence": "State pending is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 13,
+      "column": 1,
+      "sentence": "State active is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 14,
+      "column": 1,
+      "sentence": "State finished is final",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 16,
+      "column": 1,
+      "sentence": "State unchecked is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 18,
+      "column": 1,
+      "sentence": "State assembled is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 21,
+      "column": 1,
+      "sentence": "Order Handling is an informatical and systemic process",
+      "message": "\"Order Handling is an informatical and systemic process\" states the default essence of \"Order Handling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 21,
+      "column": 1,
+      "sentence": "Order Handling is an informatical and systemic process",
+      "message": "\"Order Handling is an informatical and systemic process\" states the default affiliation of \"Order Handling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 22,
+      "column": 1,
+      "sentence": "Order Deciding is an informatical and systemic process",
+      "message": "\"Order Deciding is an informatical and systemic process\" states the default essence of \"Order Deciding\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 22,
+      "column": 1,
+      "sentence": "Order Deciding is an informatical and systemic process",
+      "message": "\"Order Deciding is an informatical and systemic process\" states the default affiliation of \"Order Deciding\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 23,
+      "column": 1,
+      "sentence": "Process Instance Finishing is an informatical and systemic process",
+      "message": "\"Process Instance Finishing is an informatical and systemic process\" states the default essence of \"Process Instance Finishing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 23,
+      "column": 1,
+      "sentence": "Process Instance Finishing is an informatical and systemic process",
+      "message": "\"Process Instance Finishing is an informatical and systemic process\" states the default affiliation of \"Process Instance Finishing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 24,
+      "column": 1,
+      "sentence": "Part List Processing is an informatical and systemic process",
+      "message": "\"Part List Processing is an informatical and systemic process\" states the default essence of \"Part List Processing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 24,
+      "column": 1,
+      "sentence": "Part List Processing is an informatical and systemic process",
+      "message": "\"Part List Processing is an informatical and systemic process\" states the default affiliation of \"Part List Processing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 25,
+      "column": 1,
+      "sentence": "Bicycle Preparing is an informatical and systemic process",
+      "message": "\"Bicycle Preparing is an informatical and systemic process\" states the default essence of \"Bicycle Preparing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 25,
+      "column": 1,
+      "sentence": "Bicycle Preparing is an informatical and systemic process",
+      "message": "\"Bicycle Preparing is an informatical and systemic process\" states the default affiliation of \"Bicycle Preparing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 26,
+      "column": 1,
+      "sentence": "Bicycle Assembling is a physical and systemic process",
+      "message": "\"Bicycle Assembling is a physical and systemic process\" states the default affiliation of \"Bicycle Assembling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 27,
+      "column": 1,
+      "sentence": "Bicycle Shipping is a physical and systemic process",
+      "message": "\"Bicycle Shipping is a physical and systemic process\" states the default affiliation of \"Bicycle Shipping\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 31,
+      "column": 1,
+      "sentence": "Order Handling from SD zooms in SD1 into Order Deciding, Part List Processing, parallel Bicycle Preparing, and Bicycle Assembling, and Bicycle Shipping, which occur in that time sequence",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-8-004",
+      "severity": "E",
+      "line": 37,
+      "column": 1,
+      "sentence": "Part List Processing changes Part Item from unchecked to exactly one of reserved or back-ordered",
+      "message": "\"Part Item\" is linked to \"Part List Processing\" twice (effect in line 36, effect in line 37); an object links to a process by only one procedural link.",
+      "iso": "8.1.2",
+      "hint": "Keep the strongest link (consumption = result > effect > agent > instrument, 14.2.4.1.2); e.g. a process that uses and changes an object only affects it: \"Part List Processing affects Part Item.\" (with \"changes ... from ... to ...\" only between declared states of the object)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 39,
+      "column": 1,
+      "sentence": "Bicycle Preparing occurs if Order is at state accepted, otherwise Bicycle Preparing is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 45,
+      "column": 1,
+      "sentence": "Bicycle Shipping changes Bicycle from assembled to shipped",
+      "message": "Links with AND semantics in separate sentences: \"Bicycle Shipping changes Bicycle from assembled to shipped\" and the sentence on line 44 (\"Bicycle Shipping changes Process Instance from active to finished\") both give change (changes) links of \"Bicycle Shipping\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Bicycle Shipping changes Process Instance from active to finished and Bicycle from assembled to shipped.\" (more things: \"A, B, and C\")."
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "kind": "repair",
+   "seconds": 39.6,
+   "usage": {
+    "input": 10295,
+    "output": 501,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Order is an informatical and systemic object.\nProcess Instance is an informatical and systemic object.\nPart List is an informatical and systemic object.\nPart Item is an informatical and systemic object.\nBicycle is a physical and systemic object.\nSales Department Member is a physical and systemic object.\nStorehouse is a physical and systemic object.\nEngineering Department is a physical and systemic object.\nCustomer is a physical and environmental object.\nOrder can be accepted, pending or rejected.\nState pending is initial.\nProcess Instance can be active or finished.\nState active is initial.\nState finished is final.\nPart Item can be back-ordered, reserved or unchecked.\nState unchecked is initial.\nBicycle can be assembled or shipped.\nState assembled is initial.\nOrder consists of Part List.\nPart List consists of Part Item Set.\nOrder Handling is an informatical and systemic process.\nOrder Deciding is an informatical and systemic process.\nProcess Instance Finishing is an informatical and systemic process.\nPart List Processing is an informatical and systemic process.\nBicycle Preparing is an informatical and systemic process.\nBicycle Assembling is a physical and systemic process.\nBicycle Shipping is a physical and systemic process.\nOrder initiates Order Handling, which requires Order.\nSales Department Member handles Order Handling.\nOrder Handling yields Process Instance.\nOrder Handling from SD zooms in SD1 into Order Deciding, Part List Processing, parallel Bicycle Preparing, and Bicycle Assembling, and Bicycle Shipping, which occur in that time sequence.\nSales Department Member handles Order Deciding.\nOrder Deciding changes Order from pending to exactly one of accepted or rejected.\nProcess Instance Finishing occurs if Process Instance is active, in which case Process Instance Finishing changes Process Instance from active to finished, otherwise Process Instance Finishing is skipped.\nStorehouse handles Part List Processing.\nPart List Processing changes Part Item from unchecked to exactly one of reserved or back-ordered.\nEngineering Department handles Bicycle Preparing.\nBicycle Preparing occurs if Order is at state accepted, otherwise Bicycle Preparing is skipped.\nEngineering Department handles Bicycle Assembling.\nBicycle Assembling consumes Part Item.\nBicycle Assembling yields Bicycle.\nSales Department Member handles Bicycle Shipping.\nBicycle Shipping changes Process Instance from active to finished.\nBicycle Shipping changes Bicycle from assembled to shipped.",
+   "opl": "Order is an informatical and systemic object.\nProcess Instance is an informatical and systemic object.\nPart List is an informatical and systemic object.\nPart Item is an informatical and systemic object.\nBicycle is a physical and systemic object.\nSales Department Member is a physical and systemic object.\nStorehouse is a physical and systemic object.\nEngineering Department is a physical and systemic object.\nCustomer is a physical and environmental object.\nOrder can be accepted, pending or rejected.\nState pending is initial.\nProcess Instance can be active or finished.\nState active is initial.\nState finished is final.\nPart Item can be back-ordered, reserved or unchecked.\nState unchecked is initial.\nBicycle can be assembled or shipped.\nState assembled is initial.\nOrder consists of Part List.\nPart List consists of Part Item Set.\nOrder Handling is an informatical and systemic process.\nOrder Deciding is an informatical and systemic process.\nProcess Instance Finishing is an informatical and systemic process.\nPart List Processing is an informatical and systemic process.\nBicycle Preparing is an informatical and systemic process.\nBicycle Assembling is a physical and systemic process.\nBicycle Shipping is a physical and systemic process.\nOrder initiates Order Handling, which requires Order.\nSales Department Member handles Order Handling.\nOrder Handling yields Process Instance.\nOrder Handling from SD zooms in SD1 into Order Deciding, Part List Processing, parallel Bicycle Preparing, and Bicycle Assembling, and Bicycle Shipping, which occur in that time sequence.\nSales Department Member handles Order Deciding.\nOrder Deciding changes Order from pending to exactly one of accepted or rejected.\nProcess Instance Finishing occurs if Process Instance is active, in which case Process Instance Finishing changes Process Instance from active to finished, otherwise Process Instance Finishing is skipped.\nStorehouse handles Part List Processing.\nPart List Processing changes Part Item from unchecked to exactly one of reserved or back-ordered.\nEngineering Department handles Bicycle Preparing.\nBicycle Preparing occurs if Order is at state accepted, otherwise Bicycle Preparing is skipped.\nEngineering Department handles Bicycle Assembling.\nBicycle Assembling consumes Part Item.\nBicycle Assembling yields Bicycle.\nSales Department Member handles Bicycle Shipping.\nBicycle Shipping changes Process Instance from active to finished.\nBicycle Shipping changes Bicycle from assembled to shipped.",
+   "report": {
+    "sentences": 44,
+    "unreadable": 0,
+    "E": 0,
+    "W": 24,
+    "I": 10,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "Order is an informatical and systemic object",
+      "message": "\"Order is an informatical and systemic object\" states the default essence of \"Order\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 1,
+      "column": 1,
+      "sentence": "Order is an informatical and systemic object",
+      "message": "\"Order is an informatical and systemic object\" states the default affiliation of \"Order\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Process Instance is an informatical and systemic object",
+      "message": "\"Process Instance is an informatical and systemic object\" states the default essence of \"Process Instance\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Process Instance is an informatical and systemic object",
+      "message": "\"Process Instance is an informatical and systemic object\" states the default affiliation of \"Process Instance\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Part List is an informatical and systemic object",
+      "message": "\"Part List is an informatical and systemic object\" states the default essence of \"Part List\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Part List is an informatical and systemic object",
+      "message": "\"Part List is an informatical and systemic object\" states the default affiliation of \"Part List\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Part Item is an informatical and systemic object",
+      "message": "\"Part Item is an informatical and systemic object\" states the default essence of \"Part Item\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Part Item is an informatical and systemic object",
+      "message": "\"Part Item is an informatical and systemic object\" states the default affiliation of \"Part Item\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 5,
+      "column": 1,
+      "sentence": "Bicycle is a physical and systemic object",
+      "message": "\"Bicycle is a physical and systemic object\" states the default affiliation of \"Bicycle\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Sales Department Member is a physical and systemic object",
+      "message": "\"Sales Department Member is a physical and systemic object\" states the default affiliation of \"Sales Department Member\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 7,
+      "column": 1,
+      "sentence": "Storehouse is a physical and systemic object",
+      "message": "\"Storehouse is a physical and systemic object\" states the default affiliation of \"Storehouse\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 8,
+      "column": 1,
+      "sentence": "Engineering Department is a physical and systemic object",
+      "message": "\"Engineering Department is a physical and systemic object\" states the default affiliation of \"Engineering Department\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 11,
+      "column": 1,
+      "sentence": "State pending is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 13,
+      "column": 1,
+      "sentence": "State active is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 14,
+      "column": 1,
+      "sentence": "State finished is final",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 16,
+      "column": 1,
+      "sentence": "State unchecked is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 18,
+      "column": 1,
+      "sentence": "State assembled is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 21,
+      "column": 1,
+      "sentence": "Order Handling is an informatical and systemic process",
+      "message": "\"Order Handling is an informatical and systemic process\" states the default essence of \"Order Handling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 21,
+      "column": 1,
+      "sentence": "Order Handling is an informatical and systemic process",
+      "message": "\"Order Handling is an informatical and systemic process\" states the default affiliation of \"Order Handling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 22,
+      "column": 1,
+      "sentence": "Order Deciding is an informatical and systemic process",
+      "message": "\"Order Deciding is an informatical and systemic process\" states the default essence of \"Order Deciding\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 22,
+      "column": 1,
+      "sentence": "Order Deciding is an informatical and systemic process",
+      "message": "\"Order Deciding is an informatical and systemic process\" states the default affiliation of \"Order Deciding\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 23,
+      "column": 1,
+      "sentence": "Process Instance Finishing is an informatical and systemic process",
+      "message": "\"Process Instance Finishing is an informatical and systemic process\" states the default essence of \"Process Instance Finishing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 23,
+      "column": 1,
+      "sentence": "Process Instance Finishing is an informatical and systemic process",
+      "message": "\"Process Instance Finishing is an informatical and systemic process\" states the default affiliation of \"Process Instance Finishing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 24,
+      "column": 1,
+      "sentence": "Part List Processing is an informatical and systemic process",
+      "message": "\"Part List Processing is an informatical and systemic process\" states the default essence of \"Part List Processing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 24,
+      "column": 1,
+      "sentence": "Part List Processing is an informatical and systemic process",
+      "message": "\"Part List Processing is an informatical and systemic process\" states the default affiliation of \"Part List Processing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 25,
+      "column": 1,
+      "sentence": "Bicycle Preparing is an informatical and systemic process",
+      "message": "\"Bicycle Preparing is an informatical and systemic process\" states the default essence of \"Bicycle Preparing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 25,
+      "column": 1,
+      "sentence": "Bicycle Preparing is an informatical and systemic process",
+      "message": "\"Bicycle Preparing is an informatical and systemic process\" states the default affiliation of \"Bicycle Preparing\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 26,
+      "column": 1,
+      "sentence": "Bicycle Assembling is a physical and systemic process",
+      "message": "\"Bicycle Assembling is a physical and systemic process\" states the default affiliation of \"Bicycle Assembling\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 27,
+      "column": 1,
+      "sentence": "Bicycle Shipping is a physical and systemic process",
+      "message": "\"Bicycle Shipping is a physical and systemic process\" states the default affiliation of \"Bicycle Shipping\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 31,
+      "column": 1,
+      "sentence": "Order Handling from SD zooms in SD1 into Order Deciding, Part List Processing, parallel Bicycle Preparing, and Bicycle Assembling, and Bicycle Shipping, which occur in that time sequence",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 38,
+      "column": 1,
+      "sentence": "Bicycle Preparing occurs if Order is at state accepted, otherwise Bicycle Preparing is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 44,
+      "column": 1,
+      "sentence": "Bicycle Shipping changes Bicycle from assembled to shipped",
+      "message": "Links with AND semantics in separate sentences: \"Bicycle Shipping changes Bicycle from assembled to shipped\" and the sentence on line 43 (\"Bicycle Shipping changes Process Instance from active to finished\") both give change (changes) links of \"Bicycle Shipping\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Bicycle Shipping changes Process Instance from active to finished and Bicycle from assembled to shipped.\" (more things: \"A, B, and C\")."
+     }
+    ]
+   }
+  }
+ ],
+ "model_file": {
+  "publisher": "unsloth",
+  "key": "qwen3.5-27b",
+  "format": "gguf",
+  "quantization": "Q4_K_M",
+  "size_bytes": 18583752864
+ },
+ "finished": "2026-12-13T03:07:27",
+ "calls_to_pass": 3
+}

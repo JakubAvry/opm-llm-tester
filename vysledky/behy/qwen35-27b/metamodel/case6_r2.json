@@ -1,0 +1,955 @@
+{
+ "model": "qwen35-27b",
+ "model_id": "qwen3.5-27b",
+ "provider": "local",
+ "settings": {},
+ "quant": "Q4_K_M",
+ "load": {
+  "context_length": 32768,
+  "gpu": "max",
+  "parallel": 1
+ },
+ "style": "metamodel",
+ "document": "case6",
+ "repetition": 2,
+ "prompt_sha256": "3695a65c8993b70a",
+ "validator": "2.0.2",
+ "profile": "iso",
+ "max_calls": 5,
+ "machine": "gcp1",
+ "started": "2026-12-13T02:42:54",
+ "status": "passed",
+ "calls": [
+  {
+   "n": 1,
+   "kind": "generate",
+   "seconds": 39.0,
+   "usage": {
+    "input": 11529,
+    "output": 470,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Policyholder is a physical and environmental object.\nClaims Adjuster is a physical and systemic object.\nClient Portal is an informatical and systemic object.\nClaims System is an informatical and systemic object.\nPayment System is an informatical and systemic object.\nInsurance Policy is an informatical and systemic object.\nInsurance Policy can be invalid or valid.\nState valid is initial.\nDamaged Vehicle is a physical and environmental object.\nInsurance Claim is an informatical and systemic object.\nInsurance Claim can be approved, assessed, paid, rejected, registered or reported.\nState reported is initial.\nState paid is final.\nState rejected is final.\nPayment Order is an informatical and systemic object.\nDecision Letter is an informatical and systemic object.\nDamage Reporting is a physical and systemic process.\nPolicyholder handles Damage Reporting.\nDamage Reporting requires Client Portal.\nDamage Reporting yields Insurance Claim.\nClaim Registration is an informatical and systemic process.\nClaim Registration requires Claims System.\nClaim Registration requires Insurance Policy at state valid.\nClaim Registration changes Insurance Claim from reported to registered.\nDamage Assessment is a physical and systemic process.\nClaims Adjuster handles Damage Assessment.\nDamage Assessment requires Claims System.\nDamage Assessment affects Indemnity Amount of Insurance Claim.\nDamage Assessment changes Insurance Claim from registered to assessed.\nClaim Decision is an informatical and systemic process.\nClaims Adjuster handles Claim Decision.\nClaim Decision requires Claims System.\nClaim Decision requires Insurance Policy.\nClaim Decision changes Insurance Claim from assessed to exactly one of approved or rejected.\nIndemnity Payment is an informatical and systemic process.\nIndemnity Payment occurs if Insurance Claim is at state approved, in which case Indemnity Payment changes Insurance Claim from approved to paid, otherwise Indemnity Payment is skipped.\nIndemnity Payment requires Payment System.\nIndemnity Payment yields Payment Order.\nPolicyholder Notification is an informatical and systemic process.\nPolicyholder Notification requires Claims System.\nPolicyholder Notification requires Client Portal.\nPolicyholder Notification yields Decision Letter.\nClaim Handling from SD zooms in SD1 into Damage Reporting, Claim Registration, Damage Assessment, Claim Decision, Indemnity Payment, and Policyholder Notification, which occur in that time sequence.",
+   "opl": "Policyholder is a physical and environmental object.\nClaims Adjuster is a physical and systemic object.\nClient Portal is an informatical and systemic object.\nClaims System is an informatical and systemic object.\nPayment System is an informatical and systemic object.\nInsurance Policy is an informatical and systemic object.\nInsurance Policy can be invalid or valid.\nState valid is initial.\nDamaged Vehicle is a physical and environmental object.\nInsurance Claim is an informatical and systemic object.\nInsurance Claim can be approved, assessed, paid, rejected, registered or reported.\nState reported is initial.\nState paid is final.\nState rejected is final.\nPayment Order is an informatical and systemic object.\nDecision Letter is an informatical and systemic object.\nDamage Reporting is a physical and systemic process.\nPolicyholder handles Damage Reporting.\nDamage Reporting requires Client Portal.\nDamage Reporting yields Insurance Claim.\nClaim Registration is an informatical and systemic process.\nClaim Registration requires Claims System.\nClaim Registration requires Insurance Policy at state valid.\nClaim Registration changes Insurance Claim from reported to registered.\nDamage Assessment is a physical and systemic process.\nClaims Adjuster handles Damage Assessment.\nDamage Assessment requires Claims System.\nDamage Assessment affects Indemnity Amount of Insurance Claim.\nDamage Assessment changes Insurance Claim from registered to assessed.\nClaim Decision is an informatical and systemic process.\nClaims Adjuster handles Claim Decision.\nClaim Decision requires Claims System.\nClaim Decision requires Insurance Policy.\nClaim Decision changes Insurance Claim from assessed to exactly one of approved or rejected.\nIndemnity Payment is an informatical and systemic process.\nIndemnity Payment occurs if Insurance Claim is at state approved, in which case Indemnity Payment changes Insurance Claim from approved to paid, otherwise Indemnity Payment is skipped.\nIndemnity Payment requires Payment System.\nIndemnity Payment yields Payment Order.\nPolicyholder Notification is an informatical and systemic process.\nPolicyholder Notification requires Claims System.\nPolicyholder Notification requires Client Portal.\nPolicyholder Notification yields Decision Letter.\nClaim Handling from SD zooms in SD1 into Damage Reporting, Claim Registration, Damage Assessment, Claim Decision, Indemnity Payment, and Policyholder Notification, which occur in that time sequence.",
+   "report": {
+    "sentences": 43,
+    "unreadable": 0,
+    "E": 1,
+    "W": 30,
+    "I": 12,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Claims Adjuster is a physical and systemic object",
+      "message": "\"Claims Adjuster is a physical and systemic object\" states the default affiliation of \"Claims Adjuster\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Client Portal is an informatical and systemic object",
+      "message": "\"Client Portal is an informatical and systemic object\" states the default essence of \"Client Portal\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Client Portal is an informatical and systemic object",
+      "message": "\"Client Portal is an informatical and systemic object\" states the default affiliation of \"Client Portal\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Claims System is an informatical and systemic object",
+      "message": "\"Claims System is an informatical and systemic object\" states the default essence of \"Claims System\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Claims System is an informatical and systemic object",
+      "message": "\"Claims System is an informatical and systemic object\" states the default affiliation of \"Claims System\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 5,
+      "column": 1,
+      "sentence": "Payment System is an informatical and systemic object",
+      "message": "\"Payment System is an informatical and systemic object\" states the default essence of \"Payment System\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 5,
+      "column": 1,
+      "sentence": "Payment System is an informatical and systemic object",
+      "message": "\"Payment System is an informatical and systemic object\" states the default affiliation of \"Payment System\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Insurance Policy is an informatical and systemic object",
+      "message": "\"Insurance Policy is an informatical and systemic object\" states the default essence of \"Insurance Policy\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Insurance Policy is an informatical and systemic object",
+      "message": "\"Insurance Policy is an informatical and systemic object\" states the default affiliation of \"Insurance Policy\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 8,
+      "column": 1,
+      "sentence": "State valid is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Insurance Claim is an informatical and systemic object",
+      "message": "\"Insurance Claim is an informatical and systemic object\" states the default essence of \"Insurance Claim\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Insurance Claim is an informatical and systemic object",
+      "message": "\"Insurance Claim is an informatical and systemic object\" states the default affiliation of \"Insurance Claim\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 12,
+      "column": 1,
+      "sentence": "State reported is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 13,
+      "column": 1,
+      "sentence": "State paid is final",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 14,
+      "column": 1,
+      "sentence": "State rejected is final",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 15,
+      "column": 1,
+      "sentence": "Payment Order is an informatical and systemic object",
+      "message": "\"Payment Order is an informatical and systemic object\" states the default essence of \"Payment Order\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 15,
+      "column": 1,
+      "sentence": "Payment Order is an informatical and systemic object",
+      "message": "\"Payment Order is an informatical and systemic object\" states the default affiliation of \"Payment Order\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 16,
+      "column": 1,
+      "sentence": "Decision Letter is an informatical and systemic object",
+      "message": "\"Decision Letter is an informatical and systemic object\" states the default essence of \"Decision Letter\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 16,
+      "column": 1,
+      "sentence": "Decision Letter is an informatical and systemic object",
+      "message": "\"Decision Letter is an informatical and systemic object\" states the default affiliation of \"Decision Letter\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 17,
+      "column": 1,
+      "sentence": "Damage Reporting is a physical and systemic process",
+      "message": "\"Damage Reporting is a physical and systemic process\" states the default affiliation of \"Damage Reporting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 21,
+      "column": 1,
+      "sentence": "Claim Registration is an informatical and systemic process",
+      "message": "\"Claim Registration is an informatical and systemic process\" states the default essence of \"Claim Registration\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 21,
+      "column": 1,
+      "sentence": "Claim Registration is an informatical and systemic process",
+      "message": "\"Claim Registration is an informatical and systemic process\" states the default affiliation of \"Claim Registration\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 21,
+      "column": 1,
+      "sentence": "Claim Registration is an informatical and systemic process",
+      "message": "Process name \"Claim Registration\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 23,
+      "column": 1,
+      "sentence": "Claim Registration requires Insurance Policy at state valid",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 23,
+      "column": 1,
+      "sentence": "Claim Registration requires Insurance Policy at state valid",
+      "message": "Links with AND semantics in separate sentences: \"Claim Registration requires Insurance Policy at state valid\" and the sentence on line 22 (\"Claim Registration requires Claims System\") both give instrument (requires) links of \"Claim Registration\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Claim Registration requires Claims System and valid Insurance Policy.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 25,
+      "column": 1,
+      "sentence": "Damage Assessment is a physical and systemic process",
+      "message": "\"Damage Assessment is a physical and systemic process\" states the default affiliation of \"Damage Assessment\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 25,
+      "column": 1,
+      "sentence": "Damage Assessment is a physical and systemic process",
+      "message": "Process name \"Damage Assessment\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-10-050",
+      "severity": "E",
+      "line": 28,
+      "column": 1,
+      "sentence": "Damage Assessment affects Indemnity Amount of Insurance Claim",
+      "message": "\"Indemnity Amount\" is used as a feature of \"Insurance Claim\", but \"Insurance Claim\" neither exhibits it nor inherits it.",
+      "iso": "10.3.3.2.2",
+      "hint": "Add \"Insurance Claim exhibits Indemnity Amount.\" or correct the owner after \"of\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 30,
+      "column": 1,
+      "sentence": "Claim Decision is an informatical and systemic process",
+      "message": "\"Claim Decision is an informatical and systemic process\" states the default essence of \"Claim Decision\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 30,
+      "column": 1,
+      "sentence": "Claim Decision is an informatical and systemic process",
+      "message": "\"Claim Decision is an informatical and systemic process\" states the default affiliation of \"Claim Decision\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 30,
+      "column": 1,
+      "sentence": "Claim Decision is an informatical and systemic process",
+      "message": "Process name \"Claim Decision\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 33,
+      "column": 1,
+      "sentence": "Claim Decision requires Insurance Policy",
+      "message": "Links with AND semantics in separate sentences: \"Claim Decision requires Insurance Policy\" and the sentence on line 32 (\"Claim Decision requires Claims System\") both give instrument (requires) links of \"Claim Decision\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Claim Decision requires Claims System and Insurance Policy.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 35,
+      "column": 1,
+      "sentence": "Indemnity Payment is an informatical and systemic process",
+      "message": "\"Indemnity Payment is an informatical and systemic process\" states the default essence of \"Indemnity Payment\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 35,
+      "column": 1,
+      "sentence": "Indemnity Payment is an informatical and systemic process",
+      "message": "\"Indemnity Payment is an informatical and systemic process\" states the default affiliation of \"Indemnity Payment\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 35,
+      "column": 1,
+      "sentence": "Indemnity Payment is an informatical and systemic process",
+      "message": "Process name \"Indemnity Payment\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 36,
+      "column": 1,
+      "sentence": "Indemnity Payment occurs if Insurance Claim is at state approved, in which case Indemnity Payment changes Insurance Claim from approved to paid, otherwise Indemnity Payment is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 39,
+      "column": 1,
+      "sentence": "Policyholder Notification is an informatical and systemic process",
+      "message": "\"Policyholder Notification is an informatical and systemic process\" states the default essence of \"Policyholder Notification\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 39,
+      "column": 1,
+      "sentence": "Policyholder Notification is an informatical and systemic process",
+      "message": "\"Policyholder Notification is an informatical and systemic process\" states the default affiliation of \"Policyholder Notification\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 39,
+      "column": 1,
+      "sentence": "Policyholder Notification is an informatical and systemic process",
+      "message": "Process name \"Policyholder Notification\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 41,
+      "column": 1,
+      "sentence": "Policyholder Notification requires Client Portal",
+      "message": "Links with AND semantics in separate sentences: \"Policyholder Notification requires Client Portal\" and the sentence on line 40 (\"Policyholder Notification requires Claims System\") both give instrument (requires) links of \"Policyholder Notification\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Policyholder Notification requires Claims System and Client Portal.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 43,
+      "column": 1,
+      "sentence": "Claim Handling from SD zooms in SD1 into Damage Reporting, Claim Registration, Damage Assessment, Claim Decision, Indemnity Payment, and Policyholder Notification, which occur in that time sequence",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "kind": "repair",
+   "seconds": 39.4,
+   "usage": {
+    "input": 12155,
+    "output": 495,
+    "cached": 0,
+    "reasoning": 0
+   },
+   "cost_usd": 0.0,
+   "finish": "stop",
+   "error": null,
+   "attempts": 1,
+   "raw": "Policyholder is a physical and environmental object.\nClaims Adjuster is a physical and systemic object.\nClient Portal is an informatical and systemic object.\nClaims System is an informatical and systemic object.\nPayment System is an informatical and systemic object.\nInsurance Policy is an informatical and systemic object.\nInsurance Policy can be invalid or valid.\nState valid is initial.\nDamaged Vehicle is a physical and environmental object.\nIndemnity Amount of Insurance Claim is an informatical and systemic object.\nInsurance Claim exhibits Indemnity Amount.\nInsurance Claim is an informatical and systemic object.\nInsurance Claim can be approved, assessed, paid, rejected, registered or reported.\nState reported is initial.\nState paid is final.\nState rejected is final.\nPayment Order is an informatical and systemic object.\nDecision Letter is an informatical and systemic object.\nDamage Reporting is a physical and systemic process.\nPolicyholder handles Damage Reporting.\nDamage Reporting requires Client Portal.\nDamage Reporting yields Insurance Claim.\nClaim Registration is an informatical and systemic process.\nClaim Registration requires Claims System.\nClaim Registration requires Insurance Policy at state valid.\nClaim Registration changes Insurance Claim from reported to registered.\nDamage Assessment is a physical and systemic process.\nClaims Adjuster handles Damage Assessment.\nDamage Assessment requires Claims System.\nDamage Assessment affects Indemnity Amount of Insurance Claim.\nDamage Assessment changes Insurance Claim from registered to assessed.\nClaim Decision is an informatical and systemic process.\nClaims Adjuster handles Claim Decision.\nClaim Decision requires Claims System.\nClaim Decision requires Insurance Policy.\nClaim Decision changes Insurance Claim from assessed to exactly one of approved or rejected.\nIndemnity Payment is an informatical and systemic process.\nIndemnity Payment occurs if Insurance Claim is at state approved, in which case Indemnity Payment changes Insurance Claim from approved to paid, otherwise Indemnity Payment is skipped.\nIndemnity Payment requires Payment System.\nIndemnity Payment yields Payment Order.\nPolicyholder Notification is an informatical and systemic process.\nPolicyholder Notification requires Claims System.\nPolicyholder Notification requires Client Portal.\nPolicyholder Notification yields Decision Letter.\nClaim Handling from SD zooms in SD1 into Damage Reporting, Claim Registration, Damage Assessment, Claim Decision, Indemnity Payment, and Policyholder Notification, which occur in that time sequence.",
+   "opl": "Policyholder is a physical and environmental object.\nClaims Adjuster is a physical and systemic object.\nClient Portal is an informatical and systemic object.\nClaims System is an informatical and systemic object.\nPayment System is an informatical and systemic object.\nInsurance Policy is an informatical and systemic object.\nInsurance Policy can be invalid or valid.\nState valid is initial.\nDamaged Vehicle is a physical and environmental object.\nIndemnity Amount of Insurance Claim is an informatical and systemic object.\nInsurance Claim exhibits Indemnity Amount.\nInsurance Claim is an informatical and systemic object.\nInsurance Claim can be approved, assessed, paid, rejected, registered or reported.\nState reported is initial.\nState paid is final.\nState rejected is final.\nPayment Order is an informatical and systemic object.\nDecision Letter is an informatical and systemic object.\nDamage Reporting is a physical and systemic process.\nPolicyholder handles Damage Reporting.\nDamage Reporting requires Client Portal.\nDamage Reporting yields Insurance Claim.\nClaim Registration is an informatical and systemic process.\nClaim Registration requires Claims System.\nClaim Registration requires Insurance Policy at state valid.\nClaim Registration changes Insurance Claim from reported to registered.\nDamage Assessment is a physical and systemic process.\nClaims Adjuster handles Damage Assessment.\nDamage Assessment requires Claims System.\nDamage Assessment affects Indemnity Amount of Insurance Claim.\nDamage Assessment changes Insurance Claim from registered to assessed.\nClaim Decision is an informatical and systemic process.\nClaims Adjuster handles Claim Decision.\nClaim Decision requires Claims System.\nClaim Decision requires Insurance Policy.\nClaim Decision changes Insurance Claim from assessed to exactly one of approved or rejected.\nIndemnity Payment is an informatical and systemic process.\nIndemnity Payment occurs if Insurance Claim is at state approved, in which case Indemnity Payment changes Insurance Claim from approved to paid, otherwise Indemnity Payment is skipped.\nIndemnity Payment requires Payment System.\nIndemnity Payment yields Payment Order.\nPolicyholder Notification is an informatical and systemic process.\nPolicyholder Notification requires Claims System.\nPolicyholder Notification requires Client Portal.\nPolicyholder Notification yields Decision Letter.\nClaim Handling from SD zooms in SD1 into Damage Reporting, Claim Registration, Damage Assessment, Claim Decision, Indemnity Payment, and Policyholder Notification, which occur in that time sequence.",
+   "report": {
+    "sentences": 45,
+    "unreadable": 0,
+    "E": 0,
+    "W": 32,
+    "I": 12,
+    "entries": [
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No OPD paragraphs (SD:, SD1:): rules of clause 14 that need them were not checked.",
+      "iso": "14.2.2.6",
+      "hint": "Divide the text into OPD paragraphs to check them."
+     },
+     {
+      "code": "NOT-CHECKED",
+      "severity": "I",
+      "line": null,
+      "column": null,
+      "sentence": null,
+      "message": "No list of humans given: agent and instrument rules (OPM-9-028, OPM-9-032) not checked.",
+      "iso": "9.2.2",
+      "hint": "Give the humans with --humans."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 2,
+      "column": 1,
+      "sentence": "Claims Adjuster is a physical and systemic object",
+      "message": "\"Claims Adjuster is a physical and systemic object\" states the default affiliation of \"Claims Adjuster\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Client Portal is an informatical and systemic object",
+      "message": "\"Client Portal is an informatical and systemic object\" states the default essence of \"Client Portal\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 3,
+      "column": 1,
+      "sentence": "Client Portal is an informatical and systemic object",
+      "message": "\"Client Portal is an informatical and systemic object\" states the default affiliation of \"Client Portal\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Claims System is an informatical and systemic object",
+      "message": "\"Claims System is an informatical and systemic object\" states the default essence of \"Claims System\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 4,
+      "column": 1,
+      "sentence": "Claims System is an informatical and systemic object",
+      "message": "\"Claims System is an informatical and systemic object\" states the default affiliation of \"Claims System\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 5,
+      "column": 1,
+      "sentence": "Payment System is an informatical and systemic object",
+      "message": "\"Payment System is an informatical and systemic object\" states the default essence of \"Payment System\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 5,
+      "column": 1,
+      "sentence": "Payment System is an informatical and systemic object",
+      "message": "\"Payment System is an informatical and systemic object\" states the default affiliation of \"Payment System\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Insurance Policy is an informatical and systemic object",
+      "message": "\"Insurance Policy is an informatical and systemic object\" states the default essence of \"Insurance Policy\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 6,
+      "column": 1,
+      "sentence": "Insurance Policy is an informatical and systemic object",
+      "message": "\"Insurance Policy is an informatical and systemic object\" states the default affiliation of \"Insurance Policy\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 8,
+      "column": 1,
+      "sentence": "State valid is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Indemnity Amount of Insurance Claim is an informatical and systemic object",
+      "message": "\"Indemnity Amount of Insurance Claim is an informatical and systemic object\" states the default essence of \"Indemnity Amount of Insurance Claim\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 10,
+      "column": 1,
+      "sentence": "Indemnity Amount of Insurance Claim is an informatical and systemic object",
+      "message": "\"Indemnity Amount of Insurance Claim is an informatical and systemic object\" states the default affiliation of \"Indemnity Amount of Insurance Claim\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 12,
+      "column": 1,
+      "sentence": "Insurance Claim is an informatical and systemic object",
+      "message": "\"Insurance Claim is an informatical and systemic object\" states the default essence of \"Insurance Claim\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 12,
+      "column": 1,
+      "sentence": "Insurance Claim is an informatical and systemic object",
+      "message": "\"Insurance Claim is an informatical and systemic object\" states the default affiliation of \"Insurance Claim\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 14,
+      "column": 1,
+      "sentence": "State reported is initial",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 15,
+      "column": 1,
+      "sentence": "State paid is final",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 16,
+      "column": 1,
+      "sentence": "State rejected is final",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 17,
+      "column": 1,
+      "sentence": "Payment Order is an informatical and systemic object",
+      "message": "\"Payment Order is an informatical and systemic object\" states the default essence of \"Payment Order\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 17,
+      "column": 1,
+      "sentence": "Payment Order is an informatical and systemic object",
+      "message": "\"Payment Order is an informatical and systemic object\" states the default affiliation of \"Payment Order\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 18,
+      "column": 1,
+      "sentence": "Decision Letter is an informatical and systemic object",
+      "message": "\"Decision Letter is an informatical and systemic object\" states the default essence of \"Decision Letter\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 18,
+      "column": 1,
+      "sentence": "Decision Letter is an informatical and systemic object",
+      "message": "\"Decision Letter is an informatical and systemic object\" states the default affiliation of \"Decision Letter\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 19,
+      "column": 1,
+      "sentence": "Damage Reporting is a physical and systemic process",
+      "message": "\"Damage Reporting is a physical and systemic process\" states the default affiliation of \"Damage Reporting\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 23,
+      "column": 1,
+      "sentence": "Claim Registration is an informatical and systemic process",
+      "message": "\"Claim Registration is an informatical and systemic process\" states the default essence of \"Claim Registration\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 23,
+      "column": 1,
+      "sentence": "Claim Registration is an informatical and systemic process",
+      "message": "\"Claim Registration is an informatical and systemic process\" states the default affiliation of \"Claim Registration\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 23,
+      "column": 1,
+      "sentence": "Claim Registration is an informatical and systemic process",
+      "message": "Process name \"Claim Registration\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 25,
+      "column": 1,
+      "sentence": "Claim Registration requires Insurance Policy at state valid",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 25,
+      "column": 1,
+      "sentence": "Claim Registration requires Insurance Policy at state valid",
+      "message": "Links with AND semantics in separate sentences: \"Claim Registration requires Insurance Policy at state valid\" and the sentence on line 24 (\"Claim Registration requires Claims System\") both give instrument (requires) links of \"Claim Registration\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Claim Registration requires Claims System and valid Insurance Policy.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 27,
+      "column": 1,
+      "sentence": "Damage Assessment is a physical and systemic process",
+      "message": "\"Damage Assessment is a physical and systemic process\" states the default affiliation of \"Damage Assessment\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 27,
+      "column": 1,
+      "sentence": "Damage Assessment is a physical and systemic process",
+      "message": "Process name \"Damage Assessment\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 32,
+      "column": 1,
+      "sentence": "Claim Decision is an informatical and systemic process",
+      "message": "\"Claim Decision is an informatical and systemic process\" states the default essence of \"Claim Decision\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 32,
+      "column": 1,
+      "sentence": "Claim Decision is an informatical and systemic process",
+      "message": "\"Claim Decision is an informatical and systemic process\" states the default affiliation of \"Claim Decision\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 32,
+      "column": 1,
+      "sentence": "Claim Decision is an informatical and systemic process",
+      "message": "Process name \"Claim Decision\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 35,
+      "column": 1,
+      "sentence": "Claim Decision requires Insurance Policy",
+      "message": "Links with AND semantics in separate sentences: \"Claim Decision requires Insurance Policy\" and the sentence on line 34 (\"Claim Decision requires Claims System\") both give instrument (requires) links of \"Claim Decision\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Claim Decision requires Claims System and Insurance Policy.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 37,
+      "column": 1,
+      "sentence": "Indemnity Payment is an informatical and systemic process",
+      "message": "\"Indemnity Payment is an informatical and systemic process\" states the default essence of \"Indemnity Payment\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 37,
+      "column": 1,
+      "sentence": "Indemnity Payment is an informatical and systemic process",
+      "message": "\"Indemnity Payment is an informatical and systemic process\" states the default affiliation of \"Indemnity Payment\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 37,
+      "column": 1,
+      "sentence": "Indemnity Payment is an informatical and systemic process",
+      "message": "Process name \"Indemnity Payment\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 38,
+      "column": 1,
+      "sentence": "Indemnity Payment occurs if Insurance Claim is at state approved, in which case Indemnity Payment changes Insurance Claim from approved to paid, otherwise Indemnity Payment is skipped",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 41,
+      "column": 1,
+      "sentence": "Policyholder Notification is an informatical and systemic process",
+      "message": "\"Policyholder Notification is an informatical and systemic process\" states the default essence of \"Policyholder Notification\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"informatical\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-7-017",
+      "severity": "W",
+      "line": 41,
+      "column": 1,
+      "sentence": "Policyholder Notification is an informatical and systemic process",
+      "message": "\"Policyholder Notification is an informatical and systemic process\" states the default affiliation of \"Policyholder Notification\", which is linked to other things; OPL omits default values.",
+      "iso": "7.3.4",
+      "hint": "Remove \"systemic\" (systemic is the default affiliation; the essence most things have is the default essence)."
+     },
+     {
+      "code": "OPM-B-007",
+      "severity": "W",
+      "line": 41,
+      "column": 1,
+      "sentence": "Policyholder Notification is an informatical and systemic process",
+      "message": "Process name \"Policyholder Notification\" does not end in -ing; process names end with a verb in -ing and have at most four words.",
+      "iso": "B",
+      "hint": "E.g. \"Large City Population Securing\"."
+     },
+     {
+      "code": "OPM-12-002",
+      "severity": "I",
+      "line": 43,
+      "column": 1,
+      "sentence": "Policyholder Notification requires Client Portal",
+      "message": "Links with AND semantics in separate sentences: \"Policyholder Notification requires Client Portal\" and the sentence on line 42 (\"Policyholder Notification requires Claims System\") both give instrument (requires) links of \"Policyholder Notification\". Clause 12.1 asks for one sentence with \"and\"; the examples of the norm (Figures 11, 33, 47) write separate sentences too (N-062).",
+      "iso": "12.1",
+      "hint": "Join them into one sentence with \"and\": \"Policyholder Notification requires Claims System and Client Portal.\" (more things: \"A, B, and C\")."
+     },
+     {
+      "code": "DIALECT",
+      "severity": "I",
+      "line": 45,
+      "column": 1,
+      "sentence": "Claim Handling from SD zooms in SD1 into Damage Reporting, Claim Registration, Damage Assessment, Claim Decision, Indemnity Payment, and Policyholder Notification, which occur in that time sequence",
+      "message": "OPCloud wording, not a form of ISO 19450.",
+      "iso": "Annex A",
+      "hint": null
+     }
+    ]
+   }
+  }
+ ],
+ "model_file": {
+  "publisher": "unsloth",
+  "key": "qwen3.5-27b",
+  "format": "gguf",
+  "quantization": "Q4_K_M",
+  "size_bytes": 18583752864
+ },
+ "finished": "2026-12-13T02:44:20",
+ "calls_to_pass": 2
+}
