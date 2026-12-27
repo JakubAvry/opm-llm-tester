@@ -20,6 +20,8 @@ popis procesu -> prompt -> model -> OPL -> OPM validator -> hlášení chyb -> o
 
 Všechny grafy, tabulky a závěr jsou v [`analyza/grafy.ipynb`](analyza/grafy.ipynb).
 
+Popis měření a hlavní výsledky: [`zprava/OPL_LLM_measurement.pdf`](zprava/OPL_LLM_measurement.pdf).
+
 ## Struktura
 
 ```
@@ -30,6 +32,7 @@ konfigurace/    modely.yaml, experiment.yaml (co se měřilo), stroje.yaml
 beh/            spuštění měření: smyčka model -> validátor -> oprava
 vysledky/       uložené běhy, JSON s každým voláním (odpověď, OPL, hlášení, tokeny, čas, cena)
 analyza/        vyhodnocení: tabulky (data/), notebook, obrázky (grafy/), log běhů
+zprava/         zpráva o měření v PDF
 ```
 
 ## Styly promptu
